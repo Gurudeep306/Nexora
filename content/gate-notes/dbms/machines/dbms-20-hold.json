@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "beyond/hold",
+  "title": "Ten minutes to pay",
+  "hint": "Change the minute, then the store.",
+  "wide": true,
+  "data": {
+    "key": "A1-5",
+    "limit": 10,
+    "again": 4
+  }
+}

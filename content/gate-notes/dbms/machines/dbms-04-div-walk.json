@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who has booked every train from Delhi?",
+  "hint": "Then divide by the shorter list.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "went": {
+        "ask": "π[pid, train_no](booking)"
+      },
+      "delhi": {
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
+      },
+      "jaipur": {
+        "ask": "π[train_no](σ[to_code = 'JP'](train))"
+      }
+    },
+    "label": "Trains",
+    "ask": [
+      {
+        "name": "from Delhi",
+        "expr": "went ÷ delhi"
+      },
+      {
+        "name": "to Jaipur",
+        "expr": "went ÷ jaipur"
+      }
+    ]
+  }
+}

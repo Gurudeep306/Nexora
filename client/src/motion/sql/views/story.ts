@@ -9,7 +9,7 @@ import { net, type Tone } from '../../network/picture.ts'
 import type { RelPanel, RelTable } from '../panels.ts'
 import { isTone, statement, table, tidy } from '../tables.ts'
 
-interface Shown {
+export interface Shown {
   /** The name of a query in `asks` or `watch`. */
   of: string
   /** The id on the stage: the same id on the next step glides there. The query's name when left out. */
@@ -46,7 +46,8 @@ interface Tell extends Answered {
   steps: Told[]
 }
 
-function shown(d: Tell, s: string | Shown): RelTable {
+/** One table of a step, as the file describes it; other views show theirs with it too. */
+export function shown(d: Pick<Tell, 'got' | 'states' | 'keys'>, s: string | Shown): RelTable {
   const x: Shown = typeof s === 'string' ? { of: s } : s
   const from = d.got?.[x.of] ?? (d.states ? (x.at === undefined ? d.states.at(-1) : d.states[x.at])?.tables[x.of] : undefined)
   if (!from) throw new Error(`there is no answer "${x.of}"${x.at === undefined ? '' : ` after statement ${x.at}`}`)

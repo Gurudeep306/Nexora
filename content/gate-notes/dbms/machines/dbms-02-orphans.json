@@ -1,0 +1,215 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A train is taken out of service",
+  "hint": "Try to name each seat before and after.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Seats have borrowed names",
+        "why": "To name a seat you say the train and the seat number.",
+        "tables": [
+          {
+            "name": "train",
+            "cols": [
+              "train_no",
+              "name"
+            ],
+            "rows": [
+              [
+                29101,
+                "Aravalli Express"
+              ],
+              [
+                29102,
+                "Aravalli Express"
+              ]
+            ]
+          },
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-13",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "seen": [
+              "a.train_no",
+              "b.train_no",
+              "c.train_no"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Train 29102 goes",
+        "why": "Its row is deleted. Two seats have lost the first half of their name.",
+        "tables": [
+          {
+            "name": "train",
+            "cols": [
+              "train_no",
+              "name"
+            ],
+            "rows": [
+              [
+                29101,
+                "Aravalli Express"
+              ],
+              [
+                29102,
+                "Aravalli Express"
+              ]
+            ],
+            "gone": [
+              "29102"
+            ]
+          },
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-13",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "bad": [
+              "b.train_no",
+              "c.train_no"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Its seats go with it",
+        "why": "Without a train nothing can say which C1-12 is meant. So a seat must always have a train: total participation.",
+        "result": "the weak side is total",
+        "tables": [
+          {
+            "name": "train",
+            "cols": [
+              "train_no",
+              "name"
+            ],
+            "rows": [
+              [
+                29101,
+                "Aravalli Express"
+              ]
+            ]
+          },
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a"
+            ],
+            "done": [
+              "a"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A train without seats",
+        "why": "Train 29500 is new, and its coaches are not chosen yet. It has its own number, so nothing is wrong: the owner may be partial.",
+        "result": "the owner side is free",
+        "tables": [
+          {
+            "name": "train",
+            "cols": [
+              "train_no",
+              "name"
+            ],
+            "rows": [
+              [
+                29101,
+                "Aravalli Express"
+              ],
+              [
+                29500,
+                "City Circular"
+              ]
+            ],
+            "now": [
+              "29500"
+            ]
+          },
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "forms/product",
+  "title": "Copies that no arrow makes",
+  "data": {
+    "x": [
+      "train",
+      29205
+    ],
+    "left": [
+      "stop",
+      [
+        "Jaipur",
+        "Ajmer",
+        "Abu Road"
+      ]
+    ],
+    "right": [
+      "meal",
+      [
+        "Thali",
+        "Biryani",
+        "Tea"
+      ]
+    ],
+    "m": 2,
+    "n": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/binary",
+  "title": "A key that is not there",
+  "data": {
+    "blocks": 12,
+    "per": 3,
+    "step": 4,
+    "key": 50
+  }
+}

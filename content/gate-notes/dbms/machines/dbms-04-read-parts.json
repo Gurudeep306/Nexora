@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The second half names the losers",
+  "hint": "Read the right side of the minus first.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "all minus losers",
+        "expr": "π[train_no](fare) − π[fare.train_no](fare ⋈[fare.amount > b.amount] ρ[b](fare))",
+        "end": "All trains without those that have a cheaper one: the cheapest are left."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "A report in the middle",
+  "wide": true,
+  "data": {
+    "start": {
+      "S": 0,
+      "T": 0
+    },
+    "who": {
+      "T1": "Asha cancels",
+      "T2": "a report"
+    },
+    "about": "T2 counts free seats and tickets while T1 is at work.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      },
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN.",
+        "col": "status"
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      },
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104"
+        ]
+      }
+    ],
+    "quiet": true,
+    "runs": [
+      {
+        "name": "The report",
+        "script": "w1(T) = 1; r2(S); r2(T); r1(S); w1(S) = S + 1; c1; c2",
+        "end": [
+          "The report counts one seat",
+          "T2 has seen 0 free seats and one ticket. The rows are right now, but the report has gone out with 1 seat instead of 2."
+        ]
+      }
+    ]
+  }
+}

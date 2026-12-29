@@ -1,0 +1,32 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "A new department",
+  "data": {
+    "ratio": "N:1",
+    "ask": "part",
+    "part": "right",
+    "left": [
+      "Meera",
+      "Arun"
+    ],
+    "right": [
+      "CS",
+      "CH"
+    ],
+    "names": [
+      "teacher",
+      "department"
+    ],
+    "pairs": [
+      [
+        "Meera",
+        "CS"
+      ],
+      [
+        "Arun",
+        "CS"
+      ]
+    ]
+  }
+}

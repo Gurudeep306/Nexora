@@ -81,8 +81,8 @@ export const layout: Layout<SqlPanel> = (steps, width) => {
         for (const b of bs) {
           const [from, to] = [Math.max(l.from, b.from), Math.min(l.to, b.to)]
           if (from >= to) continue
-          // Several spaces in a row shrink to one in SVG, so the words stand one by one.
-          for (const m of s.text.slice(from, to).matchAll(/\S+(?: \S+)*/g)) out.push({ k: 'text', id: `t.${n}${from + m.index}`, cls: `sq-t ${b.cls}`, x: x(l, from + m.index), y: row * LINE + l.down + LINE / 2, t: m[0] })
+          // Several spaces in a row shrink to one in SVG, so the words stand one by one. So do the signs of algebra: another face may draw them wider.
+          for (const m of s.text.slice(from, to).matchAll(/[\u2200-\u22ff]|[^\s\u2200-\u22ff]+(?: [^\s\u2200-\u22ff]+)*/g)) out.push({ k: 'text', id: `t.${n}${from + m.index}`, cls: `sq-t ${b.cls}`, x: x(l, from + m.index), y: row * LINE + l.down + LINE / 2, t: m[0] })
         }
       })
       return out

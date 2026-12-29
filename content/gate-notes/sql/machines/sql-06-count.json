@@ -1,0 +1,93 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Three needed, three found",
+  "hint": "Two numbers for each passenger are enough.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "b": [
+        "pid",
+        "train_no"
+      ]
+    },
+    "asks": {
+      "b": "SELECT b.pid, b.train_no FROM booking b JOIN train t ON t.train_no = b.train_no WHERE t.from_code = 'NDLS' ORDER BY 1, 2",
+      "n": "SELECT count(*) AS needed FROM train WHERE from_code = 'NDLS'",
+      "g": "SELECT b.pid, count(DISTINCT b.train_no) AS found FROM booking b JOIN train t ON t.train_no = b.train_no WHERE t.from_code = 'NDLS' GROUP BY b.pid ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "Only bookings that are on the list",
+        "text": "First throw away every booking on a train that is not needed. 9 of 13 stay.",
+        "sql": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) =\n  (SELECT count(*) FROM train\n   WHERE from_code = 'NDLS')",
+        "lit": [
+          "WHERE t.from_code = 'NDLS'"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "name": "bookings from Delhi"
+          }
+        ]
+      },
+      {
+        "title": "Count for each passenger",
+        "text": "How many different trains of the list does each one have?",
+        "sql": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) =\n  (SELECT count(*) FROM train\n   WHERE from_code = 'NDLS')",
+        "lit": [
+          "count(DISTINCT b.train_no)"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "name": "bookings from Delhi",
+            "lit": {
+              "1/29101": "seen",
+              "1/29205": "seen",
+              "1/29417": "seen",
+              "3/29205": "seen",
+              "6/29101": "seen"
+            }
+          },
+          {
+            "of": "g",
+            "name": "found",
+            "lit": {
+              "found": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Compare with the length of the list",
+        "text": "Three are needed. Who has 3 different ones out of 3 cannot be missing one.",
+        "sql": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) =\n  (SELECT count(*) FROM train\n   WHERE from_code = 'NDLS')",
+        "lit": [
+          "(SELECT count(*) FROM train\n   WHERE from_code = 'NDLS')"
+        ],
+        "show": [
+          {
+            "of": "g",
+            "name": "found",
+            "marks": {
+              "1": "yes",
+              "2": "no",
+              "3": "no",
+              "5": "yes",
+              "6": "no"
+            }
+          },
+          {
+            "of": "n",
+            "name": "needed",
+            "lit": {
+              "3": "now"
+            }
+          }
+        ],
+        "result": "passengers 1 and 5"
+      }
+    ]
+  }
+}

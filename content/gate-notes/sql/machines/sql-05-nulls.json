@@ -1,0 +1,25 @@
+{
+  "kind": "sql",
+  "view": "groups/run",
+  "title": "The mark that is not known",
+  "hint": "Asha 91, Ravi not known, Divya 90. Three rows, but only two marks.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "asks": {
+      "rows": "SELECT marks FROM enrolled WHERE course_id = 'C3' ORDER BY roll",
+      "check": "SELECT count(*), count(marks), sum(marks), avg(marks) FROM enrolled WHERE course_id = 'C3'"
+    },
+    "col": "marks",
+    "show": [
+      "count(*)",
+      "count(marks)",
+      "sum(marks)",
+      "avg(marks)"
+    ],
+    "tries": [
+      "91, 0, 90",
+      "NULL, NULL"
+    ]
+  }
+}

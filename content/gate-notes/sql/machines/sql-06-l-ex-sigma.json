@@ -1,0 +1,62 @@
+{
+  "kind": "sql",
+  "view": "languages/steps",
+  "title": "σ is not SELECT",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "d": "SELECT pid, name, city FROM passenger WHERE city = 'Delhi' ORDER BY 1",
+      "q1": "SELECT pid, name\nFROM passenger\nWHERE city = 'Delhi' ORDER BY 1"
+    },
+    "names": {
+      "d": "Delhi"
+    },
+    "questions": [
+      {
+        "name": "Passengers from Delhi",
+        "say": "One table, one condition, and two columns.",
+        "algebra": "π[pid, name](σ[city = 'Delhi'](passenger))",
+        "calculus": "{ p.pid, p.name | p ∈ passenger ∧ p.city = 'Delhi' }",
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE city = 'Delhi'",
+        "steps": [
+          {
+            "title": "σ is WHERE",
+            "why": "It chooses rows. Its name is selection, and that misleads.",
+            "lit": [
+              [
+                "σ[city = 'Delhi']"
+              ],
+              [
+                "p.city = 'Delhi'"
+              ],
+              [
+                "WHERE city = 'Delhi'"
+              ]
+            ],
+            "show": [
+              "d"
+            ]
+          },
+          {
+            "title": "π is SELECT",
+            "why": "It chooses columns. pid is among them, so no row can come twice.",
+            "lit": [
+              [
+                "π[pid, name]"
+              ],
+              [
+                "p.pid, p.name"
+              ],
+              [
+                "SELECT pid, name"
+              ]
+            ],
+            "show": [
+              "q1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

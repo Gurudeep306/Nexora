@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "processing/match",
+  "title": "Equal values meet in rectangles",
+  "hint": "Give the two tables different numbers of values.",
+  "wide": true,
+  "data": {
+    "r": "r",
+    "s": "s",
+    "on": "B",
+    "nr": 120,
+    "ns": 60,
+    "vr": 6,
+    "vs": 4
+  }
+}

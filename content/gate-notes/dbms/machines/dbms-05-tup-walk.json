@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Every row is a candidate",
+  "hint": "Why does Delhi appear only once in the third query?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "from Delhi",
+        "query": "{ p.name | p ∈ passenger ∧ p.city = 'Delhi' }"
+      },
+      {
+        "name": "not from Delhi",
+        "query": "{ p.name | p ∈ passenger ∧ ¬(p.city = 'Delhi') }"
+      },
+      {
+        "name": "cities",
+        "query": "{ p.city | p ∈ passenger }"
+      }
+    ]
+  }
+}

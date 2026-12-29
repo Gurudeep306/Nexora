@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "One student, two good marks, two rows",
+  "hint": "The row is about a mark. The question was about a student.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT DISTINCT s.roll, s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nWHERE e.marks >= 88"
+  }
+}

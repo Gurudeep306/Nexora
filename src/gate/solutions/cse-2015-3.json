@@ -684,6 +684,7 @@
           "reason": "The subquery has one value (the max); > it returns nothing."
         }
       ],
+      "shortcut": "The maximum is **at least as large as every** value: `>= ALL`, option **A**. The row meets itself on the list, so the `=` is needed.\n\n- **Works when:** you test each option on 100, 200, 200. A gives both 200, B gives all, C and D give none.\n- **Fails when:** a capacity is `NULL`. Then `>= ALL` is unknown for every row, and nothing is printed.",
       "pitfalls": [
         "Using > instead of >=: a row is never strictly greater than itself."
       ],
@@ -2218,7 +2219,8 @@
       "pitfalls": [
         "Confusing \"in $F^+$\" with \"trivial\" — A, B, D are in $F^+$ too."
       ],
-      "verification": "Only option C has RHS ⊆ LHS."
+      "verification": "Only option C has RHS ⊆ LHS.",
+      "shortcut": "Trivial has nothing to do with $F$. Look for the option whose right side stands completely on its left side: $S$ in $\\{P, S\\}$. That is C.\n\n- **Works when:** the word trivial is asked.\n- **Fails when:** only a part of the right side stands on the left, as in B: $R$ does, $T$ does not."
     },
     "cse-2015-3-cs-21": {
       "approach": "FP = UFP × CAF, where UFP = Σ count × weight and CAF = 0.65 + 0.01 ΣFᵢ.",
@@ -2693,7 +2695,8 @@
       "pitfalls": [
         "Thinking a committed transaction can still be aborted to fix the problem."
       ],
-      "verification": "Reads-from pair (T1 → T2 on A) with commit(T2) before T1 ends ⇒ recoverability fails."
+      "verification": "Reads-from pair (T1 → T2 on A) with commit(T2) before T1 ends ⇒ recoverability fails.",
+      "shortcut": "Three signs: $T_1$ writes $A$ (2), $T_2$ reads $A$ (7), $T_2$ commits (8), and $T_1$ has not committed. It is too late, so B. Every option that aborts $T_2$ now is impossible.\n\n- **Works when:** the reader has already committed.\n- **Fails when:** the reader is still running. Then aborting and starting it again is exactly the right repair."
     },
     "cse-2015-3-cs-30": {
       "approach": "Evaluate Y in both loops (X[0][i] = i = X[i][0]) and use C's row-major layout: a row is contiguous, a column is strided by n.",
@@ -3910,7 +3913,8 @@
       "pitfalls": [
         "Using the record pointer (10 B) in internal nodes — that is for leaves."
       ],
-      "verification": "With 51 keys we would need $52\\cdot8+51\\cdot12=416+612=1028>1024$, so 50 is the maximum."
+      "verification": "With 51 keys we would need $52\\cdot8+51\\cdot12=416+612=1028>1024$, so 50 is the maximum.",
+      "shortcut": "Strike out the record pointer: it is not in a non-leaf node. $(1024 + 12)/(8 + 12) = 51.8$, so 51 pointers. The question wants **keys**: one less, **50**.\n\n- **Works when:** a B⁺ tree, inner node.\n- **Fails when:** you stop at 51. Read again if children or keys are asked."
     },
     "cse-2015-3-cs-47": {
       "approach": "An anti-dependence (WAR) is a later instruction writing a register an earlier one reads. Scan the reads of $I_2$ against later writes.",

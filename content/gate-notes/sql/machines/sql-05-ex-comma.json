@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A comma without a condition",
+  "hint": "Only tickets above 500 rupees count. Whose are they?",
+  "data": {
+    "setup": "CREATE TABLE person (id integer, name text);\nCREATE TABLE ticket (id integer, price integer);\nINSERT INTO person VALUES (1, 'Asha'), (2, 'Imran'), (3, 'Zoya');\nINSERT INTO ticket VALUES (1, 540), (1, 1180), (2, 310);",
+    "sql": "SELECT p.name, sum(t.price)\nFROM person p, ticket t\nWHERE t.price > 500\nGROUP BY p.name"
+  }
+}

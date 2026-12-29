@@ -1,0 +1,78 @@
+{
+  "kind": "database",
+  "view": "calculus/languages",
+  "title": "One question, four languages",
+  "hint": "Follow one part through all four lines.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "6",
+          "8"
+        ]
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no status",
+        "keep": [
+          "4101",
+          "4102",
+          "4103",
+          "4104",
+          "4105",
+          "4106",
+          "4111",
+          "4113"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "say": [
+          "What is shown",
+          "The name comes first in every language: as π, in front of the bar, or behind SELECT."
+        ],
+        "algebra": "π[name](…)",
+        "tuple": "{ p.name | … }",
+        "domain": "{ ⟨n⟩ | … }",
+        "sql": "SELECT DISTINCT name …"
+      },
+      {
+        "say": [
+          "Where it comes from",
+          "Two tables are needed. Tuple calculus takes one row of each, domain calculus one letter for each column."
+        ],
+        "algebra": "π[name](… (passenger … booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (…) }",
+        "domain": "{ ⟨n⟩ | ∃i, c (⟨i, n, c⟩ ∈ passenger ∧ ⟨…, …, …⟩ ∈ booking) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE …"
+      },
+      {
+        "say": [
+          "What ties them",
+          "The same pid: by the natural join, by an equality, or because the letter i stands twice."
+        ],
+        "algebra": "π[name](… (passenger ⋈ booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ …) }",
+        "domain": "{ ⟨n⟩ | ∃i, c (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, …, …⟩ ∈ booking) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE passenger.pid = booking.pid AND …"
+      },
+      {
+        "say": [
+          "What is tested",
+          "The two conditions are the same everywhere, and all four queries give the same names."
+        ],
+        "algebra": "π[name](σ[train_no = 29101 ∧ status = 'CNF'](passenger ⋈ booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ b.train_no = 29101 ∧ b.status = 'CNF') }",
+        "domain": "{ ⟨n⟩ | ∃i, c (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, 29101, 'CNF'⟩ ∈ booking) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE passenger.pid = booking.pid AND train_no = 29101 AND status = 'CNF'"
+      }
+    ]
+  }
+}

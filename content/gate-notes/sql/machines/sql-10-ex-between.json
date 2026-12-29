@@ -1,0 +1,47 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Two answers inside one transaction",
+ "hint": "At Read Committed every statement takes a new picture of the database.",
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Report",
+   "Clerk"
+  ],
+  "watch": "SELECT id, balance FROM account ORDER BY id",
+  "start": "The report reads each account with a statement of its own. In between, the clerk moves 100 from Ravi to Asha.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The report begins",
+    "why": "Read Committed, the usual level."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT balance FROM account WHERE id = 1",
+    "title": "The report reads Asha",
+    "why": "500."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = CASE id WHEN 1 THEN 600 ELSE 200 END",
+    "title": "The clerk moves 100",
+    "why": "One statement without BEGIN: it is committed at once. The sum of both accounts is still 800."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT balance FROM account WHERE id = 2",
+    "title": "The report reads Ravi",
+    "why": "200, the new value. 500 + 200 = 700: a sum that was never true at any moment."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "The report ends",
+    "why": "Each answer was right when it was given. Together they are wrong."
+   }
+  ]
+ }
+}

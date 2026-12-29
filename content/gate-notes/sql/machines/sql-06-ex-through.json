@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Writing through a view",
+  "hint": "What happens to the rows of the view?",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW cheap AS SELECT train_no, class, amount FROM fare WHERE amount < 600; CREATE VIEW income AS\n  SELECT b.train_no,\n         sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no;",
+    "script": [
+      "UPDATE cheap SET amount = amount + 100",
+      "UPDATE income SET total = 0"
+    ],
+    "watch": {
+      "fare": "SELECT train_no, class, amount FROM fare ORDER BY 1, 2",
+      "cheap": "SELECT train_no, amount FROM cheap ORDER BY 1"
+    },
+    "start": "cheap shows single rows of fare. The view income holds one sum for each train.",
+    "say": [
+      [
+        "The table behind it changes",
+        "Each row of cheap is one row of fare, so the change can be passed on. Two rows are now above 600 and leave the view."
+      ],
+      [
+        "A sum cannot be written back",
+        "Which payment should change? PostgreSQL refuses: a view with GROUP BY is read only."
+      ]
+    ]
+  }
+}

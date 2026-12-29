@@ -1,0 +1,9 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "One small query for each department",
+ "data": {
+  "db": "company",
+  "sql": "SELECT d.name, t.name AS best, t.salary\nFROM dept d\nLEFT JOIN LATERAL (\n  SELECT e.name, e.salary FROM emp e\n  WHERE e.dept_id = d.dept_id\n  ORDER BY e.salary DESC LIMIT 1\n) t ON true"
+ }
+}

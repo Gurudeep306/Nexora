@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "schedules/states",
+  "title": "No seat is left",
+  "data": {
+    "first": "stop"
+  }
+}

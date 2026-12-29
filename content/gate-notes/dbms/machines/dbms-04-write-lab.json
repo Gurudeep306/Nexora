@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/lab",
+  "title": "Write your own expression",
+  "hint": "Change one of these, or write your own.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid train_no status"
+      },
+      "train": {
+        "of": "train",
+        "cols": "train_no name from_code"
+      }
+    },
+    "tries": [
+      "project[name](select[city = 'Jaipur'](passenger))",
+      "project[name](train join project[train_no](select[pid = 1](booking)))",
+      "project[pid](passenger) minus project[pid](booking)",
+      "project[pid, train_no](booking) divide project[train_no](select[from_code = 'NDLS'](train))"
+    ],
+    "goals": [
+      {
+        "ask": "The numbers of all bookings on the waiting list (WL).",
+        "expr": "π[pnr](σ[status = 'WL'](booking))",
+        "why": "One table, one test, one column."
+      },
+      {
+        "ask": "The names of the passengers who have cancelled (CAN).",
+        "expr": "π[name](passenger ⋈ π[pid](σ[status = 'CAN'](booking)))",
+        "why": "The name stands one join away, along pid."
+      },
+      {
+        "ask": "The train_no of all trains that passenger 1 has not booked.",
+        "expr": "π[train_no](train) − π[train_no](σ[pid = 1](booking))",
+        "why": "“Not” is a minus: all trains, without those of passenger 1."
+      }
+    ]
+  }
+}

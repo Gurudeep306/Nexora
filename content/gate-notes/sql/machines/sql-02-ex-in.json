@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A list is a short way to write OR",
+  "hint": "Three stations.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "OR",
+      "IN"
+    ],
+    "asks": {
+      "a": "SELECT code, city\nFROM station\nWHERE city = 'Delhi'\n   OR city = 'Jaipur'\n   OR city = 'Pune'\nORDER BY code",
+      "b": "SELECT code, city\nFROM station\nWHERE city IN (\n  'Delhi', 'Jaipur', 'Pune')\nORDER BY code"
+    },
+    "lit": [
+      [
+        "city = 'Delhi'",
+        "city = 'Jaipur'",
+        "city = 'Pune'"
+      ],
+      [
+        "IN (\n  'Delhi', 'Jaipur', 'Pune')"
+      ]
+    ],
+    "say": [
+      "Three tests. One that is true is enough.",
+      "The same three tests in one word. That Pune is in no row does no harm.",
+      "IN is true when the value is equal to one of the list."
+    ]
+  }
+}

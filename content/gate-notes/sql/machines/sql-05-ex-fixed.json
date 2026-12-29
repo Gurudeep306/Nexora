@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Subtotals without a grand total",
+  "hint": "What stands outside ROLLUP is never dropped.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "names": [
+      "All in ROLLUP",
+      "The train outside"
+    ],
+    "asks": {
+      "a": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (train_no, method)\nORDER BY train_no NULLS LAST, method NULLS LAST",
+      "b": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY train_no,\n  ROLLUP (method)\nORDER BY train_no NULLS LAST, method NULLS LAST"
+    },
+    "lit": [
+      [
+        "ROLLUP (train_no, method)"
+      ],
+      [
+        "train_no,\n  ROLLUP (method)"
+      ]
+    ],
+    "say": [
+      "Pairs, trains, and all.",
+      "train_no stays in every grouping. So there are pairs and trains, but no line for all.",
+      "Only the grand total is missing."
+    ]
+  }
+}

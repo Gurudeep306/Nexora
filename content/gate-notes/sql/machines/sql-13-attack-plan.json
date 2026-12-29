@@ -1,0 +1,59 @@
+{
+ "kind": "sql",
+ "view": "patterns/plan",
+ "title": "Four questions to the sentence",
+ "hint": "The query grows only where a question was answered.",
+ "data": {
+  "db": "company",
+  "sentence": "“For each department, how many people earn more than one lakh?” Four questions take it apart. The query is what remains.",
+  "asks": {
+   "out": "SELECT d.name, count(e.emp_id) AS people FROM dept d LEFT JOIN emp e ON e.dept_id = d.dept_id AND e.salary > 100000 GROUP BY d.dept_id, d.name ORDER BY d.dept_id"
+  },
+  "parts": [
+   {
+    "ask": "One row is one …?",
+    "answer": "department",
+    "why": "“For each department” says it. All departments stand in dept, so the query begins there, and four rows must come out.",
+    "sql": "SELECT …\nFROM dept d",
+    "lit": [
+     "FROM dept d"
+    ]
+   },
+   {
+    "ask": "Where are the facts?",
+    "answer": "emp, by dept_id",
+    "why": "People and salaries stand in emp. The bridge is dept_id. LEFT JOIN, because a department without people must stay.",
+    "sql": "SELECT …\nFROM dept d\nLEFT JOIN emp e\n  ON e.dept_id = d.dept_id",
+    "lit": [
+     "LEFT JOIN emp e\n  ON e.dept_id = d.dept_id"
+    ]
+   },
+   {
+    "ask": "Which rows count?",
+    "answer": "salary above 100000",
+    "why": "The test speaks about people, so it belongs to the bridge. In WHERE it would throw the empty departments away again.",
+    "sql": "SELECT …\nFROM dept d\nLEFT JOIN emp e\n  ON e.dept_id = d.dept_id\n AND e.salary > 100000",
+    "lit": [
+     "AND e.salary > 100000"
+    ]
+   },
+   {
+    "ask": "Which numbers?",
+    "answer": "people, or 0",
+    "why": "Many people become one row, so GROUP BY the department. Count a column of emp, then a department with nobody gets 0.",
+    "sql": "SELECT d.name, count(e.emp_id) AS people\nFROM dept d\nLEFT JOIN emp e\n  ON e.dept_id = d.dept_id\n AND e.salary > 100000\nGROUP BY d.dept_id, d.name",
+    "lit": [
+     "d.name, count(e.emp_id) AS people",
+     "GROUP BY d.dept_id, d.name"
+    ],
+    "show": [
+     {
+      "of": "out",
+      "name": "the answer"
+     }
+    ],
+    "result": "4 rows, as expected"
+   }
+  ]
+ }
+}

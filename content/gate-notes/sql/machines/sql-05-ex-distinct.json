@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Four equal payments",
+  "hint": "On train 29101 everybody paid 540.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "sum(DISTINCT …)",
+      "Fold first"
+    ],
+    "asks": {
+      "a": "SELECT sum(DISTINCT y.amount) AS earned\nFROM booking b\nJOIN payment y USING (pnr)\nJOIN seat s USING (train_no)\nWHERE train_no = 29101",
+      "b": "SELECT sum(y.amount) AS earned\nFROM booking b\nJOIN payment y USING (pnr)\nWHERE train_no = 29101"
+    },
+    "lit": [
+      [
+        "DISTINCT"
+      ],
+      [
+        "sum(y.amount)"
+      ]
+    ],
+    "say": [
+      "Four people paid 540. DISTINCT takes them for one: it compares amounts, not payments.",
+      "Without the second list there is nothing to repair: 4 × 540.",
+      "An amount is no key. Two equal amounts can be two payments."
+    ]
+  }
+}

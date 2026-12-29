@@ -1,0 +1,83 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "One cancellation, alone",
+  "hint": "Watch the rule under the rows: it is broken for a moment in the middle.",
+  "data": {
+    "start": {
+      "T": 0,
+      "S": 0
+    },
+    "who": {
+      "T1": "Asha cancels"
+    },
+    "rule": {
+      "name": "Free seats + tickets",
+      "expr": "S - T + 2",
+      "want": 2
+    },
+    "about": "Train 29101 has two seats in our small database. So free seats and confirmed tickets always make 2.",
+    "places": {
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN."
+      },
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104"
+        ]
+      },
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "name": "The cancellation",
+        "script": "w1(T) = 1; r1(S); w1(S) = S + 1; c1"
+      }
+    ]
+  }
+}

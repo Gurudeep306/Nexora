@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "recovery/copies",
+  "title": "The log archive helps",
+  "data": {
+    "max": 120,
+    "copies": [
+      {
+        "at": 0,
+        "kind": "full"
+      },
+      {
+        "at": 48,
+        "kind": "full"
+      }
+    ],
+    "log": 70,
+    "want": 60,
+    "days": [
+      [
+        0,
+        "Sun"
+      ],
+      [
+        24,
+        "Mon"
+      ],
+      [
+        48,
+        "Tue"
+      ],
+      [
+        72,
+        "Wed"
+      ],
+      [
+        96,
+        "Thu"
+      ],
+      [
+        120,
+        "Fri"
+      ]
+    ]
+  }
+}

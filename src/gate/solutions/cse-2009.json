@@ -3886,7 +3886,8 @@
       "pitfalls": [
         "Counting $R_1[x]$ vs $R_2[x]$ as a conflict — two reads never conflict."
       ],
-      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$."
+      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$.",
+      "shortcut": "$T_2$ only reads $x$, so look at $r_2(x)$ and $w_1(x)$, and at $y$. $S_1$ and $S_4$: $T_2$ is first on $x$, but $w_1(y)$ stands before $w_2(y)$ and after $r_2(y)$. Out. In $S_2$ $T_2$ is first everywhere, in $S_3$ $T_1$.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** three take part. Then “who is first” can agree for each two, and there is still a circle."
     },
     "cse-2009-cs-44": {
       "approach": "Simulate the insertions. A leaf holds at most 2 keys, so a third key forces a split. Taking the split that keeps leaves full on the left (2 keys left, 1 right, separator = largest key of the left leaf, keys ≤ separator go left) maximises the splits and gives 4.",
@@ -4154,7 +4155,8 @@
         "Counting the internal (root) split as a leaf split — the question asks only about leaves.",
         "The count depends on the split/separator convention (3, 4 or 5 are all obtainable); the accepted key is 4."
       ],
-      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers."
+      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers.",
+      "shortcut": "Count the leaves at the end and subtract 1. The key is **C, 4**: the longer half stays on the left, and the last key of the left leaf goes up.\n\n- **Works when:** you use that rule. With the longer half on the right you get 3.\n- **Fails when:** the first key of the new leaf goes up, and the longer half stays left. Then there are 5 splits, which is option D. The question should have named the rule."
     },
     "cse-2009-cs-45": {
       "approach": "Recognise relational division $r \\div s$: tuples $t$ over $R-S=\\{a,b\\}$ that appear with **every** $c$ in $s$. Check which queries express \"for all $u$ in $s$, $(t,u) \\in r$\".",
@@ -4209,7 +4211,8 @@
       "pitfalls": [
         "Confusing \"some matching $c$\" (join) with \"every $c$\" (division)."
       ],
-      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$."
+      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$.",
+      "shortcut": "I has two minus signs with a $\\times$ inside: division, “beside **every** $c$ of $s$”. II says the same with $\\forall u \\in s$. III has $\\forall v \\in r$, the wrong table. IV is a join: **some** $c$ is enough. So I and II, option **A**.\n\n- **Works when:** each query is read as “every” or “some”, and over which table.\n- **Fails when:** $s$ has a single row. Then “every” and “some” are the same, and IV would look right as well."
     },
     "cse-2009-cs-46": {
       "approach": "Recall RSA: encryption and decryption are exponentiation modulo $n$, and the exponents are inverses modulo $\\phi(n)$ so that $M^{ed} \\equiv M \\pmod n$ by Euler's theorem.",
@@ -4790,6 +4793,7 @@
           "reason": "Includes suppliers with both blue and non-blue parts, who are excluded by the query."
         }
       ],
+      "shortcut": "Name the lists from the inside: “parts not blue”, then “suppliers of a part outside that list”, so of a **blue** part. The query prints everybody else: suppliers of **no blue part**. No option says exactly this; A, the accepted key, is nearest.\n\n- **Works when:** each list gets a name in words.\n- **Fails when:** you trust the option. A supplier of a red and a blue part fits A, but the query leaves this one out.",
       "pitfalls": [
         "Losing track of the double NOT IN: NOT IN (non-blue) = blue."
       ],
@@ -4856,7 +4860,8 @@
       "pitfalls": [
         "Inventing $\\text{street} \\to \\text{city}$ from \"unique street names\" — the question says no other FDs hold."
       ],
-      "verification": "With only key-based FDs, every relation is in BCNF by definition."
+      "verification": "With only key-based FDs, every relation is in BCNF by definition.",
+      "shortcut": "Write the keys: `sid` and (`sname`, `city`); `pid`; (`sid`, `pid`). No other arrow exists, so every left side is a key: BCNF.\n\n- **Works when:** the text says that only the keys give something.\n- **Fails when:** a further arrow is stated, such as `pincode → city`. Then test it."
     },
     "cse-2009-cs-57": {
       "shortcut": "Frames on the link: $T_p/T_t = 25$. The next power of two is $32 = 2^5$.\n\n- **Works when:** the question asks for the frames **in transit within the link**.\n- **Fails when:** full utilization is asked. Then it is $1 + 2a = 51$ frames and 6 bits, and that is no option here.",

@@ -1,0 +1,73 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "Older than all of their own",
+  "hint": "Rani is old. Whom does she spoil?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "id* age",
+        "rows": [
+          [
+            "e1",
+            50
+          ],
+          [
+            "e2",
+            40
+          ],
+          [
+            "e3",
+            45
+          ]
+        ]
+      },
+      "dep": {
+        "cols": "name* of age",
+        "rows": [
+          [
+            "Ila",
+            "e1",
+            20
+          ],
+          [
+            "Dev",
+            "e1",
+            14
+          ],
+          [
+            "Om",
+            "e2",
+            12
+          ],
+          [
+            "Rani",
+            "e2",
+            63
+          ],
+          [
+            "Tara",
+            "e3",
+            47
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "dep",
+    "link": "o.id = i.of",
+    "test": "i.age ≥ o.age",
+    "keep": "none",
+    "words": [
+      "as old or older",
+      "younger"
+    ],
+    "called": "id",
+    "open": [
+      "Each employee with their own dependents",
+      "The join has id = of, so only their own stand beside them. One who is as old or older is a counterexample."
+    ],
+    "end": "e1 is older than all of their dependents. That is what the minus says: no counterexample."
+  }
+}

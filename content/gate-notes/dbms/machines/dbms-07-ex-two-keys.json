@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "Four sets, one table",
+  "data": {
+    "schema": "ABCD",
+    "fds": "AB -> CD; C -> A",
+    "from": [
+      "AB",
+      "BC",
+      "AC",
+      "ABC"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "An unlucky order",
+  "data": {
+    "schema": "ABCDE",
+    "fds": "D -> E; C -> D; B -> C; A -> B",
+    "from": "A"
+  }
+}

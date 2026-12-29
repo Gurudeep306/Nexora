@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "The same keys, another order, another rule",
+  "hint": "Count the leaf splits. Then take the next list, and the next rule.",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 3,
+      "leaf": 2
+    },
+    "brief": true,
+    "tries": [
+      "1 2 3 4 5 6 7 8",
+      "8 7 6 5 4 3 2 1",
+      "10 3 6 8 4 2 1"
+    ],
+    "compare": {
+      "key": "cut",
+      "label": "Rule",
+      "options": [
+        [
+          "left",
+          "longer half left",
+          {}
+        ],
+        [
+          "right",
+          "longer half right",
+          {
+            "more": "right"
+          }
+        ],
+        [
+          "last",
+          "left, last key goes up",
+          {
+            "post": "last"
+          }
+        ]
+      ]
+    }
+  }
+}

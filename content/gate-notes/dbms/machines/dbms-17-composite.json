@@ -1,0 +1,87 @@
+{
+  "kind": "database",
+  "view": "index/composite",
+  "title": "Sorted by two columns",
+  "hint": "Now ask for a day alone.",
+  "data": {
+    "cols": [
+      "train_no",
+      "day"
+    ],
+    "rows": [
+      [
+        29101,
+        "15 Jan"
+      ],
+      [
+        29205,
+        "16 Jan"
+      ],
+      [
+        29417,
+        "20 Jan"
+      ],
+      [
+        29101,
+        "15 Jan"
+      ],
+      [
+        29205,
+        "16 Jan"
+      ],
+      [
+        29206,
+        "18 Jan"
+      ],
+      [
+        29311,
+        "16 Jan"
+      ],
+      [
+        29101,
+        "16 Jan"
+      ],
+      [
+        29205,
+        "16 Jan"
+      ],
+      [
+        29417,
+        "20 Jan"
+      ],
+      [
+        29101,
+        "15 Jan"
+      ],
+      [
+        29102,
+        "17 Jan"
+      ],
+      [
+        29311,
+        "16 Jan"
+      ]
+    ],
+    "asks": [
+      {
+        "name": "train_no = 29101",
+        "first": 29101
+      },
+      {
+        "name": "train_no = 29101 and day = 15 Jan",
+        "first": 29101,
+        "second": [
+          "15 Jan",
+          "15 Jan"
+        ]
+      },
+      {
+        "name": "day = 16 Jan",
+        "second": [
+          "16 Jan",
+          "16 Jan"
+        ]
+      }
+    ]
+  }
+}

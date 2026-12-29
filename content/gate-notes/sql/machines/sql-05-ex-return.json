@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Trains that have no way back",
+  "hint": "Two trains have NULL in return_no.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT return_no IS NULL AS one_way,\n  count(*)\nFROM train\nGROUP BY return_no IS NULL\nORDER BY one_way"
+  }
+}

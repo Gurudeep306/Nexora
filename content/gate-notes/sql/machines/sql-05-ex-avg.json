@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The average of 1 and 0 is a share",
+  "hint": "Ten of the 13 bookings are confirmed.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "With ELSE 0",
+      "Without ELSE"
+    ],
+    "asks": {
+      "a": "SELECT round(avg(CASE WHEN status = 'CNF'\n  THEN 1 ELSE 0 END), 3) AS share\nFROM booking",
+      "b": "SELECT round(avg(CASE WHEN status = 'CNF'\n  THEN 1 END), 3) AS share\nFROM booking"
+    },
+    "lit": [
+      [
+        "ELSE 0"
+      ],
+      [
+        "CASE WHEN status = 'CNF'\n  THEN 1 END"
+      ]
+    ],
+    "say": [
+      "Ten ones and three zeros: 10 ÷ 13.",
+      "The three others are NULL, and avg passes over them: 10 ÷ 10. Always 1, whatever the data.",
+      "avg needs the zeros. They are the “no” answers that make the total."
+    ]
+  }
+}

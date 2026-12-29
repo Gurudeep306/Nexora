@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "processing/strip",
+  "title": "A length out of a length",
+  "data": {
+    "n": 600,
+    "column": "price",
+    "min": 200,
+    "max": 800,
+    "v": 350,
+    "step": 50
+  }
+}

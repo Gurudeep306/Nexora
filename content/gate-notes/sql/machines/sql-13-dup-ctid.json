@@ -1,0 +1,66 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Equal in every column",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE log (who text, what text); INSERT INTO log VALUES ('Asha', 'login'), ('Asha', 'login'), ('Ravi', 'login');",
+  "asks": {
+   "a": "SELECT who, what FROM log ORDER BY ctid",
+   "b": "SELECT ctid, who, what FROM log ORDER BY ctid",
+   "c": "SELECT ctid, who, what FROM log l WHERE NOT EXISTS (SELECT 1 FROM log o WHERE o.who = l.who AND o.what = l.what AND o.ctid < l.ctid) ORDER BY ctid"
+  },
+  "steps": [
+   {
+    "title": "No column tells them apart",
+    "text": "Any condition that is true for the first row is true for the second one too.",
+    "sql": "SELECT who, what FROM log",
+    "show": [
+     {
+      "of": "a",
+      "name": "log",
+      "as": "l",
+      "lit": {
+       "Asha": "now",
+       "Asha+1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The hidden column ctid",
+    "text": "It holds the block and the place in the block where the row lies. No two rows of a table have the same.",
+    "sql": "SELECT ctid, who, what FROM log",
+    "lit": [
+     "ctid"
+    ],
+    "show": [
+     {
+      "of": "b",
+      "name": "log",
+      "as": "l",
+      "lit": {
+       "ctid": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Now the older twin can be named",
+    "text": "A row goes when an equal row with a smaller ctid exists.",
+    "sql": "DELETE FROM log l\nWHERE EXISTS (\n  SELECT 1 FROM log o\n  WHERE o.who = l.who\n    AND o.what = l.what\n    AND o.ctid < l.ctid)",
+    "lit": [
+     "o.ctid < l.ctid"
+    ],
+    "show": [
+     {
+      "of": "c",
+      "name": "log",
+      "as": "l"
+     }
+    ],
+    "result": "2 rows left"
+   }
+  ]
+ }
+}

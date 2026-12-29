@@ -1,0 +1,36 @@
+{
+  "kind": "sql",
+  "view": "rows/keep",
+  "title": "Two large ones, and three of 1180",
+  "hint": "The limit falls into a group of equal rows.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "over": "payments over 500",
+    "start": "Sorted by amount. Three payments of 1180 stand on places 3, 4 and 5.",
+    "label": "Take",
+    "asks": {
+      "all": "SELECT pay_id, amount FROM payment WHERE amount > 500 ORDER BY amount DESC, pay_id",
+      "0": "SELECT pay_id FROM payment ORDER BY amount DESC, pay_id LIMIT 3",
+      "1": "SELECT pay_id FROM payment ORDER BY amount DESC, pay_id LIMIT 3",
+      "2": "SELECT pay_id FROM payment ORDER BY amount DESC FETCH FIRST 3 ROWS WITH TIES"
+    },
+    "variants": [
+      {
+        "name": "LIMIT 3",
+        "sql": "SELECT pay_id, amount\nFROM payment\nORDER BY amount DESC\nLIMIT 3",
+        "why": "One of the three payments of 1180 gets in, two do not. Which one is chance: nothing in the query decides it."
+      },
+      {
+        "name": "LIMIT 3, with pay_id",
+        "sql": "SELECT pay_id, amount\nFROM payment\nORDER BY amount DESC, pay_id\nLIMIT 3",
+        "why": "Still one of three. But the second key decides now, so the answer is the same every time."
+      },
+      {
+        "name": "WITH TIES",
+        "sql": "SELECT pay_id, amount\nFROM payment\nORDER BY amount DESC\nFETCH FIRST 3 ROWS WITH TIES",
+        "why": "All rows that are equal to the third one come along. You ask for 3 and get 5."
+      }
+    ]
+  }
+}

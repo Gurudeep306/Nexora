@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "One falls, others follow",
+  "hint": "Choose who fails.",
+  "data": {
+    "schedule": "r1(X) w1(X) r2(X) w2(Y) r3(Y) r3(Z)",
+    "fails": [
+      "T1",
+      "T2",
+      "T3"
+    ]
+  }
+}

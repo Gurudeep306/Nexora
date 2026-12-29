@@ -1,0 +1,42 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The passenger who got lost",
+  "hint": "Compare the last row of the two answers.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
+        ]
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4103",
+          "4104"
+        ]
+      }
+    },
+    "label": "Operator",
+    "ask": [
+      {
+        "name": "⋈ join",
+        "expr": "passenger ⋈ booking",
+        "end": "Zoya is a passenger, and the answer does not know it."
+      },
+      {
+        "name": "⟕ left outer",
+        "expr": "passenger ⟕ booking",
+        "end": "Now every passenger is there."
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cache-time",
+    "name": "Average time with a cache",
+    "tex": "t_{\\text{cache}} + (1 - h)\\,t_{\\text{db}}",
+    "when": "h is the share of hits, and the cache is always asked first",
+    "wrong": "paying the cache only when it has the result",
+    "lesson": "key-value",
+    "derive": "fig-hold",
+    "example": "ex-cache"
+  },
+  {
+    "id": "write-amplification",
+    "name": "Write amplification",
+    "tex": "\\frac{\\text{entries written to the disk}}{\\text{changes}}",
+    "when": "flushes and all merges are counted, the log is left out",
+    "wrong": "counting only the flushes",
+    "lesson": "key-value",
+    "derive": "fig-lsm",
+    "example": "ex-lsm"
+  },
+  {
+    "id": "embed-cost",
+    "name": "A copy in each document",
+    "tex": "r + c \\cdot k \\;\\text{ against }\\; 2r + c",
+    "when": "r documents are shown, c values change, each stands in k documents",
+    "wrong": "forgetting the second read when the value stands apart",
+    "lesson": "document",
+    "derive": "fig-embed",
+    "example": "ex-count"
+  },
+  {
+    "id": "vector-scan",
+    "name": "Comparing with all vectors",
+    "tex": "n \\cdot d \\cdot 4 \\text{ bytes}",
+    "when": "n vectors of d numbers, 4 bytes each, no index",
+    "wrong": "counting the vectors and not their numbers",
+    "lesson": "graph-and-vector",
+    "derive": "fig-similar",
+    "example": "ex-scan"
+  }
+]

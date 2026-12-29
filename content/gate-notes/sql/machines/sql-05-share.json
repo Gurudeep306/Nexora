@@ -1,0 +1,35 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Three of four are confirmed. How many percent?",
+  "hint": "Watch the train 29101: 3 confirmed of 4.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "names": [
+      "3 / 4",
+      "100.0 * 3 / 4"
+    ],
+    "asks": {
+      "counts": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END) AS cnf, count(*) AS total FROM booking GROUP BY train_no ORDER BY train_no",
+      "a": "SELECT train_no,\n  count(CASE WHEN status = 'CNF' THEN 1 END)\n    / count(*) AS share\nFROM booking\nGROUP BY train_no\nORDER BY train_no",
+      "b": "SELECT train_no,\n  round(100.0\n    * count(CASE WHEN status = 'CNF' THEN 1 END)\n    / count(*), 1) AS share\nFROM booking\nGROUP BY train_no\nORDER BY train_no"
+    },
+    "first": [
+      "counts"
+    ],
+    "lit": [
+      [
+        "/ count(*)"
+      ],
+      [
+        "100.0"
+      ]
+    ],
+    "say": [
+      "Two whole numbers are divided, so the answer is a whole number. 3 / 4 is 0, and only full trains show 1.",
+      "100.0 is a decimal, so everything after it is exact.",
+      "Multiply by 100.0 first, then divide."
+    ]
+  }
+}

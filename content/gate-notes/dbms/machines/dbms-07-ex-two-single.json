@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlap",
+  "title": "Two short keys",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCDE",
+        "keys": [
+          "A",
+          "E"
+        ]
+      }
+    ]
+  }
+}

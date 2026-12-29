@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "index/pack",
+  "title": "Fifty thousand keys",
+  "data": {
+    "fixed": true,
+    "records": 50000,
+    "leaf": 255,
+    "fan": 256
+  }
+}

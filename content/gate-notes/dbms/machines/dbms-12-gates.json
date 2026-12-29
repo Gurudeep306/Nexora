@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "schedules/gates",
+  "title": "Three gates",
+  "hint": "The same two programs in four schedules.",
+  "data": {
+    "cases": [
+      {
+        "name": "Reader first",
+        "schedule": "w1(X) r2(X) w2(X) c2 c1"
+      },
+      {
+        "name": "Writer first",
+        "schedule": "w1(X) r2(X) w2(X) c1 c2"
+      },
+      {
+        "name": "A dirty write",
+        "schedule": "r2(X) w1(X) w2(X) c1 c2"
+      },
+      {
+        "name": "After the commit",
+        "schedule": "w1(X) c1 r2(X) w2(X) c2"
+      }
+    ]
+  }
+}

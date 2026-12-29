@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The alias hides the column",
+  "hint": "Both lists say amount. Which amount decides the order?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The new amount",
+      "The stored amount"
+    ],
+    "asks": {
+      "a": "SELECT class, -amount AS amount\nFROM fare\nWHERE train_no = 29417 OR class = 'SL'\nORDER BY amount",
+      "b": "SELECT class, -amount AS amount\nFROM fare\nWHERE train_no = 29417 OR class = 'SL'\nORDER BY fare.amount"
+    },
+    "lit": [
+      [
+        "ORDER BY amount"
+      ],
+      [
+        "ORDER BY fare.amount"
+      ]
+    ],
+    "say": [
+      "ORDER BY takes the name of the answer first. The numbers are negative, so the dearest class comes first.",
+      "With the table before it, the name can only mean the stored column. The cheapest class comes first.",
+      "The same rows in the opposite order. Do not give a calculation the name of a column."
+    ]
+  }
+}

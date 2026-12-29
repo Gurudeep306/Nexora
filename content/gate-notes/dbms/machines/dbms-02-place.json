@@ -1,0 +1,136 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Where does the diamond go?",
+  "hint": "Choose a ratio. Watch the diamond become a column or a table.",
+  "wide": true,
+  "data": {
+    "cases": [
+      {
+        "name": "N : 1",
+        "model": {
+          "entities": [
+            {
+              "name": "Booking",
+              "key": [
+                "pnr"
+              ],
+              "attrs": [
+                "status"
+              ]
+            },
+            {
+              "name": "Passenger",
+              "key": [
+                "pid"
+              ],
+              "attrs": [
+                "name"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "made_by",
+              "ends": [
+                {
+                  "e": "Booking",
+                  "max": "N",
+                  "total": true
+                },
+                {
+                  "e": "Passenger",
+                  "max": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "M : N",
+        "model": {
+          "entities": [
+            {
+              "name": "Passenger",
+              "key": [
+                "pid"
+              ],
+              "attrs": [
+                "name"
+              ]
+            },
+            {
+              "name": "Train",
+              "key": [
+                "train_no"
+              ],
+              "attrs": [
+                "departs"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "books",
+              "ends": [
+                {
+                  "e": "Passenger",
+                  "max": "N"
+                },
+                {
+                  "e": "Train",
+                  "max": "N"
+                }
+              ],
+              "attrs": [
+                "day"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "1 : 1",
+        "model": {
+          "entities": [
+            {
+              "name": "Teacher",
+              "key": [
+                "tid"
+              ],
+              "attrs": [
+                "tname"
+              ]
+            },
+            {
+              "name": "Dept",
+              "key": [
+                "did"
+              ],
+              "attrs": [
+                "building"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "heads",
+              "ends": [
+                {
+                  "e": "Teacher",
+                  "max": "1"
+                },
+                {
+                  "e": "Dept",
+                  "max": "1",
+                  "total": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

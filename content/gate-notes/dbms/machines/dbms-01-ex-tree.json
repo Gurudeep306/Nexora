@@ -1,0 +1,203 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Counting the records of a tree",
+  "data": {
+    "steps": [
+      {
+        "title": "Four students on top",
+        "why": "They are the roots. Each is stored once.",
+        "result": "4 records",
+        "tables": [
+          {
+            "name": "roots",
+            "cols": [
+              "student"
+            ],
+            "rows": [
+              [
+                "S1"
+              ],
+              [
+                "S2"
+              ],
+              [
+                "S3"
+              ],
+              [
+                "S4"
+              ]
+            ],
+            "now": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A child for each course taken",
+        "why": "Every line of the diagram brings one record of a course with it.",
+        "result": "4 + 7 = 11 records",
+        "tables": [
+          {
+            "name": "roots",
+            "cols": [
+              "student"
+            ],
+            "rows": [
+              [
+                "S1"
+              ],
+              [
+                "S2"
+              ],
+              [
+                "S3"
+              ],
+              [
+                "S4"
+              ]
+            ]
+          },
+          {
+            "name": "children",
+            "cols": [
+              "under",
+              "course"
+            ],
+            "rows": [
+              [
+                "S1",
+                "C1"
+              ],
+              [
+                "S1",
+                "C2"
+              ],
+              [
+                "S2",
+                "C1"
+              ],
+              [
+                "S2",
+                "C2"
+              ],
+              [
+                "S2",
+                "C3"
+              ],
+              [
+                "S3",
+                "C1"
+              ],
+              [
+                "S4",
+                "C3"
+              ]
+            ],
+            "ids": [
+              "S1C1",
+              "S1C2",
+              "S2C1",
+              "S2C2",
+              "S2C3",
+              "S3C1",
+              "S4C3"
+            ],
+            "now": [
+              "S1C1",
+              "S1C2",
+              "S2C1",
+              "S2C2",
+              "S2C3",
+              "S3C1",
+              "S4C3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Only three are different",
+        "why": "C1 stands three times, C2 and C3 twice. All beyond the first are copies.",
+        "result": "7 − 3 = 4 copies",
+        "tables": [
+          {
+            "name": "roots",
+            "cols": [
+              "student"
+            ],
+            "rows": [
+              [
+                "S1"
+              ],
+              [
+                "S2"
+              ],
+              [
+                "S3"
+              ],
+              [
+                "S4"
+              ]
+            ]
+          },
+          {
+            "name": "children",
+            "cols": [
+              "under",
+              "course"
+            ],
+            "rows": [
+              [
+                "S1",
+                "C1"
+              ],
+              [
+                "S1",
+                "C2"
+              ],
+              [
+                "S2",
+                "C1"
+              ],
+              [
+                "S2",
+                "C2"
+              ],
+              [
+                "S2",
+                "C3"
+              ],
+              [
+                "S3",
+                "C1"
+              ],
+              [
+                "S4",
+                "C3"
+              ]
+            ],
+            "ids": [
+              "S1C1",
+              "S1C2",
+              "S2C1",
+              "S2C2",
+              "S2C3",
+              "S3C1",
+              "S4C3"
+            ],
+            "bad": [
+              "S2C1",
+              "S2C2",
+              "S3C1",
+              "S4C3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

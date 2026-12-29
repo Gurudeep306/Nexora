@@ -1,0 +1,35 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Ask, and do not wait",
+ "data": {
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text); INSERT INTO seat VALUES (7, NULL), (8, NULL);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM seat ORDER BY id",
+  "start": "Ravi's customer stands at the desk. He wants an answer now, even if it is no.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT id FROM seat WHERE id = 7 FOR UPDATE",
+    "title": "Asha holds seat 7",
+    "why": "Her customer is still thinking."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT id FROM seat WHERE id = 7 FOR UPDATE NOWAIT",
+    "title": "Ravi asks with NOWAIT",
+    "why": "An error at once instead of a wait. His program can say: somebody is looking at this seat."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT id FROM seat WHERE taken_by IS NULL ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Ravi asks for any free seat",
+    "why": "SKIP LOCKED gives him seat 8."
+   }
+  ]
+ }
+}

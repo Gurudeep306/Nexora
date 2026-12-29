@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/lab",
+  "title": "A delete with a loan",
+  "data": {
+    "fixed": true,
+    "type": "b+",
+    "order": 4,
+    "tries": [
+      "10 20 30 40 50 -10"
+    ]
+  }
+}

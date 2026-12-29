@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "Who never loses?",
+  "hint": "There are two at the end. Why?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
+        ]
+      }
+    },
+    "outer": "fare",
+    "inner": "fare",
+    "test": "i.amount < o.amount",
+    "keep": "none",
+    "words": [
+      "cheaper",
+      "not cheaper"
+    ],
+    "called": "train_no",
+    "open": [
+      "One cheaper train, and you go",
+      "Each train is held against all others. Whichever has a cheaper one is taken away by the minus."
+    ],
+    "end": "Nothing is cheaper than 29101 and 29102. A tie at the bottom leaves both."
+  }
+}

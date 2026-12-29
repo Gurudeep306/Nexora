@@ -149,8 +149,9 @@ Each of these is on purpose; a lesson that touches one says so.
 - **Every update writes new index entries** (no heap-only tuples), and
   recovery **rebuilds indexes** from the recovered heap (PostgreSQL logs and
   replays index pages too).
-- **Locks** are row-level only, held by the row's xmax; there are no table
-  locks, no SELECT FOR UPDATE and no savepoints.
+- **Locks** are row-level only: the row's xmax, or a lock taken by SELECT …
+  FOR UPDATE [NOWAIT | SKIP LOCKED] (one table, not in a subquery). There are
+  no table locks, no FOR SHARE and no savepoints.
 - **Deadlocks** are found the moment a wait would close a circle; PostgreSQL
   checks after deadlock_timeout (1 s by default), and the session whose
   check runs first is the one that fails.

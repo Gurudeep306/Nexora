@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "∨ is a union",
+  "data": {
+    "a": "σ[city = 'Delhi' ∨ pid < 3](passenger)",
+    "b": "σ[city = 'Delhi'](passenger) ∪ σ[pid < 3](passenger)",
+    "names": [
+      "one σ",
+      "two σ"
+    ],
+    "same": "A row passes ∨ when it passes the first test or the second: that is the union.",
+    "cases": [
+      {
+        "name": "passengers",
+        "tables": {
+          "passenger": {
+            "of": "passenger",
+            "cols": "pid city"
+          }
+        }
+      }
+    ]
+  }
+}

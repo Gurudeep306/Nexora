@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "locking/ask-stuck",
+  "title": "Your turn: who is in the deadlock?",
+  "data": {
+    "waits": [
+      [
+        "T1",
+        "T2"
+      ],
+      [
+        "T2",
+        "T3"
+      ],
+      [
+        "T3",
+        "T4"
+      ],
+      [
+        "T4",
+        "T2"
+      ],
+      [
+        "T5",
+        "T1"
+      ]
+    ],
+    "ask": "Five transactions wait. Which of them form the deadlock?",
+    "options": [
+      "T2, T3, T4",
+      "T1, T2, T3, T4",
+      "T1, T2, T3, T4, T5",
+      "nobody"
+    ]
+  }
+}

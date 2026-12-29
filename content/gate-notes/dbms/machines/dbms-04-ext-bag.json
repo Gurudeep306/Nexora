@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Does π change the sum?",
+  "hint": "540 and 1180 stand twice. Watch them.",
+  "data": {
+    "tables": {
+      "payment": {
+        "of": "payment",
+        "cols": "pay_id amount",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "sum of all payments",
+        "expr": "γ[; sum(amount) → total](payment)"
+      },
+      {
+        "name": "π first",
+        "expr": "γ[; sum(amount) → total](π[amount](payment))",
+        "end": "One 540 and one 1180 were lost in the π, so the sum is too small."
+      }
+    ]
+  }
+}

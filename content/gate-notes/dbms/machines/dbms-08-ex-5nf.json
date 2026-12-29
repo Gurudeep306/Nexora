@@ -1,0 +1,60 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "Three parts are still too few",
+  "data": {
+    "cases": [
+      {
+        "name": "r",
+        "table": {
+          "name": "supply",
+          "cols": [
+            "shop",
+            "part",
+            "job"
+          ],
+          "rows": [
+            [
+              "S1",
+              "P1",
+              "J2"
+            ],
+            [
+              "S1",
+              "P2",
+              "J1"
+            ],
+            [
+              "S2",
+              "P1",
+              "J1"
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "sp",
+            "cols": [
+              "shop",
+              "part"
+            ]
+          },
+          {
+            "name": "pj",
+            "cols": [
+              "part",
+              "job"
+            ]
+          },
+          {
+            "name": "js",
+            "cols": [
+              "job",
+              "shop"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

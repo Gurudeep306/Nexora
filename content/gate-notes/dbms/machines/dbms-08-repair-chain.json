@@ -1,0 +1,83 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The chain is cut",
+  "hint": "pid stays behind as the link.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "booking",
+      "cols": [
+        "pnr",
+        "pid",
+        "pname",
+        "phone"
+      ],
+      "key": [
+        "pnr"
+      ],
+      "rows": [
+        [
+          4101,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4102,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4103,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4104,
+          2,
+          "Ravi Kumar",
+          "90000 11002"
+        ],
+        [
+          4105,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4106,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "booking",
+        "cols": [
+          "pnr",
+          "pid"
+        ],
+        "key": [
+          "pnr"
+        ]
+      },
+      {
+        "name": "passenger",
+        "cols": [
+          "pid",
+          "pname",
+          "phone"
+        ],
+        "key": [
+          "pid"
+        ]
+      }
+    ],
+    "end": "Each phone stands once. In both tables only keys give something."
+  }
+}

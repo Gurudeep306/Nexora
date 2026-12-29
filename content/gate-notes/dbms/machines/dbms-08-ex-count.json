@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "forms/product",
+  "title": "Three and three",
+  "data": {
+    "x": [
+      "emp",
+      "E1"
+    ],
+    "left": [
+      "skill",
+      [
+        "C",
+        "Java",
+        "SQL"
+      ]
+    ],
+    "right": [
+      "language",
+      [
+        "Hindi",
+        "Tamil",
+        "Urdu"
+      ]
+    ],
+    "m": 3,
+    "n": 3
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Extra: crashes and many users",
+  "summary": "How a real database keeps many versions, how strict its isolation is, how it locks a whole table and one row side by side, how it restarts with ARIES, and how it survives a broken disk.",
+  "flow": true
+}

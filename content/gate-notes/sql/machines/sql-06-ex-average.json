@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Average of what?",
+  "hint": "The money is the same, 10190. The number of rows is not.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Of the trains",
+      "Of the payments"
+    ],
+    "asks": {
+      "a": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT train_no, total\nFROM income\nWHERE total >\n  (SELECT avg(total) FROM income)",
+      "b": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT train_no, total\nFROM income\nWHERE total >\n  (SELECT avg(amount) FROM payment)"
+    },
+    "say": [
+      "6 totals: 10190 / 6, about 1698.",
+      "13 payments: 10190 / 13, about 784. Now 29206 is above it too.",
+      "The word after FROM decides what the average is taken over."
+    ],
+    "lit": [
+      [
+        "avg(total) FROM income"
+      ],
+      [
+        "avg(amount) FROM payment"
+      ]
+    ]
+  }
+}

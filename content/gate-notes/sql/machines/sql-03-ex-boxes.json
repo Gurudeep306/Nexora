@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "How many boxes of 6?",
+  "hint": "The orders of the shop with 5 or 10 pieces.",
+  "data": {
+    "db": "shop",
+    "names": [
+      "ceil too late",
+      "ceil in time"
+    ],
+    "asks": {
+      "a": "SELECT order_id, qty,\n  ceil(qty / 6) AS boxes\nFROM item\nWHERE qty >= 5\nORDER BY order_id, product_id",
+      "b": "SELECT order_id, qty,\n  ceil(qty / 6.0) AS boxes\nFROM item\nWHERE qty >= 5\nORDER BY order_id, product_id"
+    },
+    "lit": [
+      [
+        "qty / 6"
+      ],
+      [
+        "qty / 6.0"
+      ]
+    ],
+    "say": [
+      "10 / 6 is cut to 1 before ceil sees it. And 5 / 6 is 0: no box at all.",
+      "1.67 goes up to 2, and 0.83 to 1.",
+      "A function sees only what the brackets hand to it."
+    ]
+  }
+}

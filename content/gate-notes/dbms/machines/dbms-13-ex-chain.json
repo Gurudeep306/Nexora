@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "A long queue is no circle",
+  "wide": true,
+  "data": {
+    "run": "w1(A) w2(B) w2(A) w3(B) c1 c2 c3",
+    "protocol": "rigorous",
+    "show": [
+      "waits"
+    ]
+  }
+}

@@ -9,6 +9,15 @@ export const EXAMPLES: Record<string, { name: string; sql: string }[]> = {
     { name: 'Rank inside each department (window)', sql: 'SELECT name, dept_id, cgpa,\n       rank() OVER (PARTITION BY dept_id ORDER BY cgpa DESC) AS place\nFROM student;' },
     { name: 'Every course needed before C6 (recursion)', sql: "WITH RECURSIVE need(id) AS (\n  SELECT needs_id FROM prereq WHERE course_id = 'C6'\n  UNION\n  SELECT p.needs_id FROM prereq p JOIN need n ON p.course_id = n.id\n)\nSELECT id FROM need;" },
   ],
+  railway: [
+    { name: 'Trains from New Delhi, by time', sql: "SELECT train_no, name, to_code, departs\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY departs;" },
+    { name: 'Who travels on which train?', sql: "SELECT p.name, t.name AS train, b.day, b.seat_no\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE b.status = 'CNF'\nORDER BY b.day, p.name;" },
+    { name: 'Who has never booked? (LEFT JOIN)', sql: 'SELECT p.name, p.city\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nWHERE b.pnr IS NULL;' },
+    { name: 'Money taken by each train (GROUP BY)', sql: 'SELECT b.train_no, count(DISTINCT b.pnr) AS bookings, sum(y.amount) AS taken\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.train_no\nHAVING sum(y.amount) > 0\nORDER BY taken DESC;' },
+    { name: 'Costlier than the average fare (subquery)', sql: 'SELECT train_no, class, amount\nFROM fare\nWHERE amount > (SELECT avg(amount) FROM fare);' },
+    { name: 'Bookings nobody paid for (NOT EXISTS)', sql: 'SELECT b.pnr, b.status\nFROM booking b\nWHERE NOT EXISTS (\n  SELECT 1 FROM payment y WHERE y.pnr = b.pnr\n);' },
+    { name: 'Each passenger’s journeys in order (window)', sql: "SELECT pid, day, train_no,\n       row_number() OVER (PARTITION BY pid ORDER BY day) AS journey\nFROM booking\nWHERE status = 'CNF';" },
+  ],
   company: [
     { name: 'Who earns more than the manager?', sql: 'SELECT e.name, e.salary, m.name AS manager\nFROM emp e\nJOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > m.salary;' },
     { name: 'The second highest salary', sql: 'SELECT max(salary) AS second\nFROM emp\nWHERE salary < (SELECT max(salary) FROM emp);' },

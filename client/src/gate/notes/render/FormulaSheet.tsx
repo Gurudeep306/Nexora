@@ -65,18 +65,24 @@ function Entry({ f, subject, covered, mark, onMark }: { f: FormulaEntry; subject
   const hidden = covered && !seen
   const tex = useRef<HTMLDivElement>(null)
   const [wide, setWide] = useState(false)
+  // Too long for half of the row: it gets a whole line, and keeps it.
+  const [long, setLong] = useState(false)
   // Only a formula too long for its place is a stop for the keyboard.
   useLayoutEffect(() => {
     const el = tex.current
     if (!el) return
-    const measure = () => setWide(el.scrollWidth > el.clientWidth + 1)
+    const measure = () => {
+      const over = el.scrollWidth > el.clientWidth + 1
+      setWide(over)
+      if (over) setLong(true)
+    }
     const look = new ResizeObserver(measure)
     look.observe(el)
     void document.fonts.ready.then(measure)
     return () => look.disconnect()
   }, [hidden])
   return (
-    <article className="fs-item">
+    <article className={long ? 'fs-item fs-long' : 'fs-item'}>
       <div className="fs-words">
         <h4 className="fs-name">{f.name}</h4>
         <p className="fs-when">

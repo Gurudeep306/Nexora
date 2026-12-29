@@ -1,0 +1,104 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "Two ways to cut",
+  "hint": "Cut on pnr first, then on train_no.",
+  "data": {
+    "cases": [
+      {
+        "name": "Share pnr",
+        "table": {
+          "name": "booking",
+          "cols": [
+            "pnr",
+            "train_no",
+            "pid"
+          ],
+          "key": [
+            "pnr"
+          ],
+          "rows": [
+            [
+              4101,
+              29101,
+              1
+            ],
+            [
+              4104,
+              29101,
+              2
+            ],
+            [
+              4107,
+              29311,
+              4
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "part 1",
+            "cols": [
+              "pnr",
+              "train_no"
+            ]
+          },
+          {
+            "name": "part 2",
+            "cols": [
+              "pnr",
+              "pid"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Share train_no",
+        "table": {
+          "name": "booking",
+          "cols": [
+            "pnr",
+            "train_no",
+            "pid"
+          ],
+          "key": [
+            "pnr"
+          ],
+          "rows": [
+            [
+              4101,
+              29101,
+              1
+            ],
+            [
+              4104,
+              29101,
+              2
+            ],
+            [
+              4107,
+              29311,
+              4
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "part 1",
+            "cols": [
+              "pnr",
+              "train_no"
+            ]
+          },
+          {
+            "name": "part 2",
+            "cols": [
+              "train_no",
+              "pid"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

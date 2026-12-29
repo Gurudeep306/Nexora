@@ -1,0 +1,50 @@
+{
+  "kind": "sql",
+  "view": "groups/query",
+  "title": "Thirteen payments, three groups, one test",
+  "hint": "Task: choose a test that leaves Card only. There are two of them.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pay_id, method, amount FROM payment ORDER BY pay_id",
+      "check": "SELECT method, count(*), sum(amount) FROM payment GROUP BY method HAVING sum(amount) > 1000"
+    },
+    "table": "payment",
+    "keys": [
+      "method"
+    ],
+    "having": [
+      null,
+      [
+        "sum(amount)",
+        ">",
+        "1000"
+      ],
+      [
+        "avg(amount)",
+        ">",
+        "1000"
+      ],
+      [
+        "count(*)",
+        "=",
+        "3"
+      ],
+      [
+        "min(amount)",
+        ">",
+        "0"
+      ]
+    ],
+    "show": [
+      "count(*)",
+      "sum(amount)"
+    ],
+    "open": [
+      0,
+      0,
+      1
+    ]
+  }
+}

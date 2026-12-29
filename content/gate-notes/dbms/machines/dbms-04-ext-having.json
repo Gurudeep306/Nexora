@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "A test on the row, a test on the pile",
+  "hint": "Which σ sees rows, and which sees piles?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "payment": {
+        "of": "payment",
+        "cols": "pay_id method amount"
+      }
+    },
+    "ask": [
+      {
+        "name": "at least 3 payments",
+        "expr": "σ[n ≥ 3](γ[method; count(*) → n](payment))"
+      },
+      {
+        "name": "at least 2 over 1000",
+        "expr": "σ[n ≥ 2](γ[method; count(*) → n](σ[amount > 1000](payment)))"
+      },
+      {
+        "name": "average over 700",
+        "expr": "σ[mean > 700](γ[method; avg(amount) → mean](payment))"
+      }
+    ]
+  }
+}

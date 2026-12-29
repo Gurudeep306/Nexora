@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The first true branch wins",
+  "hint": "Small up to 500, middle up to 1000, large above.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Wrong order",
+      "Right order"
+    ],
+    "asks": {
+      "a": "SELECT CASE\n    WHEN amount > 0 THEN 'small'\n    WHEN amount > 500 THEN 'middle'\n    WHEN amount > 1000 THEN 'large'\n  END AS band, count(*)\nFROM payment\nWHERE amount > 0\nGROUP BY band\nORDER BY band",
+      "b": "SELECT CASE\n    WHEN amount > 1000 THEN 'large'\n    WHEN amount > 500 THEN 'middle'\n    ELSE 'small'\n  END AS band, count(*)\nFROM payment\nWHERE amount > 0\nGROUP BY band\nORDER BY band"
+    },
+    "lit": [
+      [
+        "WHEN amount > 0 THEN 'small'"
+      ],
+      [
+        "WHEN amount > 1000 THEN 'large'"
+      ]
+    ],
+    "say": [
+      "Every payment is above 0, so the first branch takes all of them. The others are never asked.",
+      "The strictest test stands first. What it does not take goes on to the next.",
+      "CASE reads from the top and stops at the first true branch."
+    ]
+  }
+}

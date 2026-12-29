@@ -1,0 +1,49 @@
+{
+  "kind": "database",
+  "view": "schedules/reorder",
+  "title": "Lab: move a step, move an arrow",
+  "hint": "Every move draws the graph again.",
+  "wide": true,
+  "data": {
+    "graph": true,
+    "start": {
+      "A": 2150,
+      "B": 1490
+    },
+    "about": "A is the 2A fare of train 29417, B the 3A fare. T1 takes 100 rupees off both, T2 adds 40 rupees for a meal to both.",
+    "programs": [
+      "r1(A); w1(A) = A - 100; r1(B); w1(B) = B - 100",
+      "r2(A); w2(A) = A + 40; r2(B); w2(B) = B + 40"
+    ],
+    "tries": [
+      {
+        "name": "T1, then T2",
+        "schedule": "r1(A) w1(A) r1(B) w1(B) r2(A) w2(A) r2(B) w2(B)"
+      },
+      {
+        "name": "T2, then T1",
+        "schedule": "r2(A) w2(A) r2(B) w2(B) r1(A) w1(A) r1(B) w1(B)"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Mix the steps without making a circle.",
+        "want": "mixed, no circle",
+        "schedule": "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+        "why": "The same transaction is first on A and on B. All arrows point one way, so there is a serial order."
+      },
+      {
+        "ask": "Now close a circle.",
+        "want": "circle",
+        "schedule": "r1(A) r2(A) w1(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+        "why": "One conflict says T1 before T2, another one says T2 before T1. No serial order can keep both."
+      },
+      {
+        "ask": "Make a circle whose values are right all the same.",
+        "want": "circle, right values",
+        "schedule": "r1(A) w1(A) r2(A) w2(A) r2(B) w2(B) r1(B) w1(B)",
+        "why": "T1 is first on one fare and T2 on the other. Adding works in any order, so the numbers are right. The graph does not know what is computed, so it refuses this mix to be safe."
+      }
+    ]
+  }
+}

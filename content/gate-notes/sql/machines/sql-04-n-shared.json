@@ -1,0 +1,120 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Which names do the two tables share?",
+  "hint": "NATURAL JOIN never asks what a column means. It compares names.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "b": "SELECT pnr, pid, train_no FROM booking WHERE pnr BETWEEN 4108 AND 4110 ORDER BY pnr",
+      "m": "SELECT pnr, amount, method FROM payment WHERE pnr BETWEEN 4108 AND 4110 ORDER BY pnr",
+      "bm": "SELECT * FROM (SELECT pnr, pid, train_no FROM booking) b NATURAL JOIN (SELECT pnr, amount, method FROM payment) m WHERE pnr BETWEEN 4108 AND 4110 ORDER BY pnr",
+      "s": "SELECT code, name FROM station WHERE code IN ('NDLS', 'JP') ORDER BY code",
+      "t": "SELECT train_no, name, from_code FROM train WHERE from_code IN ('NDLS', 'JP') ORDER BY train_no",
+      "st": "SELECT code, name, train_no FROM station NATURAL JOIN train"
+    },
+    "steps": [
+      {
+        "title": "booking and payment share pnr",
+        "text": "One name stands in both headings. NATURAL JOIN takes it as the condition, without a word from you.",
+        "sql": "SELECT *\nFROM booking NATURAL JOIN payment",
+        "lit": [
+          "NATURAL JOIN"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "name": "booking",
+            "lit": {
+              "pnr": "now"
+            }
+          },
+          {
+            "of": "m",
+            "name": "payment",
+            "lit": {
+              "pnr": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Equal numbers are partners",
+        "text": "4109 has no payment yet and gets no line, as in every inner join.",
+        "sql": "SELECT *\nFROM booking NATURAL JOIN payment",
+        "show": [
+          {
+            "of": "b",
+            "name": "booking",
+            "lit": {
+              "4109": "gone"
+            }
+          },
+          {
+            "of": "m",
+            "name": "payment"
+          }
+        ],
+        "links": [
+          [
+            "b:4108",
+            "m:4108"
+          ],
+          [
+            "b:4110",
+            "m:4110"
+          ]
+        ]
+      },
+      {
+        "title": "The shared column comes once",
+        "text": "With ON the star would print pnr twice. Here the two melt into one, and it stands first.",
+        "sql": "SELECT *\nFROM booking NATURAL JOIN payment",
+        "show": [
+          {
+            "of": "bm",
+            "name": "answer",
+            "lit": {
+              "pnr": "now"
+            }
+          }
+        ],
+        "result": "2 rows"
+      },
+      {
+        "title": "station and train share name",
+        "text": "But one is the name of a station, the other the name of a train. The columns you mean, code and from_code, have different names and are not looked at.",
+        "sql": "SELECT *\nFROM station NATURAL JOIN train",
+        "show": [
+          {
+            "of": "s",
+            "name": "station",
+            "lit": {
+              "name": "now"
+            }
+          },
+          {
+            "of": "t",
+            "name": "train",
+            "lit": {
+              "name": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "No station is called like a train",
+        "text": "No error and no warning: only an empty answer. With ON you would have written what you mean.",
+        "sql": "SELECT *\nFROM station NATURAL JOIN train",
+        "show": [
+          {
+            "of": "st",
+            "name": "answer"
+          }
+        ],
+        "result": "0 rows"
+      }
+    ]
+  }
+}

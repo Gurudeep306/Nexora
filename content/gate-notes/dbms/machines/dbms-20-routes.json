@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "beyond/routes",
+  "title": "Where can I get to?",
+  "hint": "Choose another start.",
+  "wide": true,
+  "data": {
+    "start": "JP"
+  }
+}

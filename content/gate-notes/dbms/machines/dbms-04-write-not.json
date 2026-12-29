@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Who has not booked 29101?",
+  "hint": "Who is wrongly in, and who is wrongly out?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
+        ]
+      },
+      "went": {
+        "cols": "pid* train_no*",
+        "rows": [
+          [
+            1,
+            29101
+          ],
+          [
+            1,
+            29205
+          ],
+          [
+            2,
+            29101
+          ],
+          [
+            3,
+            29205
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "σ and ≠",
+        "expr": "π[pid](σ[train_no ≠ 29101](went))",
+        "end": "1 booked 29101 as well and is wrongly in. 8 booked nothing and is wrongly out."
+      },
+      {
+        "name": "a minus",
+        "expr": "π[pid](passenger) − π[pid](σ[train_no = 29101](went))",
+        "end": "Right: everybody, without those who booked 29101."
+      }
+    ]
+  }
+}

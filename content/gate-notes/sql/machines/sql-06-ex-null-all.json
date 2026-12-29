@@ -1,0 +1,21 @@
+{
+  "kind": "sql",
+  "view": "nested/line",
+  "title": "One value of the list is not known",
+  "hint": "Then take x down to 1150.",
+  "data": {
+    "lists": [
+      {
+        "name": "1180 and NULL",
+        "of": [
+          1180,
+          null
+        ]
+      }
+    ],
+    "x": 2150,
+    "max": 2500,
+    "op": ">",
+    "all": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "storage/record",
+  "title": "One row as bytes",
+  "hint": "Switch to the other form and compare the last step.",
+  "wide": true,
+  "data": {
+    "mark": 2,
+    "cols": [
+      {
+        "name": "pid",
+        "max": 4
+      },
+      {
+        "name": "name",
+        "max": 40,
+        "used": 10
+      },
+      {
+        "name": "phone",
+        "max": 15,
+        "used": 11
+      },
+      {
+        "name": "city",
+        "max": 30,
+        "used": 6
+      }
+    ]
+  }
+}

@@ -2771,7 +2771,8 @@
         "Indexing every record (16384 entries) instead of every data block — ISAM's index is sparse.",
         "Forgetting the 2-byte pointer in the index entry size."
       ],
-      "verification": "$2048\\times8=16384$ records; $64\\times32=2048$ pointers; $2\\times32\\ge64$; one root block."
+      "verification": "$2048\\times8=16384$ records; $64\\times32=2048$ pointers; $2\\times32\\ge64$; one root block.",
+      "shortcut": "ISAM is sorted by the key, so one entry for each data block. $2^{14}$ records, $2^3$ in a block: $2^{11} = 2048$ blocks. Fan-out $512/16 = 2^5$. Subtract 5 each time: $2^6$, $2^1$, 1. So $64 + 2 + 1 = 67$ index blocks, 3 levels.\n\n- **Works when:** everything is a power of two.\n- **Fails when:** the exponent gets below 5: then one block is left, never a part of a block."
     },
     "cse-1993-ii-b-15": {
       "approach": "Each call runs its for-loop $n-1$ times (one if-test per pass) and then recurses on $n-1$; unroll the recurrence.",
@@ -3374,6 +3375,7 @@
           "body": "A student with grade A in two of Ramesh's courses (or a course with two teachers both named Ramesh) would otherwise appear twice; 'at least one' asks for each student once."
         }
       ],
+      "shortcut": "Mark the facts: name in `Students`, grade in `enroll`, Ramesh in `teach`. Three tables, two bridges: `rollno` and `cno`. The table `courses` holds nothing you need, so leave it out.\n\n- **Works when:** two tables of the path share the key directly, as `enroll` and `teach` share `cno`.\n- **Fails when:** the course **name** is asked too. Then `courses` must be joined as well.",
       "answer": {
         "value": "SELECT DISTINCT s.rollno, s.sname FROM Students s, enroll e, teach t WHERE s.rollno = e.rollno AND e.cno = t.cno AND t.tname = 'Ramesh' AND e.grade = 'A'",
         "matchesKey": true
@@ -3411,7 +3413,8 @@
       "pitfalls": [
         "Declaring 3NF because every FD has a key on the left in *some* relation — tname lives in teach, whose key is (tno, cno)."
       ],
-      "verification": "Closure check: $\\{\\text{tno},\\text{cno}\\}^+$ covers teach, but $\\{\\text{tno}\\}^+\\ni\\text{tname}$ with tno a proper subset of the key."
+      "verification": "Closure check: $\\{\\text{tno},\\text{cno}\\}^+$ covers teach, but $\\{\\text{tno}\\}^+\\ni\\text{tname}$ with tno a proper subset of the key.",
+      "shortcut": "Take each table with its own arrows: is every left side a key, or every right side prime? The first table that fails is the answer.\n\n- **Works when:** the facts of the text have been turned into arrows for each table.\n- **Fails when:** an arrow links columns through another table. Then close it over the whole list."
     },
     "cse-1993-ii-c-25": {
       "approach": "One nonterminal S for statements with one production per statement form, and a left-recursive list L of statements separated by ';' for the begin–end block (no EBNF braces or *). Then derive the given statement top-down.",

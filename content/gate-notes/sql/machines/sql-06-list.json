@@ -1,0 +1,122 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A list drops into the condition",
+  "hint": "Three passengers must be told. Which three?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "p": "SELECT pid, name, phone FROM passenger ORDER BY pid",
+      "l": "SELECT DISTINCT pid FROM booking WHERE train_no = 29205 ORDER BY pid"
+    },
+    "steps": [
+      {
+        "title": "The names are here, the bookings are not",
+        "text": "Train 29205 is cancelled. The passenger table has the phone numbers. Who is on that train stands in booking.",
+        "sql": "SELECT name, phone\nFROM passenger\nWHERE pid IN (SELECT pid\n              FROM booking\n              WHERE train_no = 29205)",
+        "lit": [
+          "FROM passenger"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "passenger",
+            "soft": [
+              "phone"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The brackets first: three numbers",
+        "text": "The inner query runs alone, once. Its answer has one column and three rows. It is a list.",
+        "sql": "SELECT name, phone\nFROM passenger\nWHERE pid IN (SELECT pid\n              FROM booking\n              WHERE train_no = 29205)",
+        "lit": [
+          "(SELECT pid\n              FROM booking\n              WHERE train_no = 29205)"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "passenger",
+            "soft": [
+              "phone"
+            ]
+          },
+          {
+            "of": "l",
+            "name": "the list",
+            "lit": {
+              "pid": "now"
+            }
+          }
+        ],
+        "result": "1, 3, 5"
+      },
+      {
+        "title": "Each passenger looks for the own number",
+        "text": "1, 3 and 5 are on the list. IN is true for them. For the others it is false.",
+        "sql": "SELECT name, phone\nFROM passenger\nWHERE pid IN (SELECT pid\n              FROM booking\n              WHERE train_no = 29205)",
+        "lit": [
+          "pid IN"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "passenger",
+            "soft": [
+              "phone"
+            ],
+            "marks": {
+              "1": "yes",
+              "2": "no",
+              "3": "yes",
+              "4": "no",
+              "5": "yes",
+              "6": "no",
+              "7": "no",
+              "8": "no"
+            }
+          },
+          {
+            "of": "l",
+            "name": "the list"
+          }
+        ],
+        "links": [
+          [
+            "p:1",
+            "l:1"
+          ],
+          [
+            "p:3",
+            "l:3"
+          ],
+          [
+            "p:5",
+            "l:5"
+          ]
+        ]
+      },
+      {
+        "title": "Three phone calls",
+        "text": "No passenger comes twice, whatever stands on the list. The question was only: is the number there?",
+        "sql": "SELECT name, phone\nFROM passenger\nWHERE pid IN (SELECT pid\n              FROM booking\n              WHERE train_no = 29205)",
+        "lit": [
+          "SELECT name, phone"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "the answer",
+            "rows": [
+              "1",
+              "3",
+              "5"
+            ]
+          }
+        ],
+        "result": "Asha, Meera and Divya"
+      }
+    ]
+  }
+}

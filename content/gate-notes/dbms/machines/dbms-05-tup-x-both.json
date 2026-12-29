@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Both tests on one row",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            7,
+            20
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "and",
+        "query": "{ t | t ∈ r ∧ (t.A = 10 ∧ t.B = 20) }"
+      },
+      {
+        "name": "or",
+        "query": "{ t | t ∈ r ∧ (t.A = 10 ∨ t.B = 20) }"
+      }
+    ]
+  }
+}

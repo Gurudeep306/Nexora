@@ -1,0 +1,93 @@
+{
+  "kind": "sql",
+  "view": "rows/span",
+  "title": "A range on the line of prices",
+  "hint": "Look at the two ends.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "label": "Condition",
+    "what": "fares",
+    "asks": {
+      "points": "SELECT train_no || ' ' || class AS fare, amount AS at, amount FROM fare ORDER BY amount, train_no",
+      "0": "SELECT train_no || ' ' || class AS fare FROM fare WHERE amount BETWEEN 540 AND 1490 ORDER BY amount, train_no",
+      "1": "SELECT train_no || ' ' || class AS fare FROM fare WHERE amount > 540 AND amount < 1490 ORDER BY amount, train_no",
+      "2": "SELECT train_no || ' ' || class AS fare FROM fare WHERE amount NOT BETWEEN 540 AND 1490 ORDER BY amount, train_no",
+      "3": "SELECT train_no || ' ' || class AS fare FROM fare WHERE amount BETWEEN 1490 AND 540 ORDER BY amount, train_no"
+    },
+    "from": 0,
+    "to": 2400,
+    "ticks": [
+      [
+        0,
+        "0"
+      ],
+      [
+        540,
+        "540"
+      ],
+      [
+        1180,
+        "1180"
+      ],
+      [
+        1490,
+        "1490"
+      ],
+      [
+        2150,
+        "2150"
+      ]
+    ],
+    "start": "Seven fares. Two pairs lie at the same place: 540 and 1180.",
+    "variants": [
+      {
+        "name": "BETWEEN 540 AND 1490",
+        "sql": "SELECT *\nFROM fare\nWHERE amount BETWEEN 540 AND 1490",
+        "bars": [
+          [
+            540,
+            1490
+          ]
+        ],
+        "why": "The bar goes from 540 to 1490, and both ends belong to it.",
+        "end": "540 and 1490 are kept, because they lie on the ends."
+      },
+      {
+        "name": "> 540 AND < 1490",
+        "sql": "SELECT *\nFROM fare\nWHERE amount > 540 AND amount < 1490",
+        "bars": [
+          [
+            546,
+            1484
+          ]
+        ],
+        "why": "The same bar without its ends.",
+        "end": "Only the two fares of 1180 are left. The fares on the ends have gone."
+      },
+      {
+        "name": "NOT BETWEEN",
+        "sql": "SELECT *\nFROM fare\nWHERE amount NOT BETWEEN 540 AND 1490",
+        "bars": [
+          [
+            0,
+            534
+          ],
+          [
+            1496,
+            2400
+          ]
+        ],
+        "why": "Everything outside. The ends 540 and 1490 are not part of it.",
+        "end": "One fare is below, one is above."
+      },
+      {
+        "name": "BETWEEN 1490 AND 540",
+        "sql": "SELECT *\nFROM fare\nWHERE amount BETWEEN 1490 AND 540",
+        "bars": [],
+        "why": "This asks for amount >= 1490 and amount <= 540. No number can do both.",
+        "end": "No row, and no error. The smaller number must stand first."
+      }
+    ]
+  }
+}

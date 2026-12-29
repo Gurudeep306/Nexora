@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A product that nobody sees",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer);\nCREATE TABLE s (b integer);\nINSERT INTO r VALUES (1), (2), (3);\nINSERT INTO s VALUES (7), (8);",
+    "asks": {
+      "a": "SELECT r.a\nFROM r, s",
+      "b": "SELECT DISTINCT r.a\nFROM r, s"
+    },
+    "names": [
+      "SELECT r.a",
+      "π[r.a](r × s)"
+    ],
+    "say": [
+      "3 · 2 pairs, and each one shows its a.",
+      "As a set, only the values of r are left.",
+      "If s were empty, both answers would be empty, for then there is no pair."
+    ],
+    "lit": [
+      [
+        "r, s"
+      ],
+      [
+        "DISTINCT"
+      ]
+    ]
+  }
+}

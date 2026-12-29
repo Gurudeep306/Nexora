@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "intro/change",
+  "title": "A change on Friday, the same list on Monday?",
+  "hint": "Say which mapping must be rewritten before you go on.",
+  "wide": true,
+  "data": {
+    "goals": [
+      {
+        "ask": "Find a change of the tables that the conductor never notices.",
+        "wants": "both",
+        "why": "Splitting loses nothing: a join gives the old rows back, so one new rule for the view is enough."
+      },
+      {
+        "ask": "Find the change that no mapping can hide.",
+        "wants": "break",
+        "why": "A view shows stored facts in another form. What is deleted cannot be shown."
+      }
+    ]
+  }
+}

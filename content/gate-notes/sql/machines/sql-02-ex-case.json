@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A small letter",
+  "hint": "The data says 3A.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "class = '3A'",
+      "class = '3a'"
+    ],
+    "asks": {
+      "a": "SELECT train_no, class\nFROM fare\nWHERE class = '3A'\nORDER BY train_no",
+      "b": "SELECT train_no, class\nFROM fare\nWHERE class = '3a'\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "WHERE class = '3A'"
+      ],
+      [
+        "WHERE class = '3a'"
+      ]
+    ],
+    "say": [
+      "Three fares hold exactly these two signs.",
+      "No error and no row. For PostgreSQL, a and A are different letters.",
+      "The key words may be small. The text in quotes must be exactly as it is stored."
+    ]
+  }
+}

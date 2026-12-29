@@ -1,0 +1,54 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Back to the bookmark, not to the start",
+ "hint": "ROLLBACK TO goes back to a name. ROLLBACK alone goes back to BEGIN.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE line (n integer PRIMARY KEY, what text, price integer);",
+  "script": [
+   "BEGIN",
+   "INSERT INTO line VALUES (1, 'Lamp', 750)",
+   "SAVEPOINT before_gift",
+   "INSERT INTO line VALUES (2, 'Gift wrap', 40)",
+   "ROLLBACK TO before_gift",
+   "INSERT INTO line VALUES (2, 'Card', 15)",
+   "COMMIT"
+  ],
+  "watch": {
+   "line": "SELECT * FROM line ORDER BY n"
+  },
+  "start": "An order is written line by line. The gift wrapping turns out to be sold out.",
+  "say": [
+   [
+    "Open the transaction",
+    "The whole order shall count at once, at the end."
+   ],
+   [
+    "The lamp",
+    "The first line of the order."
+   ],
+   [
+    "Set a bookmark",
+    "Nothing changes in the table. The database only remembers this place under a name."
+   ],
+   [
+    "The gift wrap",
+    "Written after the bookmark."
+   ],
+   [
+    "Back to the bookmark",
+    "Only what came after it is undone. The lamp stays, and the transaction is still open."
+   ],
+   [
+    "Something else instead",
+    "The transaction goes on as if the gift wrap had never been there."
+   ],
+   [
+    "The order counts",
+    "Lamp and card are committed together."
+   ]
+  ]
+ }
+}

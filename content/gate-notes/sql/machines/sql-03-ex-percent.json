@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "What part of 2150 is it?",
+  "hint": "The same three signs, in another order.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Divide first",
+      "Multiply first"
+    ],
+    "asks": {
+      "a": "SELECT pay_id,\n  amount / 2150 * 100 AS percent\nFROM payment\nWHERE amount > 1000\nORDER BY pay_id",
+      "b": "SELECT pay_id,\n  amount * 100 / 2150 AS percent\nFROM payment\nWHERE amount > 1000\nORDER BY pay_id"
+    },
+    "lit": [
+      [
+        "amount / 2150 * 100"
+      ],
+      [
+        "amount * 100 / 2150"
+      ]
+    ],
+    "say": [
+      "1180 / 2150 is below 1, so it is cut to 0. And 0 × 100 stays 0.",
+      "118000 / 2150 is 54 and a bit. Only the bit is lost.",
+      "With * 100.0 nothing is cut at all."
+    ]
+  }
+}

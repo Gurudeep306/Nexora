@@ -1406,7 +1406,8 @@
           "reason": "Contains $W\\to X$, which is not implied, and the redundant $Y\\to X$."
         }
       ],
-      "verification": "Closures match the original set: $V^+=\\{V,W,X\\}$, $Y^+=\\{Y,V,W,X,Z\\}$ in both."
+      "verification": "Closures match the original set: $V^+=\\{V,W,X\\}$, $Y^+=\\{Y,V,W,X,Z\\}$ in both.",
+      "shortcut": "$W \\to X$ is not implied, since $W^+ = W$: B and D are out. C has $Y \\to V$, $V \\to X$ and also the shortcut $Y \\to X$. So A.\n\n- **Works when:** the options are finished covers and differ in single arrows.\n- **Fails when:** two options survive both tests. Then compare whether each still gives all of the list."
     },
     "cse-2017-1-cs-17": {
       "approach": "FOLLOW($Q$) = FIRST of what follows $Q$ in $P\\to xQRS$; since $R$ is nullable, include FIRST($S$) too.",
@@ -1805,7 +1806,7 @@
         "number": 2.6,
         "matchesKey": true
       },
-      "shortcut": "AVG of per-group counts = total rows / number of groups = 13/5.",
+      "shortcut": "The subquery lists the size of each department. The average of all group sizes is rows ÷ groups: 13 ÷ 5 = 2.6. No single size is needed.\n\n- **Works when:** the average is taken over the counts of all groups, and every row is in exactly one group.\n- **Fails when:** a HAVING or WHERE removes groups or rows first, or the column counted has NULLs.",
       "pitfalls": [
         "Averaging only the counts above 1, or dividing by 13 instead of the 5 departments.",
         "Getting stuck on the unusual alias syntax: EC simply names the grouped result."
@@ -3032,7 +3033,7 @@
         },
         {
           "title": "The rest",
-          "body": "\"For all\" or \"there is\" goes only over DEPT, which is finite too. The \"$\\ne$\" is then harmless."
+          "body": "\"For all\" or \"there is\" goes only over DEPT, which is finite too. The official key therefore counts all three as safe. Read strictly, $t[DeptId]$ in (I) and (II) stands only beside a \"$\\ne$\", which would let in endlessly many other values. The key takes it as a value of the database."
         },
         {
           "title": "Answer",
@@ -3071,7 +3072,8 @@
       "pitfalls": [
         "Under the strict textbook definition, t[DeptId] in (I) and (II) is not tied to u, which is why many argue for (C) only — the official key is (D)."
       ],
-      "verification": "Official GATE 2017 Set-1 key: D."
+      "verification": "Official GATE 2017 Set-1 key: D.",
+      "shortcut": "All three start with $\\exists u \\in EMP\\,(t[EmpName] = u[EmpName])$, and $v$ runs over $DEPT$. All quantifiers run over tables, so the key counts all three as safe: D.\n\n- **Works when:** you follow the official key, which looks at the ranges.\n- **Fails when:** you read it strictly. Then $t[DeptId]$ is tied by $=$ only in (III), and in (I) and (II) by $\\ne$, which ties nothing."
     },
     "cse-2017-1-cs-42": {
       "approach": "Identify the scheme: if the requester T2 is older (smaller timestamp), it kills (wounds) the holder T1; a younger requester waits. This is wound-wait.",
@@ -3127,7 +3129,8 @@
           "reason": "It is both deadlock-free and starvation-free."
         }
       ],
-      "verification": "Matches the standard wound-wait properties (and the official key A)."
+      "verification": "Matches the standard wound-wait properties (and the official key A).",
+      "shortcut": "Who asks is $T_2$, who holds is $T_1$. The older asker kills the holder, the younger asker waits: **wound-wait**. All waiting goes from young to old, so no circle. The timestamp is kept, so everyone becomes the oldest one day: no starvation. Option A.\n\n- **Works when:** a killed transaction keeps its timestamp.\n- **Fails when:** it gets a new one. Then it can starve, and B would be right."
     },
     "cse-2017-1-cs-43": {
       "approach": "The grammar only allows a sequence of if-then-else statements (no nesting: then/else parts are expressions). Each independent 2-way branch doubles the number of paths.",
@@ -3397,7 +3400,8 @@
           }
         ],
         "caption": "Divisor $T1$ = columns CA, CB, CC."
-      }
+      },
+      "shortcut": "Write SA’s list on top: CA, CB, CC. Tick per student. SB has no CA, SE has no CC. SA, SC, SD and SF are full, and SD’s extra CD does not matter. **4 rows**.\n\n- **Works when:** you go through students, not through rows.\n- **Fails when:** you leave out SA. A student always has all of their own courses."
     },
     "cse-2017-1-cs-47": {
       "approach": "Inclusion–exclusion on the three divisibility sets, using $\\lfloor 500/d \\rfloor$ for each divisor and for each lcm.",

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "How long did they wait?",
+  "hint": "From joining to 1 April.",
+  "data": {
+    "db": "shop",
+    "sql": "SELECT name,\n  date '2026-04-01' - joined AS days\nFROM customer\nWHERE date '2026-04-01' - joined > 60\nORDER BY days DESC"
+  }
+}

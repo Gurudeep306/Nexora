@@ -66,6 +66,12 @@ export const notesApi = {
     ),
 }
 
+/** Where a lesson of a subject's list opens: one borrowed from another subject keeps this subject's list beside it. */
+export const lessonHref = (home: string, l: { id: string; subject?: string }) =>
+  l.subject && l.subject !== home ? `${NOTES_ROUTES.lesson(l.subject, l.id)}?in=${enc(home)}` : NOTES_ROUTES.lesson(home, l.id)
+/** Does any chapter show another subject's lessons? */
+export const borrows = (t?: SubjectTree | null) => !!t?.chapters.some((c) => c.lessons.some((l) => l.subject))
+
 export const useNotesSubjects = () => useApi(notesApi.subjects, [], { cacheKey: 'gate:notes:subjects' })
 export const useSubjectTree = (subject: string) => useApi(() => notesApi.tree(subject), [subject], { cacheKey: `gate:notes:tree:${subject}` })
 export const useLesson = (subject: string, lesson: string, lang: NotesLang = 'en') =>

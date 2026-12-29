@@ -1,0 +1,66 @@
+{
+  "kind": "sql",
+  "view": "rows/branches",
+  "title": "Four people, three ways to reach them",
+  "hint": "coalesce(mobile, home, email, 'none') is this list, written short.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "asks": {
+      "0": "SELECT id, mobile, home, email, CASE WHEN mobile IS NOT NULL THEN 1 WHEN home IS NOT NULL THEN 2 WHEN email IS NOT NULL THEN 3 ELSE 4 END AS hit, CASE WHEN mobile IS NOT NULL THEN mobile WHEN home IS NOT NULL THEN home WHEN email IS NOT NULL THEN email ELSE 'none' END AS label FROM contact ORDER BY id",
+      "1": "SELECT id, mobile, home, email, CASE WHEN email IS NOT NULL THEN 1 WHEN mobile IS NOT NULL THEN 2 WHEN home IS NOT NULL THEN 3 ELSE 4 END AS hit, CASE WHEN email IS NOT NULL THEN email WHEN mobile IS NOT NULL THEN mobile WHEN home IS NOT NULL THEN home ELSE 'none' END AS label FROM contact ORDER BY id"
+    },
+    "tested": [
+      "mobile",
+      "home",
+      "email"
+    ],
+    "variants": [
+      {
+        "name": "mobile, home, email",
+        "branches": [
+          [
+            "mobile IS NOT NULL",
+            "mobile"
+          ],
+          [
+            "home IS NOT NULL",
+            "home"
+          ],
+          [
+            "email IS NOT NULL",
+            "email"
+          ],
+          [
+            "ELSE",
+            "'none'"
+          ]
+        ],
+        "end": "coalesce(mobile, home, email, 'none') prints the same column. Person 4 has nothing, so the last value answers."
+      },
+      {
+        "name": "email, mobile, home",
+        "branches": [
+          [
+            "email IS NOT NULL",
+            "email"
+          ],
+          [
+            "mobile IS NOT NULL",
+            "mobile"
+          ],
+          [
+            "home IS NOT NULL",
+            "home"
+          ],
+          [
+            "ELSE",
+            "'none'"
+          ]
+        ],
+        "end": "coalesce(email, mobile, home, 'none'): the order of the values is your order of preference. Only person 2 is reached in another way now."
+      }
+    ],
+    "setup": "CREATE TABLE contact (id integer PRIMARY KEY, mobile text, home text, email text); INSERT INTO contact VALUES (1, '9801', '0141', NULL), (2, NULL, '0112', 'r@x.in'), (3, NULL, NULL, 'm@x.in'), (4, NULL, NULL, NULL);"
+  }
+}

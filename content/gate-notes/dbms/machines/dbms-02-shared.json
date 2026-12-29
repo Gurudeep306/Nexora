@@ -1,0 +1,188 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two lists with the same columns",
+  "data": {
+    "steps": [
+      {
+        "title": "Students and teachers",
+        "why": "Both have a name and a phone. Asha studies, and teaches the first year.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "id",
+              "name",
+              "phone",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Asha",
+                "94",
+                9.1
+              ],
+              [
+                "P2",
+                "Omar",
+                "77",
+                6.9
+              ]
+            ]
+          },
+          {
+            "name": "teacher",
+            "cols": [
+              "id",
+              "name",
+              "phone",
+              "salary"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Asha",
+                "94",
+                20000
+              ],
+              [
+                "P3",
+                "Meera",
+                "65",
+                90000
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Asha gets a new phone",
+        "why": "It is changed in one list. The other list still has the old number.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "id",
+              "name",
+              "phone",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Asha",
+                "88",
+                9.1
+              ],
+              [
+                "P2",
+                "Omar",
+                "77",
+                6.9
+              ]
+            ],
+            "now": [
+              "P1.phone"
+            ]
+          },
+          {
+            "name": "teacher",
+            "cols": [
+              "id",
+              "name",
+              "phone",
+              "salary"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Asha",
+                "94",
+                20000
+              ],
+              [
+                "P3",
+                "Meera",
+                "65",
+                90000
+              ]
+            ],
+            "bad": [
+              "P1.phone"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "What they share goes up",
+        "why": "Name and phone belong to the person. Student and Teacher keep only what is their own.",
+        "result": "one phone, once",
+        "tables": [
+          {
+            "name": "person",
+            "cols": [
+              "id",
+              "name",
+              "phone"
+            ],
+            "rows": [
+              [
+                "P1",
+                "Asha",
+                "88"
+              ],
+              [
+                "P2",
+                "Omar",
+                "77"
+              ],
+              [
+                "P3",
+                "Meera",
+                "65"
+              ]
+            ],
+            "now": [
+              "P1.phone"
+            ]
+          },
+          {
+            "name": "student",
+            "cols": [
+              "id",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                "P1",
+                9.1
+              ],
+              [
+                "P2",
+                6.9
+              ]
+            ]
+          },
+          {
+            "name": "teacher",
+            "cols": [
+              "id",
+              "salary"
+            ],
+            "rows": [
+              [
+                "P1",
+                20000
+              ],
+              [
+                "P3",
+                90000
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

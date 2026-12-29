@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "A key of 26 bytes",
+  "hint": "Make the key shorter.",
+  "data": {
+    "form": "leaf",
+    "block": 1024,
+    "key": 26,
+    "ptr": 6,
+    "rec": 8
+  }
+}

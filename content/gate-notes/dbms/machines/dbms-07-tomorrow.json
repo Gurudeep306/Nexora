@@ -1,0 +1,49 @@
+{
+  "kind": "database",
+  "view": "dependencies/instance",
+  "title": "Four rows cannot promise",
+  "hint": "Do the first rows prove that a name has one city?",
+  "data": {
+    "table": {
+      "name": "passenger",
+      "cols": [
+        "pid",
+        "name",
+        "city"
+      ],
+      "key": [
+        "pid"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha Verma",
+          "Delhi"
+        ],
+        [
+          2,
+          "Ravi Kumar",
+          "Jaipur"
+        ],
+        [
+          3,
+          "Meera Nair",
+          "Mumbai"
+        ],
+        [
+          5,
+          "Divya Rao",
+          "Delhi"
+        ]
+      ]
+    },
+    "fds": [
+      "name -> city"
+    ],
+    "next": [
+      6,
+      "Ravi Kumar",
+      "Delhi"
+    ]
+  }
+}

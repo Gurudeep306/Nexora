@@ -43,7 +43,7 @@ export function computeCounts() {
       ready: ready.length,
       readyIds: ready.map((s) => s.id),
       chapters: written.length,
-      lessons: written.reduce((n, c) => n + (c.lessons || []).length, 0),
+      lessons: written.reduce((n, c) => n + (c.lessons || []).filter((l) => !/\?in=/.test(l.href || '')).length, 0) /* a shared lesson counts once */,
       scope: 'written lessons on the Courses map (src/routes/courses.js serves the same)',
     },
     judge: { languages: Object.keys(PISTON_MAP).length, scope: 'languages the judge runs' },

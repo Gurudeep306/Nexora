@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "joins/overlap",
+  "title": "Is platform 1 free?",
+  "hint": "Change the two times. When does the answer turn?",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE stay (train text, plat integer, arr integer, dep integer);\nINSERT INTO stay VALUES ('29102', 1, 1, 3), ('29206', 1, 5, 8), ('29417', 1, 7, 10);",
+    "asks": {
+      "rows": "SELECT train, arr, dep FROM stay ORDER BY arr"
+    },
+    "max": 12,
+    "unit": "hours",
+    "place": "platform",
+    "from": 3,
+    "to": 6
+  }
+}

@@ -1,0 +1,685 @@
+[
+  {
+    "id": "nx-sql-03-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`a` and `b` are integers with a = 17, b = 5. What does `SELECT a / b * b + a % b` give?",
+    "answer": 17,
+    "solution": [
+      "17 / 5 is 3, and 3 × 5 = 15.",
+      "17 % 5 is 2. 15 + 2 = 17: cut part and rest make the whole again."
+    ],
+    "concept": "a = (a / b) × b + a % b for integers.",
+    "common_wrong": [
+      {
+        "answer": 19,
+        "why": "That uses 3.4 × 5 = 17 and adds 2. Integer division gives 3."
+      }
+    ],
+    "blocks": [
+      "fig-divide"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three of 8 seats are taken; both numbers are integers. Which expression prints 37.5?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`3 / 8 * 100`"
+      },
+      {
+        "l": "B",
+        "t": "`100 * 3 / 8`"
+      },
+      {
+        "l": "C",
+        "t": "`100.0 * 3 / 8`"
+      },
+      {
+        "l": "D",
+        "t": "`(100 * 3 / 8)::numeric`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "(A): 3 / 8 is 0. (B): 300 / 8 is cut to 37. (D) converts after the cut: 37.",
+      "(C): 300.0 / 8 = 37.5."
+    ],
+    "concept": "One side must be a decimal before the division.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The cast comes after the division. The half has gone by then."
+      },
+      {
+        "answer": "B",
+        "why": "Better than 0, but still whole numbers."
+      }
+    ],
+    "blocks": [
+      "ex-percent",
+      "ex-who"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A bank keeps amounts to the paisa. Which column type fits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`float8`"
+      },
+      {
+        "l": "B",
+        "t": "`real`"
+      },
+      {
+        "l": "C",
+        "t": "`numeric(12, 2)`"
+      },
+      {
+        "l": "D",
+        "t": "`text`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Amounts must be exact to two digits, also after many additions.",
+      "`numeric` counts in tens and is exact. `float8` and `real` hold 0.1 only nearly."
+    ],
+    "concept": "Money is numeric.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The error is small, but sums do not end in the right paisa, and = fails."
+      }
+    ],
+    "blocks": [
+      "fig-float",
+      "ex-equal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is `floor(-3.2) + ceil(-3.2) + trunc(-3.7)`?",
+    "answer": -10,
+    "solution": [
+      "floor goes left: −4. ceil goes right: −3. trunc goes to zero: −3.",
+      "−4 − 3 − 3 = −10."
+    ],
+    "concept": "floor and trunc differ below zero.",
+    "common_wrong": [
+      {
+        "answer": -9,
+        "why": "That takes floor(−3.2) as −3. Down means to the left."
+      },
+      {
+        "answer": -11,
+        "why": "trunc(−3.7) is −3: it cuts and does not round."
+      }
+    ],
+    "blocks": [
+      "fig-round",
+      "trick-line"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "25 pictures, 4 on a page. What does `ceil(25 / 4)` give in PostgreSQL?",
+    "answer": 6,
+    "solution": [
+      "Both numbers are integers: 25 / 4 is 6 already.",
+      "ceil(6) is 6. The correct number of pages, 7, needs `ceil(25 / 4.0)`."
+    ],
+    "concept": "The division is cut before ceil sees it.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "That is what you want, but not what this text says."
+      }
+    ],
+    "blocks": [
+      "ex-boxes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does `substr('database', 5, 3)` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`bas`"
+      },
+      {
+        "l": "B",
+        "t": "`ase`"
+      },
+      {
+        "l": "C",
+        "t": "`base`"
+      },
+      {
+        "l": "D",
+        "t": "`tab`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Count from 1: d1 a2 t3 a4 b5 a6 s7 e8.",
+      "From letter 5, three letters: b, a, s."
+    ],
+    "concept": "Positions start at 1; the last number is a length.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That counts from 0, as in Python or Java."
+      },
+      {
+        "answer": "C",
+        "why": "The 3 is how many letters, not where to stop."
+      }
+    ],
+    "blocks": [
+      "fig-letters",
+      "trick-number"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`middle` is `NULL` for Asha Verma. What does `first || ' ' || middle || ' ' || last` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`Asha Verma`"
+      },
+      {
+        "l": "B",
+        "t": "`Asha  Verma` with two blanks"
+      },
+      {
+        "l": "C",
+        "t": "`NULL`"
+      },
+      {
+        "l": "D",
+        "t": "an error"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Joining with NULL gives NULL, and so does every further ||.",
+      "`concat_ws(' ', first, middle, last)` leaves the missing part out, and its blank too."
+    ],
+    "concept": "|| with NULL is NULL.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is `concat(first, ' ', middle, ' ', last)`."
+      },
+      {
+        "answer": "A",
+        "why": "That is `concat_ws`."
+      }
+    ],
+    "blocks": [
+      "ex-join"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is `length(trim('  a b  ')) + position('b' IN 'abcb')`?",
+    "answer": 5,
+    "solution": [
+      "trim removes blanks only at the two ends: `a b` has 3 letters.",
+      "position gives the first place: 2. Together 5."
+    ],
+    "concept": "trim leaves blanks in the middle; position finds the first.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The blank in the middle stays and counts."
+      },
+      {
+        "answer": 7,
+        "why": "position gives the first b, not the last."
+      }
+    ],
+    "blocks": [
+      "fig-clean",
+      "fig-letters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A column holds `Pune`, `pune`, `Pune ` (with a blank), `PUNE` and `NULL`. How many rows does `SELECT DISTINCT lower(trim(city))` give?",
+    "answer": 2,
+    "solution": [
+      "The four texts all become `pune`.",
+      "A function of NULL is NULL, and DISTINCT keeps one NULL row. 2 rows."
+    ],
+    "concept": "NULL stays NULL through text functions.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "DISTINCT prints a row for NULL too."
+      },
+      {
+        "answer": 5,
+        "why": "trim and lower make the four texts equal."
+      }
+    ],
+    "blocks": [
+      "fig-clean"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A group has the values `b`, `NULL`, `a`, `b`. What does `string_agg(DISTINCT x, '-')` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a-b`"
+      },
+      {
+        "l": "B",
+        "t": "`b--a-b`"
+      },
+      {
+        "l": "C",
+        "t": "`a-b-`"
+      },
+      {
+        "l": "D",
+        "t": "`NULL`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "NULL is left out, and with it its separator.",
+      "DISTINCT keeps one b. PostgreSQL sorts to find equal values: a-b."
+    ],
+    "concept": "string_agg skips NULL.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Only || is lost through NULL. Aggregates pass over it."
+      }
+    ],
+    "blocks": [
+      "fig-agg"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`t` is a `timestamp`. Which condition keeps exactly February 2027?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`t BETWEEN '2027-02-01' AND '2027-02-28'`"
+      },
+      {
+        "l": "B",
+        "t": "`t >= '2027-02-01' AND t < '2027-03-01'`"
+      },
+      {
+        "l": "C",
+        "t": "`t BETWEEN '2027-02-01' AND '2027-03-01'`"
+      },
+      {
+        "l": "D",
+        "t": "`extract(month FROM t) = 2`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "(A) ends on 28 February at 00:00 and loses the last day. (C) also takes 1 March at 00:00.",
+      "(D) takes the Februaries of all years. (B) is right, also in a leap year."
+    ],
+    "concept": "Use a half-open range.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The text without a time means 00:00."
+      },
+      {
+        "answer": "D",
+        "why": "The year is missing."
+      }
+    ],
+    "blocks": [
+      "fig-month",
+      "trick-next"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many rows of a calendar with one row for each day does `day BETWEEN '2027-03-10' AND '2027-03-20'` keep?",
+    "answer": 11,
+    "solution": [
+      "Both ends belong to BETWEEN.",
+      "20 − 10 + 1 = 11."
+    ],
+    "concept": "Differences count nights, ranges with both ends count days.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That is the difference `'2027-03-20' - '2027-03-10'`."
+      }
+    ],
+    "blocks": [
+      "ex-week",
+      "fig-ages"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is `date '2027-01-31' + interval '1 month'` in PostgreSQL?",
+    "options": [
+      {
+        "l": "A",
+        "t": "28 February 2027"
+      },
+      {
+        "l": "B",
+        "t": "3 March 2027"
+      },
+      {
+        "l": "C",
+        "t": "an error"
+      },
+      {
+        "l": "D",
+        "t": "31 February 2027"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The same day of the next month, or its last day when there is no such day.",
+      "February 2027 has 28 days."
+    ],
+    "concept": "Months are cut to the last day that exists.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 31 days later, not one month later."
+      }
+    ],
+    "blocks": [
+      "ex-end"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Orders came on 2026-12-30, 2027-01-04, 2027-01-28, 2028-01-02. How many rows does grouping by `date_trunc('month', d)` have, minus the rows of grouping by `extract(month FROM d)`?",
+    "answer": 1,
+    "solution": [
+      "date_trunc: December 2026, January 2027, January 2028: 3 rows.",
+      "extract: 12 and 1: 2 rows. 3 − 2 = 1."
+    ],
+    "concept": "date_trunc keeps the year, extract does not.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The two Januaries are different values for date_trunc."
+      }
+    ],
+    "blocks": [
+      "ex-years",
+      "fig-trunc"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`d` is a `date`. Which of these are whole numbers?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`date '2027-05-01' - d`"
+      },
+      {
+        "l": "B",
+        "t": "`age(date '2027-05-01', d)`"
+      },
+      {
+        "l": "C",
+        "t": "`extract(year FROM d)::integer`"
+      },
+      {
+        "l": "D",
+        "t": "`d + 7`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "date − date is a number of days. The cast in (C) makes an integer.",
+      "(B) is an interval such as `2 mons 3 days`. (D) is a date again."
+    ],
+    "concept": "date − date = integer, date + integer = date.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Adding 7 days to a date gives a date."
+      }
+    ],
+    "blocks": [
+      "fig-ages"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does `CASE WHEN x > 10 THEN 'A' WHEN x > 50 THEN 'B' ELSE 'C' END` give for x = 80?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`A`"
+      },
+      {
+        "l": "B",
+        "t": "`B`"
+      },
+      {
+        "l": "C",
+        "t": "`C`"
+      },
+      {
+        "l": "D",
+        "t": "`NULL`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "80 > 10 is true, so the first branch gives the answer.",
+      "The second branch is never reached by any number."
+    ],
+    "concept": "The first true branch wins.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "80 > 50 is true as well, but nobody asks any more."
+      }
+    ],
+    "blocks": [
+      "fig-case",
+      "trick-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-04-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`x` is `NULL`. What does `CASE x WHEN NULL THEN 'none' ELSE 'some' END` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`none`"
+      },
+      {
+        "l": "B",
+        "t": "`some`"
+      },
+      {
+        "l": "C",
+        "t": "`NULL`"
+      },
+      {
+        "l": "D",
+        "t": "an error"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "This short form tests `x = NULL`, which is unknown and not true.",
+      "So ELSE answers. Write `CASE WHEN x IS NULL THEN …`."
+    ],
+    "concept": "The short CASE compares with =.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That needs `IS NULL`."
+      }
+    ],
+    "blocks": [
+      "ex-else"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`t(a, b)` holds (NULL, 4), (3, NULL), (NULL, NULL), (5, 6). What is `sum(coalesce(a, b, 1))`?",
+    "answer": 13,
+    "solution": [
+      "Row by row: 4, 3, 1, 5.",
+      "4 + 3 + 1 + 5 = 13."
+    ],
+    "concept": "coalesce gives the first value from the left that is not NULL.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "The third row gives 1, the last value of the list."
+      },
+      {
+        "answer": 14,
+        "why": "In the last row a = 5 comes first, not 6."
+      }
+    ],
+    "blocks": [
+      "fig-coalesce"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`x` holds 10, 0, 5, NULL. How many rows of `SELECT 100 / nullif(x, 0) FROM t` are `NULL`?",
+    "answer": 2,
+    "solution": [
+      "x = 0: nullif makes it NULL. x = NULL stays NULL.",
+      "10 and 5 give numbers. So 2 rows are NULL, and there is no error."
+    ],
+    "concept": "nullif(a, b) is NULL when a = b.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The row that was NULL before counts too."
+      }
+    ],
+    "blocks": [
+      "ex-zero"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "`s` holds `'a'` and `'b'`. After `UPDATE t SET s = CASE WHEN s = 'a' THEN 'b' END`, what stands in the rows that held `'b'`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a`"
+      },
+      {
+        "l": "B",
+        "t": "`b`"
+      },
+      {
+        "l": "C",
+        "t": "`NULL`"
+      },
+      {
+        "l": "D",
+        "t": "they are unchanged"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "There is no WHERE, so all rows are written.",
+      "For `'b'` no branch is true and there is no ELSE: NULL."
+    ],
+    "concept": "No ELSE means ELSE NULL, also in UPDATE.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "UPDATE without WHERE writes every row."
+      }
+    ],
+    "blocks": [
+      "fig-swap",
+      "ex-raise"
+    ],
+    "source": "nexora"
+  }
+]

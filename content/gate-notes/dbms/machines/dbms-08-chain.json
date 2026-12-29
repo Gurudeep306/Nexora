@@ -1,0 +1,64 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "The phone is written again",
+  "hint": "No half of a key is to blame: the key has no halves.",
+  "data": {
+    "tables": [
+      {
+        "name": "booking",
+        "table": {
+          "name": "booking",
+          "cols": [
+            "pnr",
+            "pid",
+            "pname",
+            "phone"
+          ],
+          "key": [
+            "pnr"
+          ],
+          "rows": [
+            [
+              4101,
+              1,
+              "Asha Verma",
+              "90000 11001"
+            ],
+            [
+              4102,
+              1,
+              "Asha Verma",
+              "90000 11001"
+            ],
+            [
+              4103,
+              1,
+              "Asha Verma",
+              "90000 11001"
+            ],
+            [
+              4104,
+              2,
+              "Ravi Kumar",
+              "90000 11002"
+            ],
+            [
+              4105,
+              3,
+              "Meera Nair",
+              "90000 11003"
+            ],
+            [
+              4106,
+              3,
+              "Meera Nair",
+              "90000 11003"
+            ]
+          ]
+        },
+        "fds": "pnr -> pid; pid -> pname, phone"
+      }
+    ]
+  }
+}

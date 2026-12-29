@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The same query, with and without names",
+  "hint": "class = class: whose class is meant?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "With names",
+      "Without"
+    ],
+    "asks": {
+      "a": "SELECT f.train_no, f.class, f.amount\nFROM fare f\nWHERE f.amount > (SELECT avg(x.amount)\n                  FROM fare x\n                  WHERE x.class = f.class)",
+      "b": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > (SELECT avg(amount)\n                FROM fare\n                WHERE class = class)"
+    },
+    "say": [
+      "x.class is the inner row, f.class the outer one. Each class gets its own average.",
+      "Both words class mean the inner table, because it is the nearest one. The condition is true for every row, so this is the average of all.",
+      "No error, no warning, and three wrong rows. Inside brackets, write a name in front of every column."
+    ],
+    "lit": [
+      [
+        "x.class = f.class"
+      ],
+      [
+        "class = class"
+      ]
+    ]
+  }
+}

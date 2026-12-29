@@ -1,0 +1,7 @@
+{
+  "kind": "database",
+  "view": "relations/empty",
+  "title": "A question to an empty place",
+  "hint": "Before each step say: true, false or unknown?",
+  "data": {}
+}

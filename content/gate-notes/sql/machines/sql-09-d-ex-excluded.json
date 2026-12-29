@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Two rows, one name",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE stock (item text PRIMARY KEY, n integer);\nINSERT INTO stock VALUES ('lamp', 4), ('pen', 9);\nCREATE TABLE truck (item text PRIMARY KEY, n integer);\nINSERT INTO truck VALUES ('ink', 5), ('pen', 20);",
+    "script": [
+      "INSERT INTO stock\nSELECT * FROM truck\nON CONFLICT (item)\nDO UPDATE SET\n  n = stock.n + EXCLUDED.n"
+    ],
+    "watch": {
+      "stock": "SELECT * FROM stock ORDER BY item",
+      "truck": "SELECT * FROM truck ORDER BY item"
+    },
+    "start": "A truck brings ink and pens. What is there already is added up.",
+    "say": [
+      {
+        "title": "stock.n is the old one, EXCLUDED.n the new one",
+        "why": "Pens: 9 + 20 = 29. EXCLUDED is the row that could not go in. Ink is new and simply goes in.",
+        "links": [
+          [
+            "stock:pen",
+            "truck:pen"
+          ]
+        ],
+        "lit": [
+          "stock.n + EXCLUDED.n"
+        ]
+      }
+    ]
+  }
+}

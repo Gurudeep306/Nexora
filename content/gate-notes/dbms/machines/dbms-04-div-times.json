@@ -1,0 +1,32 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Multiply, then divide",
+  "wide": true,
+  "data": {
+    "tables": {
+      "q": {
+        "cols": "pid",
+        "rows": [
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "s": {
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "back again",
+        "expr": "(q × s) ÷ s",
+        "end": "The product paired everybody with everything. Dividing by s gives q back."
+      }
+    ]
+  }
+}

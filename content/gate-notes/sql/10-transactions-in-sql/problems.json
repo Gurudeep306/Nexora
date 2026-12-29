@@ -1,0 +1,791 @@
+[
+ {
+  "id": "nx-sql-10-01-s01",
+  "title": "Send the money",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "BEGIN and COMMIT"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer CHECK (balance >= 0));\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "Move 200 from account 1 to account 2, **in one transaction** that counts at the end.",
+  "hints": [
+   "Two `UPDATE` statements. What stands before the first, what after the second?",
+   "`BEGIN; … ; … ; COMMIT;`, and each `UPDATE` needs its own `WHERE id = …`."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance - 200 WHERE id = 1;\nUPDATE account SET balance = balance + 200 WHERE id = 2;\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN;\nUPDATE account\nSET balance = balance + CASE id WHEN 1 THEN -200 ELSE 200 END\nWHERE id IN (1, 2);\nCOMMIT;",
+    "name": "One UPDATE",
+    "note": "A single statement is all or nothing by itself, even without `BEGIN`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance - 200 WHERE id = 1; UPDATE account SET balance = balance + 200 WHERE id = 2; ROLLBACK;",
+    "why": "`ROLLBACK` tears the form up. To make the changes count, the transaction must end with `COMMIT`."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance - 200 WHERE id = 1; UPDATE account SET balance = balance + 200; COMMIT;",
+    "why": "The second `UPDATE` has no `WHERE`: everybody got 200."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = 300 WHERE id = 1; UPDATE account SET balance = 500 WHERE id = 2; COMMIT;",
+    "why": "You wrote the new balances yourself. With other balances they are wrong: let the database count, `balance - 200`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other balances",
+    "sql": "UPDATE account SET balance = balance + 1000;"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id",
+  "uses": [
+   "begin"
+  ]
+ },
+ {
+  "id": "nx-sql-10-01-s02",
+  "title": "Too much was deleted",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "ROLLBACK"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer, closed boolean);\nINSERT INTO account VALUES (1, 'Asha', 500, false), (2, 'Ravi', 0, true), (3, 'Meera', 0, false), (4, 'Omar', 0, true);",
+  "ask": "The transaction in the editor is still open, and it has deleted **every** account. Take that back, then delete only the accounts with `closed = true`, so that this counts.",
+  "start": "BEGIN;\nDELETE FROM account;\n-- your work starts here\n",
+  "hints": [
+   "Nothing is committed yet. Which word goes back to `BEGIN`?",
+   "After `ROLLBACK` the transaction has ended. A `DELETE` with the right `WHERE` follows."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nDELETE FROM account;\nROLLBACK;\nDELETE FROM account WHERE closed;"
+   },
+   {
+    "sql": "BEGIN;\nDELETE FROM account;\nROLLBACK;\nBEGIN;\nDELETE FROM account WHERE closed;\nCOMMIT;",
+    "name": "With a second transaction",
+    "note": "The habit of careful people: look at the number of rows before you type `COMMIT`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; DELETE FROM account; COMMIT; DELETE FROM account WHERE closed;",
+    "why": "`COMMIT` made the mistake final. `ROLLBACK` takes it back."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account; ROLLBACK;",
+    "why": "The rows are back. Now the closed accounts still have to go."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account; ROLLBACK; DELETE FROM account WHERE balance = 0;",
+    "why": "An empty account is not a closed one: Meera has 0 and is still a customer. Ask for `closed`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a closed account with money in it",
+    "sql": "INSERT INTO account VALUES (5, 'Zoya', 70, true);"
+   },
+   {
+    "name": "no closed account",
+    "sql": "UPDATE account SET closed = false;"
+   }
+  ],
+  "probe": "SELECT id, owner FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-01-s03",
+  "title": "Sell three lamps, if they are there",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "All or nothing"
+  ],
+  "setup": "CREATE TABLE stock (product text PRIMARY KEY, pieces integer NOT NULL CHECK (pieces >= 0));\nCREATE TABLE sale (id integer PRIMARY KEY, product text REFERENCES stock, pieces integer NOT NULL);\nINSERT INTO stock VALUES ('Lamp', 4), ('Mug', 9);\nINSERT INTO sale VALUES (1, 'Mug', 2);",
+  "ask": "Write a sale with `id` 2 of **3** pieces of `'Lamp'`, and take them out of `stock`. If fewer than 3 lamps are left, **neither** table changes, and there is no error.",
+  "hints": [
+   "An `UPDATE` with the condition `pieces >= 3` changes one row or none.",
+   "The sale must be written only when that `UPDATE` has changed a row. `RETURNING` hands the row on.",
+   "`WITH taken AS (UPDATE … RETURNING product) INSERT INTO sale SELECT … FROM taken`"
+  ],
+  "solutions": [
+   {
+    "sql": "WITH taken AS (\n  UPDATE stock SET pieces = pieces - 3\n  WHERE product = 'Lamp' AND pieces >= 3\n  RETURNING product\n)\nINSERT INTO sale\nSELECT 2, product, 3 FROM taken;",
+    "name": "One statement",
+    "note": "The `INSERT` lives on the rows of the `UPDATE`. No row, no sale."
+   },
+   {
+    "sql": "BEGIN;\nINSERT INTO sale\nSELECT 2, product, 3 FROM stock\nWHERE product = 'Lamp' AND pieces >= 3;\nUPDATE stock SET pieces = pieces - 3\nWHERE product = 'Lamp' AND EXISTS (SELECT * FROM sale WHERE id = 2);\nCOMMIT;",
+    "name": "Two statements",
+    "note": "First the sale, if the lamps are there. Then the stock, if there is a sale."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE stock SET pieces = pieces - 3 WHERE product = 'Lamp' AND pieces >= 3; INSERT INTO sale VALUES (2, 'Lamp', 3); COMMIT;",
+    "why": "The stock is protected, the sale is not: with too few lamps you sell what you do not have. A transaction keeps statements together, but it does not connect their conditions."
+   },
+   {
+    "sql": "WITH taken AS (UPDATE stock SET pieces = pieces - 3 WHERE product = 'Lamp' AND pieces > 3 RETURNING product) INSERT INTO sale SELECT 2, product, 3 FROM taken",
+    "why": "With exactly 3 lamps the sale is still possible: `>=`."
+   },
+   {
+    "sql": "WITH taken AS (UPDATE stock SET pieces = pieces - 3 WHERE pieces >= 3 RETURNING product) INSERT INTO sale SELECT 2, 'Lamp', 3 FROM taken WHERE product = 'Lamp'",
+    "why": "The `UPDATE` does not say which product: the mugs went down too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only two lamps are left",
+    "sql": "UPDATE stock SET pieces = 2 WHERE product = 'Lamp';"
+   },
+   {
+    "name": "exactly three lamps",
+    "sql": "UPDATE stock SET pieces = 3 WHERE product = 'Lamp';"
+   }
+  ],
+  "probe": "SELECT product, pieces, (SELECT count(*) FROM sale) AS sales, (SELECT sum(s.pieces) FROM sale s WHERE s.product = stock.product) AS sold FROM stock ORDER BY product"
+ },
+ {
+  "id": "nx-sql-10-01-s04",
+  "title": "Keep the order, drop the voucher",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "SAVEPOINT"
+  ],
+  "setup": "CREATE TABLE line (n integer PRIMARY KEY, what text, price integer);",
+  "ask": "In the open transaction the order (line 1) is good. Line 2 used a voucher that is not valid. Go back to the state **before** line 2 without losing line 1, write line 2 again with the price **900**, and let everything count.",
+  "start": "BEGIN;\nINSERT INTO line VALUES (1, 'Lamp', 750);\nSAVEPOINT before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 0);\n-- your work starts here\n",
+  "hints": [
+   "Which statement goes back to a name instead of to `BEGIN`?",
+   "`ROLLBACK TO before_voucher;`, then the `INSERT`, then `COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nINSERT INTO line VALUES (1, 'Lamp', 750);\nSAVEPOINT before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 0);\nROLLBACK TO before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 900);\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; INSERT INTO line VALUES (1, 'Lamp', 750); SAVEPOINT before_voucher; INSERT INTO line VALUES (2, 'Backpack', 0); ROLLBACK; INSERT INTO line VALUES (2, 'Backpack', 900);",
+    "why": "A plain `ROLLBACK` goes back to `BEGIN`: the lamp is lost. Add `TO before_voucher`."
+   },
+   {
+    "sql": "BEGIN; INSERT INTO line VALUES (1, 'Lamp', 750); SAVEPOINT before_voucher; INSERT INTO line VALUES (2, 'Backpack', 0); COMMIT;",
+    "why": "The free backpack was committed. Go back to the savepoint first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the table holds an older line",
+    "sql": "INSERT INTO line VALUES (0, 'Pen', 20);"
+   }
+  ],
+  "probe": "SELECT * FROM line ORDER BY n",
+  "uses": [
+   "savepoint",
+   "to"
+  ]
+ },
+ {
+  "id": "nx-sql-10-01-s05",
+  "title": "A closing that must add up",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "All or nothing"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer CHECK (balance >= 0));\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "Meera (account 3) closes her account. In one transaction: her **whole** balance goes to account 1, whatever it is, and then her row is deleted.",
+  "hints": [
+   "You do not know the balance. A subquery can read it.",
+   "The order matters: read the balance before the row is gone."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account\nSET balance = balance + (SELECT balance FROM account WHERE id = 3)\nWHERE id = 1;\nDELETE FROM account WHERE id = 3;\nCOMMIT;",
+    "name": "Two statements"
+   },
+   {
+    "sql": "WITH gone AS (DELETE FROM account WHERE id = 3 RETURNING balance)\nUPDATE account SET balance = account.balance + gone.balance\nFROM gone\nWHERE account.id = 1;",
+    "name": "One statement",
+    "note": "`RETURNING` hands the deleted row on."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 900 WHERE id = 1; DELETE FROM account WHERE id = 3; COMMIT;",
+    "why": "900 was only her balance in the example. Read it from her row."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = (SELECT balance FROM account WHERE id = 3) WHERE id = 1; DELETE FROM account WHERE id = 3; COMMIT;",
+    "why": "Asha's own money is overwritten. Add to it: `balance = balance + (…)`."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account WHERE id = 3; UPDATE account SET balance = balance + coalesce((SELECT balance FROM account WHERE id = 3), 0) WHERE id = 1; COMMIT;",
+    "why": "The row was deleted first, so there was no balance left to read. The money is gone, although everything was in one transaction."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another balance",
+    "sql": "UPDATE account SET balance = 35 WHERE id = 3;"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s01",
+  "title": "Both balances from one moment",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "One picture"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "A report reads account 1 and account 2 with two statements and sometimes prints a wrong sum. Write **one** statement that returns one row: the sum of the two balances as `together`.",
+  "hints": [
+   "One statement has one picture. Which `WHERE` takes both rows?",
+   "`sum(balance)` over the rows with `id IN (1, 2)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT sum(balance) AS together\nFROM account\nWHERE id IN (1, 2);"
+   },
+   {
+    "sql": "SELECT a.balance + b.balance AS together\nFROM account a, account b\nWHERE a.id = 1 AND b.id = 2;",
+    "name": "Two copies of the table",
+    "note": "Also one statement, so also one picture."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT sum(balance) AS together FROM account",
+    "why": "Meera's account is in the sum as well. Keep only the accounts 1 and 2."
+   },
+   {
+    "sql": "SELECT balance AS together FROM account WHERE id IN (1, 2)",
+    "why": "These are two rows. Add them up with `sum`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other balances",
+    "sql": "UPDATE account SET balance = balance + id * 7;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-10-02-s02",
+  "title": "A clerk who works in pencil",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Who sees what"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "The transaction in the editor has raised every balance by 100, but only Ravi (account 2) was meant. Nobody has seen it yet. Make sure that nobody ever does, and that afterwards only Ravi has 100 more, for everybody to see.",
+  "start": "BEGIN;\nUPDATE account SET balance = balance + 100;\n-- your work starts here\n",
+  "hints": [
+   "The changes are still in pencil. Which word rubs them out?",
+   "After `ROLLBACK`, one `UPDATE` with a `WHERE` commits itself."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance + 100;\nROLLBACK;\nUPDATE account SET balance = balance + 100 WHERE id = 2;"
+   },
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance + 100;\nUPDATE account SET balance = balance - 100 WHERE id <> 2;\nCOMMIT;",
+    "name": "Corrected before COMMIT",
+    "note": "Others see only the state at `COMMIT`, so the wrong state in between stays hidden."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 100; COMMIT; UPDATE account SET balance = balance - 100 WHERE id = 1;",
+    "why": "`COMMIT` showed the mistake to everybody, and Meera still has 100 too much."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 100; UPDATE account SET balance = balance + 100 WHERE id = 2; COMMIT;",
+    "why": "The first change is still there: everybody got 100, and Ravi 200."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more account",
+    "sql": "INSERT INTO account VALUES (4, 'Omar', 10);"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s03",
+  "title": "Sell two tickets safely",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Lost update"
+  ],
+  "setup": "CREATE TABLE ticket (show_id integer PRIMARY KEY, left_over integer NOT NULL CHECK (left_over >= 0));\nINSERT INTO ticket VALUES (1, 10), (2, 40);",
+  "ask": "The program in the editor read “10 left” a minute ago and now writes 8. Meanwhile others may have sold tickets too. Rewrite the statement so that show 1 loses exactly **2** tickets, whatever the number is now. If fewer than 2 are left, change nothing and raise no error.",
+  "start": "UPDATE ticket SET left_over = 8 WHERE show_id = 1;\n",
+  "hints": [
+   "The number on the right of `SET` must come from the row, not from the program.",
+   "`left_over = left_over - 2`, and a second condition in `WHERE`"
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE ticket\nSET left_over = left_over - 2\nWHERE show_id = 1 AND left_over >= 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE ticket SET left_over = 8 WHERE show_id = 1",
+    "why": "8 was right for the 10 that you read. Somebody has sold tickets since then, and their sale is lost."
+   },
+   {
+    "sql": "UPDATE ticket SET left_over = 8 WHERE show_id = 1 AND left_over = 10",
+    "why": "This notices the change, and then sells nothing at all, although enough tickets are left."
+   },
+   {
+    "sql": "UPDATE ticket SET left_over = left_over - 2 WHERE left_over >= 2",
+    "why": "Show 2 lost two tickets as well. Say which show."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody sold three in between",
+    "sql": "UPDATE ticket SET left_over = 7 WHERE show_id = 1;"
+   },
+   {
+    "name": "only one is left",
+    "sql": "UPDATE ticket SET left_over = 1 WHERE show_id = 1;"
+   }
+  ],
+  "probe": "SELECT * FROM ticket ORDER BY show_id"
+ },
+ {
+  "id": "nx-sql-10-02-s04",
+  "title": "Save only if nobody was faster",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Lost update",
+   "Version number"
+  ],
+  "setup": "CREATE TABLE page (id integer PRIMARY KEY, body text, version integer);\nINSERT INTO page VALUES (1, 'Old text', 4), (2, 'Another page', 4);",
+  "ask": "You opened page 1 when its `version` was **4** and edited it for ten minutes. Save the text `'My new text'` and raise `version` by 1, but only if nobody has saved the page since you opened it.",
+  "hints": [
+   "No transaction can stay open for ten minutes. The row itself has to tell you whether it has changed.",
+   "Two conditions in `WHERE`: the page, and the version you know."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE page\nSET body = 'My new text', version = version + 1\nWHERE id = 1 AND version = 4;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE page SET body = 'My new text', version = version + 1 WHERE id = 1",
+    "why": "If somebody saved in between, their text is gone. Compare the version."
+   },
+   {
+    "sql": "UPDATE page SET body = 'My new text' WHERE id = 1 AND version = 4",
+    "why": "The version stays 4, so the next person cannot notice your change."
+   },
+   {
+    "sql": "UPDATE page SET body = 'My new text', version = version + 1 WHERE version = 4",
+    "why": "Other pages can have version 4 too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody was faster",
+    "sql": "UPDATE page SET body = 'Their text', version = 5 WHERE id = 1;"
+   }
+  ],
+  "probe": "SELECT * FROM page ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s05",
+  "title": "A report with one photo",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Repeatable Read"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);\nCREATE TABLE report (line integer PRIMARY KEY, total integer,\n  level text DEFAULT current_setting('transaction_isolation'));",
+  "ask": "Write two lines into `report`, in **one** transaction in which both queries see the same picture: line 1 with the sum of all balances, line 2 with the number of accounts. The column `level` fills itself with the level you work at.",
+  "hints": [
+   "The level stands behind `BEGIN`.",
+   "`BEGIN ISOLATION LEVEL …;` then two `INSERT INTO report (line, total) SELECT …`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nINSERT INTO report (line, total) SELECT 1, sum(balance) FROM account;\nINSERT INTO report (line, total) SELECT 2, count(*) FROM account;\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN;\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nINSERT INTO report (line, total) SELECT 1, sum(balance) FROM account;\nINSERT INTO report (line, total) SELECT 2, count(*) FROM account;\nCOMMIT;",
+    "name": "With SET TRANSACTION",
+    "note": "It must come before the first query, because that query takes the picture."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; INSERT INTO report (line, total) SELECT 1, sum(balance) FROM account; INSERT INTO report (line, total) SELECT 2, count(*) FROM account; COMMIT;",
+    "why": "A plain `BEGIN` is Read Committed: each statement takes its own picture."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ; INSERT INTO report (line, total) SELECT 1, sum(balance) FROM account; COMMIT; INSERT INTO report (line, total) SELECT 2, count(*) FROM account;",
+    "why": "`COMMIT` came too early. The second line has a picture of its own."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other accounts",
+    "sql": "DELETE FROM account WHERE id = 1; UPDATE account SET balance = balance * 2;"
+   }
+  ],
+  "probe": "SELECT * FROM report ORDER BY line"
+ },
+ {
+  "id": "nx-sql-10-02-s06",
+  "title": "Off duty, if somebody stays",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Write skew"
+  ],
+  "setup": "CREATE TABLE doctor (id integer PRIMARY KEY, name text, on_call boolean);\nINSERT INTO doctor VALUES (1, 'Asha', true), (2, 'Ravi', true), (3, 'Meera', false);\nCREATE TABLE duty_log (who text,\n  level text DEFAULT current_setting('transaction_isolation'));",
+  "ask": "Asha (doctor 1) wants to go off duty. Set her `on_call` to false only if at least one **other** doctor is on call, and do it in a transaction at the level that also protects the rule when Ravi tries the same at the same time. Afterwards write the row `('Asha')` into `duty_log (who)`, in the same transaction.",
+  "hints": [
+   "Repeatable Read lets both doctors go. Which level is left?",
+   "`EXISTS` asks whether another doctor is on call.",
+   "`BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE … WHERE id = 1 AND EXISTS (…); INSERT …; COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nUPDATE doctor SET on_call = false\nWHERE id = 1\n  AND EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1);\nINSERT INTO duty_log (who) VALUES ('Asha');\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nUPDATE doctor SET on_call = false\nWHERE id = 1\n  AND (SELECT count(*) FROM doctor WHERE on_call AND id <> 1) >= 1;\nINSERT INTO duty_log (who) VALUES ('Asha');\nCOMMIT;",
+    "name": "Counting the others"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE doctor SET on_call = false WHERE id = 1; INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The level does not know the rule of the hospital. You still have to check it."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ; UPDATE doctor SET on_call = false WHERE id = 1 AND EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1); INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The check is right, but at this level Ravi can do the same with his own row, and nobody is left."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE doctor SET on_call = false WHERE EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1); INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The condition does not say whose row changes: every doctor went home. Add `id = 1`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "Asha is the last one",
+    "sql": "UPDATE doctor SET on_call = false WHERE id = 2;"
+   }
+  ],
+  "probe": "SELECT name, on_call, (SELECT string_agg(who || ' ' || level, ', ') FROM duty_log) AS log FROM doctor ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-03-s01",
+  "title": "Sell seat 7 under a lock",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "FOR UPDATE"
+  ],
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text);\nINSERT INTO seat VALUES (6, 'Meera'), (7, NULL), (8, NULL);",
+  "ask": "In one transaction: read seat 7 so that nobody else can change it, then sell it to `'Zoya'`, but only if it is still free. Let it count.",
+  "hints": [
+   "Two words behind the `SELECT` hold the row.",
+   "`BEGIN; SELECT … FOR UPDATE; UPDATE … AND taken_by IS NULL; COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nSELECT taken_by FROM seat WHERE id = 7 FOR UPDATE;\nUPDATE seat SET taken_by = 'Zoya'\nWHERE id = 7 AND taken_by IS NULL;\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE id = 7; COMMIT;",
+    "why": "The lock keeps others away, but the seat may have been sold **before** you got the lock. Check that it is free."
+   },
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE id = 7 AND taken_by = NULL; COMMIT;",
+    "why": "`= NULL` is never true, so nothing is sold. Write `IS NULL`."
+   },
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE taken_by IS NULL; COMMIT;",
+    "why": "Zoya got every free seat. Say which one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody was faster",
+    "sql": "UPDATE seat SET taken_by = 'Omar' WHERE id = 7;"
+   }
+  ],
+  "probe": "SELECT * FROM seat ORDER BY id",
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s02",
+  "title": "A room without two bookings",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "FOR UPDATE"
+  ],
+  "setup": "CREATE TABLE room (id integer PRIMARY KEY, name text);\nCREATE TABLE booking (room_id integer REFERENCES room, day date, guest text);\nINSERT INTO room VALUES (4, 'Lotus'), (5, 'Neem');\nINSERT INTO booking VALUES (4, '2027-01-10', 'Omar'), (5, '2027-01-09', 'Zoya');",
+  "ask": "Book room 5 for `'Asha'` on `'2027-01-10'`, but only if that room has no booking on that day. A free day has no row that could be locked, so lock the row of the **room** first. One transaction, no error.",
+  "hints": [
+   "Which row always exists? The one in `room`.",
+   "`INSERT INTO booking SELECT 5, '2027-01-10', 'Asha' WHERE NOT EXISTS (…)`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nSELECT id FROM room WHERE id = 5 FOR UPDATE;\nINSERT INTO booking\nSELECT 5, DATE '2027-01-10', 'Asha'\nWHERE NOT EXISTS (\n  SELECT * FROM booking\n  WHERE room_id = 5 AND day = '2027-01-10');\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking VALUES (5, '2027-01-10', 'Asha'); COMMIT;",
+    "why": "The room is locked, but nobody has checked the day. It may be booked already."
+   },
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking SELECT 5, DATE '2027-01-10', 'Asha' WHERE NOT EXISTS (SELECT * FROM booking WHERE day = '2027-01-10'); COMMIT;",
+    "why": "Another room is booked on that day, and it stopped you. Ask for room 5 as well."
+   },
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking SELECT 5, DATE '2027-01-10', 'Asha' FROM booking WHERE NOT (room_id = 5 AND day = '2027-01-10'); COMMIT;",
+    "why": "One row appears for every other booking. `NOT EXISTS` asks the question once."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the day is taken",
+    "sql": "INSERT INTO booking VALUES (5, '2027-01-10', 'Ravi');"
+   },
+   {
+    "name": "no booking at all",
+    "sql": "DELETE FROM booking;"
+   }
+  ],
+  "probe": "SELECT * FROM booking ORDER BY room_id, day, guest",
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s03",
+  "title": "Lock in the agreed order",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Deadlock"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (9, 'Meera', 900), (4, 'Asha', 950), (1, 'Ravi', 300);",
+  "ask": "A transfer from account 9 to account 4 begins. Lock exactly these two rows with **one** query that returns `id` and `balance`, the smaller `id` first, so that no circle can close.",
+  "hints": [
+   "`WHERE id IN (…)` takes both rows. What decides the order?",
+   "`ORDER BY id` stands before `FOR UPDATE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, balance\nFROM account\nWHERE id IN (9, 4)\nORDER BY id\nFOR UPDATE;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, balance FROM account ORDER BY id FOR UPDATE",
+    "why": "You locked every account of the bank. Only 9 and 4 are needed."
+   },
+   {
+    "sql": "SELECT id, balance FROM account WHERE id IN (9, 4) ORDER BY balance FOR UPDATE",
+    "why": "Balances change, so two programs could choose different orders. The `id` never changes."
+   }
+  ],
+  "cases": [
+   {
+    "name": "balances the other way round",
+    "sql": "UPDATE account SET balance = 10 WHERE id = 4;"
+   }
+  ],
+  "ordered": true,
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s04",
+  "title": "Who stands in the circle?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Deadlock",
+   "Recursion"
+  ],
+  "setup": "CREATE TABLE waits (session integer PRIMARY KEY, waits_for integer);\nINSERT INTO waits VALUES (1, 2), (2, 1), (3, 1), (4, 5);",
+  "ask": "`waits` says which session waits for which. A session waits for at most one other. Return the sessions that are part of a **circle**, of any length. A session that only waits for somebody in a circle is not part of it.",
+  "hints": [
+   "Follow the arrows from each session. When do you come back to the start?",
+   "A recursive query carries two columns: where it began, and where it is now.",
+   "`UNION` instead of `UNION ALL` ends the walk when it repeats itself."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE walk AS (\n  SELECT session AS start, waits_for AS here FROM waits\n  UNION\n  SELECT walk.start, w.waits_for\n  FROM walk JOIN waits w ON w.session = walk.here\n)\nSELECT start AS session\nFROM walk\nWHERE start = here;",
+    "name": "Follow the arrows",
+    "note": "`UNION` drops a pair that is already there, so the walk round the circle ends by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.session FROM waits a JOIN waits b ON b.session = a.waits_for AND b.waits_for = a.session",
+    "why": "This finds circles of two. With three or more nobody waits for the one who waits for them."
+   },
+   {
+    "sql": "SELECT session FROM waits",
+    "why": "Waiting alone is no deadlock. Session 3 only waits for somebody in a circle."
+   },
+   {
+    "sql": "SELECT session FROM waits WHERE session IN (SELECT waits_for FROM waits)",
+    "why": "In a line 7 → 8 → 9, session 8 waits and is waited for, and there is no circle."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a circle of three",
+    "sql": "INSERT INTO waits VALUES (10, 11), (11, 12), (12, 10);"
+   },
+   {
+    "name": "a line without a circle",
+    "sql": "DELETE FROM waits; INSERT INTO waits VALUES (7, 8), (8, 9);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s05",
+  "title": "Take the next job",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "SKIP LOCKED"
+  ],
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, what text, priority integer, state text, worker text);\nINSERT INTO job VALUES\n  (1, 'invoice', 1, 'done', 'Anu'), (2, 'email', 1, 'open', NULL), (3, 'picture', 5, 'open', NULL),\n  (4, 'email', 5, 'open', NULL), (5, 'report', 3, 'open', NULL);",
+  "ask": "The worker `'Bala'` takes the open job with the smallest `id`: set its `state` to `'running'` and `worker` to `'Bala'`. Write it so that many workers can run it at once without waiting and without taking the same job. If there is no open job, nothing happens.",
+  "hints": [
+   "Choose and lock the row in a subquery, change it outside.",
+   "The subquery ends with `ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED`."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE job\nSET state = 'running', worker = 'Bala'\nWHERE id = (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY id\n  LIMIT 1\n  FOR UPDATE SKIP LOCKED\n)\nRETURNING id, what;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id = (SELECT id FROM job ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED)",
+    "why": "Job 1 is done already. Look only at open jobs."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' FOR UPDATE SKIP LOCKED)",
+    "why": "Bala took all open jobs, and the others have nothing to do. `LIMIT 1`."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id = (SELECT id FROM job WHERE state = 'open' ORDER BY id DESC LIMIT 1 FOR UPDATE SKIP LOCKED)",
+    "why": "This takes the newest job. The oldest ones would wait for ever."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing is open",
+    "sql": "UPDATE job SET state = 'done';"
+   },
+   {
+    "name": "an older job is open again",
+    "sql": "UPDATE job SET state = 'open' WHERE id = 1;"
+   }
+  ],
+  "probe": "SELECT id, state, worker FROM job ORDER BY id",
+  "uses": [
+   "skip",
+   "locked"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s06",
+  "title": "Two urgent jobs at once",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "SKIP LOCKED"
+  ],
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, what text, priority integer, state text, worker text);\nINSERT INTO job VALUES\n  (1, 'invoice', 1, 'done', 'Anu'), (2, 'email', 1, 'open', NULL), (3, 'picture', 5, 'open', NULL),\n  (4, 'email', 5, 'open', NULL), (5, 'report', 3, 'open', NULL);",
+  "ask": "Bala now takes up to **two** open jobs in one statement: the highest `priority` first, and among equal ones the smallest `id`. Set `state` to `'running'` and `worker` to `'Bala'`. Other workers must not wait.",
+  "hints": [
+   "`LIMIT 2` gives two rows, so `=` becomes `IN`.",
+   "Two columns in `ORDER BY`, the first one downwards."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE job\nSET state = 'running', worker = 'Bala'\nWHERE id IN (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY priority DESC, id\n  LIMIT 2\n  FOR UPDATE SKIP LOCKED\n);"
+   },
+   {
+    "sql": "WITH mine AS (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY priority DESC, id\n  LIMIT 2\n  FOR UPDATE SKIP LOCKED\n)\nUPDATE job\nSET state = 'running', worker = 'Bala'\nFROM mine\nWHERE job.id = mine.id;",
+    "name": "With WITH",
+    "note": "The jobs are chosen exactly once, whatever plan the database picks. With many workers this form is the safer one."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' ORDER BY priority, id LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "The least urgent jobs came first. `priority DESC`."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' ORDER BY priority DESC, id DESC LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "Among equal priorities the older job, with the smaller `id`, comes first."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job ORDER BY priority DESC, id LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "Jobs that are done were taken again. Keep `state = 'open'`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three with the same priority",
+    "sql": "UPDATE job SET priority = 5 WHERE id = 2;"
+   },
+   {
+    "name": "the most urgent one is done",
+    "sql": "UPDATE job SET state = 'done' WHERE id = 3;"
+   },
+   {
+    "name": "only one is open",
+    "sql": "UPDATE job SET state = 'done' WHERE id <> 5;"
+   }
+  ],
+  "probe": "SELECT id, state, worker FROM job ORDER BY id",
+  "uses": [
+   "skip",
+   "locked"
+  ]
+ }
+]

@@ -110,6 +110,8 @@ export interface TrickEntry {
   id: string
   name: string
   lesson: string
+  /** Only for a lesson that belongs to another subject. */
+  subject?: string
   /** The title of that lesson. */
   title: string
   /** The move, then its lines: works when, fails when, example. */
@@ -169,6 +171,8 @@ export interface LessonSummary {
   pyq_topics: string[]
   pyqCount: number
   practiceCount: number
+  /** Set when the lesson belongs to another subject and is shown in this one's chapter (SQL inside Databases). */
+  subject?: string
 }
 
 export interface ChapterSummary {

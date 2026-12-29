@@ -1,0 +1,114 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "Which change is refused?",
+  "hint": "Guess first: which of the changes are refused?",
+  "data": {
+    "tables": [
+      {
+        "name": "booking",
+        "cols": [
+          "pnr",
+          "pid",
+          "seat_no"
+        ],
+        "key": "pnr",
+        "rows": [
+          [
+            4101,
+            1,
+            "C1-12"
+          ],
+          [
+            4104,
+            2,
+            "C1-13"
+          ],
+          [
+            4113,
+            2,
+            null
+          ]
+        ]
+      },
+      {
+        "name": "passenger",
+        "cols": [
+          "pid",
+          "name"
+        ],
+        "key": "pid",
+        "rows": [
+          [
+            1,
+            "Asha Verma"
+          ],
+          [
+            2,
+            "Ravi Kumar"
+          ],
+          [
+            8,
+            "Zoya Sheikh"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "booking",
+        "col": "pid",
+        "to": "passenger"
+      }
+    ],
+    "ops": [
+      {
+        "name": "A booking for passenger 8",
+        "kind": "insert",
+        "table": "booking",
+        "row": [
+          4114,
+          8,
+          "C1-13"
+        ]
+      },
+      {
+        "name": "A booking for passenger 9",
+        "kind": "insert",
+        "table": "booking",
+        "row": [
+          4114,
+          9,
+          "C1-13"
+        ]
+      },
+      {
+        "name": "Delete booking 4104",
+        "kind": "delete",
+        "table": "booking",
+        "key": 4104
+      },
+      {
+        "name": "A new passenger 9",
+        "kind": "insert",
+        "table": "passenger",
+        "row": [
+          9,
+          "Nila Das"
+        ]
+      },
+      {
+        "name": "Delete passenger 2",
+        "kind": "delete",
+        "table": "passenger",
+        "key": 2
+      },
+      {
+        "name": "Delete passenger 8",
+        "kind": "delete",
+        "table": "passenger",
+        "key": 8
+      }
+    ]
+  }
+}

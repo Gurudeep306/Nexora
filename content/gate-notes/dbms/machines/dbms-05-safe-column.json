@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "calculus/grows",
+  "title": "Is every column tied?",
+  "hint": "Look at the column D of the answer.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "N D",
+        "rows": [
+          [
+            "Asha",
+            1
+          ],
+          [
+            "Omar",
+            3
+          ]
+        ]
+      },
+      "dept": {
+        "cols": "D",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "more": [
+      7,
+      8
+    ],
+    "label": "D is tied by",
+    "ask": [
+      {
+        "name": "=",
+        "query": "{ t | ∃u ∈ emp (t.N = u.N ∧ ∃v ∈ dept (t.D = v.D)) }",
+        "safe": "N comes from a row of emp and D from a row of dept. Both lists end."
+      },
+      {
+        "name": "≠",
+        "query": "{ t | ∃u ∈ emp (t.N = u.N ∧ ∃v ∈ dept (t.D ≠ v.D)) }",
+        "safe": "N is tied by =, but D only by ≠. Every new value is different from 1, so it comes in."
+      },
+      {
+        "name": "= and ≠",
+        "query": "{ t | ∃u ∈ emp (t.N = u.N ∧ t.D = u.D ∧ ¬∃v ∈ dept (t.D = v.D)) }",
+        "safe": "Both columns come from a row of emp. The ¬ behind it only takes away."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A payment beside the total of its train",
+  "hint": "Which part of the money of its train is each payment?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The totals",
+      "Joined back"
+    ],
+    "asks": {
+      "a": "SELECT train_no, sum(y.amount) AS total\nFROM booking b\nJOIN payment y USING (pnr)\nWHERE train_no >= 29206\nGROUP BY train_no\nORDER BY train_no",
+      "b": "WITH m AS (\n  SELECT train_no, sum(y.amount) AS total\n  FROM booking b JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT y.pay_id, train_no,\n  round(100.0 * y.amount / total, 1) AS percent\nFROM booking b\nJOIN payment y USING (pnr)\nJOIN m USING (train_no)\nWHERE train_no >= 29206 AND y.amount > 0\nORDER BY y.pay_id"
+    },
+    "lit": [
+      [
+        "sum(y.amount) AS total"
+      ],
+      [
+        "JOIN m USING (train_no)"
+      ]
+    ],
+    "say": [
+      "One row for each train. The single payments are gone.",
+      "Each payment finds the one total of its train. So nothing is repeated, and a row can be compared with its group.",
+      "Fold a copy, then join it back. Chapter 7 does the same in one line."
+    ]
+  }
+}

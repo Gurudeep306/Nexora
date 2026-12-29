@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "ELSE 0 inside count",
+  "hint": "Two of the 13 bookings are waiting.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "With ELSE 0",
+      "Without ELSE"
+    ],
+    "asks": {
+      "a": "SELECT count(CASE WHEN status = 'WL'\n  THEN 1 ELSE 0 END) AS waiting\nFROM booking",
+      "b": "SELECT count(CASE WHEN status = 'WL'\n  THEN 1 END) AS waiting\nFROM booking"
+    },
+    "lit": [
+      [
+        "ELSE 0"
+      ],
+      [
+        "CASE WHEN status = 'WL'\n  THEN 1 END"
+      ]
+    ],
+    "say": [
+      "0 is a value, and count counts every value. So all 13 rows are counted.",
+      "Without ELSE, CASE gives NULL, and count passes over it.",
+      "count wants NULL for “no”. sum wants 0 for “no”."
+    ]
+  }
+}

@@ -1,0 +1,407 @@
+[
+ {
+  "id": "nx-dbms-16-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A query arrives at PostgreSQL as text. In which order do these steps happen?\n\n1. The rows are fetched.\n2. The names of tables and columns are looked up in the catalog.\n3. The grammar is checked.\n4. A plan is chosen by its cost.",
+  "options": [
+   {
+    "l": "A",
+    "t": "3, 4, 2, 1"
+   },
+   {
+    "l": "B",
+    "t": "2, 3, 4, 1"
+   },
+   {
+    "l": "C",
+    "t": "3, 2, 4, 1"
+   },
+   {
+    "l": "D",
+    "t": "3, 2, 1, 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Without correct grammar there is no tree, so 3 comes first.",
+   "Only then are there names to look up: 2.",
+   "Costs need the sizes of tables that exist: 4.",
+   "The chosen plan is run: 1. So 3, 2, 4, 1."
+  ],
+  "concept": "Each step needs what the step before it has found.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Costs cannot be guessed for a table that may not exist."
+   },
+   {
+    "answer": "D",
+    "why": "The rows come last. No part before the executor reads them."
+   }
+  ],
+  "blocks": [
+   "fig-life",
+   "trick-needs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The rows of the input come in no special order. Which operators must read **all** of it before they can give out their first row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Sorting by `amount`"
+   },
+   {
+    "l": "B",
+    "t": "$\\sigma_{\\text{amount} > 1000}$"
+   },
+   {
+    "l": "C",
+    "t": "Grouping by sorting on `method`"
+   },
+   {
+    "l": "D",
+    "t": "$\\pi_{\\text{pnr}}$ that keeps duplicates"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The smallest `amount` can stand in the last row, so sorting waits.",
+   "A selection decides about each row alone and hands it on.",
+   "For grouping by sorting, the sort must be finished first.",
+   "A projection that keeps duplicates only cuts columns off each row."
+  ],
+  "concept": "An operator blocks when the last row could change the first answer.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "Grouping by sorting contains a sort, and the sort waits for the last row."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "This projection keeps duplicates, so it needs no other row."
+   }
+  ],
+  "blocks": [
+   "rule-blocking",
+   "trick-last-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r$ has 500 rows, and each finds exactly one partner in $s$. A condition on $r$ lets 40 rows pass. Plan 1 joins first and then selects. Plan 2 selects first and then joins. In each plan, add up the rows that the join and the selection give out. By how much is the sum of plan 1 larger?",
+  "answer": 460,
+  "solution": [
+   "Plan 1: the join gives 500 rows, the selection 40. Together 540.",
+   "Plan 2: the selection gives 40 rows, and each finds one partner: 40 more. Together 80.",
+   "$540 - 80 = 460$"
+  ],
+  "concept": "The same answer, but not the same amount of rows on the way.",
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "The rows of plan 2 have to be taken away: it makes 80."
+   },
+   {
+    "answer": 420,
+    "why": "40 rows leave the selection in plan 1 too."
+   }
+  ],
+  "blocks": [
+   "rule-blocking",
+   "ex-steps"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Relational algebra writes a query as a tree of operators. The planner makes a **plan** out of it. What does the plan have that the tree does not have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The names of the tables"
+   },
+   {
+    "l": "B",
+    "t": "An algorithm for each operator"
+   },
+   {
+    "l": "C",
+    "t": "The columns of the result"
+   },
+   {
+    "l": "D",
+    "t": "The rows of the result"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The tree already says which operators run, on which tables and columns.",
+   "It leaves open **how**: a join can be done by loops, by sorting or by hashing.",
+   "The plan names the algorithm, and an index if one is used.",
+   "Rows appear only when the plan runs."
+  ],
+  "concept": "The tree says what is done, the plan says how.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The optimiser works with numbers from the catalog. No row has been read."
+   },
+   {
+    "answer": "C",
+    "why": "The columns stand in the projections of the tree already."
+   }
+  ],
+  "blocks": [
+   "fig-life",
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table has 1000 rows. Its rows number 10, 20, 30 and so on pass the condition. A plan reads the table from the start, selects, projects, and stops after **3** rows of the result. How many rows of the table are read?",
+  "answer": 30,
+  "solution": [
+   "No operator here blocks, so each row that passes leaves at once.",
+   "The third one that passes is row 30.",
+   "Then nobody asks for more."
+  ],
+  "concept": "A pipelined plan reads only as far as it is asked.",
+  "common_wrong": [
+   {
+    "answer": 1000,
+    "why": "That is the number with a sort below the limit."
+   },
+   {
+    "answer": 3,
+    "why": "The rows that fail are read too."
+   }
+  ],
+  "blocks": [
+   "fig-pull",
+   "ex-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A buffer has 4 frames, all empty, and uses LRU. The pages are requested in the order 1 2 3 4 2 5 1 2 3. How many pages are read from disk?",
+  "answer": 7,
+  "solution": [
+   "1, 2, 3, 4 are read, then 2 is a hit.",
+   "5 comes. Page 1 was used longest ago and leaves: 5 reads.",
+   "1 comes back and pushes out 3: 6 reads. 2 is a hit.",
+   "3 comes back: 7 reads."
+  ],
+  "concept": "Look back: how many different pages since the last use?",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The last 3 is a miss: since its last use 4, 2, 5 and 1 were asked for."
+   },
+   {
+    "answer": 5,
+    "why": "This counts each page once. Pages 1 and 3 are read twice."
+   }
+  ],
+  "blocks": [
+   "rule-miss",
+   "trick-look-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A buffer has 2 empty frames and uses LRU. Requests in order: read A, change B, change C, read A, read B. No page is pinned after its request. Pages are written only when they leave. How many disk accesses (reads and writes) are made?",
+  "answer": 7,
+  "solution": [
+   "A, B are read: 2.",
+   "C pushes out A (clean): 1 read. Now 3.",
+   "A pushes out B (dirty): 1 write, 1 read. Now 5.",
+   "B pushes out C (dirty): 1 write, 1 read. Now 7."
+  ],
+  "concept": "A dirty page is written before its frame is used again.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "These are the reads only. B and C were changed and must be written when they leave."
+   },
+   {
+    "answer": 6,
+    "why": "Two dirty pages leave, B and C."
+   }
+  ],
+  "blocks": [
+   "trick-writes-last",
+   "rule-miss"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-02-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A miss occurs and all frames are full. Which pages can be given up **without writing** anything to the disk?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A page that is not pinned and not changed"
+   },
+   {
+    "l": "B",
+    "t": "A page that is not pinned and dirty"
+   },
+   {
+    "l": "C",
+    "t": "A pinned page that is not changed"
+   },
+   {
+    "l": "D",
+    "t": "A page that is not pinned, was dirty, and has been written to disk since its last change"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "The page must not be pinned: C is out.",
+   "A dirty page has to be written first: B is out.",
+   "After it was written, the copy on the disk is equal again, so the page is clean: D counts."
+  ],
+  "concept": "Not in use, and equal to the copy on the disk.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "A page that was written since its last change is clean too."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Somebody still works on a pinned page."
+   }
+  ],
+  "blocks": [
+   "fig-pins",
+   "rule-miss"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table of 30 pages is read from the first to the last page, 10 times in a row. The buffer has 29 frames for it, is empty at first, and uses LRU. How many pages are read from disk?",
+  "answer": 300,
+  "solution": [
+   "30 pages do not fit in 29 frames.",
+   "With LRU, each page has just left when it is needed again.",
+   "Every request is a miss: $10 \\times 30 = 300$."
+  ],
+  "concept": "One page too many, and nothing is ever found.",
+  "common_wrong": [
+   {
+    "answer": 39,
+    "why": "This would be one extra miss for each later scan. With LRU all pages miss."
+   },
+   {
+    "answer": 30,
+    "why": "This is right only when all 30 pages fit."
+   }
+  ],
+  "blocks": [
+   "rule-loop",
+   "trick-fits-or-not"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-16-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A list of 5 pages is scanned again and again from the first page to the last. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With 5 frames, LRU reads each page once."
+   },
+   {
+    "l": "B",
+    "t": "With 4 frames, LRU has no hit at all."
+   },
+   {
+    "l": "C",
+    "t": "With 4 frames, FIFO has no hit at all."
+   },
+   {
+    "l": "D",
+    "t": "With 4 frames, MRU has no hit at all."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "With 5 frames nothing ever leaves.",
+   "With 4 frames, LRU always throws out the page that comes next. In a circle, FIFO does exactly the same.",
+   "MRU gives up the newest page and keeps the older ones: from the second scan on it has hits."
+  ],
+  "concept": "In a circle the oldest page is the next one.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "In a scan, pages are used in the order in which they came, so FIFO and LRU choose the same page."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "MRU keeps pages 1 to 3 for the second scan."
+   }
+  ],
+  "blocks": [
+   "fig-policies",
+   "trick-loop-mru"
+  ],
+  "source": "nexora"
+ }
+]

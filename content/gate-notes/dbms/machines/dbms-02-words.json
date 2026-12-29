@@ -1,0 +1,131 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "Sentences become a diagram",
+  "hint": "Nouns that we keep facts about become boxes, verbs between them become diamonds.",
+  "wide": true,
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Passenger",
+          "key": [
+            "pid"
+          ],
+          "attrs": [
+            "name"
+          ],
+          "multi": [
+            "phone"
+          ]
+        },
+        {
+          "name": "Train",
+          "key": [
+            "train_no"
+          ],
+          "attrs": [
+            "name"
+          ]
+        },
+        {
+          "name": "Station",
+          "key": [
+            "code"
+          ],
+          "attrs": [
+            "city"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "books",
+          "ends": [
+            {
+              "e": "Passenger",
+              "max": "N"
+            },
+            {
+              "e": "Train",
+              "max": "N"
+            }
+          ],
+          "attrs": [
+            "day"
+          ]
+        },
+        {
+          "name": "starts_at",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Station",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "lines": [
+      "Passengers book trains, each for a day.",
+      "A train starts at a station.",
+      "A passenger has a name and phones."
+    ],
+    "steps": [
+      {
+        "title": "Two nouns",
+        "why": "Passengers and trains: we want to store something about each of them, and each can be told apart.",
+        "read": 0,
+        "add": [
+          "Passenger",
+          "Train",
+          "Passenger-pid",
+          "Train-train-no",
+          "Train-name"
+        ]
+      },
+      {
+        "title": "The verb between them",
+        "why": "“Book” joins two boxes, so it is a diamond.",
+        "read": 0,
+        "add": [
+          "books"
+        ]
+      },
+      {
+        "title": "For a certain day",
+        "why": "The day belongs to the booking, not to the passenger and not to the train. So its oval hangs on the diamond.",
+        "read": 0,
+        "add": [
+          "books-day"
+        ]
+      },
+      {
+        "title": "A new noun and a verb",
+        "why": "The station is new. The train is there already: one box, however often the word is used.",
+        "read": 1,
+        "add": [
+          "Station",
+          "Station-code",
+          "Station-city",
+          "starts-at"
+        ]
+      },
+      {
+        "title": "Nouns that are only a value",
+        "why": "Nobody stores facts about a name. It describes a passenger, so it is an oval. So is a phone, with a double border.",
+        "result": "3 entity sets, 2 relationship sets",
+        "read": 2,
+        "add": [
+          "Passenger-name",
+          "Passenger-phone"
+        ]
+      }
+    ]
+  }
+}

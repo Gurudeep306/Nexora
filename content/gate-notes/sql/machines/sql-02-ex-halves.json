@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two halves that miss a piece",
+  "hint": "6 trains. How many does each half have?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "return_no = 29101",
+      "return_no <> 29101"
+    ],
+    "asks": {
+      "a": "SELECT train_no, return_no\nFROM train\nWHERE return_no = 29101\nORDER BY train_no",
+      "b": "SELECT train_no, return_no\nFROM train\nWHERE return_no <> 29101\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "WHERE return_no = 29101"
+      ],
+      [
+        "WHERE return_no <> 29101"
+      ]
+    ],
+    "say": [
+      "One train goes back as the return of 29101.",
+      "Three trains have another partner.",
+      "1 + 3 is 4, not 6. The two trains without a return train are in neither half."
+    ]
+  }
+}

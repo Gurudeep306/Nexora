@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/partial",
+  "title": "A half gives a prime one",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "AB -> CD; D -> B"
+      }
+    ]
+  }
+}

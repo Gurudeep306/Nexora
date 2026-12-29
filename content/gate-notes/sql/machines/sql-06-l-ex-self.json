@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A table joined to itself",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE t (a integer, b integer);\nINSERT INTO t VALUES (1, 2), (3, NULL);",
+    "asks": {
+      "a": "SELECT *\nFROM t NATURAL JOIN t AS u",
+      "b": "SELECT *\nFROM t"
+    },
+    "names": [
+      "t ⋈ t",
+      "t"
+    ],
+    "say": [
+      "Rows with equal a and equal b meet.",
+      "In algebra t ⋈ t is t again: each row meets itself.",
+      "The row with NULL does not even meet itself, since NULL = NULL is unknown."
+    ],
+    "lit": [
+      [
+        "NATURAL JOIN"
+      ],
+      []
+    ]
+  }
+}

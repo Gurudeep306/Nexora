@@ -1,0 +1,103 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A shoebox of slips becomes a table",
+  "hint": "The words are the same. What is new is that each answer has its own place.",
+  "data": {
+    "setup": "CREATE TABLE slip (n integer, note text);\nINSERT INTO slip VALUES (1, 'Asha, CS, 2nd year'), (2, 'second yr - ravi (CS)'), (3, 'Nisha EE, 3');\nCREATE TABLE student (roll integer, name text, dept_id text, year integer);\nINSERT INTO student VALUES (1, 'Asha', 'CS', 2), (2, 'Ravi', 'CS', 2), (3, 'Nisha', 'EE', 3);",
+    "asks": {
+      "slip": "SELECT note FROM slip ORDER BY n",
+      "student": "SELECT roll, name, dept_id, year FROM student ORDER BY roll"
+    },
+    "steps": [
+      {
+        "title": "Three slips, three handwritings",
+        "text": "Who is in the second year? A person can read it. A program sees three unlike texts.",
+        "show": [
+          {
+            "of": "slip",
+            "name": "shoebox"
+          }
+        ]
+      },
+      {
+        "title": "Every slip answers the same questions",
+        "text": "Which name, which department, which year? Give each question a column of its own. The headings are written once.",
+        "show": [
+          {
+            "of": "slip",
+            "name": "shoebox"
+          },
+          {
+            "of": "student",
+            "rows": []
+          }
+        ]
+      },
+      {
+        "title": "Each slip becomes one row",
+        "text": "Asha’s answers go into one line, each under its question. The order in which they were written does not matter any more.",
+        "show": [
+          {
+            "of": "slip",
+            "name": "shoebox",
+            "lit": {
+              "Asha, CS, 2nd year": "now"
+            }
+          },
+          {
+            "of": "student",
+            "rows": [
+              "1"
+            ],
+            "lit": {
+              "1": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "slip:Asha, CS, 2nd year",
+            "student:1"
+          ]
+        ]
+      },
+      {
+        "title": "The same for the others",
+        "text": "“2nd year” and “second yr” have both become the number 2. Now they can be compared.",
+        "show": [
+          {
+            "of": "slip",
+            "name": "shoebox"
+          },
+          {
+            "of": "student",
+            "lit": {
+              "year": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Now the question is easy",
+        "text": "Look down one column and keep the rows with a 2.",
+        "show": [
+          {
+            "of": "student",
+            "marks": {
+              "1": "yes",
+              "2": "yes",
+              "3": "no"
+            },
+            "lit": {
+              "1.year": "now",
+              "2.year": "now",
+              "3": "gone"
+            }
+          }
+        ],
+        "result": "Asha and Ravi"
+      }
+    ]
+  }
+}

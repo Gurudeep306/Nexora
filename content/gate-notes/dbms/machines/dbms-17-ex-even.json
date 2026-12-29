@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "slow/copy",
+  "title": "Two questions a day",
+  "data": {
+    "reads": 2,
+    "writes": 100,
+    "only": "all tickets"
+  }
+}

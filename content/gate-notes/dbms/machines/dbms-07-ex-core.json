@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/sort",
+  "title": "On no side",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> C"
+      }
+    ]
+  }
+}

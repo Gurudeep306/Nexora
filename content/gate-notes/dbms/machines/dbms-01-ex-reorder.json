@@ -1,0 +1,130 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The rows are stored in another order",
+  "data": {
+    "steps": [
+      {
+        "title": "Sorted by pnr",
+        "why": "This is how the file lies on the disk.",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "pnr",
+              "train_no",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "CNF"
+              ],
+              [
+                4102,
+                29205,
+                "CNF"
+              ],
+              [
+                4104,
+                29101,
+                "CNF"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grouped by train",
+        "why": "The administrator changes the file, because most questions ask for one train.",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "pnr",
+              "train_no",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "CNF"
+              ],
+              [
+                4104,
+                29101,
+                "CNF"
+              ],
+              [
+                4102,
+                29205,
+                "CNF"
+              ]
+            ],
+            "now": [
+              "4104"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The same table",
+        "why": "A table has no order. “Which bookings are for 29101?” has the same answer as before.",
+        "result": "only the internal schema changed",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "pnr",
+              "train_no",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "CNF"
+              ],
+              [
+                4104,
+                29101,
+                "CNF"
+              ],
+              [
+                4102,
+                29205,
+                "CNF"
+              ]
+            ]
+          },
+          {
+            "name": "answer",
+            "cols": [
+              "pnr",
+              "train_no",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "CNF"
+              ],
+              [
+                4104,
+                29101,
+                "CNF"
+              ]
+            ],
+            "done": [
+              "4101",
+              "4104"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

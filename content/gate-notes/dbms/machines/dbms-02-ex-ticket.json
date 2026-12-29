@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A diamond with a date",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Member",
+          "key": [
+            "mid"
+          ],
+          "attrs": [
+            "mname"
+          ]
+        },
+        {
+          "name": "Book",
+          "key": [
+            "isbn"
+          ],
+          "attrs": [
+            "title"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "borrows",
+          "ends": [
+            {
+              "e": "Member",
+              "max": "N"
+            },
+            {
+              "e": "Book",
+              "max": "N"
+            }
+          ],
+          "attrs": [
+            "due"
+          ]
+        }
+      ]
+    }
+  }
+}

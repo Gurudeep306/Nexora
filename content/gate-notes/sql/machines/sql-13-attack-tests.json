@@ -1,0 +1,138 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "One query, four tests: the best paid person",
+ "hint": "The query works on the first table. Then come the awkward ones.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE a (name text, salary integer); CREATE TABLE b (name text, salary integer); CREATE TABLE c (name text, salary integer); INSERT INTO a VALUES ('Mina', 90), ('Neel', 70); INSERT INTO b VALUES ('Mina', 90), ('Neel', 90); INSERT INTO c VALUES ('Mina', 90), ('Neel', NULL);",
+  "asks": {
+   "a": "SELECT name, salary FROM a ORDER BY name",
+   "a1": "SELECT name, salary FROM a ORDER BY salary DESC LIMIT 1",
+   "b": "SELECT name, salary FROM b ORDER BY name",
+   "b1": "SELECT name, salary FROM b ORDER BY salary DESC, name LIMIT 1",
+   "c": "SELECT name, salary FROM c ORDER BY name",
+   "c1": "SELECT name, salary FROM c ORDER BY salary DESC LIMIT 1",
+   "b2": "SELECT name, salary FROM b WHERE salary = (SELECT max(salary) FROM b) ORDER BY name",
+   "c2": "SELECT name, salary FROM c WHERE salary = (SELECT max(salary) FROM c) ORDER BY name"
+  },
+  "steps": [
+   {
+    "title": "On normal rows it is right",
+    "text": "Mina earns the most, and the query says so. Most people stop here.",
+    "sql": "SELECT name, salary\nFROM emp\nORDER BY salary DESC\nLIMIT 1",
+    "show": [
+     {
+      "of": "a",
+      "as": "t",
+      "name": "emp"
+     },
+     {
+      "of": "a1",
+      "as": "r",
+      "name": "answer",
+      "lit": {
+       "Mina": "done"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Test 1: a tie",
+    "text": "Two people earn 90, but LIMIT 1 gives one row. Which one is chance. One person is lost.",
+    "sql": "SELECT name, salary\nFROM emp\nORDER BY salary DESC\nLIMIT 1",
+    "lit": [
+     "LIMIT 1"
+    ],
+    "show": [
+     {
+      "of": "b",
+      "as": "t",
+      "name": "emp",
+      "lit": {
+       "Neel.salary": "bad"
+      }
+     },
+     {
+      "of": "b1",
+      "as": "r",
+      "name": "answer"
+     }
+    ],
+    "result": "Neel is missing"
+   },
+   {
+    "title": "Test 2: a NULL",
+    "text": "In PostgreSQL, DESC puts NULL first. Neel, whose salary is not known, is called the best paid.",
+    "sql": "SELECT name, salary\nFROM emp\nORDER BY salary DESC\nLIMIT 1",
+    "lit": [
+     "ORDER BY salary DESC"
+    ],
+    "show": [
+     {
+      "of": "c",
+      "as": "t",
+      "name": "emp",
+      "lit": {
+       "Neel.salary": "bad"
+      }
+     },
+     {
+      "of": "c1",
+      "as": "r",
+      "name": "answer",
+      "lit": {
+       "Neel": "bad"
+      }
+     }
+    ],
+    "result": "a wrong name"
+   },
+   {
+    "title": "The repair",
+    "text": "Compare with the highest value. Ties all come, and max passes over NULL.",
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (\n  SELECT max(salary) FROM emp)",
+    "lit": [
+     "WHERE salary = (\n  SELECT max(salary) FROM emp)"
+    ],
+    "show": [
+     {
+      "of": "b",
+      "as": "t",
+      "name": "emp"
+     },
+     {
+      "of": "b2",
+      "as": "r",
+      "name": "answer",
+      "lit": {
+       "Mina": "done",
+       "Neel": "done"
+      }
+     }
+    ]
+   },
+   {
+    "title": "And the NULL again",
+    "text": "Now only Mina comes. One row is right, and an empty table gives an empty answer. All four tests are passed.",
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (\n  SELECT max(salary) FROM emp)",
+    "show": [
+     {
+      "of": "c",
+      "as": "t",
+      "name": "emp"
+     },
+     {
+      "of": "c2",
+      "as": "r",
+      "name": "answer",
+      "lit": {
+       "Mina": "done"
+      }
+     }
+    ],
+    "result": "passed"
+   }
+  ]
+ }
+}

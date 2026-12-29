@@ -1,0 +1,75 @@
+{
+  "kind": "database",
+  "view": "forms/swap",
+  "title": "Two rows swap their halves",
+  "hint": "One row is missing in the second table.",
+  "data": {
+    "cases": [
+      {
+        "name": "All pairs",
+        "table": {
+          "name": "offers",
+          "cols": [
+            "train",
+            "stop",
+            "meal"
+          ],
+          "rows": [
+            [
+              29205,
+              "Jaipur",
+              "Thali"
+            ],
+            [
+              29205,
+              "Jaipur",
+              "Biryani"
+            ],
+            [
+              29205,
+              "Ajmer",
+              "Thali"
+            ],
+            [
+              29205,
+              "Ajmer",
+              "Biryani"
+            ]
+          ]
+        },
+        "x": "train",
+        "y": "stop"
+      },
+      {
+        "name": "One missing",
+        "table": {
+          "name": "offers",
+          "cols": [
+            "train",
+            "stop",
+            "meal"
+          ],
+          "rows": [
+            [
+              29205,
+              "Jaipur",
+              "Thali"
+            ],
+            [
+              29205,
+              "Jaipur",
+              "Biryani"
+            ],
+            [
+              29205,
+              "Ajmer",
+              "Thali"
+            ]
+          ]
+        },
+        "x": "train",
+        "y": "stop"
+      }
+    ]
+  }
+}

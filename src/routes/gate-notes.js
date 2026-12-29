@@ -85,7 +85,32 @@ function build() {
       console.error(`[gate-notes] cannot read ${f}: ${err.message}`);
     }
   }
-  return { subjects, search, coverage, i18n };
+  return { subjects, search, coverage, i18n, lentTo: shareLessons(subjects) };
+}
+
+/**
+ * A chapter may show lessons of another subject ("shared" in its _meta.json; SQL inside Databases).
+ * They are listed with `subject`, read at their own address and have one progress.
+ * Returns which subjects show each of them ("sql/inner-join" → ["dbms"]).
+ */
+function shareLessons(subjects) {
+  const lentTo = new Map();
+  const summaries = new Map();
+  for (const [id, s] of subjects) for (const ch of s.tree.chapters) for (const l of ch.lessons) summaries.set(`${id}/${l.id}`, { ...l, subject: id });
+  for (const [id, s] of subjects) {
+    for (const ch of s.tree.chapters) {
+      if (!ch.shared) continue;
+      ch.lessons = ch.shared.map((ref) => summaries.get(ref)).filter(Boolean);
+      delete ch.shared;
+      for (const l of ch.lessons) {
+        const ref = `${l.subject}/${l.id}`;
+        lentTo.set(ref, [...(lentTo.get(ref) || []), id]);
+        s.card.lessonCount++;
+        s.card.est_minutes += l.est_minutes || 0;
+      }
+    }
+  }
+  return lentTo;
 }
 
 /* ── Languages ─────────────────────────────────────────────────────────── */
@@ -142,6 +167,7 @@ function view(doc) {
     n: ch.n,
     title: ch.title,
     ...(ch.summary ? { summary: ch.summary } : {}),
+    ...(ch.shared ? { shared: ch.shared } : {}),
     lessons: ch.lessons.map((id) => {
       const l = doc.lessons[id];
       order.push(id);
@@ -219,11 +245,18 @@ function sitePartOpen(req, partId) {
   return sitemap.allowed(mode, { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) }, part);
 }
 
-/** Visible subject view, or null (unknown, or hidden from this visitor). */
-function subjectFor(req, id) {
-  const s = load().subjects.get(String(id || ""));
+/**
+ * Visible subject view, or null (unknown, or hidden from this visitor). A lesson of a hidden subject
+ * is open when a subject this visitor sees shows it (shareLessons).
+ */
+function subjectFor(req, id, lesson) {
+  const { subjects, lentTo } = load();
+  const s = subjects.get(String(id || ""));
   if (!s) return null;
-  if (s.card.hidden && !hasAnyAdminPerm(req)) return null;
+  if (s.card.hidden && !hasAnyAdminPerm(req)) {
+    const shown = lesson ? lentTo.get(`${id}/${lesson}`) || [] : [];
+    if (!shown.some((x) => subjectFor(req, x))) return null;
+  }
   if (!partOpen(req, s.card.id ?? id)) return null;
   return s;
 }
@@ -354,7 +387,7 @@ function createGateNotesRouter() {
     const { subjects, search } = load();
     const results = [];
     for (const e of search) {
-      if (e.hidden && !staff) continue;
+      if (e.hidden && !staff && !subjectFor(req, e.s, e.l)) continue;
       if (!partOpen(req, e.s)) continue;
       if (!words.every((w) => e._hay.includes(w))) continue;
       const s = subjects.get(e.s);
@@ -408,7 +441,7 @@ function createGateNotesRouter() {
   });
 
   router.get("/api/gate/notes/:subject/:lesson", cache, (req, res) => {
-    const s = subjectFor(req, req.params.subject);
+    const s = subjectFor(req, req.params.subject, req.params.lesson);
     if (!s) return fail(res, 404, "Unknown subject");
     const l = s.lessons.get(req.params.lesson);
     if (!l) return fail(res, 404, "Unknown lesson");
@@ -417,7 +450,7 @@ function createGateNotesRouter() {
 
   /* The lesson's lecture script in a language (docs/lecture/DESIGN.md). */
   router.get("/api/gate/notes/:subject/:lesson/lecture", cache, (req, res) => {
-    const s = subjectFor(req, req.params.subject);
+    const s = subjectFor(req, req.params.subject, req.params.lesson);
     if (!s) return fail(res, 404, "Unknown subject");
     if (!s.lessons.has(req.params.lesson)) return fail(res, 404, "Unknown lesson");
     const lang = pickLang(req.query.lang);
@@ -470,7 +503,7 @@ function createGateNotesRouter() {
     const links = []; // { id, subject, lesson, lessonTitle }
     const seen = new Set();
     for (const r of done) {
-      const s = subjectFor(req, r.subject);
+      const s = subjectFor(req, r.subject, r.lesson);
       const l = s?.lessons.get(r.lesson)?.lesson;
       if (!l) continue;
       for (const q of l.pyqLinks || []) {
@@ -510,7 +543,7 @@ function createGateNotesRouter() {
   // marks it done by itself the moment both are true. Answers count whether
   // right or wrong; trying is what matters here.
   router.put("/api/gate/me/notes-progress/:subject/:lesson", auth, progressLimit, wrap(async (req, res) => {
-    const s = subjectFor(req, req.params.subject);
+    const s = subjectFor(req, req.params.subject, req.params.lesson);
     const lesson = s && s.lessons.get(req.params.lesson);
     if (!lesson) return fail(res, 404, "Unknown lesson");
     const b = req.body;
@@ -573,7 +606,7 @@ function createGateNotesRouter() {
     if (topic) return HL_PAGE_RE.test(lesson) && sitePartOpen(req, `learn.dsa.${topic}`) ? { client: true } : null;
     if (subject === "page") return HL_SITE_RE.test(lesson) ? { client: true } : null;
     if (subject === "eng") return HL_ENG_RE.test(lesson) && sitePartOpen(req, "engineering") ? { client: true } : null;
-    const s = subjectFor(req, subject);
+    const s = subjectFor(req, subject, lesson);
     const l = s && s.lessons.get(lesson);
     return l ? { client: false, subjectTitle: s.card.title, lessonTitle: l.lesson?.title || lesson } : null;
   }
@@ -674,4 +707,4 @@ function createGateNotesRouter() {
   return router;
 }
 
-module.exports = { createGateNotesRouter, loadGateNotes: load };
+module.exports = { createGateNotesRouter, loadGateNotes: load, shareLessons };

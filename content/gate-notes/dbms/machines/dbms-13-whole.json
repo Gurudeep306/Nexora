@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "title": "Many at once, from the lost seat to the late write",
+  "hint": "Each act is a figure of this chapter. Open the one you want to see again.",
+  "acts": [
+    "dbms-13-lost",
+    "dbms-13-early",
+    "dbms-13-keep",
+    "dbms-13-circle",
+    "dbms-13-cures",
+    "dbms-13-ladder",
+    "dbms-13-stamps",
+    "dbms-13-thomas"
+  ]
+}

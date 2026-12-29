@@ -5,7 +5,7 @@
   book (components/nexus/SubjectBook.tsx).
 */
 import { useMemo } from 'react'
-import { notesApi } from '@/gate/notes/api'
+import { borrows, lessonHref, notesApi } from '@/gate/notes/api'
 import { useApi } from '@/hooks/useApi'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { DSA_TOPICS, DSA_UNITS } from '@/learn/content/dsa/syllabus'
@@ -25,7 +25,7 @@ export interface BookData {
 export function useBook(dsa: boolean, notesId: string | null): BookData {
   // The same cache key as useSubjectTree, so the old book and the reader share it; skipped for DSA.
   const tree = useApi(() => notesApi.tree(notesId!), [notesId], { cacheKey: `gate:notes:tree:${notesId}`, skip: dsa || !notesId })
-  const notes = useNotesProgress(notesId ?? undefined)
+  const notes = useNotesProgress(borrows(tree.data) ? '*' : (notesId ?? undefined))
   const { items } = useProgress()
 
   const chapters = useMemo<BookChapter[]>(() => {
@@ -56,11 +56,11 @@ export function useBook(dsa: boolean, notesId: string | null): BookData {
       n: c.n,
       title: c.title,
       lessons: c.lessons.map((l) => {
-        const p = progressOf(notes, notesId, l.id)
+        const p = progressOf(notes, l.subject ?? notesId, l.id)
         return {
           id: l.id,
           title: l.title,
-          href: `/courses/${notesId}/${l.id}`,
+          href: lessonHref(notesId, l),
           minutes: l.est_minutes || undefined,
           // Done only when earned: read to the end and CHECKS_TO_FINISH checks answered (all when fewer).
           checks: Math.min(CHECKS_TO_FINISH, l.practiceCount ?? 0),

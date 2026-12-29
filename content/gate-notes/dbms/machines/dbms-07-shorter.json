@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/cover",
+  "title": "Strike what the others say",
+  "hint": "Read the test beside the lit line.",
+  "data": {
+    "lists": [
+      {
+        "name": "t",
+        "fds": "A -> BC; B -> C; AB -> D"
+      }
+    ]
+  }
+}

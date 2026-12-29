@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "The left neighbour takes a key",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3,
+      "lend": true
+    },
+    "start": [
+      [
+        30
+      ],
+      [
+        [
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          30,
+          40,
+          50
+        ]
+      ]
+    ],
+    "tries": [
+      "60"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "sql",
+  "view": "schema/arrows",
+  "title": "A wave that hits a wall",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE a (id integer PRIMARY KEY);\nCREATE TABLE b (id integer PRIMARY KEY, a integer REFERENCES a ON DELETE CASCADE);\nCREATE TABLE c (id integer PRIMARY KEY, b integer REFERENCES b);\nINSERT INTO a VALUES (1), (2);\nINSERT INTO b VALUES (10, 1), (20, 2);\nINSERT INTO c VALUES (100, 10);",
+    "script": [
+      "DELETE FROM a WHERE id = 1",
+      "DELETE FROM a WHERE id = 2"
+    ],
+    "watch": {
+      "a": "SELECT * FROM a ORDER BY id",
+      "b": "SELECT * FROM b ORDER BY id",
+      "c": "SELECT * FROM c ORDER BY id"
+    },
+    "refs": [
+      [
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "c",
+        "b",
+        "b"
+      ]
+    ],
+    "stories": [
+      {
+        "name": "Two deletes",
+        "start": "b points at a with CASCADE. c points at b without a rule.",
+        "say": [
+          {
+            "aim": [
+              "Delete row 1 of a",
+              "The wave would take row 10 of b. But row 100 of c points at that one."
+            ],
+            "waves": [
+              [
+                "All of it is refused",
+                "c says NO ACTION, so 10 must stay. Then 1 must stay too: a statement works completely or not at all."
+              ]
+            ]
+          },
+          {
+            "aim": [
+              "Delete row 2 of a",
+              "Row 20 of b points at it, and nothing points at 20."
+            ],
+            "waves": [
+              [
+                "Row 2 goes",
+                "The statement itself takes it."
+              ],
+              [
+                "Row 20 goes with it",
+                "CASCADE, and here the way is free."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

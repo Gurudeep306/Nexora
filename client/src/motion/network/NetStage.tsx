@@ -41,7 +41,11 @@ export interface LiveProps<P = unknown> {
 }
 export type Live = ComponentType<LiveProps>
 
-const about = (p: Pose) => (p.spin ? `rotate(${p.spin.map((v) => v.toFixed(2)).join(' ')}) ` : '')
+const about = ({ spin }: Pose) => {
+  if (!spin) return ''
+  const [by, x, y, flat] = spin.map((v) => v?.toFixed(3))
+  return flat ? `translate(${x} ${y}) scale(1 ${flat}) rotate(${by}) scale(1 ${(1 / spin[3]!).toFixed(4)}) translate(${-spin[1]} ${-spin[2]}) ` : `rotate(${by} ${x} ${y}) `
+}
 const at = (p: Pose, turn?: number) => `${about(p)}translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
 
 /** What a course adds to the stage: a class for its surface, how much a small picture may grow where there is room, and its live 3D pictures. */

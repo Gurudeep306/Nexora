@@ -1,0 +1,1918 @@
+[
+  {
+    "id": "nx-dbms-04-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$r(P, Q, S)$ holds the tuples $(1, a, 4)$, $(2, b, 4)$, $(3, a, 6)$, $(4, a, 4)$, $(5, b, 2)$ and $(6, a, 6)$. How many tuples has $\\pi_{Q, S}(\\sigma_{P < 6 \\wedge S \\ge 4}(r))$?",
+    "answer": 3,
+    "solution": [
+      "$P < 6$ and $S \\ge 4$ leave $(1, a, 4)$, $(2, b, 4)$, $(3, a, 6)$ and $(4, a, 4)$.",
+      "Without $P$ these are $(a, 4)$, $(b, 4)$, $(a, 6)$ and $(a, 4)$.",
+      "$(a, 4)$ stands twice, so 3 tuples are left."
+    ],
+    "concept": "Test first, then close the column, then strike the copies.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The copy of $(a, 4)$ was not removed. A relation is a set."
+      },
+      {
+        "answer": 2,
+        "why": "This forgets that $(b, 4)$ and $(a, 4)$ differ in $Q$."
+      }
+    ],
+    "blocks": [
+      "rule-sizes",
+      "ex-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C)$ has key $A$ and 60 tuples. $B$ takes 6 different values in it, and $C$ takes 8. Let $x$ be the largest and $y$ the smallest possible number of tuples in $\\pi_{B, C}(R)$. What is $x - y$?",
+    "answer": 40,
+    "solution": [
+      "At most every combination of a $B$ and a $C$: $6 \\times 8 = 48$. The 60 tuples are enough for that, so $x = 48$.",
+      "Each of the 8 values of $C$ must appear, so at least 8 pairs. They can hold all 6 values of $B$ as well: $y = 8$.",
+      "$48 - 8 = 40$."
+    ],
+    "concept": "The product of the two counts is the most, the larger count is the least.",
+    "common_wrong": [
+      {
+        "answer": 42,
+        "why": "6 pairs cannot hold 8 different values of $C$."
+      },
+      {
+        "answer": 52,
+        "why": "The 60 tuples of $R$ do not matter for the largest size: there are only 48 different pairs."
+      }
+    ],
+    "blocks": [
+      "ex-bounds",
+      "rule-sizes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B, C)$ is a relation with key $A$, at least one tuple and no NULLs. Which statements are true for every such $r$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A, B}(r)$ has as many tuples as $r$."
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{B = 1}(r)$ has fewer tuples than $r$."
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{B}(r)$ has at least one tuple."
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{B = 1}(r) \\cup \\sigma_{B \\ne 1}(r) = r$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: the key $A$ is kept, so no two rows become equal.",
+      "B: if every tuple has $B = 1$, none is lost. False.",
+      "C: a table with a row still has a row after some columns are closed.",
+      "D: without NULL, each tuple passes exactly one of the two tests."
+    ],
+    "concept": "σ may lose nothing, π may lose nothing, but only π always leaves something.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "“Fewer” is wrong when all tuples pass the test."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Without NULLs a value is either 1 or not 1, so D holds."
+      }
+    ],
+    "blocks": [
+      "trick-key-in-pi",
+      "ex-null"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression is equivalent to $\\pi_{A}(\\sigma_{F}(\\pi_{A, B}(\\sigma_{G}(r))))$ for a relation $r(A, B, C)$, a condition $F$ on $B$ and a condition $G$ on $C$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A}(\\sigma_{F \\vee G}(r))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A}(\\sigma_{F \\wedge G}(r))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, B}(\\sigma_{F \\wedge G}(r))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{F \\wedge G}(\\pi_{A}(r))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$F$ reads $B$, which the inner $\\pi$ keeps. So $\\sigma_{F}$ may go below it.",
+      "Now $\\pi_{A}(\\pi_{A, B}(\\dots))$ is $\\pi_{A}(\\dots)$, and the two tests become $F \\wedge G$.",
+      "D closes $B$ and $C$ before they are tested."
+    ],
+    "concept": "Tests go down and join with ∧, only the outer π stays.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A tuple had to pass both tests, one after the other."
+      },
+      {
+        "answer": "C",
+        "why": "The outermost operator keeps only $A$."
+      }
+    ],
+    "blocks": [
+      "trick-outer-wins",
+      "rule-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(A, B)$ are relations without NULLs. Which equations hold for all $r$ and $s$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A}(r \\cup s) = \\pi_{A}(r) \\cup \\pi_{A}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A}(r - s) = \\pi_{A}(r) - \\pi_{A}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1}(r - s) = \\sigma_{A = 1}(r) - \\sigma_{A = 1}(s)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1 \\vee B = 1}(r) = \\sigma_{A = 1}(r) \\cup \\sigma_{B = 1}(r)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: an $A$ value is in the result when a row of $r$ or of $s$ has it. Both sides say this.",
+      "B: $r = \\{(1, 1)\\}$, $s = \\{(1, 2)\\}$. On the left stands 1, on the right nothing.",
+      "C: the test looks only at the row itself, so it does not matter when it is asked.",
+      "D: “or” in a test is a union of two results."
+    ],
+    "concept": "Only a closed column can make different rows equal.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Two rows with the same $A$ and another $B$ break the second equation."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "$\\pi$ and $\\cup$ do go together: no row is taken away."
+      }
+    ],
+    "blocks": [
+      "ex-minus",
+      "ex-or",
+      "rule-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$r$ and $s$ are union compatible. $r$ has 40 tuples, $s$ has 25 and $r \\cup s$ has 50. How many tuples has $r - (r - s)$?",
+    "answer": 15,
+    "solution": [
+      "$r - (r - s)$ is $r \\cap s$.",
+      "$|r \\cap s| = |r| + |s| - |r \\cup s| = 40 + 25 - 50 = 15$."
+    ],
+    "concept": "Two differences are an intersection, and its size is what the union has too few.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "That is $|r - s| = 40 - 15$, the inner bracket."
+      },
+      {
+        "answer": 10,
+        "why": "This is $|s - r|$, the rows that only $s$ has."
+      }
+    ],
+    "blocks": [
+      "rule-set-sizes",
+      "rule-intersection"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r$ and $s$ are union compatible. Which expressions are equal to $r \\cap s$ for all $r$ and $s$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$s - (s - r)$"
+      },
+      {
+        "l": "B",
+        "t": "$(r \\cup s) - (r - s)$"
+      },
+      {
+        "l": "C",
+        "t": "$(r \\cup s) - ((r - s) \\cup (s - r))$"
+      },
+      {
+        "l": "D",
+        "t": "$r - (s - r)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Call the areas $a$ (only $r$), $b$ (both), $c$ (only $s$).",
+      "A: $\\{b, c\\}$ without $c$ is $b$. C: $\\{a, b, c\\}$ without $\\{a, c\\}$ is $b$.",
+      "B: $\\{a, b, c\\}$ without $a$ is $\\{b, c\\}$, which is $s$.",
+      "D: $\\{a, b\\}$ without $c$ is $\\{a, b\\}$, which is $r$."
+    ],
+    "concept": "Write each expression as a choice of three areas and compare.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B wipes only one side and gives $s$."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "In D nothing is taken away: $s - r$ has no row of $r$."
+      }
+    ],
+    "blocks": [
+      "trick-three-areas",
+      "trick-only-then-not"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$examinee(regno, name)$ with key $regno$ holds 6 rows: three with the name Asha, two with Ravi and one with Nisha. How many tuples has $\\sigma_{e_1.name = e_2.name \\wedge e_1.regno \\ne e_2.regno}(\\rho_{e_1}(examinee) \\times \\rho_{e_2}(examinee))$?",
+    "answer": 8,
+    "solution": [
+      "Three rows called Asha: each has 2 partners, so $3 \\times 2 = 6$ pairs.",
+      "Two rows called Ravi: $2 \\times 1 = 2$ pairs.",
+      "Nisha has only herself: 0 pairs. Together 8."
+    ],
+    "concept": "A name that stands $n$ times makes $n(n - 1)$ pairs with ≠.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "$9 + 4 + 1$ also counts each row with itself."
+      },
+      {
+        "answer": 4,
+        "why": "That is the number with $e_1.regno < e_2.regno$, where each pair stands once."
+      }
+    ],
+    "blocks": [
+      "rule-self-pair",
+      "trick-two-tests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$Bought(customer, item)$ has the key $\\{customer, item\\}$. Only selection, projection, cross product and rename are allowed. What is the smallest number of cross products in a query for the customers who bought at least 4 different items?",
+    "answer": 3,
+    "solution": [
+      "Four different rows of one customer must be seen at the same time, so 4 copies of the table.",
+      "Four tables are put together with 3 products.",
+      "With 2 products an answer row rests on at most 3 rows, and it would stay when the fourth item is deleted."
+    ],
+    "concept": "k copies have k − 1 products between them.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The number of copies, not of the signs between them."
+      },
+      {
+        "answer": 1,
+        "why": "One product can compare two items, never four."
+      }
+    ],
+    "blocks": [
+      "rule-at-least-k",
+      "trick-fingers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Person(pid, city)$ has the key $pid$ and no NULLs. What does the query $\\pi_{p_1.city}(\\sigma_{F}(\\rho_{p_1}(Person) \\times \\rho_{p_2}(Person) \\times \\rho_{p_3}(Person)))$ return, where $F$ is $p_1.city = p_2.city \\wedge p_2.city = p_3.city \\wedge p_1.pid \\ne p_2.pid \\wedge p_2.pid \\ne p_3.pid$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Cities with at least 3 persons"
+      },
+      {
+        "l": "B",
+        "t": "Cities with at least 2 persons"
+      },
+      {
+        "l": "C",
+        "t": "Cities with exactly 2 persons"
+      },
+      {
+        "l": "D",
+        "t": "Every city in the table"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$F$ does not ask for $p_1.pid \\ne p_3.pid$.",
+      "In a city with persons 1 and 2 take $p_1 = 1$, $p_2 = 2$, $p_3 = 1$. All tests pass.",
+      "In a city with one person $p_1.pid \\ne p_2.pid$ fails. So exactly the cities with 2 or more are returned."
+    ],
+    "concept": "≠ does not pass from hand to hand: the first and the third may be equal.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The test between $p_1$ and $p_3$ is missing."
+      },
+      {
+        "answer": "C",
+        "why": "A city with 3 persons passes as well."
+      }
+    ],
+    "blocks": [
+      "trick-chain-less"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B)$ is $\\{(1, 1), (2, 1), (3, 2), (4, 3)\\}$, $S(B, C)$ is $\\{(1, 5), (2, 5), (2, 6), (4, 6)\\}$ and $T(C, D)$ is $\\{(5, 7), (5, 8), (6, 7)\\}$. How many tuples has $R \\bowtie S \\bowtie T$?",
+    "answer": 7,
+    "solution": [
+      "Follow the rows of $S$. $(1, 5)$: 2 rows of $R$ and 2 rows of $T$, so 4.",
+      "$(2, 5)$: 1 row of $R$, 2 of $T$: 2. $(2, 6)$: 1 and 1: 1.",
+      "$(4, 6)$: no row of $R$ has $B = 4$, so 0. Together $4 + 2 + 1 = 7$."
+    ],
+    "concept": "Count per row of the middle table: partners on the left times partners on the right.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is $|R \\bowtie S|$. The third table still multiplies."
+      },
+      {
+        "answer": 12,
+        "why": "$|R \\bowtie S| \\cdot |T|$ pairs rows whose $C$ values differ."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-three-tables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$ are relations with at least one tuple each. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r \\bowtie s$ has degree 3."
+      },
+      {
+        "l": "B",
+        "t": "$r \\bowtie_{r.B = s.B} s$ has the same number of tuples as $r \\bowtie s$."
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, B}(r \\bowtie s) = r$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{A}(r) \\bowtie \\pi_{C}(s)$ is the product of the two projections."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: the columns are $A$, $B$ and $C$, with $B$ written once.",
+      "B: both keep the pairs with equal $B$. The equijoin only writes $B$ twice.",
+      "C: a tuple of $r$ whose $B$ is not in $s$ is lost. False.",
+      "D: $A$ and $C$ are different names, so nothing is compared."
+    ],
+    "concept": "The natural join compares the common names, writes them once, and drops lonely rows.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Only $\\pi_{A, B}(r \\bowtie s) \\subseteq r$ is certain."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Without a common name the natural join is the product."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-two-common"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$book(bno, title, year)$ and $loan(bno, uno, day)$. Which expression always gives the same result as $\\pi_{title}(\\sigma_{year = 2020}(book \\bowtie loan))$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{title}(\\sigma_{year = 2020}(book)) \\bowtie loan$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{title}(\\pi_{bno, title}(\\sigma_{year = 2020}(book)) \\bowtie \\pi_{bno}(loan))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{title}(\\pi_{title}(\\sigma_{year = 2020}(book)) \\bowtie \\pi_{bno}(loan))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{title}(\\sigma_{year = 2020}(\\pi_{bno, title}(book) \\bowtie loan))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The join needs $bno$ on both sides, the answer needs $title$, and the test needs $year$ before it closes.",
+      "B keeps all of this: $\\sigma$ first, then $bno$ and $title$, then the join on $bno$.",
+      "A and C close $bno$ in $book$, so the join has no common name and pairs every title with every loan.",
+      "D closes $year$ before it is tested."
+    ],
+    "concept": "Before a join keep the join column, what the answer shows, and what a later test reads.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without $bno$ the join is a product, and the columns of $loan$ stay as well."
+      },
+      {
+        "answer": "C",
+        "why": "It returns titles from 2020 that nobody borrowed."
+      }
+    ],
+    "blocks": [
+      "rule-tie",
+      "ex-early"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$r(A, B)$ and $s(B, C)$. Which expression is equal to $\\sigma_{A = 1 \\wedge B = 2 \\wedge C = 3}(r \\bowtie s)$ and gives the smallest inputs to the join?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{A = 1}(r) \\bowtie \\sigma_{C = 3}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{A = 1 \\wedge B = 2}(r) \\bowtie \\sigma_{C = 3}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1 \\wedge B = 2}(r) \\bowtie \\sigma_{B = 2 \\wedge C = 3}(s)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1 \\wedge C = 3}(r) \\bowtie \\sigma_{B = 2}(s)$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$A$ lives only in $r$, $C$ only in $s$, and $B$ in both.",
+      "The join makes the two $B$ equal, so $B = 2$ may be asked on both sides.",
+      "B is equal too, but it lets rows of $s$ with another $B$ into the join."
+    ],
+    "concept": "A test on the join column goes down on both sides.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Correct answer, but $s$ is larger than it has to be."
+      },
+      {
+        "answer": "A",
+        "why": "$B = 2$ is not asked anywhere."
+      }
+    ],
+    "blocks": [
+      "rule-push",
+      "trick-follow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$, $s(B, C)$ and $t(A, B)$ hold no NULLs. Which equations are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{A = 1 \\vee C = 1}(r \\bowtie s) = \\sigma_{A = 1}(r) \\bowtie \\sigma_{C = 1}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{B = 1}(r \\bowtie s) = r \\bowtie \\sigma_{B = 1}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1}(r - t) = \\sigma_{A = 1}(r) - t$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = C}(r \\bowtie s) = \\sigma_{A = C}(r) \\bowtie s$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: an “or” over two tables cannot be split. $(1, 5, 2)$ passes on the left and is lost on the right.",
+      "B: after the join both $B$ are equal, so it is enough to test one side.",
+      "C: rows of $t$ with $A \\ne 1$ cannot take away a row with $A = 1$.",
+      "D: $r$ has no column $C$, so $\\sigma_{A = C}(r)$ is not even valid."
+    ],
+    "concept": "Look at each test for its columns, and at ∨ twice.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "One side of a difference is enough for $\\sigma$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The first equation holds with ∧, not with ∨."
+      }
+    ],
+    "blocks": [
+      "ex-or-stays",
+      "ex-wrong-side",
+      "rule-push"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B)$ has 10 tuples with exactly 4 different values of $B$. $S(B, C)$ has 6 tuples. What is the largest possible number of tuples in $R \\bowtie S$?",
+    "answer": 42,
+    "solution": [
+      "The other 3 values need one tuple of $R$ each. The largest heap has $10 - 3 = 7$ tuples.",
+      "All 6 tuples of $S$ carry the value of this heap: $7 \\cdot 6 = 42$."
+    ],
+    "concept": "Make one heap as large as the rules allow and put the whole other table on it.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "For $10 \\cdot 6$ all tuples of $R$ would need the same $B$."
+      },
+      {
+        "answer": 24,
+        "why": "$4 \\cdot 6$ counts one tuple per value, but heaps may be larger."
+      }
+    ],
+    "blocks": [
+      "ex-big-heap",
+      "rule-bounds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has 300 tuples and the dependencies $AB \\to C$ and $C \\to D$. $S(A, B, E)$ has 70 tuples and the dependency $E \\to AB$. What is the largest possible number of tuples in $R \\bowtie S$?",
+    "answer": 70,
+    "solution": [
+      "The common columns are $A$ and $B$. They give $C$, and $C$ gives $D$: a key of $R$.",
+      "Each tuple of $S$ has at most one partner, so at most 70.",
+      "$E \\to AB$ makes $E$ a key of $S$, but $E$ is not common, so it does not lower the bound. 70 is reached when all pairs $(A, B)$ of $S$ stand in $R$."
+    ],
+    "concept": "Work out what the common columns determine on each side.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "A tuple of $R$ can have several partners, but every tuple of $S$ only one. The smaller bound counts."
+      },
+      {
+        "answer": 21000,
+        "why": "All pairs would need the same $(A, B)$ in all of $R$, and then $R$ had one tuple."
+      }
+    ],
+    "blocks": [
+      "ex-hidden",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(\\underline{A}, B)$ has 40 tuples and $S(\\underline{C}, A)$ has 90. $S.A$ is a foreign key to $R$ without NULLs. Which statements are certain?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$|R \\bowtie S| = 90$"
+      },
+      {
+        "l": "B",
+        "t": "$|\\pi_{A}(R \\bowtie S)| = 40$"
+      },
+      {
+        "l": "C",
+        "t": "$|\\sigma_{B = 1}(R) \\bowtie S| \\le 90$"
+      },
+      {
+        "l": "D",
+        "t": "$|\\pi_{A, B}(R \\bowtie S)| \\le 40$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: each of the 90 tuples of $S$ has exactly one partner.",
+      "B: perhaps all tuples of $S$ refer to the same tuple of $R$. Then only one $A$ is left. False.",
+      "C: fewer rows in $R$ can only take partners away.",
+      "D: these are tuples of $R$, and there are 40 of them."
+    ],
+    "concept": "A foreign key promises a partner to the referencing row, never to the referenced one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A tuple of $R$ that nobody refers to is not in the join."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "$\\pi_{A, B}(R \\bowtie S)$ is a part of $R$."
+      }
+    ],
+    "blocks": [
+      "rule-key-bound",
+      "ex-star",
+      "ex-same-scheme"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Seat(\\underline{hall, no}, price)$ has 500 tuples and $Hall(\\underline{hall}, city)$ has 5. $Seat.hall$ refers to $Hall$. $Sold(\\underline{ticket}, hall, no)$ has 300 tuples, and $(hall, no)$ in $Sold$ refers to $Seat$. How many tuples has $Sold \\bowtie Hall \\bowtie Seat$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "300"
+      },
+      {
+        "l": "B",
+        "t": "500"
+      },
+      {
+        "l": "C",
+        "t": "1500"
+      },
+      {
+        "l": "D",
+        "t": "between 0 and 300, depending on the contents"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$Sold \\bowtie Hall$: the value of $hall$ stands in $Seat$, and from there in $Hall$. So each of the 300 tuples has one partner.",
+      "The common columns with $Seat$ are $hall$ and $no$, its whole key, and they refer to it: again one partner each.",
+      "300 tuples."
+    ],
+    "concept": "Two foreign keys in a row still promise a partner.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The promise goes from $Sold$ to $Seat$ and on to $Hall$, so nothing is lost."
+      },
+      {
+        "answer": "C",
+        "why": "$hall$ alone would match many seats, but $no$ is compared too."
+      }
+    ],
+    "blocks": [
+      "trick-partners",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Course(\\underline{cid}, title, tid)$ has 60 tuples, and $tid$ is a foreign key to $Teacher(\\underline{tid}, name)$ with 25 tuples. For 8 courses $tid$ is NULL. How many tuples has $Teacher \\bowtie Course$?",
+    "answer": 52,
+    "solution": [
+      "52 courses have a teacher. Each finds exactly one partner, because $tid$ is the key of $Teacher$.",
+      "8 courses have NULL, which is equal to nothing. They drop out.",
+      "Teachers without a course add nothing. $60 - 8 = 52$."
+    ],
+    "concept": "NULL finds no partner, everything else in a foreign key finds exactly one.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "The 8 courses without a teacher are lost."
+      },
+      {
+        "answer": 25,
+        "why": "The size is counted from the table that holds the foreign key."
+      }
+    ],
+    "blocks": [
+      "trick-minimum",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(A, B) = \\{(1, 1), (2, 1), (3, 2), (4, 5)\\}$ and $s(B, C) = \\{(1, 6), (1, 7), (2, 6), (3, 8)\\}$. What is $|r \\bowtie s| + |r \\mathrel{⟕} s| + |r \\mathrel{⟖} s| + |r \\mathrel{⟗} s|$?",
+    "answer": 24,
+    "solution": [
+      "Join: the value 1 gives $2 \\cdot 2 = 4$ and the value 2 gives 1. Together 5.",
+      "Lonely in $r$: $(4, 5)$, one row. So $|r \\mathrel{⟕} s| = 6$.",
+      "Lonely in $s$: $(3, 8)$, one row. So $|r \\mathrel{⟖} s| = 6$ and $|r \\mathrel{⟗} s| = 7$.",
+      "$5 + 6 + 6 + 7 = 24$."
+    ],
+    "concept": "Count the join once and add the lonely rows of the sides that are kept.",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "The full outer join keeps the lonely rows of both sides."
+      }
+    ],
+    "blocks": [
+      "rule-outer-size",
+      "trick-matched-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$ hold no NULLs. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r ⋉ s = \\pi_{A, B}(r \\bowtie s)$"
+      },
+      {
+        "l": "B",
+        "t": "$r \\mathrel{▷} s = r - (r ⋉ s)$"
+      },
+      {
+        "l": "C",
+        "t": "$|r ⋉ s| = |r \\bowtie s|$"
+      },
+      {
+        "l": "D",
+        "t": "$|r \\mathrel{⟕} s| \\ge |r|$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: both are the rows of $r$ with a partner, each once.",
+      "B: a row without a partner is a row that is not in the semijoin.",
+      "C: a row with two partners stands twice in the join and once in the semijoin. False.",
+      "D: every row of $r$ gives at least one row."
+    ],
+    "concept": "⋉ and ▷ split r. They never multiply rows.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The semijoin does not count partners."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "$\\pi_{A, B}$ removes the repeated rows, so A holds too."
+      }
+    ],
+    "blocks": [
+      "rule-outer-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$emp(\\underline{eid}, did)$ and $dept(\\underline{did}, city)$. $emp.did$ is a foreign key to $dept$, and there are no NULLs. Which query is NOT equivalent to $emp \\bowtie \\sigma_{city = X}(dept)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{city = X}(emp \\mathrel{⟕} dept)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{city = X}(emp \\bowtie dept)$"
+      },
+      {
+        "l": "C",
+        "t": "$emp \\mathrel{⟕} \\sigma_{city = X}(dept)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{city = X}(dept) \\mathrel{⟕} emp$, without the rows whose $eid$ is NULL"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Follow an employee whose department is in another city.",
+      "A and B: the row is built and then fails the test. D: this department is gone before the join.",
+      "C: the employee finds no partner and stays, with NULL for the city."
+    ],
+    "concept": "A filter below the right side of ⟕ pads rows, it does not remove them.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "NULL = X is not true, so padded rows leave, and with the foreign key there are none."
+      },
+      {
+        "answer": "D",
+        "why": "It keeps departments in X without employees, but those rows have an empty eid and are taken out."
+      }
+    ],
+    "blocks": [
+      "trick-orphan",
+      "rule-filter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Student$ has 100 rows with key $roll$. $Took(\\underline{roll, cid}, marks)$ has 260 rows, and $roll$ refers to $Student$. 30 students took no course. In 40 rows of $Took$ the marks are over 90. How many rows has $\\sigma_{marks > 90}(Student \\mathrel{⟕} Took)$ plus the number of rows of $Student \\mathrel{⟕} Took$?",
+    "answer": 330,
+    "solution": [
+      "Each of the 260 rows of $Took$ has exactly one student: the join has 260 rows.",
+      "30 lonely students are padded: $260 + 30 = 290$.",
+      "NULL $> 90$ is not true, so only the 40 rows pass. $290 + 40 = 330$."
+    ],
+    "concept": "Padded rows count in the outer join and fail every comparison on the padded side.",
+    "common_wrong": [
+      {
+        "answer": 360,
+        "why": "The 30 padded rows do not pass the test on marks."
+      },
+      {
+        "answer": 300,
+        "why": "The lonely students are missing in $Student \\mathrel{⟕} Took$."
+      }
+    ],
+    "blocks": [
+      "trick-nobody-lonely",
+      "ex-with-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$, $s(B, C)$ and $t(C, D)$ hold no NULLs. Which equations hold for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(r \\mathrel{⟕} s) \\bowtie t = (r \\bowtie s) \\bowtie t$"
+      },
+      {
+        "l": "B",
+        "t": "$(r \\bowtie s) \\mathrel{⟕} t = r \\bowtie (s \\mathrel{⟕} t)$"
+      },
+      {
+        "l": "C",
+        "t": "$r \\mathrel{⟕} (s \\bowtie t) = (r \\mathrel{⟕} s) \\bowtie t$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1}(r \\mathrel{⟕} s) = \\sigma_{A = 1}(r) \\mathrel{⟕} s$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: padded rows have $C = \\text{NULL}$ and die in the join with $t$.",
+      "B: each row of $r \\bowtie s$ is kept on both sides, with its row of $t$ or with NULL.",
+      "C: on the left every row of $r$ stays. On the right the last join throws rows out. False.",
+      "D: $A$ belongs to the kept table."
+    ],
+    "concept": "Ask for each form which table is safe, and until when.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Take $t$ empty: the left side of C still has all of $r$."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "In B the outer join only protects rows of $s$ that already met a row of $r$, or meet one later."
+      }
+    ],
+    "blocks": [
+      "rule-filter",
+      "ex-chain",
+      "ex-left-test"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T(P, Q)$ holds $(1, a)$, $(1, b)$, $(2, a)$, $(2, b)$, $(2, c)$, $(3, b)$, $(3, c)$, $(4, a)$, $(4, b)$, $(4, d)$, $(5, a)$. How many tuples has $T \\div \\pi_{Q}(\\sigma_{P = 1}(T))$?",
+    "answer": 3,
+    "solution": [
+      "The divisor is what 1 has: $\\{a, b\\}$.",
+      "1, 2 and 4 have both $a$ and $b$. 3 has no $a$, 5 has no $b$."
+    ],
+    "concept": "The divisor is a list. Extra entries do no harm.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "2 and 4 have more than the list and pass as well."
+      },
+      {
+        "answer": 0,
+        "why": "That is $T \\div \\pi_{Q}(T)$: nobody has all of $a, b, c, d$."
+      }
+    ],
+    "blocks": [
+      "rule-divide",
+      "trick-tick"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(X, Y)$, $s(Y)$, $t(Y)$ and $q(X)$ are relations. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(r \\div s) \\times s \\subseteq r$"
+      },
+      {
+        "l": "B",
+        "t": "If $s \\subseteq t$, then $r \\div s \\subseteq r \\div t$."
+      },
+      {
+        "l": "C",
+        "t": "$(q \\times s) \\div s = q$ whenever $s$ is not empty."
+      },
+      {
+        "l": "D",
+        "t": "$r \\div (s \\cup t) = (r \\div s) \\cap (r \\div t)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: whoever is in the quotient stands beside every $y$ of $s$, and these pairs are in $r$.",
+      "B: a longer list is harder. The quotient shrinks: $r \\div t \\subseteq r \\div s$. False.",
+      "C: everybody in $q$ is paired with all of $s$, and nobody else is there.",
+      "D: to have everything in both lists is to have the first list and the second one."
+    ],
+    "concept": "A longer divisor gives a smaller quotient, as with numbers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is turned round."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D holds even when one list is empty: then everybody in r passes it."
+      }
+    ],
+    "blocks": [
+      "rule-divide",
+      "ex-empty-list",
+      "ex-how-many"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Likes(person, dish)$ and $Menu(dish)$. What does $\\pi_{person}\\big((\\pi_{person}(Likes) \\times Menu) - Likes\\big)$ return?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Persons who like every dish on the menu"
+      },
+      {
+        "l": "B",
+        "t": "Persons who like no dish on the menu"
+      },
+      {
+        "l": "C",
+        "t": "Persons in $Likes$ who do not like at least one dish on the menu"
+      },
+      {
+        "l": "D",
+        "t": "Persons who like a dish that is not on the menu"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The product has every pair of a person and a dish on the menu.",
+      "The minus leaves the pairs that are not in $Likes$: a dish on the menu that this person does not like.",
+      "One such pair is enough to be in the answer."
+    ],
+    "concept": "One minus finds the holes, the second would take these persons away.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "For this you still have to subtract the result from $\\pi_{person}(Likes)$."
+      },
+      {
+        "answer": "B",
+        "why": "One missing dish is enough, not all of them."
+      }
+    ],
+    "blocks": [
+      "trick-double-minus",
+      "rule-three-steps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$Work(eid, pid)$, $Proj(pid, dept)$ and $Emp(eid, dept)$. Which expressions return the employees who work on every project of the department $D$, for all contents in which $D$ has at least one project? Let $P = \\pi_{pid}(\\sigma_{dept = D}(Proj))$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{eid, pid}(Work) \\div P$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{eid}(Emp) - \\pi_{eid}\\big((\\pi_{eid}(Emp) \\times P) - Work\\big)$, when every $eid$ of $Work$ is in $Emp$"
+      },
+      {
+        "l": "C",
+        "t": "$Work \\div \\pi_{pid}(Work \\bowtie P)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{eid}(Work \\bowtie P)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: the list is exactly the projects of $D$.",
+      "B: the same with holes. Candidates from $Emp$ do no harm, because whoever has no work has a hole.",
+      "C: the list leaves out projects of $D$ on which nobody works.",
+      "D: one project of $D$ is already enough here."
+    ],
+    "concept": "The divisor must come from the table that defines the projects of D.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "With a project of D that nobody works on, C still returns people."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Employees without any work are taken away by their holes, so B is right too."
+      }
+    ],
+    "blocks": [
+      "trick-source",
+      "trick-own-list",
+      "rule-three-steps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(X, Y)$ has 34 tuples with 10 different values of $X$. $s(Y)$ has 4 tuples, and every $y$ in $r$ stands in $s$. What is the smallest possible number of tuples in $r \\div s$?",
+    "answer": 4,
+    "solution": [
+      "$10 \\cdot 4 = 40$ pairs should be there, 34 are. So there are 6 holes.",
+      "Each hole spoils at most one $x$. Spread them over 6 different ones.",
+      "$10 - 6 = 4$ have no hole."
+    ],
+    "concept": "Count the holes and give each to another person.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "There are not enough holes for all 10."
+      },
+      {
+        "answer": 8,
+        "why": "$\\lfloor 34 / 4 \\rfloor$ is the largest quotient, not the smallest."
+      }
+    ],
+    "blocks": [
+      "rule-three-steps",
+      "ex-how-many"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$doctor(did, name, ward)$, $visit(did, pid)$, $patient(pid, name, ward)$. Which expression gives the names of the doctors who visited a patient called Omar?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{name}(doctor \\bowtie visit \\bowtie \\sigma_{name = Omar}(patient))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{name}(doctor \\bowtie \\pi_{did}(visit \\bowtie \\pi_{pid}(\\sigma_{name = Omar}(patient))))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{name}(\\sigma_{name = Omar}(doctor \\bowtie visit))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{name}(doctor \\bowtie \\pi_{did, name}(visit \\bowtie \\sigma_{name = Omar}(patient)))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Known: the name in $patient$. The way: $pid$ to $visit$, $did$ to $doctor$.",
+      "$doctor$ and $patient$ also share $name$ and $ward$. These must be closed before the last join.",
+      "B passes on only $pid$ and then only $did$.",
+      "A and D also ask that the doctor is called Omar. C looks for a doctor called Omar."
+    ],
+    "concept": "Pass on only the column that the next join needs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The natural join compares $name$ and $ward$ of the doctor and the patient as well."
+      },
+      {
+        "answer": "D",
+        "why": "$name$ is still open and is compared with the doctor’s name."
+      }
+    ],
+    "blocks": [
+      "rule-way",
+      "ex-common"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$user(uid, name)$ and $buys(uid, item)$. Which expression gives the $uid$ of all users who never bought a pen?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{uid}(\\sigma_{item \\ne pen}(buys))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{uid}(buys) - \\pi_{uid}(\\sigma_{item = pen}(buys))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{uid}(user) - \\pi_{uid}(\\sigma_{item = pen}(buys))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{uid}(user) - \\pi_{uid}(\\sigma_{item \\ne pen}(buys))$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The opposite: users who bought a pen, $\\pi_{uid}(\\sigma_{item = pen}(buys))$.",
+      "The candidates are all users, also those who bought nothing.",
+      "B forgets the users without any purchase."
+    ],
+    "concept": "“Never” starts from the list of everybody.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A user with a pen and a book is in this answer."
+      },
+      {
+        "answer": "B",
+        "why": "Somebody who bought nothing never bought a pen either."
+      }
+    ],
+    "blocks": [
+      "rule-not",
+      "trick-opposite"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$took(roll, course)$. Let $A$ be the students with C1 and $B$ those with some course other than C1. $T = \\pi_{roll}(took)$. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A - B$ are the students whose only course is C1."
+      },
+      {
+        "l": "B",
+        "t": "$T - B = A - B$"
+      },
+      {
+        "l": "C",
+        "t": "$T - A$ are the students of $T$ who have not taken C1."
+      },
+      {
+        "l": "D",
+        "t": "$B$ are the students who have not taken C1."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: they have C1 and nothing else.",
+      "B: whoever is in $T$ and has no other course must have C1.",
+      "C: everybody in $T$ without those with C1.",
+      "D: a student with C1 and C2 is in $B$ too. False."
+    ],
+    "concept": "“Has another one” and “has not this one” are different sentences.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$\\sigma$ with ≠ finds a row, it does not exclude a person."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "In $T - B$ everybody has at least one course, and it can only be C1."
+      }
+    ],
+    "blocks": [
+      "ex-only",
+      "ex-neither"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Wrote(author, book)$ has the key $\\{author, book\\}$. Which expression gives the books that both Knuth and Ullman wrote?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth \\wedge author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth \\vee author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth}(Wrote)) \\cap \\pi_{book}(\\sigma_{author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth}(Wrote) \\cap \\sigma_{author = Ullman}(Wrote))$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The two authors of a book stand in two rows.",
+      "One answer for each author, then the books that are in both.",
+      "In D whole rows are compared, and the author differs in each pair, so nothing is left."
+    ],
+    "concept": "First close the column that differs, then intersect.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$(Knuth, b)$ and $(Ullman, b)$ are different rows."
+      },
+      {
+        "answer": "B",
+        "why": "A book by only one of them is enough here."
+      }
+    ],
+    "blocks": [
+      "trick-rows-or-one",
+      "rule-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Task(emp, job)$ is $\\{(1, a), (1, b), (2, a), (3, b), (3, c), (4, c)\\}$ and $Done(emp, job)$ is $\\{(1, a), (2, a), (2, b), (3, b), (3, c)\\}$. $Emp$ holds $1, 2, 3, 4, 5$. How many employees does $Emp - \\pi_{emp}(Task - Done)$ return?",
+    "answer": 3,
+    "solution": [
+      "$Task - Done = \\{(1, b), (4, c)\\}$: tasks that are not done.",
+      "Employees 1 and 4 are taken away.",
+      "2 and 3 are left, and also 5, who has no task and therefore no open one."
+    ],
+    "concept": "Without an entry there is no counterexample.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Employee 5 has no task at all and passes “all tasks done”."
+      },
+      {
+        "answer": 4,
+        "why": "Employee 1 has done $a$ but not $b$, and one open task is enough."
+      }
+    ],
+    "blocks": [
+      "trick-counterexample",
+      "rule-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$book(id, price)$ has the key $id$. What does the expression return?\n\n$$\\pi_{id}(book) - \\pi_{id}\\big(book \\bowtie_{price < price1} \\rho_{b(id1, price1)}(book)\\big)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "the ids of the cheapest books"
+      },
+      {
+        "l": "B",
+        "t": "the ids of the most expensive books"
+      },
+      {
+        "l": "C",
+        "t": "the ids of all books except the most expensive ones"
+      },
+      {
+        "l": "D",
+        "t": "the id of a book that is dearer than exactly one other"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The join finds books with a dearer partner.",
+      "The minus leaves the books without a dearer one.",
+      "These are the most expensive ones. Several books can share the highest price."
+    ],
+    "concept": "First name those who are thrown out.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "With $<$ the cheap ones find a partner, so they are thrown out."
+      },
+      {
+        "answer": "C",
+        "why": "That is the part behind the minus."
+      }
+    ],
+    "blocks": [
+      "rule-extreme",
+      "trick-losers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$emp(id, pay)$ is $\\{(1, 10), (2, 20), (3, 20), (4, 30), (5, 30)\\}$. How many tuples does $\\pi_{id}(emp \\bowtie_{pay < pay1} \\rho_{b(id1, pay1)}(emp))$ have?",
+    "answer": 3,
+    "solution": [
+      "The ids 1, 2 and 3 have somebody who earns more.",
+      "4 and 5 earn the most and find no partner.",
+      "Three ids are left. $\\pi$ on the key keeps them apart."
+    ],
+    "concept": "Count the rows that are not the largest, with ties.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 and 3 earn the same, but they are two ids."
+      },
+      {
+        "answer": 8,
+        "why": "That is the size of the join before $\\pi$."
+      }
+    ],
+    "blocks": [
+      "rule-extreme",
+      "trick-three-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$shop(sid, city, rent)$ and $flat(fid, city, rent)$. What does the expression return?\n\n$$\\pi_{sid}(shop) - \\pi_{sid}\\big(shop \\bowtie_{shop.city = flat.city \\wedge shop.rent \\ge flat.rent} flat\\big)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "shops that are cheaper than all flats"
+      },
+      {
+        "l": "B",
+        "t": "shops that are cheaper than some flat in their city"
+      },
+      {
+        "l": "C",
+        "t": "shops that are cheaper than all flats in their city"
+      },
+      {
+        "l": "D",
+        "t": "shops that are at least as dear as all flats in their city"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Thrown out: shops with a flat in the same city that costs the same or less.",
+      "Left: no such flat. So each flat in the city costs more.",
+      "The equality on the city makes it “in their city”."
+    ],
+    "concept": "Turn the sign, say “all”, and look for the equality.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The minus makes it “all”, not “some”."
+      },
+      {
+        "answer": "A",
+        "why": "Flats in other cities are never compared."
+      }
+    ],
+    "blocks": [
+      "trick-own",
+      "trick-turn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$T(tid, pay)$ are teachers and $C(cid, pay)$ are clerks. $X = \\pi_{tid}(T \\bowtie_{T.pay > C.pay} C)$ and $Y = \\pi_{tid}(T) - X$. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$X$ holds the teachers who earn more than some clerk."
+      },
+      {
+        "l": "B",
+        "t": "$X$ holds the teachers who earn more than all clerks."
+      },
+      {
+        "l": "C",
+        "t": "$Y$ holds the teachers who earn no more than any clerk."
+      },
+      {
+        "l": "D",
+        "t": "If $C$ is empty, then $Y$ holds all teachers."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: one clerk with less pay is enough for $X$.",
+      "B: a teacher with one poorer and one richer clerk is in $X$. False.",
+      "C: in $Y$ there is no clerk with less pay, so each clerk earns as much or more.",
+      "D: without clerks nobody finds a partner, and nothing is taken away."
+    ],
+    "concept": "Join and π say “some”, the minus says “none”.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "“All” would need a minus."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "With an empty $C$, the join is empty and $Y$ is everybody."
+      }
+    ],
+    "blocks": [
+      "rule-flip",
+      "ex-no-partner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$need(tool) = \\{a, b, c\\}$ and $has(man, tool)$ is $\\{(1, a), (1, b), (1, c), (2, a), (2, c), (3, b), (4, a), (4, b), (4, c)\\}$. How many tuples does $\\pi_{man}((\\pi_{man}(has) \\times need) - has)$ have?",
+    "answer": 2,
+    "solution": [
+      "The product has $4 \\cdot 3 = 12$ pairs, and 9 of them are real.",
+      "Missing are $(2, b)$, $(3, a)$ and $(3, c)$.",
+      "$\\pi_{man}$ leaves 2 and 3."
+    ],
+    "concept": "The expression names people with at least one missing tool.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "There are three missing pairs, but two of them are of the same man."
+      }
+    ],
+    "blocks": [
+      "ex-girls-missing",
+      "trick-turn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$E(x, y)$ holds the arrows of a graph. Which of these can be written with $\\sigma, \\pi, \\times, \\cup, -$ and $\\rho$ for every graph?",
+    "options": [
+      {
+        "l": "A",
+        "t": "the vertices with an arrow to themselves"
+      },
+      {
+        "l": "B",
+        "t": "the vertices that lie on a triangle"
+      },
+      {
+        "l": "C",
+        "t": "the number of arrows that leave each vertex"
+      },
+      {
+        "l": "D",
+        "t": "the vertices that have at least two different successors"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: one row, $\\sigma_{x = y}(E)$.",
+      "B: three arrows, so two joins of $E$ with itself.",
+      "D: two rows with the same $x$ and different $y$, one self-join.",
+      "C: a count is a new number. It needs $\\gamma$."
+    ],
+    "concept": "A fixed number of rows to look at means a fixed number of joins.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "“At least two” compares two rows. It does not count."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The number itself stands in no row."
+      }
+    ],
+    "blocks": [
+      "rule-limits",
+      "trick-how-many-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$E$ holds the arrows $v_0 \\to v_1 \\to \\dots \\to v_9$ of a chain. $X$ is the expression with 4 joins that finds the vertices at the end of a path with exactly 5 arrows, whatever the start. How many vertices does $X$ return?",
+    "answer": 5,
+    "solution": [
+      "A path with 5 arrows ends at $v_5$ or later.",
+      "The ends are $v_5, v_6, v_7, v_8, v_9$."
+    ],
+    "concept": "Four joins put five arrows side by side.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The start is not fixed, so there are several ends."
+      },
+      {
+        "answer": 6,
+        "why": "With $k$ joins there are $k + 1$ arrows, not $k$."
+      }
+    ],
+    "blocks": [
+      "ex-joins-needed",
+      "rule-limits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$. Which expression always equals this query?\n\n```sql\nSELECT DISTINCT A, C\nFROM r, s\nWHERE r.B > s.B\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A, C}(r \\bowtie s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A, C}(\\sigma_{r.B > s.B}(r \\times s))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, C}(\\sigma_{r.B > s.B}(r \\bowtie s))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{r.B > s.B}(\\pi_{A, C}(r \\times s))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "FROM with a comma is $\\times$.",
+      "WHERE is the $\\sigma$ on it.",
+      "SELECT DISTINCT is the $\\pi$ outside.",
+      "In C the natural join makes the two $B$ equal, so “greater” is never true. In D the columns $B$ are already closed."
+    ],
+    "concept": "Product, selection, projection, from the inside to the outside.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Behind $\\bowtie$ both $B$ are the same value."
+      },
+      {
+        "answer": "D",
+        "why": "After $\\pi_{A, C}$ there is no $B$ left to test."
+      }
+    ],
+    "blocks": [
+      "rule-translate",
+      "ex-natural"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$sale(shop, day, amount)$ is $\\{(P, 1, 50), (P, 2, 20), (P, 3, 70), (Q, 1, 90), (Q, 2, 10), (R, 1, 60), (R, 2, 40), (R, 3, 80)\\}$. How many rows does the expression return?\n\n$$\\sigma_{n \\ge 2}\\big(\\gamma_{shop;\\ count(*) \\to n}(\\sigma_{amount > 45}(sale))\\big)$$",
+    "answer": 2,
+    "solution": [
+      "Over 45: P has 50 and 70, Q has 90, R has 60 and 80.",
+      "The counts are P 2, Q 1, R 2.",
+      "Two of them are at least 2."
+    ],
+    "concept": "First the rows, then the piles.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Q has two sales, but only one over 45."
+      },
+      {
+        "answer": 5,
+        "why": "That is the number of rows before grouping."
+      }
+    ],
+    "blocks": [
+      "rule-before-after",
+      "trick-row-or-pile"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$t(id, dept, sal)$ has the key $id$, and $dept$ and $sal$ may repeat. $sal$ may be NULL. Which statements are always true? $\\pi$ removes copies.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\gamma_{dept;\\ sum(sal) \\to x}(t) = \\gamma_{dept;\\ sum(sal) \\to x}(\\pi_{dept, sal}(t))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\gamma_{dept;\\ max(sal) \\to x}(t) = \\gamma_{dept;\\ max(sal) \\to x}(\\pi_{dept, sal}(t))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{dept = CS}(\\gamma_{dept;\\ count(*) \\to n}(t)) = \\gamma_{dept;\\ count(*) \\to n}(\\sigma_{dept = CS}(t))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\gamma_{dept;\\ count(*) \\to n}(t) = \\gamma_{dept;\\ count(sal) \\to n}(t)$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: two people of one department with the same salary become one row, and the sum is too small.",
+      "B: a copy does not change the largest value.",
+      "C: the test is on the grouping column, so it may stand on both sides.",
+      "D: $count(sal)$ leaves out the NULLs."
+    ],
+    "concept": "max and min do not mind copies, sum, count and avg do.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Copies count in a sum."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$count(sal)$ skips the rows without a salary."
+      }
+    ],
+    "blocks": [
+      "trick-star-or-column",
+      "trick-row-or-pile",
+      "ex-bag-copies"
+    ],
+    "source": "nexora"
+  }
+]

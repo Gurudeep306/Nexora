@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Equal, or not equal",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT pid, phone\nFROM passenger\nWHERE pid <= 5\nAND (phone = '90000 11002'\n  OR phone <> '90000 11002')",
+      "b": "SELECT pid, phone\nFROM passenger\nWHERE pid <= 5"
+    },
+    "names": [
+      "σ[=] ∪ σ[≠]",
+      "everybody"
+    ],
+    "say": [
+      "Each phone is equal to this number or it is not. So all five should come.",
+      "These are the five.",
+      "Passenger 4 has no phone. NULL is neither equal nor different: both tests are unknown, and WHERE drops the row."
+    ],
+    "lit": [
+      [
+        "phone =",
+        "phone <>"
+      ],
+      []
+    ]
+  }
+}

@@ -90,6 +90,9 @@ function notesOf(s) {
   return fs.existsSync(path.join(root, p)) ? { id, book: readJson(p) } : null
 }
 
+/** The written book of any notes subject, by its id. */
+const bookOf = (id) => (fs.existsSync(path.join(root, `src/gate/notes/${id}.json`)) ? readJson(`src/gate/notes/${id}.json`) : null)
+
 /** The DSA course units and topics, read from the syllabus source. */
 function dsaCourse() {
   const src = fs.readFileSync(path.join(root, 'client/src/learn/content/dsa/syllabus.ts'), 'utf8')
@@ -235,13 +238,15 @@ function zoneForChapter(s, book, ch, index) {
  */
 function bookTeachesMap(s, book) {
   const nodes = s.nodes ?? []
-  return nodes.length > 0 && nodes.every((n) => n.lessons?.length && n.lessons.every((l) => book.lessons[l]))
+  return nodes.length > 0 && nodes.every((n) => n.lessons?.length && n.lessons.every((l) => lessonAt(book, l)))
 }
+/** A lesson named on the map: of the subject's own book, or "sql/having" of another one. */
+const lessonAt = (book, l) => (l.includes('/') ? bookOf(l.split('/')[0])?.lessons[l.split('/')[1]] : book.lessons[l])
 
 /** The zone most of a chapter's concepts sit in (the earlier one on a tie), from those named lessons. */
 function zoneTaughtBy(s, ch) {
   const count = new Map()
-  for (const n of s.nodes ?? []) if (n.lessons.some((l) => ch.lessons.includes(l))) count.set(n.zone, (count.get(n.zone) ?? 0) + 1)
+  for (const n of s.nodes ?? []) if (n.lessons.some((l) => ch.lessons.includes(l) || ch.shared?.includes(l))) count.set(n.zone, (count.get(n.zone) ?? 0) + 1)
   return [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]
 }
 
@@ -279,13 +284,14 @@ function buildSubject(s, dsa) {
             id: ch.id,
             title: ch.title,
             written: true,
-            lessons: ch.lessons
-              .map((lid) => notes.book.lessons[lid])
-              .filter(Boolean)
+            lessons: [...ch.lessons.map((lid) => [notes.id, lid]), ...(ch.shared ?? []).map((ref) => ref.split('/'))]
+              .map(([sub, lid]) => ({ sub, ...bookOf(sub)?.lessons[lid] }))
+              .filter((l) => l.id)
               .map((l) => ({
                 id: l.id,
                 title: l.title,
-                href: `/courses/${notes.id}/${l.id}`,
+                // A lesson of another subject shown in this chapter keeps its own address and progress.
+                href: `/courses/${l.sub}/${l.id}${l.sub === notes.id ? '' : `?in=${notes.id}`}`,
                 minutes: l.est_minutes || undefined,
                 pyq: l.pyq_topics?.length ? l.pyq_topics : undefined,
                 // Past GATE questions this lesson covers (its "Past questions" section).

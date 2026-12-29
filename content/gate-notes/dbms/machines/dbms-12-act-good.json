@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A better mix",
+  "data": {
+    "start": {
+      "A": 2150,
+      "B": 1490
+    },
+    "quiet": true,
+    "about": "The same two programs. T2 stays behind T1 on both fares.",
+    "runs": [
+      {
+        "name": "A better mix",
+        "script": "r1(A); w1(A) = A - 100; r2(A); w2(A) = A * 1.1; r1(B); w1(B) = B - 100; r2(B); w2(B) = B * 1.1"
+      }
+    ]
+  }
+}

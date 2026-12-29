@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/inside",
+  "title": "Your turn: fill the bag",
+  "data": {
+    "schema": "PQRST",
+    "fds": "P -> Q; QR -> S; S -> T",
+    "from": "PR",
+    "ask": "What is the closure of PR?",
+    "options": [
+      "PQR",
+      "PQRS",
+      "PQRST",
+      "PRST"
+    ]
+  }
+}

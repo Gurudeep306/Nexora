@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "recovery/restart",
+  "title": "Undo first, or redo first?",
+  "data": {
+    "order": true,
+    "log": "start T1; T1 X 5 8; abort T1; start T2; T2 X 5 9; commit T2"
+  }
+}

@@ -4120,7 +4120,8 @@
       "pitfalls": [
         "Declaring C→D lost because no fragment contains both C and D — check implication, not just direct containment."
       ],
-      "verification": "Projected FD set {A→B, B→C, C→B, B→D, D→B} has closure containing C→D (C → B → D)."
+      "verification": "Projected FD set {A→B, B→C, C→B, B→D, D→B} has closure containing C→D (C → B → D).",
+      "shortcut": "$B$, $C$, $D$ run in a circle: each gives the others. $B$ is shared by all parts and is a key of $BC$ and $BD$: lossless. $C \\to D$ goes $C \\to B \\to D$ through the parts: preserved.\n\n- **Works when:** the shared column lies on a circle of dependencies.\n- **Fails when:** the circle leaves out one of the columns that the parts need."
     },
     "it-2008-it-62": {
       "approach": "Find the candidate key, then look for a non-prime attribute depending on part of the key (2NF violation).",
@@ -4168,7 +4169,8 @@
           "reason": "Key AB, and B→G is a partial dependency of non-prime G."
         }
       ],
-      "verification": "Only key is AB (A, B are in every key and AB already determines everything)."
+      "verification": "Only key is AB (A, B are in every key and AB already determines everything).",
+      "shortcut": "Hold each left side against the key. $AB$ is the key, and $B \\to G$ starts from a part of it, while $G$ is in no key: not even in 2NF.\n\n- **Works when:** all keys are known. One such arrow settles “1NF only”.\n- **Fails when:** the right side is prime. Then 2NF is not broken by this arrow."
     },
     "it-2008-it-63": {
       "approach": "Two schedules are conflict equivalent iff every pair of conflicting operations (same item, different transactions, at least one write) appears in the same order. Compare the order of conflicting pairs item by item.",
@@ -4222,7 +4224,8 @@
       "pitfalls": [
         "Comparing only reads/writes of the same transaction, which never conflict."
       ],
-      "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different."
+      "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different.",
+      "shortcut": "Write one line for each item. $A$ in $S_1$ and $S_2$: $r_2 w_2 w_3 r_1 w_1$. In $S_3$: $r_2 w_3 w_2 r_1 w_1$. One turned pair, so $S_3$ is out. $B$ and $C$ agree everywhere.\n\n- **Works when:** all schedules hold the same steps.\n- **Fails when:** lines differ only in neighbouring reads. $r_1 r_2$ and $r_2 r_1$ are still equivalent."
     },
     "it-2008-it-64": {
       "shortcut": "One quarter: the window of 127 frames fills a quarter of the cycle. So $T_t \\approx 0.25 \\times 487\\ \\text{ms}/127 = 0.96$ ms, 960 bits, 120 bytes.\n\n- **Works when:** $T_t$ is tiny against the round trip, so the cycle is nearly $2T_p$.\n- **Fails when:** you count the height once for each direction. The signal goes up **and** down: otherwise you get 60 bytes, option B.",
@@ -5019,6 +5022,7 @@
           "reason": "Correct: selecting the non-grouped `sch-name` (and the ambiguous `school-id`) is an error."
         }
       ],
+      "shortcut": "Before you work anything out, hold `SELECT` against `GROUP BY`. `sch-name` is printed but neither grouped nor inside an aggregate. The bare `school-id` could mean two tables. So: error, **D**.\n\n- **Works when:** the question offers “syntax error”, and strict SQL counts.\n- **Fails when:** the grouped column is the key of the table and the database follows the newer standard, as PostgreSQL does. Here the name would still be ambiguous.",
       "pitfalls": [
         "Assuming the DBMS accepts `sch-name` because it is functionally dependent on `school-id` — standard SQL (as assumed in GATE) does not."
       ],
@@ -5073,7 +5077,8 @@
           "reason": "The query never separates by exam name, so it does not test each exam separately."
         }
       ],
-      "verification": "Neither set is restricted to a particular exam name, confirming the pooled interpretation."
+      "verification": "Neither set is restricted to a particular exam name, confirming the pooled interpretation.",
+      "shortcut": "Both sets fix only $x.school\\text{-}id = t$. The exam is not fixed, so all exams are in one pile. The upper set also asks for marks over 35. Passed ÷ all × 100 over 35: C.\n\n- **Works when:** no equality ties the exam to something outside the braces.\n- **Fails when:** $x.examname$ were fixed by an outer variable. Then it would be a percentage for each exam, D."
     },
     "it-2008-it-76": {
       "approach": "Use the handshake lemma together with edges $= n - 1$ in a tree.",

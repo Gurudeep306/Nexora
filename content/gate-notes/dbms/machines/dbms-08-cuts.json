@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "forms/bcnf",
+  "title": "Cut until nothing breaks",
+  "hint": "In the third table the cut has a price.",
+  "data": {
+    "tables": [
+      {
+        "name": "Two cuts",
+        "schema": "ABCDE",
+        "fds": "AB -> C; C -> D; D -> E"
+      },
+      {
+        "name": "Half a key",
+        "schema": "ABCD",
+        "fds": "AB -> C; B -> D"
+      },
+      {
+        "name": "Way back",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      }
+    ]
+  }
+}

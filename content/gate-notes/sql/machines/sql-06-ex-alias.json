@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A name made inside, used outside",
+  "hint": "pct is a real column by the time WHERE runs.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, pct\nFROM (SELECT name, salary * 100 / 370000 AS pct\n      FROM teacher) t\nWHERE pct > 20"
+  }
+}

@@ -9,7 +9,7 @@
 */
 import { Suspense } from 'react'
 import { pageLazy } from '@/lib/pageLazy'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLesson, useSubjectTree } from '@/gate/notes/api'
 import { useNotesLang } from '@/gate/notes/lang'
 import { EmptyState } from '@/components/sc/empty-state'
@@ -24,12 +24,20 @@ export default function NotesLessonPage() {
   const { subject = '', lesson = '' } = useParams()
   const lang = useNotesLang()
   const r = useLesson(subject, lesson, lang)
-  const tree = useSubjectTree(subject)
+  // Opened from another subject that shows this lesson (?in=dbms): that subject's list, trail and next lesson.
+  const [params] = useSearchParams()
+  const home = params.get('in') || subject
+  const homeTree = useSubjectTree(home)
+  const lent = home !== subject && !!homeTree.data?.chapters.some((c) => c.lessons.some((l) => l.id === lesson && l.subject === subject))
+  const wrongHome = home !== subject && !lent && (!!homeTree.data || !!homeTree.error)
+  const ownTree = useSubjectTree(wrongHome ? subject : home)
+  const tree = wrongHome ? ownTree : homeTree
+  const at = wrongHome ? subject : home
   const data = r.data && r.data.lesson.id === lesson ? r.data : null
   // The trail names the subject and the lesson in full ("Operating Systems › Process states, the PCB and
   // context switching"), not the address ("OS › Process states").
   const subjectName = tree.data?.subject?.title
-  useCrumbs(data ? [...(subjectName ? [{ label: subjectName, to: `/courses/${encodeURIComponent(subject)}` }] : []), { label: data.lesson.title }] : null)
+  useCrumbs(data ? [...(subjectName ? [{ label: subjectName, to: `/courses/${encodeURIComponent(at)}` }] : []), { label: data.lesson.title }] : null)
 
   if (r.error && !data) {
     const missing = /404|unknown/i.test(r.error)
@@ -54,7 +62,7 @@ export default function NotesLessonPage() {
   if (!data) return <PageSkeleton rows={8} className="lbi-page" />
   return (
     <Suspense fallback={<PageSkeleton rows={8} className="lbi-page" />}>
-      <InkNotesReader data={data} chapters={tree.data?.chapters ?? null} />
+      <InkNotesReader data={data} chapters={tree.data?.chapters ?? null} home={lent ? homeTree.data!.subject : undefined} />
     </Suspense>
   )
 }

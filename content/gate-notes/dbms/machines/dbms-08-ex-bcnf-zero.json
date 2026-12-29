@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "Same value, no copy",
+  "data": {
+    "tables": [
+      {
+        "name": "book",
+        "table": {
+          "name": "book",
+          "cols": [
+            "isbn",
+            "title",
+            "price"
+          ],
+          "key": [
+            "isbn"
+          ],
+          "rows": [
+            [
+              11,
+              "Optics",
+              300
+            ],
+            [
+              12,
+              "Algebra",
+              300
+            ],
+            [
+              13,
+              "Optics",
+              450
+            ]
+          ]
+        },
+        "fds": "isbn -> title, price"
+      }
+    ]
+  }
+}

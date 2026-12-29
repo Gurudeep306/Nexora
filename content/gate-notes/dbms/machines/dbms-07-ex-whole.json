@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "One dependency only",
+  "data": {
+    "schema": "ABC",
+    "fds": "A -> B",
+    "from": [
+      "ABC",
+      "AC"
+    ]
+  }
+}

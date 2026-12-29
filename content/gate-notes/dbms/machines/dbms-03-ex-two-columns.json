@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "relations/tester",
+  "title": "A status and a seat",
+  "data": {
+    "tries": [
+      {
+        "name": "CNF, no seat",
+        "line": "booking: 4114, 8, 29101, 16 Jan, NULL, CNF"
+      },
+      {
+        "name": "WL, no seat",
+        "line": "booking: 4114, 8, 29101, 16 Jan, NULL, WL"
+      },
+      {
+        "name": "CAN with a seat",
+        "line": "booking: 4114, 8, 29101, 16 Jan, C1-13, CAN"
+      },
+      {
+        "name": "CNF with a seat",
+        "line": "booking: 4114, 8, 29101, 16 Jan, C1-13, CNF"
+      }
+    ]
+  }
+}

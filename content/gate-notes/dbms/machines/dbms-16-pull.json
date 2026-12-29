@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "processing/pull",
+  "title": "Rows on demand",
+  "hint": "Then choose the plan with a sort. When does its first row come?",
+  "wide": true,
+  "data": {
+    "plans": [
+      {
+        "name": "without a sort",
+        "plan": [
+          "project",
+          "pnr, pid",
+          [
+            "select",
+            "status = WL",
+            "booking"
+          ]
+        ]
+      },
+      {
+        "name": "with a sort",
+        "plan": [
+          "project",
+          "name, city",
+          [
+            "sort",
+            "city",
+            "passenger"
+          ]
+        ]
+      }
+    ]
+  }
+}

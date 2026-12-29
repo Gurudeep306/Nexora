@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A star in a view",
+  "hint": "The table gets a column. Does the view?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (pid integer, name text); INSERT INTO passenger VALUES (1, 'Asha Verma'), (4, 'Imran Khan'); CREATE VIEW contact AS SELECT * FROM passenger;",
+    "script": [
+      "ALTER TABLE passenger ADD COLUMN city text",
+      "CREATE OR REPLACE VIEW contact AS SELECT * FROM passenger"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger ORDER BY pid",
+      "contact": "SELECT * FROM contact ORDER BY pid"
+    },
+    "start": "The view was made with SELECT *.",
+    "say": [
+      [
+        "The view does not get it",
+        "The star was turned into “pid, name” when the view was made."
+      ],
+      [
+        "Make the view again",
+        "Now the star means three columns. A new column may only come at the end."
+      ]
+    ]
+  }
+}

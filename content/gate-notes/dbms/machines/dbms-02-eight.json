@@ -1,0 +1,643 @@
+{
+  "kind": "database",
+  "view": "er/system",
+  "title": "From the diagram to eight tables",
+  "hint": "Say “table”, “column” or “nothing” before each step.",
+  "wide": true,
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Station",
+          "key": [
+            "code"
+          ],
+          "attrs": [
+            "name",
+            "city"
+          ]
+        },
+        {
+          "name": "Train",
+          "key": [
+            "train_no"
+          ],
+          "attrs": [
+            "name",
+            "departs"
+          ]
+        },
+        {
+          "name": "Passenger",
+          "key": [
+            "pid"
+          ],
+          "attrs": [
+            "name",
+            "phone",
+            "city"
+          ]
+        },
+        {
+          "name": "Booking",
+          "key": [
+            "pnr"
+          ],
+          "attrs": [
+            "status"
+          ]
+        },
+        {
+          "name": "Payment",
+          "key": [
+            "pay_id"
+          ],
+          "attrs": [
+            "amount",
+            "method"
+          ]
+        },
+        {
+          "name": "Fare",
+          "key": [
+            "class"
+          ],
+          "attrs": [
+            "amount"
+          ]
+        },
+        {
+          "name": "Seat",
+          "key": [
+            "seat_no"
+          ]
+        },
+        {
+          "name": "Run",
+          "key": [
+            "day"
+          ],
+          "attrs": [
+            "seats_left"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "sells",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "1"
+            },
+            {
+              "e": "Fare",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Fare"
+        },
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "1"
+            },
+            {
+              "e": "Seat",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Seat"
+        },
+        {
+          "name": "runs",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "1"
+            },
+            {
+              "e": "Run",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Run"
+        },
+        {
+          "name": "from",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Station",
+              "max": "1"
+            }
+          ],
+          "as": "from_code"
+        },
+        {
+          "name": "to",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Station",
+              "max": "1"
+            }
+          ],
+          "as": "to_code"
+        },
+        {
+          "name": "return",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "N"
+            },
+            {
+              "e": "Train",
+              "max": "1"
+            }
+          ],
+          "as": "return_no"
+        },
+        {
+          "name": "of class",
+          "ends": [
+            {
+              "e": "Seat",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Fare",
+              "max": "1"
+            }
+          ],
+          "share": true
+        },
+        {
+          "name": "made by",
+          "ends": [
+            {
+              "e": "Booking",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Passenger",
+              "max": "1"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "ends": [
+            {
+              "e": "Booking",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Run",
+              "max": "1"
+            }
+          ],
+          "share": true
+        },
+        {
+          "name": "sits in",
+          "ends": [
+            {
+              "e": "Booking",
+              "max": "N"
+            },
+            {
+              "e": "Seat",
+              "max": "1"
+            }
+          ],
+          "share": true
+        },
+        {
+          "name": "pays",
+          "ends": [
+            {
+              "e": "Payment",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Booking",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "Station",
+        "part": "entity",
+        "name": "Station",
+        "at": [
+          0,
+          2
+        ],
+        "small": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "Train",
+        "part": "entity",
+        "name": "Train",
+        "at": [
+          2,
+          2
+        ],
+        "small": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "Passenger",
+        "part": "entity",
+        "name": "Passenger",
+        "at": [
+          6,
+          0
+        ],
+        "small": [
+          0,
+          9
+        ]
+      },
+      {
+        "id": "Booking",
+        "part": "entity",
+        "name": "Booking",
+        "at": [
+          6,
+          2
+        ],
+        "small": [
+          1,
+          7
+        ]
+      },
+      {
+        "id": "Payment",
+        "part": "entity",
+        "name": "Payment",
+        "at": [
+          6,
+          4
+        ],
+        "small": [
+          2,
+          9
+        ]
+      },
+      {
+        "id": "Fare",
+        "part": "weak",
+        "name": "Fare",
+        "at": [
+          4,
+          0
+        ],
+        "small": [
+          0,
+          4
+        ]
+      },
+      {
+        "id": "Seat",
+        "part": "weak",
+        "name": "Seat",
+        "at": [
+          4,
+          2
+        ],
+        "small": [
+          1,
+          5
+        ]
+      },
+      {
+        "id": "Run",
+        "part": "weak",
+        "name": "Run",
+        "at": [
+          4,
+          3
+        ],
+        "small": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "sells",
+        "part": "idrel",
+        "name": "sells",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "has",
+        "part": "idrel",
+        "name": "has",
+        "at": [
+          3,
+          2
+        ],
+        "small": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "runs",
+        "part": "idrel",
+        "name": "runs",
+        "at": [
+          3,
+          3
+        ],
+        "small": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "from",
+        "part": "rel",
+        "name": "from",
+        "at": [
+          1,
+          1
+        ],
+        "small": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "to",
+        "part": "rel",
+        "name": "to",
+        "at": [
+          1,
+          3
+        ],
+        "small": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "return",
+        "part": "rel",
+        "name": "return",
+        "at": [
+          2,
+          4
+        ],
+        "small": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "of-class",
+        "part": "rel",
+        "name": "of class",
+        "at": [
+          4,
+          1
+        ],
+        "small": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "made-by",
+        "part": "rel",
+        "name": "made by",
+        "at": [
+          6,
+          1
+        ],
+        "small": [
+          0,
+          8
+        ]
+      },
+      {
+        "id": "for",
+        "part": "rel",
+        "name": "for",
+        "at": [
+          5,
+          3
+        ],
+        "small": [
+          2,
+          6
+        ]
+      },
+      {
+        "id": "sits-in",
+        "part": "rel",
+        "name": "sits in",
+        "at": [
+          5,
+          2
+        ],
+        "small": [
+          1,
+          6
+        ]
+      },
+      {
+        "id": "pays",
+        "part": "rel",
+        "name": "pays",
+        "at": [
+          6,
+          3
+        ],
+        "small": [
+          2,
+          8
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "Train",
+        "b": "sells",
+        "label": "1"
+      },
+      {
+        "a": "Fare",
+        "b": "sells",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Train",
+        "b": "has",
+        "label": "1"
+      },
+      {
+        "a": "Seat",
+        "b": "has",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Train",
+        "b": "runs",
+        "label": "1"
+      },
+      {
+        "a": "Run",
+        "b": "runs",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Train",
+        "b": "from",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Station",
+        "b": "from",
+        "label": "1"
+      },
+      {
+        "a": "Train",
+        "b": "to",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Station",
+        "b": "to",
+        "label": "1"
+      },
+      {
+        "a": "Train",
+        "b": "return",
+        "label": "N",
+        "bend": 26
+      },
+      {
+        "a": "Train",
+        "b": "return",
+        "label": "1",
+        "bend": -26
+      },
+      {
+        "a": "Seat",
+        "b": "of-class",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Fare",
+        "b": "of-class",
+        "label": "1"
+      },
+      {
+        "a": "Booking",
+        "b": "made-by",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Passenger",
+        "b": "made-by",
+        "label": "1"
+      },
+      {
+        "a": "Booking",
+        "b": "for",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Run",
+        "b": "for",
+        "label": "1"
+      },
+      {
+        "a": "Booking",
+        "b": "sits-in",
+        "label": "N"
+      },
+      {
+        "a": "Seat",
+        "b": "sits-in",
+        "label": "1"
+      },
+      {
+        "a": "Payment",
+        "b": "pays",
+        "label": "N",
+        "total": true
+      },
+      {
+        "a": "Booking",
+        "b": "pays",
+        "label": "1"
+      }
+    ],
+    "together": [
+      {
+        "symbols": [
+          "Station",
+          "Train",
+          "Passenger",
+          "Booking",
+          "Payment"
+        ],
+        "title": "Five strong boxes, five tables",
+        "why": "Each has a key of its own. One row for each thing, one column for each property."
+      },
+      {
+        "symbols": [
+          "from",
+          "to"
+        ],
+        "title": "from and to: two columns",
+        "why": "Each train has exactly one of both. Two diamonds go to one table, so the columns need two names: from_code and to_code."
+      }
+    ]
+  }
+}

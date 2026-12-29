@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One more column in the key",
+  "hint": "Does the name make new groups?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "pid alone",
+      "pid and name"
+    ],
+    "asks": {
+      "a": "SELECT pid, count(*)\nFROM booking\nGROUP BY pid\nORDER BY pid",
+      "b": "SELECT b.pid, p.name, count(*)\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nGROUP BY b.pid, p.name\nORDER BY b.pid"
+    },
+    "lit": [
+      [
+        "GROUP BY pid"
+      ],
+      [
+        "GROUP BY b.pid, p.name"
+      ]
+    ],
+    "say": [
+      "One group for each passenger who has booked.",
+      "One passenger has one name, so the name cannot split a group. It only makes the name available for SELECT.",
+      "A column that depends on the key adds no groups."
+    ]
+  }
+}

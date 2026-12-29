@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "groups/levels",
+  "title": "Six payments, folded again and again",
+  "hint": "Compare ROLLUP with CUBE: which level does ROLLUP leave out?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "table": "money",
+    "asks": {
+      "base": "SELECT * FROM money ORDER BY train_no, method, amount",
+      "rollup": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY ROLLUP (train_no, method) ORDER BY g, train_no, method",
+      "cube": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY CUBE (train_no, method) ORDER BY g, train_no, method",
+      "sets": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY GROUPING SETS ((train_no), (method)) ORDER BY g, train_no, method"
+    },
+    "ways": [
+      [
+        "rollup",
+        "ROLLUP (train_no, method)"
+      ],
+      [
+        "cube",
+        "CUBE (train_no, method)"
+      ],
+      [
+        "sets",
+        "GROUPING SETS ((train_no), (method))"
+      ]
+    ],
+    "value": "amount"
+  }
+}

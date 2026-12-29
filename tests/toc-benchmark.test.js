@@ -1,5 +1,5 @@
 'use strict';
-// Every Theory of Computation, Compiler Design and Computer Networks lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
+// Every Theory of Computation, Compiler Design, Computer Networks and Databases lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -22,6 +22,13 @@ test('every Computer Networks lesson meets it too', async () => {
   const { checkCourse } = await load();
   const rows = checkCourse(undefined, '', 'cn');
   assert.ok(rows.length >= 72);
+  for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
+});
+
+test('every Databases lesson meets it too', async () => {
+  const { checkCourse } = await load();
+  const rows = checkCourse(undefined, '', 'dbms');
+  assert.ok(rows.length);
   for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
 });
 
@@ -71,6 +78,15 @@ test('a category with too few folded examples is caught', async () => {
   const { lessonProblems } = await load();
   const said = lessonProblems('---\nid: x\n---\n\nHello.\n\n## A category\n\n**Spot it:** this.\n\n:::pyq{id="a" view="row" title="A"}\n:::\n', { practice: [], years: { a: 2020 }, shortcuts: { a: '' } }).join('\n');
   assert.ok(said.includes('0 folded examples; a category has at least 3'));
+});
+
+test('a section of timed tests is no category, but one more question outside the test makes it one', async () => {
+  const { lessonProblems } = await load();
+  const q = ':::practice{id="nx-a" view="row" title="Question 1" depth="quick"}\n:::\n';
+  const page = (more) => `---\nid: x\n---\n\nHello.\n\n## The tests\n\n::::mock{#t title="Test" minutes="9" depth="quick"}\n${q}::::\n${more}`;
+  const told = (s) => lessonProblems(s, { practice: [], years: {}, shortcuts: {} }).filter((m) => m.startsWith('“The tests”'));
+  assert.deepEqual(told(page('')), []);
+  assert.ok(told(page(`\n${q}`)).length);
 });
 
 test('the SQL course is held to it too, with problems to solve in every lesson', async () => {

@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Two columns make one part",
+  "hint": "Only rows that agree in both columns stand together.",
+  "data": {
+    "db": "college",
+    "windows": [
+      "alike"
+    ],
+    "key": "name",
+    "lit": [
+      "PARTITION BY dept_id, year"
+    ],
+    "sql": "SELECT name, dept_id, year,\n  count(*) OVER (PARTITION BY dept_id, year)\n    AS alike\nFROM student\nWHERE dept_id IN ('CS', 'EE')"
+  }
+}

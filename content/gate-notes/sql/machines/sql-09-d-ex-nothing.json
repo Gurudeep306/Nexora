@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Take what is new, skip the rest",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE mail (address text PRIMARY KEY, since text);\nINSERT INTO mail VALUES ('asha@x', 'May');",
+    "script": [
+      "INSERT INTO mail VALUES\n  ('asha@x', 'June'), ('ravi@x', 'June')",
+      "INSERT INTO mail VALUES\n  ('asha@x', 'June'), ('ravi@x', 'June')\nON CONFLICT DO NOTHING"
+    ],
+    "watch": {
+      "mail": "SELECT * FROM mail ORDER BY address"
+    },
+    "start": "A list of addresses, each once.",
+    "say": [
+      {
+        "title": "One is there, so none goes in",
+        "why": "Without the last line the whole statement is refused."
+      },
+      {
+        "title": "DO NOTHING",
+        "why": "Asha's row is left as it is, with May. Ravi is new.",
+        "lit": [
+          "ON CONFLICT DO NOTHING"
+        ]
+      }
+    ]
+  }
+}

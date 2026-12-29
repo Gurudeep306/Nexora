@@ -36,6 +36,8 @@ export type ChapterMapLayout = {
   short: boolean
   /** The number sits in the title's first line and the lesson count is left out. */
   compact: boolean
+  /** No room for the number either. */
+  tight: boolean
   padX: number
   padY: number
   boxes: MapBox[]
@@ -50,7 +52,7 @@ export const LINE_GAP = 3
 export const BADGE = 1.7
 export const BADGE_GAP = 6
 
-const SIZES = [
+const SIZES: { title: number; meta: number; compact: boolean; tight?: boolean }[] = [
   { title: 15, meta: 12, compact: false },
   { title: 14, meta: 12, compact: false },
   { title: 13, meta: 11.5, compact: false },
@@ -58,6 +60,8 @@ const SIZES = [
   { title: 13, meta: 11, compact: true },
   { title: 12, meta: 11, compact: true },
   { title: 11.5, meta: 11, compact: true },
+  // A course of twenty chapters on a small phone: the words get the whole box, and the numbers stand in the chapter list only.
+  { title: 11, meta: 11, compact: true, tight: true },
 ]
 const MAX_W = 260
 const MAX_H = 124
@@ -102,7 +106,6 @@ export function layoutChapterMap(chapters: MapChapter[], allLinks: [string, stri
   const narrow = space.w < 480
   // Space kept free at the sides for the links that turn to the next row, and inside the boxes.
   const turn = narrow ? 16 : 24
-  const padX = narrow ? 8 : 10
   const padY = narrow ? 5 : 7
   const gx = narrow ? 16 : Math.max(22, Math.min(56, space.w * 0.045))
   const least = narrow ? 5 : 8
@@ -110,14 +113,15 @@ export function layoutChapterMap(chapters: MapChapter[], allLinks: [string, stri
   const room = space.h - 1 // whole pixels
 
   type Row = { tall: number; bh: number }
-  type Fit = { k: number; bw: number; rows: Row[]; gy: number; band: number; side: number; title: number; meta: number; compact: boolean; over: number }
+  type Fit = { k: number; bw: number; rows: Row[]; gy: number; band: number; side: number; title: number; meta: number; compact: boolean; tight: boolean; over: number; padX: number }
   const heightOf = (rows: Row[], gy: number, band: number) => rows.reduce((h, r) => h + r.tall * r.bh + (r.tall - 1) * gy, 0) + (rows.length - 1) * band + 4
 
   let best: Fit | null = null
   for (const size of SIZES) {
     const title = size.title * scale
     const meta = size.meta * scale
-    const indent = size.compact ? BADGE * meta + BADGE_GAP : 0
+    const padX = size.tight ? 5 : narrow ? 8 : 10
+    const indent = size.compact && !size.tight ? BADGE * meta + BADGE_GAP : 0
     for (let k = cols.length; k >= Math.min(2, cols.length); k--) {
       const side = k < cols.length ? turn : 2
       const bw = Math.min(MAX_W, (space.w - 2 * side - gx * (k - 1)) / k)
@@ -137,7 +141,7 @@ export function layoutChapterMap(chapters: MapChapter[], allLinks: [string, stri
       const rows = need.map((r) => ({ ...r, bh: Math.max(r.bh, Math.min(MAX_H, r.bh * 1.35, r.bh + grow)) }))
       const gaps = count - rows.length + 2 * (rows.length - 1)
       const more = gaps ? Math.max(0, room - heightOf(rows, least, leastBand)) / gaps : 0
-      const fit: Fit = { k, bw, rows, gy: least + Math.min(12, more), band: leastBand + Math.min(34, 2 * more), side, title, meta, compact: size.compact, over: Math.max(0, -spare) }
+      const fit: Fit = { k, bw, rows, gy: least + Math.min(12, more), band: leastBand + Math.min(34, 2 * more), side, title, meta, compact: size.compact, tight: !!size.tight, over: Math.max(0, -spare), padX }
       // Larger text wins (sizes run from large to small), then fewer rows (k runs from wide to narrow).
       if (!fit.over) return place(fit)
       if (!best || fit.over < best.over) best = fit
@@ -145,7 +149,7 @@ export function layoutChapterMap(chapters: MapChapter[], allLinks: [string, stri
   }
   // No fold fits (a very low window): the one that needs the least height.
   return place(
-    best ?? { k: 1, bw: Math.min(MAX_W, space.w - 2 * turn), rows: cols.map((c) => ({ tall: c.length, bh: 80 * scale })), gy: least, band: leastBand, side: turn, title: 12 * scale, meta: 11 * scale, compact: false, over: 0 },
+    best ?? { k: 1, bw: Math.min(MAX_W, space.w - 2 * turn), rows: cols.map((c) => ({ tall: c.length, bh: 80 * scale })), gy: least, band: leastBand, side: turn, title: 12 * scale, meta: 11 * scale, compact: false, tight: false, over: 0, padX: 8 },
   )
 
   function place(f: Fit): ChapterMapLayout {
@@ -225,9 +229,10 @@ export function layoutChapterMap(chapters: MapChapter[], allLinks: [string, stri
       h: Math.ceil(top - f.band + 2),
       title: f.title,
       meta: f.meta,
-      short: measure('00 of 00 lessons', f.meta) + BADGE * f.meta + BADGE_GAP > f.bw - 2 * padX,
+      short: measure('00 of 00 lessons', f.meta) + BADGE * f.meta + BADGE_GAP > f.bw - 2 * f.padX,
       compact: f.compact,
-      padX,
+      tight: f.tight,
+      padX: f.padX,
       padY,
       boxes,
       links: drawn,

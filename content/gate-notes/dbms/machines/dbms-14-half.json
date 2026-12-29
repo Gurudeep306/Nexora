@@ -1,0 +1,119 @@
+{
+  "kind": "database",
+  "view": "recovery/places",
+  "title": "Half a booking",
+  "hint": "Which of the two pages was written?",
+  "data": {
+    "places": [
+      {
+        "id": "mem",
+        "title": "In memory"
+      },
+      {
+        "id": "disk",
+        "title": "On the disk"
+      }
+    ],
+    "cols": [
+      "Item",
+      "What it is",
+      "Value"
+    ],
+    "steps": [
+      {
+        "title": "Asha books a seat on train 29101",
+        "why": "Two numbers must change: the seats that are left, and what she has paid. They stand in two pages.",
+        "rows": {
+          "mem": [
+            [
+              "S",
+              "seats left, 15 Jan",
+              "2"
+            ],
+            [
+              "P",
+              "paid, PNR 4101",
+              "0"
+            ]
+          ],
+          "disk": [
+            [
+              "S",
+              "seats left, 15 Jan",
+              "2"
+            ],
+            [
+              "P",
+              "paid, PNR 4101",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Memory changes both",
+        "why": "Work happens in memory, because it is about a thousand times faster than the disk.",
+        "rows": {
+          "mem": [
+            [
+              "S",
+              "seats left, 15 Jan",
+              "1"
+            ],
+            [
+              "P",
+              "paid, PNR 4101",
+              "540"
+            ]
+          ]
+        },
+        "lit": {
+          "mem": {
+            "S": "now",
+            "P": "now"
+          }
+        }
+      },
+      {
+        "title": "The first page is written",
+        "why": "A disk writes one page after the other. S has arrived, P comes next.",
+        "rows": {
+          "disk": [
+            [
+              "S",
+              "seats left, 15 Jan",
+              "1"
+            ],
+            [
+              "P",
+              "paid, PNR 4101",
+              "0"
+            ]
+          ]
+        },
+        "lit": {
+          "disk": {
+            "S": "now"
+          }
+        }
+      },
+      {
+        "title": "The power fails",
+        "why": "Memory is empty. On the disk the seat is taken, and nobody has paid for it.",
+        "rows": {
+          "mem": []
+        },
+        "lit": {
+          "disk": {
+            "P": "bad"
+          }
+        },
+        "result": "1 seat gone, 0 paid"
+      },
+      {
+        "title": "Nobody can repair it",
+        "why": "The two numbers do not say what was going on. Who took the seat? Was it paid? That knowledge stood only in memory."
+      }
+    ]
+  }
+}

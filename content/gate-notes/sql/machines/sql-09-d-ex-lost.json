@@ -1,0 +1,48 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Prices that disappear",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE item (id integer PRIMARY KEY, price integer);\nINSERT INTO item VALUES (1, 40), (2, 60), (3, 90);\nCREATE TABLE sale (id integer PRIMARY KEY, price integer);\nINSERT INTO sale VALUES (2, 45);",
+    "script": [
+      "BEGIN",
+      "UPDATE item SET price =\n  (SELECT s.price FROM sale s\n   WHERE s.id = item.id)",
+      "ROLLBACK",
+      "UPDATE item\nSET price = s.price\nFROM sale s\nWHERE s.id = item.id"
+    ],
+    "watch": {
+      "item": "SELECT * FROM item ORDER BY id",
+      "sale": "SELECT * FROM sale ORDER BY id"
+    },
+    "start": "Only item 2 has a new price.",
+    "say": [
+      {
+        "title": "Be careful",
+        "why": "BEGIN: what follows can be taken back."
+      },
+      {
+        "title": "No row, so NULL",
+        "why": "There is no WHERE on item, so all three are written. For 1 and 3 the subquery finds nothing, and nothing is NULL.",
+        "marks": {
+          "item:1": "no",
+          "item:3": "no"
+        }
+      },
+      {
+        "title": "Taken back",
+        "why": "ROLLBACK brings the old prices back."
+      },
+      {
+        "title": "With FROM",
+        "why": "Items without a partner are not touched.",
+        "links": [
+          [
+            "item:2",
+            "sale:2"
+          ]
+        ]
+      }
+    ]
+  }
+}

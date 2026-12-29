@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Two people, one name",
+  "data": {
+    "tables": {
+      "open": {
+        "ask": "π[pid, name, status](σ[status ≠ 'CNF'](booking ⋈ passenger))"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "by name",
+        "expr": "π[name](σ[status = 'CAN'](open)) ∩ π[name](σ[status = 'WL'](open))",
+        "end": "Ravi Kumar is in, and these are two people: number 2 and number 6."
+      }
+    ]
+  }
+}

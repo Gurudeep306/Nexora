@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "storage/access",
+  "title": "Half a turn at 6000 per minute",
+  "wide": true,
+  "data": {
+    "seek": 8,
+    "rpm": 6000,
+    "rate": 100,
+    "block": 4096
+  }
+}

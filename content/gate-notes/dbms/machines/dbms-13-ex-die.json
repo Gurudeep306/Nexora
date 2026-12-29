@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "The younger one asks: wait-die",
+  "data": {
+    "run": "w1(A) w2(A) c1 c2",
+    "protocol": "rigorous",
+    "cure": "wait-die"
+  }
+}

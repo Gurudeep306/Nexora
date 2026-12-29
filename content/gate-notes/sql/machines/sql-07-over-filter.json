@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "First the window, then the filter",
+  "hint": "The query in WITH is finished before WHERE looks at its rows.",
+  "data": {
+    "db": "company",
+    "sql": "WITH w AS (\n  SELECT name, salary,\n    avg(salary)\n      OVER (PARTITION BY dept_id) AS average\n  FROM emp\n)\nSELECT name, salary\nFROM w\nWHERE salary > average"
+  }
+}
