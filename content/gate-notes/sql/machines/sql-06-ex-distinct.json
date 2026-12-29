@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "DISTINCT takes away one too many",
+  "hint": "Passengers 2 and 6 have the same name.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "IN",
+      "JOIN with DISTINCT"
+    ],
+    "asks": {
+      "a": "SELECT p.name\nFROM passenger p\nWHERE p.pid IN (SELECT pid FROM booking\n                WHERE train_no = 29101\n                  AND day = DATE '2027-01-15')",
+      "b": "SELECT DISTINCT p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.train_no = 29101\n  AND b.day = DATE '2027-01-15'"
+    },
+    "say": [
+      "Three passengers on that day: Asha and two people called Ravi Kumar.",
+      "DISTINCT looks at the printed columns only. Two equal names become one row.",
+      "Two different people became one. DISTINCT repairs the join only when the key is printed too."
+    ],
+    "lit": [
+      [
+        "p.pid IN"
+      ],
+      [
+        "DISTINCT"
+      ]
+    ]
+  }
+}

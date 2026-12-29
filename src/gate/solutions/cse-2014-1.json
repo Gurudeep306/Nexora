@@ -3988,6 +3988,7 @@
           "reason": "GROUP BY may follow a join inside a subquery."
         }
       ],
+      "shortcut": "Read the list as pairs: “department, latest date in it”. An employee stays if the **pair** fits. That is the latest hire of the own department: **B**.\n\n- **Works when:** department and date are compared together, in one `IN`.\n- **Fails when:** only the date is looked up. The latest date of one department may be an ordinary date in another one.",
       "pitfalls": [
         "Treating the hyphens in column names as a syntax error — the question uses them as identifier names."
       ],

@@ -4556,6 +4556,7 @@
           "reason": "`is unique R` is not a valid condition and does not control S duplicates."
         }
       ],
+      "shortcut": "Try R = {1, 1} and S = {1, 1}. `IN` gives 2 rows. A gives 4, B gives 1, C gives 2: **C**. Only the repeats of S may be removed, and before the join.\n\n- **Works when:** the small example has repeats in **both** tables.\n- **Fails when:** S has no repeats: then A and C look equal, and you cannot tell them apart.",
       "verification": "Also with R = {(1)}, S = {(1),(2)}: IN → 1 row; (C) → 1 row."
     },
     "cse-2014-2-cs-55": {

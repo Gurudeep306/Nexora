@@ -1,0 +1,42 @@
+{
+  "kind": "sql",
+  "view": "nested/line",
+  "title": "Above one of them, above every one of them",
+  "hint": "Move x. Change ANY to ALL. Take another list.",
+  "data": {
+    "lists": [
+      {
+        "name": "fares in 3A",
+        "of": [
+          1180,
+          1490
+        ]
+      },
+      {
+        "name": "fares in CC, 3A, 2A",
+        "of": [
+          540,
+          1180,
+          1490,
+          2150
+        ]
+      },
+      {
+        "name": "fares in 1A: none",
+        "of": []
+      },
+      {
+        "name": "3A, and one not known",
+        "of": [
+          1180,
+          null
+        ]
+      }
+    ],
+    "x": 1300,
+    "max": 2500,
+    "op": ">",
+    "all": false,
+    "unit": "fare in rupees"
+  }
+}

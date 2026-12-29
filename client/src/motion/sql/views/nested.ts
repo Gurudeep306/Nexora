@@ -146,7 +146,7 @@ const line = view<Line>({
     return out
   },
   controls: (d) => [
-    { kind: 'number', key: 'x', label: 'x', min: 0, max: d.max, value: d.x, step: d.max > 40 ? 10 : 1 },
+    { kind: 'number', key: 'x', label: 'x', min: 0, max: d.max, value: d.x, step: d.max > 1000 ? 100 : d.max > 40 ? 10 : 1 },
     { kind: 'choice', key: 'op', label: 'Test', options: ['>', '>=', '<', '<=', '=', '<>'].map((o) => [o, o]), value: d.op },
     { kind: 'choice', key: 'all', label: 'Word', options: [['any', 'ANY'], ['all', 'ALL']], value: d.all ? 'all' : 'any' },
     ...(d.lists.length > 1 ? [{ kind: 'choice' as const, key: 'list', label: 'List', options: d.lists.map((l, i): [string, string] => [String(i), l.name]) }] : []),
@@ -209,7 +209,7 @@ const line = view<Line>({
     list.forEach((v, i) => {
       const t = compare(x, op, v)
       const before = anyAll(all, x, op, list.slice(0, i)) === !all
-      f.step(`${x} ${op} ${v ?? 'NULL'} is ${TRUTH(t)}`, before ? 'The whole test was decided before this value. It changes nothing.' : t === null ? 'NULL means not known. So nobody can say how this test ends.' : t === all ? (all ? 'This one is passed. ALL goes on to the next value.' : 'One true test decides it: the others cannot change the answer.') : all ? 'One false test decides it: the others cannot change the answer.' : 'This one does not help. Another may.', [q([v === null ? 'NULL' : String(v)].map((s) => (text.indexOf(s) < text.indexOf('(') ? `${s}#2` : s))), draw(i, false), tests(i)])
+      f.step(`${x} ${op} ${v ?? 'NULL'} is ${TRUTH(t)}`, before ? 'The whole test was decided before this value. It changes nothing.' : t === null ? 'NULL means not known. So nobody can say how this test ends.' : t === all ? (all ? 'This one is passed. ALL goes on to the next value.' : 'This one does not help. Another may.') : `One ${t} test decides it: the others cannot change the answer.`, [q([v === null ? 'NULL' : String(v)].map((s) => (text.indexOf(s) < text.indexOf('(') ? `${s}#2` : s))), draw(i, false), tests(i)])
     })
     const t = anyAll(all, x, op, list)
     const limit = real.length && !list.includes(null) && /[<>]=?$/.test(op) && op !== '<>' ? ` ${op} ${word} is the same as ${op} ${op[0] === '>' === all ? 'the largest' : 'the smallest'}, here ${op[0] === '>' === all ? real.at(-1) : real[0]}.` : ''

@@ -286,5 +286,287 @@
     "sql": "INSERT INTO emp VALUES (13, 'Mohan', 40, 1, 99000, '2024-02-02');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-06-02-s01",
+  "title": "Who must be called?",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "IN"
+  ],
+  "ask": "Train 29205 is cancelled. Print `pid`, `name` and `phone` of every passenger with a booking on it. Cancelled bookings (`status = 'CAN'`) do not count. Nobody may appear twice, also not somebody with two bookings on this train.",
+  "hints": [
+   "Which `pid` have such a booking? Write that query first.",
+   "Put it behind `pid IN`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT pid, name, phone\nFROM passenger\nWHERE pid IN (SELECT pid\n              FROM booking\n              WHERE train_no = 29205 AND status <> 'CAN');",
+    "name": "With a list"
+   },
+   {
+    "sql": "SELECT DISTINCT p.pid, p.name, p.phone\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.train_no = 29205 AND b.status <> 'CAN';",
+    "name": "With a join",
+    "note": "`DISTINCT` is safe here, because the key `pid` is printed too."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name, p.phone FROM passenger p JOIN booking b ON b.pid = p.pid WHERE b.train_no = 29205 AND b.status <> 'CAN'",
+    "why": "Somebody with two bookings on this train comes twice. The join prints one row for each booking."
+   },
+   {
+    "sql": "SELECT pid, name, phone FROM passenger WHERE pid IN (SELECT pid FROM booking WHERE train_no = 29205)",
+    "why": "Somebody who has cancelled needs no call. Look at `status` too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second booking on another day, and one that is cancelled",
+    "sql": "INSERT INTO run VALUES (29205, '2027-01-23', 2); INSERT INTO booking VALUES (4201, 1, 29205, '2027-01-23', 'B2-17', 'CNF'), (4202, 7, 29205, '2027-01-23', NULL, 'CAN');"
+   },
+   {
+    "name": "nobody is on the train",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-02-s02",
+  "title": "Best paid of the own department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "IN with a pair",
+   "Interview classic"
+  ],
+  "ask": "Print `dept_id`, `name` and `salary` of everybody who earns the **highest salary of the own department**. If two share it, print both. People without a department are left out.",
+  "hints": [
+   "The highest salary of each department is a table with two columns.",
+   "Look the pair up: `(dept_id, salary) IN (…)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT dept_id, name, salary\nFROM emp\nWHERE (dept_id, salary) IN (SELECT dept_id, max(salary)\n                            FROM emp\n                            GROUP BY dept_id);",
+    "name": "A list of pairs",
+    "note": "Jai has no department. `NULL` fits no pair, so Jai is left out without a further condition."
+   },
+   {
+    "sql": "SELECT e.dept_id, e.name, e.salary\nFROM emp e\nJOIN (SELECT dept_id, max(salary) AS top\n      FROM emp\n      GROUP BY dept_id) t ON t.dept_id = e.dept_id AND t.top = e.salary;",
+    "name": "A join with the maxima",
+    "note": "The small table has each department once, so the join repeats nobody."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, name, salary FROM emp WHERE dept_id IS NOT NULL AND salary IN (SELECT max(salary) FROM emp GROUP BY dept_id)",
+    "why": "The highest salary of one department may be an ordinary salary in another one. Look up department and salary together."
+   },
+   {
+    "sql": "SELECT e.dept_id, e.name, e.salary FROM emp e WHERE e.salary IN (SELECT max(x.salary) FROM emp x WHERE x.dept_id = e.dept_id) AND e.emp_id = (SELECT min(y.emp_id) FROM emp y WHERE y.dept_id = e.dept_id AND y.salary = e.salary)",
+    "why": "Two people may share the highest salary. The question wants both."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the best of Support is ordinary in Engineering",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 8;"
+   },
+   {
+    "name": "two share the top",
+    "sql": "UPDATE emp SET salary = 170000 WHERE emp_id = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-02-s03",
+  "title": "More than somebody in Sales",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "ANY"
+  ],
+  "ask": "Print `name` and `salary` of everybody who is **not** in Sales (`dept_id = 20`) and earns more than **at least one** person in Sales. People without a department count as “not in Sales”.",
+  "hints": [
+   "At least one: `> ANY`, or above the smallest.",
+   "`dept_id <> 20` loses the people without a department. Why?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary > ANY (SELECT salary FROM emp WHERE dept_id = 20)\n  AND (dept_id <> 20 OR dept_id IS NULL);",
+    "name": "With ANY"
+   },
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary > (SELECT min(salary) FROM emp WHERE dept_id = 20)\n  AND dept_id IS DISTINCT FROM 20;",
+    "name": "Above the smallest",
+    "note": "If nobody is in Sales, `min` is `NULL` and `ANY` is false: no row in both."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM emp WHERE salary > ANY (SELECT salary FROM emp WHERE dept_id = 20) AND dept_id <> 20",
+    "why": "`NULL <> 20` is unknown. People without a department disappear."
+   },
+   {
+    "sql": "SELECT name, salary FROM emp WHERE salary > ALL (SELECT salary FROM emp WHERE dept_id = 20) AND (dept_id <> 20 OR dept_id IS NULL)",
+    "why": "`ALL` asks for more than **everybody** in Sales. At least one is `ANY`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody without a department earns more",
+    "sql": "UPDATE emp SET salary = 95000 WHERE emp_id = 10;"
+   },
+   {
+    "name": "nobody is in Sales",
+    "sql": "UPDATE emp SET dept_id = 10 WHERE dept_id = 20;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-02-s04",
+  "title": "Dearer than all of them",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "ALL",
+   "Empty list"
+  ],
+  "ask": "Print `train_no`, `class` and `amount` of the fares that are higher than **every** fare in class `CC`. If no train has `CC`, every fare fits.",
+  "hints": [
+   "More than every one: `> ALL`.",
+   "What does `max` give when no train has the class? Try it with `WHERE class = '1A'`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > ALL (SELECT amount FROM fare WHERE class = 'CC');",
+    "name": "With ALL",
+    "note": "On an empty list `ALL` is true, which is just what is asked."
+   },
+   {
+    "sql": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > coalesce((SELECT max(amount) FROM fare WHERE class = 'CC'), 0);",
+    "name": "Above the largest, or above 0",
+    "note": "Fares are positive, so 0 lets every fare pass."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, class, amount FROM fare WHERE amount > (SELECT max(amount) FROM fare WHERE class = 'CC')",
+    "why": "Without a train in `CC` the maximum is `NULL`, and no fare is printed. The question wants all of them then."
+   },
+   {
+    "sql": "SELECT train_no, class, amount FROM fare WHERE amount > ANY (SELECT amount FROM fare WHERE class = 'CC')",
+    "why": "`ANY` is satisfied by one cheaper fare. The question says every."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the fares in CC differ",
+    "sql": "UPDATE fare SET amount = 1300 WHERE train_no = 29102;"
+   },
+   {
+    "name": "no train has CC",
+    "sql": "DELETE FROM payment; DELETE FROM booking; DELETE FROM seat; DELETE FROM fare WHERE class = 'CC';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-02-s05",
+  "title": "Free seats on 16 January",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "NOT IN",
+   "NULL"
+  ],
+  "ask": "Print `train_no` and `seat_no` of every seat that is **free** on 16 January 2027. Only trains with a run on that day count. A seat is taken when a booking for that train and day has it.",
+  "hints": [
+   "Which trains run on that day? That is a list from `run`.",
+   "A seat number alone is not enough: C1-12 exists on two trains. Look up the pair.",
+   "Waiting and cancelled bookings have no seat: `NULL`. What does that do to `NOT IN`?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, seat_no\nFROM seat\nWHERE train_no IN (SELECT train_no FROM run WHERE day = '2027-01-16')\n  AND (train_no, seat_no) NOT IN (SELECT train_no, seat_no\n                                  FROM booking\n                                  WHERE day = '2027-01-16' AND seat_no IS NOT NULL);",
+    "name": "NOT IN with a clean list"
+   },
+   {
+    "sql": "SELECT s.train_no, s.seat_no\nFROM seat s\nJOIN run r ON r.train_no = s.train_no AND r.day = '2027-01-16'\nLEFT JOIN booking b ON b.train_no = s.train_no AND b.day = r.day AND b.seat_no = s.seat_no\nWHERE b.pnr IS NULL;",
+    "name": "LEFT JOIN and no partner",
+    "note": "A `NULL` in `booking.seat_no` finds no seat here and does no harm."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, seat_no FROM seat WHERE train_no IN (SELECT train_no FROM run WHERE day = '2027-01-16') AND (train_no, seat_no) NOT IN (SELECT train_no, seat_no FROM booking WHERE day = '2027-01-16')",
+    "why": "Waiting and cancelled bookings have the seat `NULL`. For their train the test is unknown, and its free seats are lost."
+   },
+   {
+    "sql": "SELECT train_no, seat_no FROM seat WHERE train_no IN (SELECT train_no FROM run WHERE day = '2027-01-16') AND seat_no NOT IN (SELECT seat_no FROM booking WHERE day = '2027-01-16' AND seat_no IS NOT NULL)",
+    "why": "Seat numbers repeat from train to train. A seat taken on one train is not taken on another one."
+   },
+   {
+    "sql": "SELECT train_no, seat_no FROM seat WHERE (train_no, seat_no) NOT IN (SELECT train_no, seat_no FROM booking WHERE day = '2027-01-16' AND seat_no IS NOT NULL)",
+    "why": "This also prints the seats of trains that do not run on that day."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the return train runs too, with the same seat numbers",
+    "sql": "INSERT INTO run VALUES (29102, '2027-01-16', 2);"
+   },
+   {
+    "name": "nobody has booked",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-02-s06",
+  "title": "Only courses with 4 credits",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "NOT IN twice",
+   "Only"
+  ],
+  "ask": "Print `roll` and `name` of the students who take **at least one** course and take **only** courses with 4 credits.",
+  "hints": [
+   "“Only 4” means: no course with another number of credits.",
+   "First list: the courses that do not have 4 credits. Second list: who takes one of them?",
+   "Somebody without any course is on neither list. The question wants at least one."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT roll, name\nFROM student\nWHERE roll IN (SELECT roll FROM enrolled)\n  AND roll NOT IN (SELECT roll\n                   FROM enrolled\n                   WHERE course_id NOT IN (SELECT course_id\n                                           FROM course\n                                           WHERE credits = 4));",
+    "name": "Two NOT IN"
+   },
+   {
+    "sql": "SELECT s.roll, s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nGROUP BY s.roll, s.name\nHAVING min(c.credits) = 4 AND max(c.credits) = 4;",
+    "name": "Smallest and largest are 4",
+    "note": "One group for each student. Nobody without a course has a group."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT roll, name FROM student WHERE roll NOT IN (SELECT roll FROM enrolled WHERE course_id NOT IN (SELECT course_id FROM course WHERE credits = 4))",
+    "why": "Students without any course break no rule and are printed. Ask for at least one course as well."
+   },
+   {
+    "sql": "SELECT roll, name FROM student WHERE roll IN (SELECT roll FROM enrolled WHERE course_id IN (SELECT course_id FROM course WHERE credits = 4))",
+    "why": "This finds who takes **some** course with 4 credits. Asha also takes Networks with 3."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a student changes to one course only",
+    "sql": "DELETE FROM enrolled WHERE roll = 1 AND course_id = 'C2';"
+   },
+   {
+    "name": "nobody is enrolled",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
  }
 ]

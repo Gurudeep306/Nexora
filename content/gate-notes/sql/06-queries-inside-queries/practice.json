@@ -185,5 +185,296 @@
    "ex-null"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`R(a)` holds 1, 2, 2, 3, `NULL`. `S(a)` holds 2, 3, 3, 5, `NULL`. How many rows does this query print?\n\n```sql\nSELECT * FROM R\nWHERE a IN\n  (SELECT a FROM S);\n```",
+  "answer": 3,
+  "solution": [
+   "1: not equal to 2, 3 or 5, and compared with `NULL` unknown. It goes.",
+   "2, 2 and 3 are on the list. Each row of `R` is printed once, however often the value stands in `S`.",
+   "`NULL = …` is unknown, also against `NULL`. So **3 rows**."
+  ],
+  "concept": "IN keeps a row once or not at all; NULL finds nobody.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The 3 stands twice in `S`, but `IN` only asks whether it is there."
+   },
+   {
+    "answer": 2,
+    "why": "The two rows with 2 are two rows of `R`. `IN` does not remove repeats of the outer table."
+   }
+  ],
+  "blocks": [
+   "fig-in",
+   "ex-typed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(dept, sal)` has the rows (A, 50), (A, 50), (A, 40), (B, 40), (B, 30), (`NULL`, 90). How many rows does this query print?\n\n```sql\nSELECT * FROM emp\nWHERE (dept, sal) IN\n  (SELECT dept, max(sal)\n   FROM emp\n   GROUP BY dept);\n```",
+  "answer": 3,
+  "solution": [
+   "The list of pairs: (A, 50), (B, 40), (`NULL`, 90).",
+   "(A, 50) twice and (B, 40) stand on it. (A, 40) does not: 40 is the maximum of B, not of A.",
+   "(`NULL`, 90): the comparison `NULL = NULL` is unknown, so this row goes. **3 rows**."
+  ],
+  "concept": "A pair must fit as a pair, and NULL fits nothing.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The row without a department is no match: `NULL = NULL` is unknown."
+   },
+   {
+    "answer": 5,
+    "why": "That looks up the salary alone. 40 would then let (A, 40) in, and 90 the last row."
+   }
+  ],
+  "blocks": [
+   "ex-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 10, 20, 30, 40, 50 and `lim(v)` holds 15, 30, 40. How many rows does this query print?\n\n```sql\nSELECT x FROM t\nWHERE x > ANY (SELECT v FROM lim)\n  AND NOT x > ALL (SELECT v FROM lim);\n```",
+  "answer": 3,
+  "solution": [
+   "`> ANY`: above the smallest value, 15. That leaves 20, 30, 40, 50.",
+   "`> ALL`: above the largest value, 40. Only 50 is.",
+   "`NOT` takes the 50 away: 20, 30, 40. **3 rows**."
+  ],
+  "concept": "Swap ANY for the minimum and ALL for the maximum.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "40 is not above 40. So `40 > ALL` is false, and the row with 40 stays."
+   },
+   {
+    "answer": 1,
+    "why": "That mixes the two words up. `> ANY` needs only the smallest."
+   }
+  ],
+  "blocks": [
+   "fig-line",
+   "trick-minmax"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which conditions always have the same truth value as `x IN (SELECT a FROM S)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`x = ANY (SELECT a FROM S)`"
+   },
+   {
+    "l": "B",
+    "t": "`x <> ANY (SELECT a FROM S)`"
+   },
+   {
+    "l": "C",
+    "t": "`NOT (x <> ALL (SELECT a FROM S))`"
+   },
+   {
+    "l": "D",
+    "t": "`x = ALL (SELECT a FROM S)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: `= ANY` is another way to write `IN`.",
+   "B: different from at least one value. That is true for nearly every x.",
+   "C: `<> ALL` is `NOT IN`. The `NOT` in front turns it back into `IN`.",
+   "D: equal to **every** value of the list. That is another question."
+  ],
+  "concept": "IN is = ANY, and NOT IN is <> ALL.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`NOT (x <> ALL …)` is `NOT (x NOT IN …)`, so C is right too."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "`<> ANY` is not the opposite of `= ANY`. The opposite is `<> ALL`."
+   }
+  ],
+  "blocks": [
+   "ex-not-any",
+   "fig-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The table `E(v)` has **no row**. Which conditions are **true**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`5 > ALL (SELECT v FROM E)`"
+   },
+   {
+    "l": "B",
+    "t": "`5 > ANY (SELECT v FROM E)`"
+   },
+   {
+    "l": "C",
+    "t": "`5 NOT IN (SELECT v FROM E)`"
+   },
+   {
+    "l": "D",
+    "t": "`5 > (SELECT max(v) FROM E)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: nobody on the list breaks it, so `ALL` is true.",
+   "B: nobody on the list makes it true, so `ANY` is false.",
+   "C: `NOT IN` is `<> ALL`, true as well.",
+   "D: `max` of no row is `NULL`. `5 > NULL` is unknown, not true."
+  ],
+  "concept": "Over an empty list ALL is true and ANY is false.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "`max` gives `NULL` here. The comparison is unknown."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`NOT IN` is an `ALL` in disguise."
+   }
+  ],
+  "blocks": [
+   "fig-empty",
+   "ex-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`A(x)` holds 1, 2, 3, 4 and `B(y)` holds 2, `NULL`. Query P is `SELECT x FROM A WHERE x IN (SELECT y FROM B)`. Query Q is the same with `NOT IN`. How many rows do P and Q print **together**?",
+  "answer": 1,
+  "solution": [
+   "P: 2 is on the list. For 1, 3 and 4 the test is unknown because of the `NULL`. 1 row.",
+   "Q: for 2 the test is false. For 1, 3, 4 it is `x <> 2 AND x <> NULL`, which is unknown. 0 rows.",
+   "Together **1**, not 4: three rows of `A` are printed by neither."
+  ],
+  "concept": "With a NULL on the list, IN and NOT IN do not share out all rows.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is right only when the list has no `NULL`."
+   },
+   {
+    "answer": 3,
+    "why": "3 would be the answer of Q alone, if the `NULL` were not there."
+   }
+  ],
+  "blocks": [
+   "fig-not-in"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`writer(wid, name)`, `book(bid, lang)` and `wrote(wid, bid)` have no `NULL`. Which writers does this query print?\n\n```sql\nSELECT name FROM writer\nWHERE wid NOT IN (\n  SELECT wid FROM wrote\n  WHERE bid NOT IN (\n    SELECT bid FROM book\n    WHERE lang = 'Hindi'));\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Those who wrote at least one Hindi book"
+   },
+   {
+    "l": "B",
+    "t": "Those who wrote no book in another language, also those without a book"
+   },
+   {
+    "l": "C",
+    "t": "Those who wrote at least one book, and only Hindi books"
+   },
+   {
+    "l": "D",
+    "t": "Those who wrote no Hindi book"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Innermost: the Hindi books.",
+   "Middle: writers of at least one book that is **not** Hindi.",
+   "Outside: all writers who are not among them. They have no book in another language. A writer without any book is one of them."
+  ],
+  "concept": "Two NOT IN mean: no row that breaks the rule. Nobody without rows breaks it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A writer of a Hindi and a Tamil book fits this sentence, but the middle list holds this writer."
+   },
+   {
+    "answer": "C",
+    "why": "A writer without a book is not on the middle list, so the query prints this writer too."
+   }
+  ],
+  "blocks": [
+   "ex-twice",
+   "trick-two-nots"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`R(a)` holds 1, 1, 2, 3 and `S(a)` holds 1, 1, 1, 2, 2, 4. How many rows **more** does the join print than the query with `IN`?\n\n```sql\nSELECT R.a FROM R JOIN S ON R.a = S.a;\n\nSELECT a FROM R\nWHERE a IN (SELECT a FROM S);\n```",
+  "answer": 5,
+  "solution": [
+   "Join: each 1 of `R` has 3 partners, the 2 has 2, the 3 has none: $3 + 3 + 2 = 8$.",
+   "`IN`: the rows 1, 1 and 2 stay: 3 rows.",
+   "$8 - 3 = 5$."
+  ],
+  "concept": "A join counts partners, IN counts rows with at least one.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That compares with 2 different values. `IN` keeps both rows with 1."
+   }
+  ],
+  "blocks": [
+   "fig-join",
+   "trick-partners"
+  ],
+  "source": "nexora"
  }
 ]

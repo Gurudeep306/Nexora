@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Trains that start in Delhi or Mumbai",
+  "hint": "The inner query makes a list of two codes.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no, name\nFROM train\nWHERE from_code IN (SELECT code\n                    FROM station\n                    WHERE city IN ('Delhi', 'Mumbai'))"
+  }
+}

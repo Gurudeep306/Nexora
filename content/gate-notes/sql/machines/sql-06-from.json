@@ -4,51 +4,57 @@
   "title": "The inner answer stands there as a table",
   "hint": "First the rows become groups, then the groups become one number.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "keys": {
       "ones": [
-        "roll"
+        "pid"
       ]
     },
     "asks": {
-      "ones": "SELECT dept_id, roll, name FROM student WHERE dept_id IS NOT NULL ORDER BY dept_id, roll",
-      "t": "SELECT dept_id, count(*) AS n FROM student WHERE dept_id IS NOT NULL GROUP BY dept_id ORDER BY dept_id",
-      "mean": "SELECT round(avg(n), 2) AS avg FROM (SELECT count(*) AS n FROM student WHERE dept_id IS NOT NULL GROUP BY dept_id) t"
+      "ones": "SELECT city, pid, name FROM passenger ORDER BY city, pid",
+      "t": "SELECT city, count(*) AS n FROM passenger GROUP BY city ORDER BY city",
+      "mean": "SELECT round(avg(n), 2) AS avg FROM (SELECT count(*) AS n FROM passenger GROUP BY city) t"
     },
     "steps": [
       {
         "title": "The query in brackets goes first",
-        "text": "It reads the students. Those with the same department belong together.",
-        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "text": "It reads the passengers. Those from the same city belong together.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
         "lit": [
-          "(SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id)"
+          "(SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city)"
         ],
         "show": [
           {
             "of": "ones",
-            "name": "student",
+            "name": "passenger",
+            "soft": [
+              "name"
+            ],
             "lit": {
               "1": "seen",
-              "2": "seen",
               "5": "seen",
-              "4": "seen",
-              "7": "seen"
+              "6": "seen",
+              "3": "seen",
+              "4": "seen"
             }
           }
         ]
       },
       {
         "title": "Its answer is a small table",
-        "text": "One row for each department. It gets the name t, and the students cannot be seen any more.",
-        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "text": "One row for each city. It gets the name t, and the passengers cannot be seen any more.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
         "lit": [
-          "(SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id)",
+          "(SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city)",
           ") t"
         ],
         "show": [
           {
             "of": "ones",
-            "name": "student"
+            "name": "passenger",
+            "soft": [
+              "name"
+            ]
           },
           {
             "of": "t",
@@ -57,12 +63,12 @@
             }
           }
         ],
-        "result": "3 rows"
+        "result": "4 rows"
       },
       {
         "title": "The outer query reads only t",
-        "text": "For it, t is a table like any other. avg goes over the three counts: (3 + 2 + 2) / 3.",
-        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "text": "For it, t is a table like any other. avg goes over the four counts: (1 + 3 + 2 + 2) / 4.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
         "lit": [
           "SELECT avg(t.n)"
         ],
@@ -81,7 +87,7 @@
             }
           }
         ],
-        "result": "2.33 students in a department"
+        "result": "2 passengers for each city"
       }
     ]
   }

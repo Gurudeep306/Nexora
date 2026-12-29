@@ -1,0 +1,207 @@
+"""SQL chapter 6: the answers, worked out a second time.
+
+PostgreSQL proves the figures, the live queries and the problems while the notes are built. This file works out the
+answers of the past questions and of our own practice questions on another way: with SQLite where it knows the
+statement, else with plain Python and three-valued logic. Tables are read from the printed question where it has them.
+"""
+import itertools
+import json
+import pathlib
+import re
+import sqlite3
+
+ROOT = pathlib.Path.cwd()
+BANK = {q["id"]: q for q in json.loads((ROOT / "src/gate/questions.json").read_text())["questions"]}
+MINE = {q["id"]: q for q in json.loads((ROOT / "content/gate-notes/sql/06-queries-inside-queries/practice.json").read_text())}
+done = set()
+
+
+def key(qid, value):
+    """The bank's (or our) answer must be `value`."""
+    if qid in BANK:
+        want = BANK[qid].get("answer", BANK[qid].get("key"))
+    else:
+        want = MINE[qid]["answer"]
+    a = re.split(r"\s+to\s+|[,;]\s*", want) if isinstance(want, str) else want if isinstance(want, list) else [want]
+    b = value if isinstance(value, list) else [value]
+    if isinstance(b[0], str):
+        assert sorted(map(str, a)) == sorted(b), (qid, want, value)
+    else:
+        assert all(abs(float(x) - float(b[0])) < 1e-9 for x in a), (qid, want, value)
+    done.add(qid)
+
+
+def own(n):
+    return f"nx-sql-06-{n}"
+
+
+def cell(x):
+    x = x.strip().strip("'")
+    return None if x == "NULL" else int(x) if re.fullmatch(r"-?\d+", x) else x
+
+
+def printed(qid):
+    """The markdown tables of a question, in order: (columns, rows)."""
+    out, block = [], []
+    for line in BANK[qid].get("text", BANK[qid].get("question", "")).splitlines() + [""]:
+        if line.strip().startswith("|"):
+            block.append([c for c in line.strip().strip("|").split("|")])
+        elif block:
+            out.append(([c.strip().lower() for c in block[0]], [[cell(c) for c in r] for r in block[2:]]))
+            block = []
+    return out
+
+
+def db(**tables):
+    con = sqlite3.connect(":memory:")
+    for name, (cols, rows) in tables.items():
+        con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
+        con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' * len(cols))})", rows)
+    return lambda sql: con.execute(sql).fetchall()
+
+
+def one(col, *vals):
+    return [col], [[v] for v in vals]
+
+
+# Three-valued logic: True, False, None for unknown.
+OPS = {">": lambda x, y: x > y, ">=": lambda x, y: x >= y, "<": lambda x, y: x < y, "=": lambda x, y: x == y, "<>": lambda x, y: x != y}
+
+
+def cmp(x, op, y):
+    return None if x is None or y is None else OPS[op](x, y)
+
+
+def any_(x, op, ys):
+    t = [cmp(x, op, y) for y in ys]
+    return True if True in t else None if None in t else False
+
+
+def all_(x, op, ys):
+    t = [cmp(x, op, y) for y in ys]
+    return False if False in t else None if None in t else True
+
+
+def not_(t):
+    return None if t is None else not t
+
+
+# ------------------------------------------------------------ lesson 1
+t = printed("cse-2020-cs-13")
+q = db(catalogue=t[0], suppliers=t[1])
+key("cse-2020-cs-13", {4: "A", 5: "B", 0: "C", 2: "D"}[len(q("SELECT s.sno, s.sname FROM suppliers s, catalogue c WHERE s.sno = c.sno AND cost > (SELECT avg(cost) FROM catalogue WHERE pno = 'P4' GROUP BY pno)"))])
+
+q = db(exam=(["roll", "marks"], [[i, m] for i, m in enumerate([40, 50, 60, 70, None])]))
+key(own("01-q01"), len(q("SELECT roll FROM exam WHERE marks >= (SELECT avg(marks) FROM exam)")))
+q = db(emp=(["name", "salary", "dept_id"], [["a", 10, "Y"], ["b", 0, "Y"]]))
+assert q("SELECT name FROM emp WHERE salary > (SELECT salary FROM emp WHERE dept_id = 'X')") == []
+key(own("01-q02"), "C")
+key(own("01-q03"), ["A", "B", "D"])  # an aggregate without GROUP BY, a whole key, LIMIT 1
+q = db(sale=(["shop", "amount"], [["P", 10], ["P", 30], ["Q", 50], ["R", 20], ["R", 20], ["R", 20]]))
+key(own("01-q04"), q("SELECT max(s) - min(s) FROM (SELECT sum(amount) AS s FROM sale GROUP BY shop)")[0][0])
+q = db(dept=one("d", *range(6)), emp=(["e", "d", "salary"], [[e, e % 4, e] for e in range(40)]))
+key(own("01-q05"), {4: "A", 6: "B", 40: "C", 240: "D"}[len(q("SELECT d, (SELECT max(salary) FROM emp WHERE emp.d = dept.d) FROM dept"))])
+
+# ------------------------------------------------------------ lesson 2
+t = printed("cse-2025-1-cs-45")
+q = db(player=t[0], coach=t[1], team=t[2], members=t[3])
+key("cse-2025-1-cs-45", q("SELECT min(p.age) FROM player p WHERE p.pid IN (SELECT m.pid FROM team t, coach c, members m WHERE c.cname = 'Mark' AND t.cid = c.cid AND m.tid = t.tid)")[0][0])
+
+# The latest hires of the departments at 1700: the pairs find exactly them, on every small table.
+for rows in itertools.product(itertools.product((1, 2), (5, 6)), repeat=3):
+    e = [[i, d, h] for i, (d, h) in enumerate(rows)]
+    q = db(e=(["id", "dept", "hired"], e), d=(["dept", "loc"], [[1, 1700], [2, 1700]]))
+    got = {r[0] for r in q("SELECT id FROM e WHERE (dept, hired) IN (SELECT dept, max(hired) FROM e JOIN d USING (dept) WHERE loc = 1700 GROUP BY dept)")}
+    assert got == {i for i, d, h in e if h == max(y for _, x, y in e if x == d)}
+key("cse-2014-1-cs-54", "B")
+
+text = BANK["it-2008-it-74"].get("text", BANK["it-2008-it-74"].get("question", ""))
+assert re.search(r"SELECT sch-name, COUNT", text) and re.search(r"GROUP BY school-id;", text)  # printed, and not grouped
+key("it-2008-it-74", "D")
+
+for caps in itertools.product((100, 200, 300), repeat=3):
+    top = [c == max(caps) for c in caps]
+    options = {"A": [all_(c, ">=", caps) for c in caps], "B": [any_(c, ">=", caps) for c in caps], "C": [all_(c, ">", [max(caps)]) for c in caps], "D": [any_(c, ">", [max(caps)]) for c in caps]}
+    assert options["A"] == top and not any(options["C"]) and not any(options["D"])
+assert [any_(c, ">=", (100, 200)) for c in (100, 200)] == [True, True]
+key("cse-2015-3-cs-3", "A")
+
+cols, rows = printed("cse-2017-2-cs-46")[0]
+goals = lambda country: [r[2] for r in rows if r[1] == country]
+key("cse-2017-2-cs-46", sum(all_(r[2], ">", goals("Spain")) is True and any_(r[2], ">", goals("Germany")) is True for r in rows))
+
+A, B, _ = printed("cse-2012-cs-51")
+n = sum(all_(r[2], ">", [b[2] for b in B[1] if b[1] == "Arun"]) is True for r in A[1])
+key("cse-2012-cs-51", {4: "A", 3: "B", 0: "C", 1: "D"}[n])
+
+# 2009: the query is "no blue part". No option says so; every other option also fails a supplier of red parts alone, or of nothing.
+q = db(s=one("sid", 1, 2, 3, 4), p=(["pid", "color"], [[1, "blue"], [2, "red"]]), c=(["sid", "pid"], [[1, 1], [2, 2], [3, 1], [3, 2]]))
+got = [r[0] for r in q("SELECT sid FROM s WHERE sid NOT IN (SELECT sid FROM c WHERE pid NOT IN (SELECT pid FROM p WHERE color <> 'blue'))")]
+assert got == [2, 4]  # only red, and nothing at all
+means = {"A": {2, 3}, "B": {1, 4}, "C": {1}, "D": {2, 3, 4}}
+assert all(set(got) != m for m in means.values())
+key("cse-2009-cs-55", "A")
+
+always = {"A", "B", "C"}
+for r in itertools.chain.from_iterable(itertools.product((1, 2), repeat=k) for k in (1, 2, 3)):
+    for s in itertools.chain.from_iterable(itertools.product((1, 2), repeat=k) for k in (1, 2, 3)):
+        q = db(r=one("a", *r), s=one("a", *s))
+        want = sorted(q("SELECT * FROM r WHERE a IN (SELECT a FROM s)"))
+        for o, sql in {"A": "SELECT r.* FROM r, s WHERE r.a = s.a", "B": "SELECT DISTINCT r.* FROM r, s WHERE r.a = s.a", "C": "SELECT r.* FROM r, (SELECT DISTINCT a FROM s) s1 WHERE r.a = s1.a"}.items():
+            if sorted(q(sql)) != want:
+                always.discard(o)
+key("cse-2014-2-cs-54", sorted(always))
+
+same24, same12, fewer3 = True, True, False
+pairs = list(itertools.product("xy", (1, 2)))
+for k in range(5):
+    for en in itertools.combinations(pairs, k):
+        for paid in ([], ["x"], ["y"], ["x", "y"]):
+            q = db(enrolled=(["student", "course"], en), paid=(["student", "amount"], [[p, 1] for p in paid]))
+            r = [sorted(q(x)) for x in ("SELECT student FROM enrolled WHERE student IN (SELECT student FROM paid)", "SELECT student FROM paid WHERE student IN (SELECT student FROM enrolled)", "SELECT e.student FROM enrolled e, paid p WHERE e.student = p.student", "SELECT student FROM paid WHERE EXISTS (SELECT * FROM enrolled WHERE enrolled.student = paid.student)")]
+            same24 &= r[1] == r[3]
+            same12 &= r[0] == r[1]
+            fewer3 |= len(r[2]) < len(r[1])
+assert same24 and not same12 and not fewer3
+key("cse-2006-cs-68", "B")
+
+t = printed("it-2005-cs-68")
+q = db(student=t[0], hobby=t[1])
+row = q("SELECT hostel FROM student NATURAL JOIN hobby WHERE marks >= 75 AND roll BETWEEN 2000 AND 3000")
+key("it-2005-cs-68", {6: "A", 4: "B", 2: "C", 0: "D"}[len(row) - len(set(row))])
+
+q = db(R=one("a", 1, 2, 2, 3, None), S=one("a", 2, 3, 3, 5, None))
+key(own("02-q01"), len(q("SELECT * FROM R WHERE a IN (SELECT a FROM S)")))
+q = db(emp=(["dept", "sal"], [["A", 50], ["A", 50], ["A", 40], ["B", 40], ["B", 30], [None, 90]]))
+key(own("02-q02"), len(q("SELECT * FROM emp WHERE (dept, sal) IN (SELECT dept, max(sal) FROM emp GROUP BY dept)")))
+lim = (15, 30, 40)
+key(own("02-q03"), sum(any_(x, ">", lim) is True and not_(all_(x, ">", lim)) is True for x in (10, 20, 30, 40, 50)))
+same = {"A", "B", "C", "D"}
+for x in (1, 2, None):
+    for k in range(4):
+        for s in itertools.product((1, 2, None), repeat=k):
+            isin = any_(x, "=", s)
+            for o, v in {"A": any_(x, "=", s), "B": any_(x, "<>", s), "C": not_(all_(x, "<>", s)), "D": all_(x, "=", s)}.items():
+                if v is not isin:
+                    same.discard(o)
+key(own("02-q04"), sorted(same))
+E = ()
+key(own("02-q05"), [o for o, v in {"A": all_(5, ">", E), "B": any_(5, ">", E), "C": all_(5, "<>", E), "D": cmp(5, ">", None)}.items() if v is True])
+q = db(A=one("x", 1, 2, 3, 4), B=one("y", 2, None))
+key(own("02-q06"), len(q("SELECT x FROM A WHERE x IN (SELECT y FROM B)")) + len(q("SELECT x FROM A WHERE x NOT IN (SELECT y FROM B)")))
+q = db(writer=one("wid", *range(5)), book=(["bid", "lang"], [[1, "Hindi"], [2, "Tamil"], [3, "Hindi"]]), wrote=(["wid", "bid"], [[0, 1], [0, 3], [1, 1], [1, 2], [2, 2], [3, 3]]))
+got = {r[0] for r in q("SELECT wid FROM writer WHERE wid NOT IN (SELECT wid FROM wrote WHERE bid NOT IN (SELECT bid FROM book WHERE lang = 'Hindi'))")}
+says = {"A": {0, 1, 3}, "B": {0, 3, 4}, "C": {0, 3}, "D": {2, 4}}
+key(own("02-q07"), [o for o, m in says.items() if m == got])
+q = db(R=one("a", 1, 1, 2, 3), S=one("a", 1, 1, 1, 2, 2, 4))
+key(own("02-q08"), len(q("SELECT R.a FROM R JOIN S ON R.a = S.a")) - len(q("SELECT a FROM R WHERE a IN (SELECT a FROM S)")))
+
+# ------------------------------------------------------------ nothing forgotten
+CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
+missing = set(MINE) - done
+assert not missing, f"not worked out again: {sorted(missing)}"
+used = set()
+for f in (ROOT / "content/gate-notes/sql/06-queries-inside-queries").glob("*.md"):
+    used |= set(re.findall(r':::pyq\{id="([^"]+)"', f.read_text()))
+assert used - done - CHECKED_BY_HAND == set(), f"past questions not worked out again: {sorted(used - done - CHECKED_BY_HAND)}"
+print(f"{len(done)} answers of chapter 6 agree")

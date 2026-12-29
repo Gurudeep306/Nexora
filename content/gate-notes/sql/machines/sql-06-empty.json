@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "More than every first class fare, when there is none",
+  "hint": "The same sentence in words, two different answers.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "> ALL",
+      "> max"
+    ],
+    "asks": {
+      "a": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > ALL (SELECT amount\n                    FROM fare\n                    WHERE class = '1A')",
+      "b": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > (SELECT max(amount)\n                FROM fare\n                WHERE class = '1A')"
+    },
+    "say": [
+      "No train has 1A, so the list is empty. No value on it can break the test: every row passes.",
+      "max of no rows is NULL. Compared with NULL every test is unknown: no row passes.",
+      "Usually both say the same. On an empty list one says all, the other says none."
+    ],
+    "lit": [
+      [
+        "ALL"
+      ],
+      [
+        "max(amount)"
+      ]
+    ]
+  }
+}

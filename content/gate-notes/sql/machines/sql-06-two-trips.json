@@ -2,33 +2,47 @@
   "kind": "sql",
   "view": "story/tell",
   "title": "A number written on paper gets old",
-  "hint": "Watch the list after Kiran's marks change.",
+  "hint": "Watch the list after one fare goes up.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "script": [
-      "UPDATE student SET cgpa = 9.5 WHERE roll = 6"
+      "UPDATE fare SET amount = 3050 WHERE train_no = 29417 AND class = '2A'"
     ],
+    "keys": {
+      "fare": [
+        "train_no",
+        "class"
+      ],
+      "typed": [
+        "train_no",
+        "class"
+      ],
+      "asked": [
+        "train_no",
+        "class"
+      ]
+    },
     "watch": {
-      "student": "SELECT roll, name, cgpa FROM student ORDER BY roll",
-      "average": "SELECT round(avg(cgpa), 2) AS average FROM student",
-      "typed": "SELECT roll, name FROM student WHERE cgpa > 8.15 ORDER BY roll",
-      "asked": "SELECT roll, name FROM student WHERE cgpa > (SELECT avg(cgpa) FROM student) ORDER BY roll"
+      "fare": "SELECT train_no, class, amount FROM fare ORDER BY 1, 2",
+      "average": "SELECT round(avg(amount)) AS average FROM fare",
+      "typed": "SELECT train_no, class FROM fare WHERE amount > 1056 ORDER BY 1, 2",
+      "asked": "SELECT train_no, class FROM fare WHERE amount > (SELECT round(avg(amount)) FROM fare) ORDER BY 1, 2"
     },
     "steps": [
       {
         "title": "First trip: ask for the average",
-        "text": "The office asks the database and gets 8.15. Somebody writes the number on paper.",
-        "sql": "SELECT avg(cgpa) FROM student",
+        "text": "The office asks the database and gets 1056. Somebody writes the number on paper.",
+        "sql": "SELECT round(avg(amount)) FROM fare",
         "show": [
           {
-            "of": "student",
+            "of": "fare",
             "at": 0
           },
           {
             "of": "average",
             "at": 0,
             "lit": {
-              "8.15": "now"
+              "1056": "now"
             }
           }
         ]
@@ -36,87 +50,87 @@
       {
         "title": "Second trip: type the number in",
         "text": "The number is copied into a second query. The list is right, today.",
-        "sql": "SELECT name FROM student WHERE cgpa > 8.15",
+        "sql": "SELECT train_no, class FROM fare\nWHERE amount > 1056",
         "lit": [
-          "8.15"
+          "1056"
         ],
         "show": [
           {
-            "of": "student",
+            "of": "fare",
             "at": 0
           },
           {
             "of": "typed",
             "at": 0,
-            "name": "on the list"
+            "name": "gets the offer"
           }
         ],
-        "result": "5 names"
+        "result": "4 fares"
       },
       {
-        "title": "Kiran's marks are corrected",
-        "text": "7.5 becomes 9.5. One value has changed, and the average has moved with it.",
-        "sql": "UPDATE student SET cgpa = 9.5 WHERE roll = 6",
+        "title": "One fare goes up",
+        "text": "2A on train 29417 now costs 3050. One value has changed, and the average has moved with it.",
+        "sql": "UPDATE fare SET amount = 3050\nWHERE train_no = 29417 AND class = '2A'",
         "show": [
           {
-            "of": "student",
+            "of": "fare",
             "at": 1,
             "lit": {
-              "6.cgpa": "now"
+              "29417/2A.amount": "now"
             }
           },
           {
             "of": "average",
             "at": 1,
             "lit": {
-              "8.40": "now"
+              "1184": "now"
             }
           }
         ]
       },
       {
         "title": "The typed number is old",
-        "text": "The query still says 8.15. Ravi and Nisha have 8.2, below the new average of 8.4, and stay on the list.",
-        "sql": "SELECT name FROM student WHERE cgpa > 8.15",
+        "text": "The query still says 1056. The two fares of 1180 are below the new average of 1184, and still get the offer.",
+        "sql": "SELECT train_no, class FROM fare\nWHERE amount > 1056",
         "lit": [
-          "8.15"
+          "1056"
         ],
         "show": [
           {
-            "of": "student",
+            "of": "fare",
             "at": 1
           },
           {
             "of": "typed",
             "at": 1,
-            "name": "on the list",
+            "name": "gets the offer",
             "lit": {
-              "2": "bad",
-              "3": "bad"
+              "29205/3A": "bad",
+              "29206/3A": "bad"
             }
           }
         ],
-        "result": "2 wrong names"
+        "result": "2 wrong rows"
       },
       {
         "title": "Put the question there, not the number",
         "text": "Now the average is worked out each time the list is made. It cannot be old.",
-        "sql": "SELECT name\nFROM student\nWHERE cgpa > (SELECT avg(cgpa) FROM student)",
+        "sql": "SELECT train_no, class FROM fare\nWHERE amount > (SELECT round(avg(amount)) FROM fare)",
         "lit": [
-          "(SELECT avg(cgpa) FROM student)"
+          "(SELECT round(avg(amount)) FROM fare)"
         ],
         "show": [
           {
-            "of": "student",
+            "of": "fare",
             "at": 1
           },
           {
             "of": "asked",
             "at": 1,
-            "name": "on the list"
+            "name": "gets the offer"
           }
         ],
-        "result": "4 names, all right"
+        "result": "2 rows, both right"
       }
     ]
   }

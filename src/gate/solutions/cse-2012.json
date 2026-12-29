@@ -4935,6 +4935,7 @@
           "reason": "1 assumes Arun (age 60) is compared with himself from A; the subquery reads B, where Arun does not exist."
         }
       ],
+      "shortcut": "Look for an Arun in **B**: there is none. `> ALL` of an empty list is true for every row of A, so **3** rows, option B.\n\n- **Works when:** the inner query gives no row. Then no age has to be compared.\n- **Fails when:** the word is `ANY`: over an empty list it is false, and the answer would be 0.",
       "pitfalls": [
         "Confusing ALL with ANY on an empty set: ALL → true, ANY → false."
       ],

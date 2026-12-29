@@ -5016,6 +5016,7 @@
           "reason": "Correct: selecting the non-grouped `sch-name` (and the ambiguous `school-id`) is an error."
         }
       ],
+      "shortcut": "Before you work anything out, hold `SELECT` against `GROUP BY`. `sch-name` is printed but neither grouped nor inside an aggregate. The bare `school-id` could mean two tables. So: error, **D**.\n\n- **Works when:** the question offers “syntax error”, and strict SQL counts.\n- **Fails when:** the grouped column is the key of the table and the database follows the newer standard, as PostgreSQL does. Here the name would still be ambiguous.",
       "pitfalls": [
         "Assuming the DBMS accepts `sch-name` because it is functionally dependent on `school-id` — standard SQL (as assumed in GATE) does not."
       ],
