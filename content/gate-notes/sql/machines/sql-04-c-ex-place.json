@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Which place?",
+  "hint": "Count those who have at least as many points.",
+  "data": {
+    "setup": "CREATE TABLE score (who text, points integer);\nINSERT INTO score VALUES ('Asha', 91), ('Ravi', 64), ('Divya', 95);",
+    "sql": "SELECT a.who, count(*) AS place\nFROM score a\nJOIN score b ON b.points >= a.points\nGROUP BY a.who"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Exactly twelve hours before",
+  "hint": "Two rows of the rule touch at 12.",
+  "data": {
+    "setup": "CREATE TABLE cancelled (pnr integer, hours numeric);\nCREATE TABLE refund (from_h integer, to_h integer, percent integer);\nINSERT INTO cancelled VALUES (4107, 12), (4110, 60), (4113, 30);\nINSERT INTO refund VALUES (0, 12, 0), (12, 24, 50), (24, 48, 75), (48, 1000, 100);",
+    "names": [
+      "both ends in",
+      "lower end in"
+    ],
+    "asks": {
+      "a": "SELECT c.pnr, r.percent\nFROM cancelled c\nJOIN refund r ON c.hours\n     BETWEEN r.from_h AND r.to_h\nORDER BY c.pnr, r.percent",
+      "b": "SELECT c.pnr, r.percent\nFROM cancelled c\nJOIN refund r\n  ON c.hours >= r.from_h\n  AND c.hours < r.to_h\nORDER BY c.pnr, r.percent"
+    },
+    "lit": [
+      [
+        "BETWEEN r.from_h AND r.to_h"
+      ],
+      [
+        "c.hours < r.to_h"
+      ]
+    ],
+    "say": [
+      "BETWEEN takes both ends. 12 is the end of one row and the beginning of the next, so 4107 comes twice.",
+      "The lower end belongs to the row, the upper end to the next one.",
+      "0 percent and 50 percent for the same booking: one of the two rows is wrong."
+    ]
+  }
+}
