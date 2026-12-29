@@ -1,0 +1,211 @@
+{
+  "kind": "database",
+  "view": "intro/journey",
+  "title": "Three trips through a DBMS",
+  "hint": "Follow the question first. Then change something, then pull the plug.",
+  "wide": true,
+  "data": {
+    "trips": [
+      {
+        "name": "A question",
+        "stops": [
+          {
+            "at": "user",
+            "title": "You ask",
+            "why": "Which students are in CS? You say what you want, not how to find it.",
+            "carry": "SQL"
+          },
+          {
+            "at": "parser",
+            "title": "Is it a sentence?",
+            "why": "The parser checks the grammar and cuts the text into a tree.",
+            "carry": "SQL"
+          },
+          {
+            "at": "catalog",
+            "title": "Do the names exist?",
+            "why": "The catalog is the table about the tables: names, columns, types, indexes, rights.",
+            "carry": "names?",
+            "notes": {
+              "catalog": "student: yes"
+            }
+          },
+          {
+            "at": "opt",
+            "title": "Many ways, one answer",
+            "why": "Read all rows, or use an index? The optimiser estimates each way and takes the cheapest.",
+            "carry": "plan",
+            "notes": {
+              "opt": "by index"
+            },
+            "via": [
+              "parser"
+            ]
+          },
+          {
+            "at": "exec",
+            "title": "The plan runs",
+            "why": "The executor asks for one row after another. It never touches the disk itself.",
+            "carry": "next row"
+          },
+          {
+            "at": "buffer",
+            "title": "Is the block in memory?",
+            "why": "The buffer manager looks among the blocks it holds. This one is missing.",
+            "carry": "block 0?",
+            "notes": {
+              "buffer": "missing"
+            }
+          },
+          {
+            "at": "disk",
+            "title": "One block is read",
+            "why": "The slowest step of the whole way. A block comes with all its rows.",
+            "carry": "block 0",
+            "notes": {
+              "buffer": ""
+            }
+          },
+          {
+            "at": "user",
+            "title": "The answer",
+            "why": "Block to buffer, rows to the executor, result to you. Ask again, and the block is there already.",
+            "carry": "rows",
+            "notes": {
+              "buffer": "block 0"
+            },
+            "via": [
+              "buffer",
+              "exec",
+              "opt",
+              "parser"
+            ],
+            "result": "Asha, Ravi, Divya"
+          }
+        ]
+      },
+      {
+        "name": "A change",
+        "stops": [
+          {
+            "at": "user",
+            "title": "You change a mark",
+            "why": "Roll 4 gets 58 in place of 55.",
+            "carry": "SQL"
+          },
+          {
+            "at": "exec",
+            "title": "The same way in",
+            "why": "Parser, catalog and optimiser work as before. A change has to find its row too.",
+            "carry": "plan",
+            "via": [
+              "parser",
+              "opt"
+            ]
+          },
+          {
+            "at": "locks",
+            "title": "First a lock",
+            "why": "Nobody else may write this row until the change is finished.",
+            "carry": "lock row 4",
+            "notes": {
+              "locks": "row 4: yours"
+            }
+          },
+          {
+            "at": "buffer",
+            "title": "The block in memory",
+            "why": "The block is read if needed. Then the mark changes, in memory only.",
+            "carry": "58",
+            "notes": {
+              "buffer": "58"
+            },
+            "via": [
+              "exec"
+            ]
+          },
+          {
+            "at": "log",
+            "title": "Written down first",
+            "why": "The old and the new value go to the log before the block may go to the disk.",
+            "carry": "55 → 58",
+            "notes": {
+              "log": "55 → 58"
+            }
+          },
+          {
+            "at": "user",
+            "title": "Done",
+            "why": "You get your answer as soon as the log is safe. The block itself is written later.",
+            "carry": "done",
+            "notes": {
+              "locks": ""
+            },
+            "via": [
+              "buffer",
+              "exec",
+              "opt",
+              "parser"
+            ],
+            "result": "committed"
+          }
+        ]
+      },
+      {
+        "name": "A crash",
+        "stops": [
+          {
+            "at": "buffer",
+            "title": "58 is only in memory",
+            "why": "The change is committed, but the block on the disk still says 55.",
+            "carry": "58",
+            "notes": {
+              "buffer": "58",
+              "log": "55 → 58",
+              "disk": "55"
+            }
+          },
+          {
+            "at": "disk",
+            "title": "The power fails",
+            "why": "Memory is empty after the restart. The disk has the old mark.",
+            "carry": "?",
+            "notes": {
+              "buffer": "",
+              "disk": "55"
+            },
+            "result": "is 58 lost?"
+          },
+          {
+            "at": "log",
+            "title": "The log remembers",
+            "why": "It was written before you got your answer. It names the old and the new value.",
+            "carry": "55 → 58",
+            "via": [
+              "buffer"
+            ]
+          },
+          {
+            "at": "buffer",
+            "title": "Done again",
+            "why": "The block is read and the logged change is repeated.",
+            "carry": "58",
+            "notes": {
+              "buffer": "58"
+            }
+          },
+          {
+            "at": "disk",
+            "title": "Nothing is missing",
+            "why": "A committed change survives, because the log came first.",
+            "carry": "58",
+            "notes": {
+              "disk": "58"
+            },
+            "result": "58"
+          }
+        ]
+      }
+    ]
+  }
+}

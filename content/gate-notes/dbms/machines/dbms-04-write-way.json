@@ -1,0 +1,83 @@
+{
+  "kind": "database",
+  "view": "algebra/way",
+  "title": "From the wanted column to the condition",
+  "hint": "Try each question. Which tables are not on the way?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": "passenger",
+      "booking": "booking",
+      "train": "train",
+      "payment": "payment",
+      "fare": "fare"
+    },
+    "at": {
+      "passenger": [
+        0,
+        0
+      ],
+      "booking": [
+        0,
+        1.7
+      ],
+      "train": [
+        0,
+        3.4
+      ],
+      "payment": [
+        1.5,
+        1.7
+      ],
+      "fare": [
+        1.5,
+        3.4
+      ]
+    },
+    "edges": [
+      [
+        "passenger",
+        "booking",
+        "pid"
+      ],
+      [
+        "booking",
+        "train",
+        "train_no"
+      ],
+      [
+        "booking",
+        "payment",
+        "pnr"
+      ],
+      [
+        "train",
+        "fare",
+        "train_no"
+      ]
+    ],
+    "ask": [
+      {
+        "want": "passenger.name",
+        "where": "train",
+        "test": "name = Konkan Superfast",
+        "name": "Who booked the Konkan?",
+        "expr": "π[name](passenger ⋈ π[pid](booking ⋈ σ[name = 'Konkan Superfast'](train)))"
+      },
+      {
+        "want": "train.name",
+        "where": "booking",
+        "test": "pid = 3",
+        "name": "Which trains has 3?",
+        "expr": "π[name](train ⋈ π[train_no](σ[pid = 3](booking)))"
+      },
+      {
+        "want": "passenger.name",
+        "where": "payment",
+        "test": "method = Cash",
+        "name": "Who paid in cash?",
+        "expr": "π[name](passenger ⋈ π[pid](booking ⋈ σ[method = 'Cash'](payment)))"
+      }
+    ]
+  }
+}

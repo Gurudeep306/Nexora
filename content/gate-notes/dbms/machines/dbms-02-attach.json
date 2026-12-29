@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "er/attach",
+  "title": "Where does the seat belong?",
+  "hint": "Store the seat with the passenger, then with the train, then with the relationship.",
+  "wide": true,
+  "data": {
+    "sides": [
+      "passenger",
+      "train"
+    ],
+    "value": "seat",
+    "facts": [
+      [
+        "Asha",
+        29101,
+        "C1-12"
+      ],
+      [
+        "Asha",
+        29205,
+        "B2-17"
+      ],
+      [
+        "Ravi",
+        29101,
+        "C1-13"
+      ]
+    ]
+  }
+}

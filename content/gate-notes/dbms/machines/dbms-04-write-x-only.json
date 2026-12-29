@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Only by UPI",
+  "data": {
+    "tables": {
+      "paid": {
+        "ask": "π[pid, method](σ[pid = 1 ∨ pid = 2 ∨ pid = 5](booking ⋈ payment))"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "only UPI",
+        "expr": "π[pid](paid) − π[pid](σ[method ≠ 'UPI'](paid))"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "forms/normalise",
+  "title": "Your own table, worked through",
+  "hint": "Write any dependencies, with letters or with names. Everything below is computed from them.",
+  "wide": true,
+  "data": {
+    "tries": [
+      {
+        "name": "Booking sheet",
+        "fds": "pnr -> pid, train_no, day, seat_no; train_no, day, seat_no -> pnr; pid -> pname, phone; train_no -> tname; train_no, seat_no -> class; train_no, class -> amount"
+      },
+      {
+        "name": "Letters",
+        "fds": "AB -> C; C -> D; B -> E"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Write a table with three or more candidate keys.",
+        "why": "In a circle each member can stand in for the next.",
+        "want": "keys3",
+        "fds": "A -> B; B -> C; C -> A"
+      },
+      {
+        "ask": "Write a table that is in 2NF and not in 3NF.",
+        "why": "The bad arrow starts outside every key and ends in a non-prime column.",
+        "want": "second",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "ask": "Write a table where BCNF loses a dependency.",
+        "why": "An arrow back into a key: the cut tears the key apart.",
+        "want": "price",
+        "fds": "AB -> C; C -> B"
+      }
+    ]
+  }
+}

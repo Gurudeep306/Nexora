@@ -628,7 +628,8 @@
       "pitfalls": [
         "Swapping the two definitions: physical = storage-level changes, logical = conceptual-schema changes."
       ],
-      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common."
+      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common.",
+      "shortcut": "Ask what the change is hidden from. A new index hides behind the tables. A changed table must be hidden from every program that knows its columns, and a deleted column cannot be hidden at all. So the logical kind is harder: False.\n\n- **Works when:** the two kinds are compared.\n- **Fails when:** you name the kind after the part that stays. Physical independence keeps the **logical** schema unchanged."
     },
     "cse-1994-a-3-12": {
       "approach": "Use $A^{-1}=\\dfrac{\\operatorname{adj}A}{\\det A}$: compute the determinant, the cofactors, transpose, divide, and check $AA^{-1}=I$.",
@@ -917,7 +918,8 @@
       "pitfalls": [
         "Confusing with 3NF, which always has a lossless and dependency-preserving decomposition."
       ],
-      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$."
+      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$.",
+      "shortcut": "One table is enough: $AB \\to C$, $C \\to B$. It must be cut at $C \\to B$, and then no part holds $A$, $B$ and $C$. So: false.\n\n- **Works when:** the statement promises both properties for every table.\n- **Fails when:** the statement is about 3NF. For 3NF it is true."
     },
     "cse-1994-a-3-7": {
       "approach": "Keys are properties of the schema (all legal instances), not of one instance; one instance can only refute a key, never prove it.",
@@ -950,7 +952,8 @@
       "pitfalls": [
         "Inferring constraints from sample data."
       ],
-      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key."
+      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key.",
+      "shortcut": "Rows can only say no. Distinct values in one instance do not bind the next one: **No**.\n\n- **Works when:** the claim is about the schema R.\n- **Fails when:** the question asks for a key of **this instance**. Then distinct values are enough."
     },
     "cse-1994-a-3-8": {
       "approach": "Remove from $R$ everything that is not in $S$; what remains is exactly $R\\cap S$.",
@@ -979,7 +982,8 @@
       "pitfalls": [
         "Writing $(R\\cup S) - (R - S) - (S - R)$ — correct but uses more operators."
       ],
-      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔"
+      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔",
+      "shortcut": "In both means: in $R$, and not only in $R$. Only in $R$ is $R - S$, so $R \\cap S = R - (R - S)$, two operators. One operator gives $R \\cup S$, $R - S$ or $S - R$, and none of them is $\\cap$.\n\n- **Works when:** $R$ and $S$ have the same shape.\n- **Fails when:** you start with $R \\cup S$ and take $R - S$ away. That leaves all of $S$."
     },
     "cse-1994-a-3-9": {
       "approach": "Restrict the injection that witnesses countability of the set to the subset.",
@@ -3090,7 +3094,8 @@
       "pitfalls": [
         "Using $\\sigma_{cno\\ne322}$ instead of set difference."
       ],
-      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required."
+      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required.",
+      "shortcut": "Cross out the “not”: $\\pi_{rollno}(\\sigma_{cno = 322}(REGISTERED\\_FOR))$. Take it from everybody: $\\pi_{rollno}(STUDENTS) - \\dots$\n\n- **Works when:** the candidates come from $STUDENTS$, so that those without any course are in.\n- **Fails when:** you write $\\sigma_{cno \\ne 322}$. It keeps students who have 322 and another course."
     },
     "cse-1994-b-36-b": {
       "approach": "Group STUDENTS by year and take MIN(age) in each group.",
@@ -3155,7 +3160,8 @@
       "pitfalls": [
         "Copying vs moving: leaf splits copy the separator, internal splits move it."
       ],
-      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone."
+      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone.",
+      "shortcut": "The key values cannot be read in the print, but the full nodes can be counted. The last leaf has 4 keys and so has the root: both are full with $d = 2$. Two splits, a new root, 3 levels.\n\n- **Works when:** 100 is larger than all keys, so it goes to the last leaf.\n- **Fails when:** 100 belongs to a leaf with room. Then nothing splits."
     },
     "cse-1994-b-37-b": {
       "approach": "A search visits one node per level; every non-root node has at least $d+1$ children, so the height is logarithmic base $d$ in the number of leaves.",
@@ -3181,7 +3187,8 @@
         "value": "$O(\\log_d n)$",
         "matchesKey": true
       },
-      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$."
+      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$.",
+      "shortcut": "One node on each level, and each level has at least about $d$ times as many nodes as the one above. So $n$ leaves need about $\\log_d n$ levels: $O(\\log_d n)$.\n\n- **Works when:** the order of growth is asked. $d$, $d + 1$ or $2d$ as the base changes only a constant factor.\n- **Fails when:** an exact number of nodes is asked. Then count the levels."
     },
     "cse-1994-b-37-c": {
       "approach": "Proof without words: going from a $k\\times k$ square to a $(k+1)\\times(k+1)$ square adds an L-shaped border of $2k+1$ dots, so stacking borders $k=0,\\dots,n-1$ builds an $n\\times n$ square.",

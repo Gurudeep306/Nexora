@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "storage/access",
+  "title": "One access of a disk",
+  "hint": "Change the speed of the platter. Which part gets shorter?",
+  "wide": true,
+  "data": {
+    "seek": 9,
+    "rpm": 7200,
+    "rate": 100,
+    "block": 4096
+  }
+}

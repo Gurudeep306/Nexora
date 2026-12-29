@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "algebra/sql",
+  "title": "From three clauses to a tree",
+  "hint": "Which clause works last?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "train": {
+        "of": "train",
+        "cols": "train_no name from_code",
+        "keep": [
+          "29101",
+          "29205",
+          "29311"
+        ]
+      },
+      "station": {
+        "of": "station",
+        "cols": "code city",
+        "keep": [
+          "NDLS",
+          "MMCT"
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "trains from Delhi",
+        "select": "name",
+        "from": [
+          "train",
+          "station"
+        ],
+        "where": "from_code = code ∧ city = 'Delhi'"
+      },
+      {
+        "name": "cities with a departure",
+        "select": "city",
+        "from": [
+          "train",
+          "station"
+        ],
+        "where": "from_code = code"
+      }
+    ]
+  }
+}

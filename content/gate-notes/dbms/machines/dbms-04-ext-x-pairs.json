@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "There and back in two steps",
+  "data": {
+    "tables": {
+      "adj": {
+        "cols": "x y",
+        "rows": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "c"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "a cycle of two",
+        "expr": "ρ[p](adj) ⋈[p.y = q.x ∧ p.x = q.y] ρ[q](adj)"
+      }
+    ]
+  }
+}

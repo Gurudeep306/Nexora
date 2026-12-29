@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "index/which",
+  "title": "One question, two indexes",
+  "hint": "Now ask for the range.",
+  "data": {
+    "keys": [
+      3,
+      8,
+      14,
+      17,
+      21,
+      26,
+      30,
+      35,
+      39,
+      44
+    ],
+    "buckets": 4,
+    "size": 4,
+    "order": 4,
+    "leaf": 3,
+    "find": 26,
+    "range": [
+      14,
+      26
+    ]
+  }
+}

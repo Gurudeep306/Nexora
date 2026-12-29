@@ -1760,7 +1760,8 @@
       "pitfalls": [
         "Forgetting that the key {E} itself is a superkey (answer 7)."
       ],
-      "verification": "Explicit list has 8 sets."
+      "verification": "Explicit list has 8 sets.",
+      "shortcut": "One key of one attribute: fix $E$. The other three are free, so $2^3 = 8$, half of all 16 sets.\n\n- **Works when:** the key is fixed and has one attribute.\n- **Fails when:** no key is fixed. If each attribute were a key, all 15 non-empty sets would be superkeys."
     },
     "cse-2014-2-cs-22": {
       "approach": "For (StudentName, StudentAge) to be a key in this instance, no two tuples may agree on both values. The only other Shankar has age 19, so X must not be 19.",
@@ -1794,7 +1795,8 @@
       "pitfalls": [
         "Comparing X with ages of other students (Swati, Ganesh) — only tuples with the same name matter."
       ],
-      "verification": "With X = 18 or 20, all five (name, age) pairs are distinct."
+      "verification": "With X = 18 or 20, all five (name, age) pairs are distinct.",
+      "shortcut": "Mark the rows with the same name as the row with X: only the other Shankar, whose age is 19. So X must not be **19**. The two called Swati have 19 and 18, which is fine.\n\n- **Works when:** a pair must be a key of the given rows.\n- **Fails when:** more rows share the name. Then each of their ages is forbidden."
     },
     "cse-2014-2-cs-23": {
       "approach": "Fact recall: RIP is the classic distance-vector protocol (Bellman–Ford, hop count); OSPF is the classic link-state protocol (Dijkstra on flooded LSAs).",
@@ -2489,10 +2491,12 @@
       "pitfalls": [
         "Missing $T_2\\to T_1$ and thinking $T_1$ must precede $T_2$ because $T_1$ commits first — commit order alone does not create conflict edges."
       ],
-      "verification": "Serial schedule $T_2,T_3,T_1,T_4$ reproduces every conflicting pair's order."
+      "verification": "Serial schedule $T_2,T_3,T_1,T_4$ reproduces every conflicting pair's order.",
+      "shortcut": "Try strict: $W_3(X)$, then $C_3$, before $T_1$ writes $X$. $W_1(X)$, then $C_1$, before $T_4$ reads. $W_2(Y)$, then $C_2$, before $T_4$ reads. It is strict, so it is recoverable: A and D are out. The arrows run $T_2, T_3, T_1, T_4$ without a circle.\n\n- **Works when:** every writer has ended before its item is touched again.\n- **Fails when:** one has not. Then not strict says nothing yet about recoverable."
     },
     "cse-2014-2-cs-30": {
       "approach": "Block nested-loop join with 2 usable buffers costs $b_{outer} + b_{outer}\\cdot b_{inner}$. The product term is symmetric, so cost is smaller when the smaller relation is outer.",
+      "shortcut": "Two buffers for two tables: block by block. The product of the blocks is the same both ways, so only the first term differs, and the smaller table goes outside: option (A).\n\n- **Works when:** one block of each table is in memory.\n- **Fails when:** the inner table is read once for each **row**. Then fewer rows in a block decide.",
       "concepts": [
         "Nested-loop join",
         "I/O cost"

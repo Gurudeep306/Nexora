@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "index/remove",
+  "title": "Two leaves become one",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "start": [
+      [
+        30,
+        50
+      ],
+      [
+        [
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          30,
+          40
+        ]
+      ],
+      [
+        [
+          50,
+          60
+        ]
+      ]
+    ],
+    "tries": [
+      "40"
+    ]
+  }
+}

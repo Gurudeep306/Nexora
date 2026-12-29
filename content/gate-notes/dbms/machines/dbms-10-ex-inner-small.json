@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "An inner node in 200 bytes",
+  "data": {
+    "fixed": true,
+    "form": "inner",
+    "block": 200,
+    "key": 12,
+    "ptr": 8,
+    "rec": 8
+  }
+}

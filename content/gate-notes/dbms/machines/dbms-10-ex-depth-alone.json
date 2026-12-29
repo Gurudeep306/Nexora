@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/extendible",
+  "title": "One bucket splits alone",
+  "data": {
+    "fixed": true,
+    "depth": 1,
+    "size": 2,
+    "tries": [
+      "4 7 12 1 2 5"
+    ]
+  }
+}

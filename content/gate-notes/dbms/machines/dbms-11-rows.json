@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "processing/nested",
+  "title": "The whole file again, for every row",
+  "hint": "Every cell is one block that is read. Then put s outside.",
+  "wide": true,
+  "data": {
+    "r": {
+      "name": "r",
+      "n": 6,
+      "b": 3
+    },
+    "s": {
+      "name": "s",
+      "n": 20,
+      "b": 5
+    },
+    "way": "row",
+    "fixed": true
+  }
+}

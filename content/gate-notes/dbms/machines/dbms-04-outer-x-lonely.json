@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Ask for the empty place",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
+        ]
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4102",
+          "4104"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "nothing booked",
+        "expr": "π[name](σ[pnr is null](passenger ⟕ booking))"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "Every row has its partner",
+  "data": {
+    "a": "r ⟕ s",
+    "b": "r ⋈ s",
+    "names": [
+      "⟕",
+      "⋈"
+    ],
+    "cases": [
+      {
+        "name": "a foreign key",
+        "tables": {
+          "r": {
+            "cols": "A* B",
+            "rows": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                7
+              ]
+            ]
+          },
+          "s": {
+            "cols": "B* C",
+            "rows": [
+              [
+                3,
+                "x"
+              ],
+              [
+                7,
+                "y"
+              ],
+              [
+                9,
+                "z"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "name": "one B is not there",
+        "tables": {
+          "r": {
+            "cols": "A* B",
+            "rows": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          "s": {
+            "cols": "B* C",
+            "rows": [
+              [
+                3,
+                "x"
+              ],
+              [
+                7,
+                "y"
+              ],
+              [
+                9,
+                "z"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "same": "Nobody was left over, so nobody had to be padded."
+  }
+}

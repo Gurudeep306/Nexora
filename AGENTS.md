@@ -817,6 +817,10 @@ from a range, since test files run in parallel and a clash fails the run.
   ledger `docs/gate/cn/formulas/NN.json` with its derivation and a worked example (`_checks/cn/formulas.py`). `:::formulas{#id}` and
   `:::tricks{#id}` draw the sheets of a whole subject from the lessons, so nothing is typed twice. The last chapter's
   scene runs the whole syllabus as 23 acts on one network; the course home's map is view `course/map` (step = chapter number).
+- **GATE Databases** (`content/gate-notes/dbms/`; being written, 2026-12; 80 GATE lessons in 15 chapters, 17 extra ones in 5) follows the CN course's bar. The owner's brief, parts and shared-file
+  rules `docs/gate/notes-pipeline/dbms.md`, outline `docs/gate/dbms/OUTLINE.md`, model lesson `closure`. Figures are views in `client/src/motion/database/` on the network stage
+  (`docs/ui/database-figures.md`): rows that move, ER, B+ trees, operator trees, schedules, dependencies. One train booking database for every example
+  (`client/src/sql/data/railway.sql`, run by `scripts/gate-notes/railway.mjs`). SQL is not written there: chapter 6 is the subject `sql`.
 - **SQL course and editor** (`content/gate-notes/sql/`; being written, hidden until all parts are in). Job book and parts
   `docs/gate/notes-pipeline/sql.md`, outline `docs/gate/sql/OUTLINE.md`, figures, live queries and problems `docs/ui/sql-figures.md`.
   **Never type a result**: PostgreSQL (PGlite, in `client/src/sql/`) answers every figure (`kind: "sql"`), every `:::sql` query and every problem
@@ -828,7 +832,7 @@ from a range, since test files run in parallel and a clash fails the run.
   taps switches and runs own programs on N16, the course's one machine (`client/src/motion/computer/rules/n16.ts`, second engine `_checks/coa/_n16.py`). The model
   lesson is `instruction-cycle`. The board pictures are rendered by `scripts/coa/boards.mjs` (`--check` says which are missing); a figure that is a scaled scene
   of pictures carries `data-zoom-skip`, or the reader's enlarge button lands outside the page.
-- **GATE Operating Systems** (`content/gate-notes/os/`) is getting one live figure per lesson that the reader changes and runs (chapters 2 and 3, scheduling and synchronisation, are done;
+- **GATE Operating Systems** (`content/gate-notes/os/`) is getting one live figure per lesson that the reader changes and runs (chapters 2, 3 and 6: scheduling, synchronisation and virtual memory, are done;
   2026-12). Plan, order of work and how a figure is made: `docs/gate/os/LIVE.md`. Figures are kind `"system"` (`client/src/motion/system/`): a rule in `rules/` with a second
   engine in `content/gate-notes/_checks/os/`, and one views file per topic. The recorded animations, questions and text stay. Lesson `round-robin` also has Hindi and Hinglish copies
   in `_i18n/`, which must keep the same blocks in the same order.

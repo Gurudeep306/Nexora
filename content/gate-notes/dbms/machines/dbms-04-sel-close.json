@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Close the columns nobody asked for",
+  "hint": "Try pid: why does no row melt there?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      }
+    },
+    "label": "π keeps",
+    "ask": [
+      {
+        "name": "name",
+        "expr": "π[name](passenger)"
+      },
+      {
+        "name": "city",
+        "expr": "π[city](passenger)"
+      },
+      {
+        "name": "name, city",
+        "expr": "π[name, city](passenger)"
+      },
+      {
+        "name": "pid",
+        "expr": "π[pid](passenger)",
+        "end": "The passenger number is a key, so no two rows can become equal."
+      }
+    ]
+  }
+}

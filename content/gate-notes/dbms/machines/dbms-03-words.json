@@ -1,0 +1,213 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The table and its proper words",
+  "hint": "Each step points at one part. Say its name before you read it.",
+  "data": {
+    "steps": [
+      {
+        "title": "The heading",
+        "why": "The name of the table with the names of its columns is the relation schema: passenger(pid, name, phone, city). It changes almost never.",
+        "result": "schema",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name",
+              "phone",
+              "city"
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "title": "The rows of today",
+        "why": "All rows at one moment are the instance, or state. It changes with every insert and delete.",
+        "result": "instance",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name",
+              "phone",
+              "city"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
+              ],
+              [
+                2,
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
+              ],
+              [
+                3,
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
+              ],
+              [
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
+              ]
+            ],
+            "now": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One row",
+        "why": "A row is a tuple: one value for each attribute.",
+        "result": "tuple",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name",
+              "phone",
+              "city"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
+              ],
+              [
+                2,
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
+              ],
+              [
+                3,
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
+              ],
+              [
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
+              ]
+            ],
+            "now": [
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One column",
+        "why": "A column is an attribute. The values that may stand in it are its domain: for pid the whole numbers.",
+        "result": "attribute, domain",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name",
+              "phone",
+              "city"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
+              ],
+              [
+                2,
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
+              ],
+              [
+                3,
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
+              ],
+              [
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
+              ]
+            ],
+            "now": [
+              "1.pid",
+              "2.pid",
+              "3.pid",
+              "5.pid"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One cell",
+        "why": "A cell holds one value that is not taken apart. Such a value is called atomic. Two phones in one cell are not allowed.",
+        "result": "atomic value",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name",
+              "phone",
+              "city"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
+              ],
+              [
+                2,
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
+              ],
+              [
+                3,
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
+              ],
+              [
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
+              ]
+            ],
+            "now": [
+              "2.phone"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

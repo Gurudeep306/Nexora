@@ -4,13 +4,15 @@
   and controls below, or a task with its answer. Only the chapter's own views
   are loaded.
 */
-import { lazy, Suspense, use, useId, useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } from 'react'
+import { Check, Circle } from '@/components/icon/lucide'
 import { Figure, type FigureProps, type FigureStage } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
 import { isNet } from '../network/picture.ts'
 import { SetInput, type InputHandle } from './setInput.ts'
 import { isRecords } from './records/picture.ts'
-import { firstInput, type CompilerSpec, type Control, type Input, type Task, type View, type Views } from './view.ts'
+import { Order } from './Order.tsx'
+import { firstInput, type CompilerSpec, type Control, type Goal, type Input, type Task, type View, type Views } from './view.ts'
 import '../automata/automata.css'
 import './compiler.css'
 
@@ -31,7 +33,7 @@ function Played(props: Omit<FigureProps, 'draw'>) {
   const { lesson } = props
   const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} from={lesson.at} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
   const draw: FigureProps['draw'] = (s) => <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>{own(s)}</Suspense>
-  return <Figure {...props} from={isNet(lesson) ? lesson.at : undefined} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
+  return <Figure {...props} from={isNet(lesson) ? lesson.at : undefined} playOn={isNet(lesson) && lesson.on} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
 }
 
 export function CompilerFigure({ spec }: { spec: CompilerSpec }) {
@@ -53,6 +55,16 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
   const [input, setInput] = useState<Input>(() => firstInput(controls))
   // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(play)
+  // Steps are being moved: the picture rests on its end, so that every move shows what it changed.
+  const [moved, setMoved] = useState(false)
+  const goals = useMemo(() => view.goals?.(data) ?? [], [view, data])
+  const [met, setMet] = useState<number[]>([])
+  // Judged when the reader rests: a step dragged past others must not tick what it only passed through.
+  useEffect(() => {
+    if (!goals.length) return
+    const t = setTimeout(() => setMet((m) => { const now = goals.flatMap((g, i) => (!m.includes(i) && g.met(input) ? [i] : [])); return now.length ? [...m, ...now] : m }), 600)
+    return () => clearTimeout(t)
+  }, [goals, input])
   const lesson = useMemo(() => view.make!(data, input), [view, data, input])
   /** The reader's own value; the sentence that says what is wrong with it, or ''. */
   const set = (key: string, value: string): string => {
@@ -62,7 +74,9 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
     } catch (e) {
       return (e as Error).message
     }
-    setAsked(true)
+    const byHand = controls.find((c) => c.key === key)?.kind === 'order'
+    setAsked(!byHand)
+    setMoved(byHand)
     setInput(next)
     return ''
   }
@@ -79,6 +93,7 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
   const small = controls.filter((c) => c.kind === 'choice' || c.kind === 'number')
   return (
     <>
+      {goals.length > 0 && <Goals goals={goals} met={met} of={spec.title} />}
       {controls.map((c) => (c.kind === 'text' ? <Line key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : c.kind === 'lines' ? <Lines key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : null))}
       {small.length > 0 && (
         <div className="am-bar">
@@ -87,10 +102,32 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
           ))}
         </div>
       )}
+      {controls.map((c) => (c.kind === 'order' ? <Order key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : null))}
       <SetInput value={handle}>
-        <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} onEnd={onEnd} />
+        <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={moved || spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} playInView={!moved} onEnd={onEnd} />
       </SetInput>
     </>
+  )
+}
+
+function Goals({ goals, met, of }: { goals: Goal[]; met: number[]; of: string }) {
+  return (
+    <section className="cp-goals" aria-label={`Your task: ${of}`}>
+      <p className="cp-goals-n">
+        Your task <span>{met.length} of {goals.length}</span>
+      </p>
+      <div className="cp-goal-list" role="list" aria-live="polite">
+        {goals.map((g, i) => (
+          <div role="listitem" key={g.ask} data-met={met.includes(i) || undefined}>
+            {met.includes(i) ? <Check size={16} aria-label="Done:" /> : <Circle size={16} aria-hidden />}
+            <span>
+              {g.ask}
+              {met.includes(i) && <span className="cp-goal-why">{g.why}</span>}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 

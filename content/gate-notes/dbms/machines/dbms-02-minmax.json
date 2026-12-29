@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "er/count",
+  "title": "Read (min, max) from the lines",
+  "hint": "Count at every dot. Then change the lines.",
+  "data": {
+    "pairs": [
+      [
+        "4101",
+        "Asha"
+      ],
+      [
+        "4102",
+        "Asha"
+      ],
+      [
+        "4104",
+        "Ravi"
+      ]
+    ],
+    "tries": [
+      "4101-Asha, 4102-Asha, 4102-Ravi",
+      "4101-Asha, 4102-Ravi, 4104-Zoya"
+    ],
+    "left": [
+      "4101",
+      "4102",
+      "4104"
+    ],
+    "right": [
+      "Asha",
+      "Ravi",
+      "Zoya"
+    ],
+    "names": [
+      "booking",
+      "passenger"
+    ]
+  }
+}

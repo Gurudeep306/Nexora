@@ -1,0 +1,60 @@
+{
+  "kind": "database",
+  "view": "index/listed",
+  "title": "Six trains",
+  "data": {
+    "cols": [
+      "No.",
+      "name",
+      "from",
+      "departs"
+    ],
+    "rows": [
+      [
+        1,
+        "Aravalli",
+        "NDLS",
+        "06:10"
+      ],
+      [
+        2,
+        "Aravalli",
+        "JP",
+        "17:45"
+      ],
+      [
+        3,
+        "Sabarmati",
+        "NDLS",
+        "19:55"
+      ],
+      [
+        4,
+        "Sabarmati",
+        "ADI",
+        "18:30"
+      ],
+      [
+        5,
+        "Konkan",
+        "MMCT",
+        "13:05"
+      ],
+      [
+        6,
+        "Western",
+        "NDLS",
+        "16:25"
+      ]
+    ],
+    "list": [
+      1,
+      5,
+      6,
+      2,
+      4,
+      3
+    ],
+    "start": "departs"
+  }
+}

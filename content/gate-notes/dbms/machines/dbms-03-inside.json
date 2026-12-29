@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "relations/inside",
+  "title": "One difference is always empty",
+  "hint": "Which of the two can you promise for every legal state?",
+  "wide": true,
+  "data": {
+    "a": {
+      "name": "booking",
+      "cols": [
+        "pnr",
+        "pid"
+      ],
+      "col": "pid",
+      "rows": [
+        [
+          4101,
+          1
+        ],
+        [
+          4102,
+          1
+        ],
+        [
+          4104,
+          2
+        ]
+      ]
+    },
+    "b": {
+      "name": "passenger",
+      "cols": [
+        "pid",
+        "name"
+      ],
+      "col": "pid",
+      "rows": [
+        [
+          1,
+          "Asha Verma"
+        ],
+        [
+          2,
+          "Ravi Kumar"
+        ],
+        [
+          8,
+          "Zoya Sheikh"
+        ]
+      ]
+    },
+    "more": [
+      4114,
+      8
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "dependencies/lab",
+  "title": "Your own table",
+  "hint": "Type dependencies like AB -> C, one on each line, and a set to start with.",
+  "data": {
+    "tries": [
+      {
+        "name": "A chain",
+        "fds": "A -> B; B -> C; C -> D",
+        "from": "A"
+      },
+      {
+        "name": "A circle",
+        "fds": "AB -> C; C -> D; D -> A",
+        "from": "BC"
+      },
+      {
+        "name": "Two parts",
+        "fds": "A -> B; CD -> E; E -> C",
+        "from": "AD"
+      }
+    ]
+  }
+}

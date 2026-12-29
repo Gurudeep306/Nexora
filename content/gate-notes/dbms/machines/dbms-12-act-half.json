@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "schedules/letters",
+  "title": "A cancellation is cut off",
+  "data": {
+    "first": "A"
+  }
+}

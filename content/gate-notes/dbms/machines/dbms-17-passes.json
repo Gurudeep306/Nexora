@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "processing/passes",
+  "title": "Counting passes and blocks",
+  "hint": "Take your own numbers.",
+  "wide": true,
+  "data": {
+    "b": 100,
+    "m": 5,
+    "maxB": 2000,
+    "maxM": 60
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Names that stand once",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "6"
+        ]
+      },
+      "twice": {
+        "ask": "π[p1.name](ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid ≠ p2.pid] ρ[p2](passenger))"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "once",
+        "expr": "π[name](passenger) − ρ[twice(name)](twice)"
+      }
+    ]
+  }
+}

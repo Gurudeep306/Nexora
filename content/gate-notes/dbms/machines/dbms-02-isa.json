@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "er/isa",
+  "title": "Who may stand where?",
+  "hint": "Asha studies and teaches. Kiran is a guard. Try all four settings.",
+  "wide": true,
+  "data": {
+    "whole": "Person",
+    "kinds": [
+      "Student",
+      "Teacher"
+    ],
+    "people": [
+      {
+        "name": "Asha",
+        "in": [
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Omar",
+        "in": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "Meera",
+        "in": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "Kiran",
+        "in": [
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}

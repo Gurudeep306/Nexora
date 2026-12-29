@@ -63,7 +63,7 @@ own animated walkthroughs.
 - **You can already:** follow a page fault through all its steps ([demand paging](lesson:demand-paging)). One of these steps was "choose a victim".
 - **What is still missing:** how to choose.
 - **What comes next:** the thrashing lesson shows what happens when no choice is good any more, because there are too few frames.
-- **Try it yourself:** in the replacement lab you can type your own reference string and watch all the rules.
+- **Try it yourself:** further down you can type your own reference string, watch every rule, and choose the victims yourself.
 
 ## The setting: reference string, frames, hits and faults
 
@@ -331,6 +331,16 @@ With a linked list each step takes $O(1)$. GATE 1996 gives you such a list and l
 :::viz{#lru-viz spec="os-page-replacement-lru" mode="animate" depth="standard"}
 :::
 
+**Try it: who leaves?** Tap a rule to watch it. Then tap "You" and choose the victims yourself.
+
+:::machine{#fig-replace spec="os-06-replace" depth="quick"}
+:::
+
+- **The first string with 3 frames:** FIFO makes 9 faults, LRU 10, and OPT 7. LRU is a good rule, but it does not win every time.
+- **The third string:** pages 1 and 2 are used all the time. LRU sees that and makes 6 faults, FIFO 8.
+- **You against OPT:** look ahead in the row of pages and send away the one that is needed last. That *is* OPT, so you can reach 7 as well.
+- **Your own string:** type the numbers of any question and compare your table with this one.
+
 :::note{#lru-gate title="Why this matters in GATE" depth="quick"}
 LRU counts appear in 1993, 2007-83, 2012, 2014-3, 2015, 2022, 2023 and IT-2008. **Common mistake:** on a
 hit, forgetting to move the page to the MRU end — that turns LRU into "evict the coldest at fault time
@@ -474,6 +484,15 @@ A **dirty** page costs more to evict, because it must be written to the disk fir
 
 :::viz{#enh-viz spec="os-page-replacement-enh-clock" mode="animate" depth="standard"}
 :::
+
+**Try it: turn the hand.** The yellow triangle is the hand. Under each frame stands its mark R, and with "Two marks" also D.
+
+:::machine{#fig-clock spec="os-06-clock" depth="quick"}
+:::
+
+- **The first string:** second chance makes 5 faults, FIFO 6. The mark saved page 5.
+- **The third string** gives 9 faults, exactly like FIFO. When all pages carry the mark, the hand goes once round and takes the first one.
+- **A page that is written** is typed with a w, like 1w. Its corner turns red, and "Two marks" tries to keep it.
 
 ::::example{#ex-enh-clock level="medium" title="Enhanced clock protects the dirty page" depth="standard"}
 Reference string 1, 2, 3, 4, 1, 5, 2, 6, 3, 5 with 3 frames; pages 1 and 4 are dirty. Count faults
@@ -686,6 +705,15 @@ OPT do not** (they are stack algorithms, below). Random replacement can exhibit 
 
 :::viz{#belady-viz spec="os-page-replacement-belady" mode="animate" depth="standard"}
 :::
+
+**Try it: one frame more.** Pull the yellow point along the curve. The two rows show what lies in the smaller and in the larger memory.
+
+:::machine{#fig-frames spec="os-06-frames" depth="quick"}
+:::
+
+- **FIFO, 3 frames against 4:** 9 faults against 10. Follow the steps: a red page lies in the small memory, but not in the large one.
+- **LRU:** no page ever turns red. What fits into the small memory is always in the larger one too, so the curve never rises.
+- **OPT** has the same property, and lies below both.
 
 ::::example{#ex-belady-curve level="gate" title="The anomaly curve for FIFO on the running example" depth="standard"}
 For $R$ under FIFO, give the fault count for 1 through 6 frames.

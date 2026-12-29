@@ -42,7 +42,7 @@ export interface Seg {
 
 /* ------------------------------------------------------------------- map */
 
-export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud' | 'person' | 'house' | 'post' | 'shop' | 'tower' | 'satellite' | 'gate'
+export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud' | 'person' | 'house' | 'post' | 'shop' | 'tower' | 'satellite' | 'gate' | 'database' | 'file'
 export interface MapNode {
   id: string
   part: Part
@@ -150,6 +150,8 @@ export interface TimePanel extends Base {
   shared?: boolean
   /** A line across: the present moment. Nothing below it has happened, so it is not drawn yet: give all sends at once and move `now`. */
   now?: number
+  /** false: no number at that line, for a story in which only the order counts. */
+  clock?: false
 }
 
 /* ------------------------------------------------- headers, bits, units */
@@ -179,6 +181,8 @@ export interface Cell {
   id?: string
   v: string
   tone?: Tone
+  /** The reader can tap it: it sets this control. */
+  tap?: { label: string; set: { key: string; value: string } }
 }
 export interface BitRow {
   id: string
@@ -351,6 +355,8 @@ export interface NetLesson extends Lesson {
   panels: Panel[][]
   /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
   at?: number
+  /** With `at`: it plays on from there, up to the reader's next choice. */
+  on?: boolean
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 

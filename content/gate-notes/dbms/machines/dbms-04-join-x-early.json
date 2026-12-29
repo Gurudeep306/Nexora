@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "Close early what nobody needs",
+  "data": {
+    "a": "π[name](passenger ⋈ booking)",
+    "b": "π[name](π[pid, name](passenger) ⋈ π[pid](booking))",
+    "names": [
+      "π at the end",
+      "π early"
+    ],
+    "cases": [
+      {
+        "name": "four passengers",
+        "tables": {
+          "passenger": {
+            "of": "passenger",
+            "cols": "pid name city",
+            "keep": [
+              "1",
+              "2",
+              "3",
+              "8"
+            ]
+          },
+          "booking": {
+            "of": "booking",
+            "cols": "pnr pid",
+            "keep": [
+              "4101",
+              "4102",
+              "4104",
+              "4105"
+            ]
+          }
+        }
+      }
+    ],
+    "same": "pid stayed open on both sides, so every row met the partners it had before."
+  }
+}

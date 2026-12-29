@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "The number is not the stamp",
+  "data": {
+    "run": "r1(A) w2(A) r3(A)",
+    "ts": {
+      "T1": 30,
+      "T2": 20,
+      "T3": 10
+    }
+  }
+}

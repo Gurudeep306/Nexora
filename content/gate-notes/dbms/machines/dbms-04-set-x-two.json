@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/atleast",
+  "title": "Trains with at least two bookings",
+  "data": {
+    "tables": {
+      "booking": {
+        "of": "booking",
+        "cols": "pnr train_no"
+      }
+    },
+    "table": "booking",
+    "key": "pnr",
+    "by": "train_no",
+    "one": "train",
+    "many": "bookings",
+    "k": 2,
+    "most": 5
+  }
+}

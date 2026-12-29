@@ -1,0 +1,5 @@
+{
+  "title": "Concurrency control",
+  "summary": "Many transactions at once without a lost seat: locks and their two phases, deadlocks, and timestamps.",
+  "flow": true
+}

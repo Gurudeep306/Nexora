@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "Who must have a line?",
+  "hint": "The lines stay the same. Switch on who must take part.",
+  "data": {
+    "ratio": "N:1",
+    "ask": "part",
+    "part": "left",
+    "pairs": [
+      [
+        "4101",
+        "Asha"
+      ],
+      [
+        "4102",
+        "Asha"
+      ],
+      [
+        "4104",
+        "Ravi"
+      ]
+    ],
+    "left": [
+      "4101",
+      "4102",
+      "4104"
+    ],
+    "right": [
+      "Asha",
+      "Ravi",
+      "Zoya"
+    ],
+    "names": [
+      "booking",
+      "passenger"
+    ]
+  }
+}

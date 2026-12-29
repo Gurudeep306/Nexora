@@ -1,0 +1,54 @@
+{
+  "kind": "database",
+  "view": "schedules/reorder",
+  "title": "Lab: when may they commit?",
+  "hint": "Now the commits are steps too. The last step names the class.",
+  "wide": true,
+  "data": {
+    "classes": true,
+    "start": {
+      "S": 2
+    },
+    "about": "Train 29417 has 2 free seats on 21 January. S is seats_left. T1 books one seat, and so does T2.",
+    "programs": [
+      "r1(S); w1(S) = S - 1; c1",
+      "r2(S); w2(S) = S - 1; c2"
+    ],
+    "tries": [
+      {
+        "name": "T1, then T2",
+        "schedule": "r1(S) w1(S) c1 r2(S) w2(S) c2"
+      },
+      {
+        "name": "T2, then T1",
+        "schedule": "r2(S) w2(S) c2 r1(S) w1(S) c1"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Make a schedule that is not recoverable.",
+        "want": "not recoverable",
+        "schedule": "r1(S) w1(S) r2(S) w2(S) c2 c1",
+        "why": "The reader committed before the writer. If the writer fails now, the reader cannot be taken back any more."
+      },
+      {
+        "ask": "Repair it with one move: recoverable, but not cascadeless.",
+        "want": "recoverable, not cascadeless",
+        "schedule": "r1(S) w1(S) r2(S) w2(S) c1 c2",
+        "why": "The writer commits first now. The reader still used the value too early, so an abort would have taken it along."
+      },
+      {
+        "ask": "Now cascadeless, but not strict.",
+        "want": "cascadeless, not strict",
+        "schedule": "r1(S) r2(S) w1(S) w2(S) c1 c2",
+        "why": "Nobody reads a value that is not committed, but one writes over it. An undo would now destroy the newer value."
+      },
+      {
+        "ask": "Mix the two so that the schedule is strict.",
+        "want": "strict, mixed",
+        "schedule": "r1(S) r2(S) w1(S) c1 w2(S) c2",
+        "why": "Undo is easy now. Yet look at the table: one booking is lost. Strict protects the undo. It does not promise right values."
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/fill",
+  "title": "Twenty bookings in a block",
+  "hint": "Each bar is one booking.",
+  "data": {
+    "block": 4096,
+    "record": 200,
+    "n": 4000000
+  }
+}

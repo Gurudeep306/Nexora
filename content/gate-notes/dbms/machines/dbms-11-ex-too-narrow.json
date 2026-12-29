@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "A projection that takes too much",
+  "data": {
+    "steps": [
+      {
+        "title": "Right: keep the join column",
+        "why": "pid is not wanted in the answer, but the join above needs it.",
+        "plan": [
+          "project",
+          "name",
+          [
+            "join",
+            "pid",
+            [
+              "project",
+              "pid, name",
+              "passenger"
+            ],
+            [
+              "select",
+              "train_no = 29101",
+              "booking"
+            ]
+          ]
+        ],
+        "now": "π pid, name"
+      },
+      {
+        "title": "Too early: only at the top",
+        "why": "The last step drops pid, after its last use. {rows} rows come out. Ravi Kumar stands there twice: these are two people.",
+        "plan": [
+          "project",
+          "name",
+          [
+            "join",
+            "pid",
+            [
+              "project",
+              "pid, name",
+              "passenger"
+            ],
+            [
+              "select",
+              "train_no = 29101",
+              "booking"
+            ]
+          ]
+        ],
+        "now": "π name"
+      }
+    ]
+  }
+}

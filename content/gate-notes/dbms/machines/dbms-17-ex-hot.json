@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "slow/queue",
+  "title": "Four bookings, one counter",
+  "data": {
+    "hold": 20,
+    "days": [
+      1,
+      2,
+      1,
+      2
+    ]
+  }
+}

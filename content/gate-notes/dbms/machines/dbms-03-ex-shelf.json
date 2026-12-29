@@ -1,0 +1,88 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "A book and its shelf",
+  "data": {
+    "tables": [
+      {
+        "name": "book",
+        "cols": [
+          "bno",
+          "title",
+          "sno"
+        ],
+        "key": "bno",
+        "rows": [
+          [
+            1,
+            "Sets",
+            "S1"
+          ],
+          [
+            2,
+            "Maps",
+            "S1"
+          ],
+          [
+            3,
+            "Trees",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "shelf",
+        "cols": [
+          "sno",
+          "room"
+        ],
+        "key": "sno",
+        "rows": [
+          [
+            "S1",
+            "A"
+          ],
+          [
+            "S2",
+            "B"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "book",
+        "col": "sno",
+        "to": "shelf"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Book 4 on shelf S7",
+        "kind": "insert",
+        "table": "book",
+        "row": [
+          4,
+          "Heaps",
+          "S7"
+        ]
+      },
+      {
+        "name": "Book 4 on no shelf",
+        "kind": "insert",
+        "table": "book",
+        "row": [
+          4,
+          "Heaps",
+          null
+        ]
+      },
+      {
+        "name": "Remove shelf S2",
+        "kind": "delete",
+        "table": "shelf",
+        "key": "S2"
+      }
+    ]
+  }
+}

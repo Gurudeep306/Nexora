@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "Who reads the old value?",
+  "data": {
+    "cases": [
+      {
+        "name": "The old value",
+        "schedule": "r1(X) w2(X)"
+      }
+    ]
+  }
+}

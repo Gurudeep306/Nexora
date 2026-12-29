@@ -1,0 +1,119 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The sheet falls into two",
+  "hint": "Compare the number of cells before and after.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "booking_sheet",
+      "cols": [
+        "pnr",
+        "train_no",
+        "pid",
+        "pname",
+        "phone"
+      ],
+      "key": [
+        "pnr"
+      ],
+      "rows": [
+        [
+          4101,
+          29101,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4102,
+          29205,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4103,
+          29417,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4104,
+          29101,
+          2,
+          "Ravi Kumar",
+          "90000 11002"
+        ],
+        [
+          4105,
+          29205,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4106,
+          29206,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4107,
+          29311,
+          4,
+          "Imran Khan",
+          null
+        ],
+        [
+          4108,
+          29101,
+          5,
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4110,
+          29417,
+          5,
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4112,
+          29102,
+          7,
+          "John Mathew",
+          "90000 11007"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "booking",
+        "cols": [
+          "pnr",
+          "train_no",
+          "pid"
+        ],
+        "key": [
+          "pnr"
+        ]
+      },
+      {
+        "name": "passenger",
+        "cols": [
+          "pid",
+          "pname",
+          "phone"
+        ],
+        "key": [
+          "pid"
+        ]
+      }
+    ],
+    "end": "Asha has a new phone: one row changes. Zoya registers: one new row. John cancels: he stays a passenger."
+  }
+}

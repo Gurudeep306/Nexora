@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: put them on their level",
+  "data": {
+    "ask": "On which level does each of these live?",
+    "options": [
+      "external",
+      "conceptual",
+      "internal"
+    ],
+    "items": [
+      {
+        "name": "The conductor’s list of seats",
+        "is": "external",
+        "why": "it is a view: what one kind of user sees."
+      },
+      {
+        "name": "The table booking and its key",
+        "is": "conceptual",
+        "why": "it says what is stored, not how."
+      },
+      {
+        "name": "An index on pnr",
+        "is": "internal",
+        "why": "it only makes finding faster. No answer changes."
+      },
+      {
+        "name": "A rule: every fare is above 0",
+        "is": "conceptual",
+        "why": "it is about the data itself, for all users."
+      },
+      {
+        "name": "Block 1 holds the rows 3 and 4",
+        "is": "internal",
+        "why": "it says where rows lie on the disk."
+      }
+    ]
+  }
+}

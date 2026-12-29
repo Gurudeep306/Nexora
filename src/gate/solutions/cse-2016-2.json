@@ -1517,7 +1517,8 @@
           "reason": "Leaf occupancy can differ widely too (half-full to full)."
         }
       ],
-      "verification": "Insertion/deletion only change height at the root, so depths remain identical."
+      "verification": "Insertion/deletion only change height at the root, so depths remain identical.",
+      "shortcut": "Balanced here means one thing: **all leaves are on one level**. That is A.\n\n- **Works when:** the tree is a B-tree or a B⁺ tree.\n- **Fails when:** the tree is an AVL tree. There the heights may differ by 1, which is the idea behind option B."
     },
     "cse-2016-2-cs-22": {
       "approach": "An edge $T_i\\to T_j$ means $T_i$ must precede $T_j$; for an acyclic graph a topological order respects every such edge, giving an equivalent serial schedule.",
@@ -1569,7 +1570,8 @@
           "reason": "Indices carry no information about conflicts."
         }
       ],
-      "verification": "Example: edges $T_2\\to T_1$ — ascending index order $T_1,T_2$ would be wrong; topological order gives $T_2,T_1$."
+      "verification": "Example: edges $T_2\\to T_1$ — ascending index order $T_1,T_2$ would be wrong; topological order gives $T_2,T_1$.",
+      "shortcut": "An edge means “must come before”. Only one of the four orders is defined by that: the topological order.\n\n- **Works when:** the graph has no circle.\n- **Fails when:** the edges mean something else. For shortest ways, for example, breadth-first is the right one."
     },
     "cse-2016-2-cs-23": {
       "approach": "A signature is created with the signer’s private key, so anyone verifies it with the signer’s public key.",
@@ -3453,7 +3455,8 @@
       "pitfalls": [
         "Treating the write–write conflict $w_1(X) \\ldots w_2(X)$ as a cascading-abort cause; only dirty reads cascade."
       ],
-      "verification": "Listed all read operations and the last writer before each — none had an uncommitted writer."
+      "verification": "Listed all read operations and the last writer before each — none had an uncommitted writer.",
+      "shortcut": "Does anybody read a foreign value? Both read $X$ before the first write, and $Y$ is never written. So no abort can cascade: C. $w_2(X)$ covers $w_1(X)$ before $a_1$, so it is not strict.\n\n- **Works when:** no foreign value is read.\n- **Fails when:** one is read. Then compare the place of the writer's commit with the read and with the reader's commit."
     },
     "cse-2016-2-cs-52": {
       "approach": "Compute total capacity per district, average those totals, and count districts at or above the average.",

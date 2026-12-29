@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "A ticket that fills itself",
+  "hint": "Start with the ticket number, then with a seat of a train, then with the train alone.",
+  "wide": true,
+  "data": {
+    "from": [
+      "pnr",
+      "train_no, seat_no",
+      "train_no"
+    ],
+    "schema": "pnr, train_no, seat_no, tname, class, amount",
+    "fds": "pnr -> train_no, seat_no; train_no -> tname; train_no, seat_no -> class; train_no, class -> amount"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "forms/product",
+  "title": "Two lists that multiply",
+  "hint": "Make both lists longer.",
+  "data": {
+    "x": [
+      "train",
+      29205
+    ],
+    "left": [
+      "stop",
+      [
+        "Jaipur",
+        "Ajmer",
+        "Abu Road"
+      ]
+    ],
+    "right": [
+      "meal",
+      [
+        "Thali",
+        "Biryani",
+        "Tea"
+      ]
+    ],
+    "m": 2,
+    "n": 3
+  }
+}

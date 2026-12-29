@@ -1313,7 +1313,8 @@
           "reason": "It is dependency preserving."
         }
       ],
-      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty."
+      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty.",
+      "shortcut": "The parts share **no** column: the join pairs everything with everything, so lossy. Both arrows lie inside a part, so preserved.\n\n- **Works when:** no column is shared, and each arrow fits into one part.\n- **Fails when:** a column is shared. Then close it before you decide."
     },
     "cse-2001-a-24": {
       "approach": "Relational algebra has no recursion; a fixed-length expression can follow only a bounded number of edges, so reachability (transitive closure) is not expressible.",
@@ -1368,7 +1369,8 @@
           "reason": "Needs transitive closure — unbounded length."
         }
       ],
-      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra."
+      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra.",
+      "shortcut": "Count the arrows you need at once: a neighbour 1, a self loop 1, a cycle of less than three vertices 2. Reachable: as many as the path is long, and that has no limit. D.\n\n- **Works when:** the expression must have a fixed length for all graphs.\n- **Fails when:** the number of vertices were fixed. Then a long expression with enough joins would do."
     },
     "cse-2001-a-25": {
       "approach": "A selection on an attribute of $r$ can be pushed down into $r$ before the join.",
@@ -1419,7 +1421,8 @@
           "reason": "C holds."
         }
       ],
-      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$."
+      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$.",
+      "shortcut": "Where does $A$ live? In $R$. So the test goes to $r$ and $s$ stays: $\\sigma_{A = a}(r) \\bowtie s$, option **C**. A and B cannot be right, because they have no columns of $s$.\n\n- **Works when:** the operator below is a join or a product.\n- **Fails when:** the join is an outer join that pads $r$. Then a test on $A$ after the join and before it can differ."
     },
     "cse-2001-a-26": {
       "approach": "Fix the units digit first (it decides evenness) and split on whether it is 0, because 0 cannot also be the leading digit.",
@@ -2901,7 +2904,8 @@
       "pitfalls": [
         "Missing that BC is also a key in (C)."
       ],
-      "verification": "Same pattern as the textbook street-city-zip example."
+      "verification": "Same pattern as the textbook street-city-zip example.",
+      "shortcut": "Look for an arrow that leads from a non-key **back into the key**: $AB \\to C$ with $C \\to A$. Cutting there tears $AB$ apart. The other options are chains or have one key.\n\n- **Works when:** no other arrow replaces the one that is lost.\n- **Fails when:** the arrow back starts from a key. Then the table is in BCNF already."
     },
     "cse-2001-a-49": {
       "approach": "An expression is unsafe if its result can contain tuples not drawn from the database domain — a bare negation is the typical case.",
@@ -2963,7 +2967,8 @@
       "pitfalls": [
         "Thinking any negation is unsafe — (A) negates only a condition on an already-bound value."
       ],
-      "verification": "Standard example from database texts."
+      "verification": "Standard example from database texts.",
+      "shortcut": "Point at the table that $t$ comes from. A and D have $t[A] = u[A]$ with $u \\in R_1$. C has only $\\neg(t \\in R_1)$: every tuple in the world that is not in $R_1$. C.\n\n- **Works when:** one option is unsafe for every database.\n- **Fails when:** you test B strictly. Without an “x” in $R_1$ it lets everything in, but with one it ends. C never does."
     },
     "cse-2001-a-50": {
       "approach": "Deleting $(x,y)$ cascades to every tuple whose ub equals x, and recursively onward; follow the inequalities lb ≤ ub along the chain.",
@@ -3017,7 +3022,8 @@
       "pitfalls": [
         "Mixing up which column references which: ub references the primary key lb."
       ],
-      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$)."
+      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$).",
+      "shortcut": "Deleted rows have ub = x, so lb ≤ x. The next ones have ub = that lb. So numbers only go **down**: w < x is possible, z > x is not.\n\n- **Works when:** every row has lb ≤ ub.\n- **Fails when:** the foreign key were lb and the key ub. Then the wave would go up."
     },
     "cse-2001-b-51-a": {
       "approach": "Prove set equality by a chain of equivalences on an arbitrary set $X$: membership in a powerset is just the subset relation, and \"subset of an intersection\" splits into two subset conditions.",
@@ -5776,7 +5782,8 @@
       "pitfalls": [
         "Omitting $e1.regno \\ne e2.regno$: every tuple matches itself, so every name would be returned."
       ],
-      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}."
+      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}.",
+      "shortcut": "Two readers in one table: $\\rho_{e_1}$ and $\\rho_{e_2}$. One test for what is the same ($name$), one for “not the same row” ($regno$, the key). Then $\\pi_{e_1.name}$ strikes the copies.\n\n- **Works when:** the two rows can be told apart by a key.\n- **Fails when:** the second test is on $score$. Two namesakes with the same score would be missed."
     },
     "cse-2001-b-69-b": {
       "approach": "Compare each score with a scalar subquery that computes the overall average.",
@@ -6110,7 +6117,8 @@
         "In a B+ tree a leaf split copies the separator up (it stays in the leaf); an internal split moves it up.",
         "Splitting [10, 50, 80] as [10] [50, 80] is the other convention — it gives different (equally valid) trees, so state your choice."
       ],
-      "verification": "All leaves are at the same depth, every node has at most 2 keys, and a left-to-right leaf scan gives 10, 30, 50, 70, 80, 90, 100."
+      "verification": "All leaves are at the same depth, every node has at most 2 keys, and a left-to-right leaf scan gives 10, 30, 50, 70, 80, 90, 100.",
+      "shortcut": "2 keys in each node. Every third key splits a leaf: 2 stay, 1 goes, and the first key of the new leaf is **copied**. When an inner node has 3 keys, its middle one is **moved**. The official papers accept any one split rule: say yours first.\n\n- **Works when:** you use the same rule for all seven keys.\n- **Fails when:** you change the rule in the middle. With the longer half on the right, the root after 10 is already 50, not 80."
     },
     "cse-2001-b-70-b": {
       "approach": "Minimum occupancy for fan-out 3: a leaf needs at least 1 key, an internal node at least 2 children. Deleting 30 is harmless; deleting 10 empties a leaf, forcing a merge whose parent then underflows and borrows through the root.",
@@ -6313,7 +6321,8 @@
         "Merging the two internal nodes is impossible here (it would need 4 children); redistribution is required.",
         "Separator keys may remain in internal nodes after their leaf entry is deleted; only structure changes need fixing."
       ],
-      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2."
+      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2.",
+      "shortcut": "30 leaves the leaf (10): one key is enough, finished. Then 10 goes, and its leaf is empty. (50) cannot lend: the leaves merge, and their signpost is dropped. The inner node has one child left. Its neighbour (80, 100) can lend **through the root**: 70 comes down, 80 goes up. Root 80, below it 70 and 100.\n\n- **Works when:** the tree of part (a) was built with the longer half on the left.\n- **Fails when:** you used another split rule. The steps are the same, but the tree looks different, and that is accepted."
     }
   }
 }

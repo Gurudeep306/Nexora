@@ -1,0 +1,70 @@
+{
+  "kind": "database",
+  "view": "index/bitmap",
+  "title": "Conditions as rows of bits",
+  "hint": "Over the columns: the last two digits of the booking.",
+  "wide": true,
+  "data": {
+    "names": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "maps": [
+      {
+        "id": "t1",
+        "name": "29101",
+        "bits": "1001000100100"
+      },
+      {
+        "id": "t2",
+        "name": "29205",
+        "bits": "0100100010000"
+      },
+      {
+        "id": "cnf",
+        "name": "CNF",
+        "bits": "1111111101010"
+      },
+      {
+        "id": "wl",
+        "name": "WL",
+        "bits": "0000000010100"
+      },
+      {
+        "id": "can",
+        "name": "CAN",
+        "bits": "0000000000001"
+      }
+    ],
+    "asks": [
+      {
+        "name": "29101 and CNF",
+        "a": "t1",
+        "op": "and",
+        "b": "cnf"
+      },
+      {
+        "name": "WL or CAN",
+        "a": "wl",
+        "op": "or",
+        "b": "can"
+      },
+      {
+        "name": "not CNF",
+        "a": "cnf",
+        "op": "not"
+      }
+    ]
+  }
+}

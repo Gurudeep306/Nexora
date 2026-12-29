@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Who has booked 29101 and 29205?",
+  "hint": "Why is the first answer empty?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
+        ]
+      },
+      "went": {
+        "cols": "pid* train_no*",
+        "rows": [
+          [
+            1,
+            29101
+          ],
+          [
+            1,
+            29205
+          ],
+          [
+            2,
+            29101
+          ],
+          [
+            3,
+            29205
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "one σ",
+        "expr": "π[pid](σ[train_no = 29101 ∧ train_no = 29205](went))",
+        "end": "No single row can hold two train numbers."
+      },
+      {
+        "name": "two answers and ∩",
+        "expr": "π[pid](σ[train_no = 29101](went)) ∩ π[pid](σ[train_no = 29205](went))"
+      }
+    ]
+  }
+}

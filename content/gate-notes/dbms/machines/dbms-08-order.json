@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "An order with a list of items",
+  "data": {
+    "table": {
+      "name": "orders",
+      "cols": [
+        "bill",
+        "city",
+        "item"
+      ],
+      "key": [
+        "bill"
+      ],
+      "rows": [
+        [
+          71,
+          "Pune",
+          [
+            "pen",
+            "ink"
+          ]
+        ],
+        [
+          72,
+          "Surat",
+          "pen"
+        ],
+        [
+          73,
+          "Delhi",
+          [
+            "map",
+            "pen"
+          ]
+        ]
+      ]
+    },
+    "col": "item",
+    "key": [
+      "bill",
+      "item"
+    ],
+    "ask": "How many orders have a pen?",
+    "depends": "bill -> city"
+  }
+}

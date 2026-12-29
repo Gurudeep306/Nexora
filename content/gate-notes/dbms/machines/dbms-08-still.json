@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "In 3NF, and still a copy",
+  "hint": "Each member of the staff has one duty.",
+  "data": {
+    "tables": [
+      {
+        "name": "crew",
+        "table": {
+          "name": "crew",
+          "cols": [
+            "train_no",
+            "duty",
+            "member"
+          ],
+          "key": [
+            "train_no",
+            "duty"
+          ],
+          "rows": [
+            [
+              29101,
+              "tickets",
+              "Sunil"
+            ],
+            [
+              29102,
+              "tickets",
+              "Sunil"
+            ],
+            [
+              29205,
+              "tickets",
+              "Farah"
+            ],
+            [
+              29101,
+              "meals",
+              "Leela"
+            ],
+            [
+              29102,
+              "meals",
+              "Leela"
+            ]
+          ]
+        },
+        "fds": "train_no, duty -> member; member -> duty"
+      }
+    ]
+  }
+}

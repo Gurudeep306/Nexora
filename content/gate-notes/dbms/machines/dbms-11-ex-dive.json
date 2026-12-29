@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "processing/probe",
+  "title": "Two bookings, two dives",
+  "data": {
+    "outer": "booking",
+    "cols": [
+      "pnr",
+      "status"
+    ],
+    "rows": [
+      "4109",
+      "4113"
+    ],
+    "inner": "payment",
+    "on": "pnr"
+  }
+}

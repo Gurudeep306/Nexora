@@ -1,0 +1,78 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "A card is refused",
+  "data": {
+    "start": {
+      "S": 2,
+      "N": 0
+    },
+    "who": {
+      "T1": "Zoya books"
+    },
+    "about": "Zoya books seat B1-9 on train 29417. Then her card is refused.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29417-21Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      },
+      "N": {
+        "table": "booking",
+        "row": "4114",
+        "name": "Booking 4114",
+        "words": [
+          "no",
+          "yes"
+        ],
+        "states": [
+          null,
+          {
+            "pnr": 4114,
+            "pid": 8,
+            "train_no": 29417,
+            "day": "2027-01-21",
+            "seat_no": "B1-9",
+            "status": "CNF"
+          }
+        ],
+        "sql": "INSERT INTO booking VALUES (…)",
+        "did": "adds booking 4114",
+        "why": "A new row for Zoya."
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29417-21Jan"
+        ]
+      },
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "pid",
+          "status"
+        ],
+        "rows": [
+          "4110",
+          "4114"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "name": "The refused card",
+        "script": "r1(S); w1(S) = S - 1; w1(N) = 1; a1"
+      }
+    ]
+  }
+}

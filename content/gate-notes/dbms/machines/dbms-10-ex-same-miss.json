@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "index/search",
+  "title": "35 is not in the B-tree",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "keys": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "find": 35
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "One line too short",
+  "data": {
+    "start": {
+      "X": 5
+    },
+    "do": "start T1; T1 X 5 8; log; log",
+    "crash": 3
+  }
+}

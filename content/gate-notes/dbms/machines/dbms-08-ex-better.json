@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "forms/compare",
+  "title": "The chain is cut",
+  "data": {
+    "tables": [
+      {
+        "name": "old",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "AB",
+        "schema": "AB",
+        "fds": "A -> B"
+      },
+      {
+        "name": "BC",
+        "schema": "BC",
+        "fds": "B -> C"
+      }
+    ]
+  }
+}

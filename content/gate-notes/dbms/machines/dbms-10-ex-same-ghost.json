@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "index/search",
+  "title": "A signpost without a record",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "start": [
+      [
+        30
+      ],
+      [
+        [
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          35,
+          40
+        ]
+      ]
+    ],
+    "find": 30
+  }
+}

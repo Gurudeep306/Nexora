@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "locking/ask-passes",
+  "title": "Your turn: who passes?",
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 5,
+        "end": 6,
+        "reads": [
+          "A",
+          "B"
+        ],
+        "writes": [
+          "A"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 1,
+        "check": 7,
+        "end": 8,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "B"
+        ]
+      },
+      {
+        "t": "T3",
+        "start": 2,
+        "check": 9,
+        "end": 10,
+        "reads": [
+          "B"
+        ],
+        "writes": [
+          "C"
+        ]
+      }
+    ],
+    "ask": "They are checked in the order T1, T2, T3. Who passes?",
+    "options": [
+      "T1",
+      "T1, T2",
+      "T1, T3",
+      "T1, T2, T3"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "index/fixed",
+  "title": "Buckets and overflow blocks",
+  "hint": "Try the second list. Is this still fast?",
+  "data": {
+    "buckets": 4,
+    "size": 2,
+    "tries": [
+      "12 7 21 9 30 5 17",
+      "4 8 12 16 20 24 28"
+    ],
+    "find": 17
+  }
+}

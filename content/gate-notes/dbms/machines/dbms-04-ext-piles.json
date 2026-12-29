@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "One row for each pile",
+  "hint": "How many rows will the answer have?",
+  "data": {
+    "tables": {
+      "payment": {
+        "of": "payment",
+        "cols": "pay_id method amount"
+      }
+    },
+    "ask": [
+      {
+        "name": "by method",
+        "expr": "γ[method; count(*) → n, max(amount) → top](payment)"
+      }
+    ]
+  }
+}

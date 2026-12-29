@@ -1,0 +1,66 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "The lines of a bill",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Bill",
+          "key": [
+            "bno"
+          ],
+          "attrs": [
+            "day"
+          ]
+        },
+        {
+          "name": "Line",
+          "key": [
+            "lno"
+          ],
+          "attrs": [
+            "item",
+            "price"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "contains",
+          "ends": [
+            {
+              "e": "Bill",
+              "max": "1"
+            },
+            {
+              "e": "Line",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Line"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Line 1 is on every bill",
+        "why": "The line number starts again on each bill. Alone it finds nothing.",
+        "now": [
+          "Line-lno"
+        ]
+      },
+      {
+        "title": "The bill lends its number",
+        "why": "Bill 77, line 1: now one line is meant.",
+        "result": "key of Line: bno, lno",
+        "now": [
+          "Bill-bno",
+          "contains",
+          "Line-lno"
+        ]
+      }
+    ]
+  }
+}

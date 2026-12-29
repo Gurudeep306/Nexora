@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "algebra/push",
+  "title": "Ask before you join",
+  "hint": "Compare the numbers over the boxes.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid train_no"
+      }
+    },
+    "before": "σ[city = 'Jaipur'](passenger ⋈ booking)",
+    "after": "σ[city = 'Jaipur'](passenger) ⋈ booking",
+    "move": [
+      "σ slides down to its column",
+      "The test reads only city, and city stands in passenger. So it can be asked there."
+    ],
+    "end": "Passengers from other cities never enter the join."
+  }
+}

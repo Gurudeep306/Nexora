@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "One of them does not keep the order",
+  "data": {
+    "run": "w1(A) w2(C) w1(B) w2(A) w1(C) c1 c2",
+    "protocol": "rigorous",
+    "show": [
+      "waits"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Everybody meets themselves",
+  "data": {
+    "tables": {
+      "e": {
+        "cols": "id age",
+        "rows": [
+          [
+            "e1",
+            30
+          ],
+          [
+            "e2",
+            25
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "≥",
+        "expr": "ρ[a](e) ⋈[a.age ≥ b.age] ρ[b](e)"
+      }
+    ]
+  }
+}

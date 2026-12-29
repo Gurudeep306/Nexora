@@ -17,7 +17,7 @@ export interface Pose {
   /** The share of a growing curve that is drawn. */
   drawn?: number
   /** Turned about a point. */
-  spin?: [degrees: number, x: number, y: number]
+  spin?: [degrees: number, x: number, y: number, flat?: number]
 }
 export interface Change {
   ms: number
@@ -150,7 +150,7 @@ export function change(prev: Item[], next: Item[]): Change {
         if (a && stays.has(it.id)) {
           // The line of the clock goes with the window it uncovers.
           const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : turn > 1 ? travel(clamp(now / glide)) : ease(clamp(now / glide))
-          const spin: Pose['spin'] = end.spin && [mix(a.spin?.[0] ?? end.spin[0], end.spin[0], t), end.spin[1], end.spin[2]]
+          const spin: Pose['spin'] = end.spin && [mix(a.spin?.[0] ?? end.spin[0], end.spin[0], t), end.spin[1], end.spin[2], end.spin[3]]
           if (it.k === 'path' && a.k === 'path') {
             if (a.d === it.d || shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t), spin })
             else out.set(it.id, { ...end, drawn: mix(lengthOf(a.d) / (lengthOf(it.d) || 1), 1, t) })

@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "index/search",
+  "title": "Early in a B-tree, last in a B+ tree",
+  "hint": "Look for 30 in both trees.",
+  "data": {
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "keys": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "find": 30,
+    "types": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "algebra/fill",
+  "title": "Your turn: fill the chain",
+  "data": {
+    "tables": {
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid train_no status"
+      }
+    },
+    "ask": "The numbers of all passengers with a confirmed seat on train 29101.",
+    "expr": "π[{0}](σ[{1} {2} status = 'CNF'](booking))",
+    "clue": "Which column does the answer show? Which rows may stay?",
+    "yes": "Yes. Passengers 1, 2 and 5.",
+    "gaps": [
+      {
+        "label": "kept columns",
+        "options": [
+          "pid",
+          "train_no",
+          "pid, status"
+        ],
+        "right": "pid"
+      },
+      {
+        "label": "first test",
+        "options": [
+          "train_no = 29101",
+          "train_no > 29101",
+          "pid = 29101"
+        ],
+        "right": "train_no = 29101"
+      },
+      {
+        "label": "between the tests",
+        "options": [
+          "∧",
+          "∨"
+        ],
+        "right": "∧"
+      }
+    ]
+  }
+}

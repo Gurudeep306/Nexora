@@ -1,0 +1,481 @@
+[
+  {
+    "id": "nx-dbms-01-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two family members open the same unpaid electricity bill on two phones. Both press “pay” at the same moment, and the bill is paid twice. The bill is stored only once. Which problem of file systems is this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Data redundancy"
+      },
+      {
+        "l": "B",
+        "t": "Concurrent access anomaly"
+      },
+      {
+        "l": "C",
+        "t": "Integrity problem"
+      },
+      {
+        "l": "D",
+        "t": "Data isolation: the data is spread over files of different formats"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "There is one copy of the bill, so redundancy is out.",
+      "Two programs read “unpaid” before either of them wrote “paid”.",
+      "That is the anomaly of concurrent access. A lock would make the second one wait."
+    ],
+    "concept": "Two users, one value, both read before one writes.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Redundancy needs a second stored copy. Here the **payment** is doubled, not the data."
+      },
+      {
+        "answer": "C",
+        "why": "No stored value breaks a rule by itself. The order of the reads and writes is the trouble."
+      }
+    ],
+    "blocks": [
+      "rule-trouble",
+      "ex-seat"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-01-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these does a DBMS do by itself, without any code in the application programs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It takes back a change that was half done when the machine stopped."
+      },
+      {
+        "l": "B",
+        "t": "It refuses a value that breaks a declared constraint."
+      },
+      {
+        "l": "C",
+        "t": "It finds out that a name was typed with a spelling mistake."
+      },
+      {
+        "l": "D",
+        "t": "It keeps two writers of the same row apart."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is the work of the log, B of the constraints, D of the lock manager.",
+      "C needs knowledge about the world. A wrong name is a legal value."
+    ],
+    "concept": "A DBMS keeps rules. It does not know the truth.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A misspelt name breaks no rule that the database knows."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "The lock manager is a part of the DBMS too."
+      }
+    ],
+    "blocks": [
+      "rule-trouble",
+      "ex-not-cured"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A shop runs PostgreSQL on one computer. The tables `item` and `sale` are stored on its disk, and a website shows them. Which sentence is right?",
+    "options": [
+      {
+        "l": "A",
+        "t": "PostgreSQL is the database, and the tables are its schema."
+      },
+      {
+        "l": "B",
+        "t": "The tables are the database, and PostgreSQL is the DBMS."
+      },
+      {
+        "l": "C",
+        "t": "The website is the DBMS, because the customers use it."
+      },
+      {
+        "l": "D",
+        "t": "PostgreSQL, the tables and the website together are the database."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The database is the **data**: here the two tables.",
+      "The DBMS is the **program** that looks after it: PostgreSQL.",
+      "All together, with the website, are called a database system."
+    ],
+    "concept": "Database is the data, DBMS is the program.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "In daily talk people say “our database is PostgreSQL”. In an exam the word means the data."
+      },
+      {
+        "answer": "D",
+        "why": "That is the database **system**."
+      }
+    ],
+    "blocks": [
+      "trick-count-writers",
+      "rule-trouble"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A hospital stores its data in the hierarchical model, with the doctors on top and the patients below them. There are 5 doctors and 8 patients. Every patient is treated by at least one doctor, and there are\n12 pairs of a doctor and a patient treated by that doctor. How many patient records in the tree are copies, that is, not the first record of that patient?",
+    "answer": 4,
+    "solution": [
+      "Every pair puts one patient record under one doctor: 12 patient records.",
+      "All 8 patients appear, and the first record of each is needed.",
+      "The rest are copies: $12 - 8 = 4$."
+    ],
+    "concept": "In a tree a record is written once for every parent.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "That is $12 - 5$. The doctors are the roots, and they are not doubled."
+      },
+      {
+        "answer": 12,
+        "why": "That is all patient records, not only the copies."
+      }
+    ],
+    "blocks": [
+      "ex-tree-count",
+      "rule-models"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In the network model a record can be a member of the sets of two different owners."
+      },
+      {
+        "l": "B",
+        "t": "In the relational model a row stores a pointer to the place of the related row."
+      },
+      {
+        "l": "C",
+        "t": "In the hierarchical model a virtual record avoids a second copy."
+      },
+      {
+        "l": "D",
+        "t": "In the relational model a question can start at any table, although no path was planned for it."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A and C are the two repairs of the older models: several owners, and a pointer in place of a copy.",
+      "B is false. Rows are connected by **equal values**, not by places.",
+      "D is true for this reason: values can be compared in both directions."
+    ],
+    "concept": "Pointers in the two older models, equal values in the relational one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A foreign key looks like a pointer, but it is a value. The row it means can move on the disk."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Without fixed paths, no direction is preferred."
+      }
+    ],
+    "blocks": [
+      "rule-models",
+      "trick-owners"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-02-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these belong to the internal (physical) schema of a database?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The choice to store `orders` as a file sorted by date"
+      },
+      {
+        "l": "B",
+        "t": "The primary key of `orders`"
+      },
+      {
+        "l": "C",
+        "t": "A B+ tree on the customer column of `orders`"
+      },
+      {
+        "l": "D",
+        "t": "A view that shows only the unpaid orders"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Take each one away and ask who notices. Without A or C the answers are the same, only slower.",
+      "The key (B) is a rule about the data: conceptual.",
+      "The view (D) is a picture for some users: external."
+    ],
+    "concept": "What only the clock notices is internal.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A key is a rule: no two orders have the same number. An index often helps to check it, but the rule is not the index."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The order of a file is storage too."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "ex-reorder"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A college database holds 14 tables in one disk file each. Five groups of users work with it, and each group has a set of views of its own. In the three-schema architecture, how many external, conceptual and internal\nschemas are there?",
+    "options": [
+      {
+        "l": "A",
+        "t": "5, 1, 1"
+      },
+      {
+        "l": "B",
+        "t": "5, 14, 14"
+      },
+      {
+        "l": "C",
+        "t": "1, 14, 14"
+      },
+      {
+        "l": "D",
+        "t": "1, 1, 5"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Every group with its own views has one external schema: 5.",
+      "All 14 tables together are described by **one** conceptual schema.",
+      "All files together are described by **one** internal schema."
+    ],
+    "concept": "A schema describes the whole level, not one table.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A table is a part of the conceptual schema. It is not a schema of its own."
+      },
+      {
+        "answer": "D",
+        "why": "The two ends are changed over: many pictures are on top, one storage is below."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "ex-two-views"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "All programs of a shop read views. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Storing `item` sorted by price in place of by number is hidden by physical data independence."
+      },
+      {
+        "l": "B",
+        "t": "Splitting `item` into two tables with the same key can be hidden by rewriting views."
+      },
+      {
+        "l": "C",
+        "t": "After the price column is deleted, rewriting the views brings back the program that prints prices."
+      },
+      {
+        "l": "D",
+        "t": "A change of the internal schema needs a new mapping between the external and the conceptual level."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: the order of a file is internal, and the tables stay as they are.",
+      "B: a join rebuilds the old table, so the views can show it.",
+      "C is false. A view shows stored data in a new form. It cannot make up what was deleted.",
+      "D is false. The mapping directly above the internal level is the one between conceptual and internal."
+    ],
+    "concept": "The mapping directly above a change is rewritten, if it can rebuild the old picture.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "A change below the conceptual level stops at the lower mapping. The upper one never sees it."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The split is a change of the conceptual schema, and views can hide it."
+      }
+    ],
+    "blocks": [
+      "rule-independence",
+      "ex-which-break"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A newspaper stores `article(id, title, text, fee)`. The website shows titles and texts. The accounts office shows titles and fees. Later the column `fee` moves to a table of its own, and neither of the two programs is changed. Which\npart was rewritten?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The internal schema only"
+      },
+      {
+        "l": "B",
+        "t": "The programs"
+      },
+      {
+        "l": "C",
+        "t": "The mapping from the external schema of the accounts office to the conceptual schema"
+      },
+      {
+        "l": "D",
+        "t": "All views, because the conceptual schema changed"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A column moved to another table: the **conceptual** schema changed.",
+      "The accounts view needs the fee, which now stands elsewhere. Its rule must join the two tables.",
+      "The website never used `fee`, so its view still finds all it needs."
+    ],
+    "concept": "Only the views that use the changed part are rewritten.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The website’s view reads title and text, and these did not move."
+      },
+      {
+        "answer": "A",
+        "why": "A new table is a new relation, not a new file format."
+      }
+    ],
+    "blocks": [
+      "rule-independence",
+      "ex-rename"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-01-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "“The programs still run after the file organisation was changed from a heap to a hash file.” What is this property called?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Logical data independence"
+      },
+      {
+        "l": "B",
+        "t": "Physical data independence"
+      },
+      {
+        "l": "C",
+        "t": "Referential integrity"
+      },
+      {
+        "l": "D",
+        "t": "Atomicity"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "File organisation belongs to the internal (physical) level.",
+      "The property is named after the level that changes: physical."
+    ],
+    "concept": "The name says what changes.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The logical schema is what stays the same here. The name goes with the part that changes."
+      }
+    ],
+    "blocks": [
+      "trick-named-by-change",
+      "ex-new-disk"
+    ],
+    "source": "nexora"
+  }
+]

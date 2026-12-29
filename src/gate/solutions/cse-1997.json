@@ -2823,7 +2823,8 @@
       "pitfalls": [
         "Treating $a$ alone as a key — $a^+=\\{a,c\\}$ only."
       ],
-      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key."
+      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key.",
+      "shortcut": "The key is $ab$, for nothing gives $a$ or $b$. Each of them alone gives a non-prime attribute: partial, so 1NF only.\n\n- **Works when:** the right sides of these arrows are in no key.\n- **Fails when:** a right side is prime. Such an arrow does not break 2NF."
     },
     "cse-1997-a-50": {
       "approach": "Referential integrity breaks only when a foreign-key value in S has no matching key in R. Ask which operation can create such a dangling reference.",
@@ -2877,7 +2878,8 @@
       "pitfalls": [
         "Mixing up the referencing table (S) and the referenced table (R)."
       ],
-      "verification": "For each operation, checked whether some S tuple can end up with a $d$ value missing from R."
+      "verification": "For each operation, checked whether some S tuple can end up with a $d$ value missing from R.",
+      "shortcut": "S points at R. New thread: insert into **S**. Lost post: delete from **R**. So (2) and (3).\n\n- **Works when:** a violation means that the foreign key value finds no partner.\n- **Fails when:** you read the arrow the wrong way. “d is the foreign key **of S**”: the threads start in S."
     },
     "cse-1997-a-51-a": {
       "approach": "Decode the I/O write cycle to port FFH with one NAND gate: all 8 address bits, $IO/\\overline{M}$, and an active-high write strobe (the NOT gate inverts $\\overline{WR}$). The NAND output clocks the D flip-flop with $D_3$ on D, and the 8085 reset drives the clear.",
@@ -4003,7 +4005,8 @@
         "value": "$l-1$",
         "matchesKey": true
       },
-      "verification": "A root with 1 key and 2 leaves: $l=2$, keys $=1=l-1$ ✓."
+      "verification": "A root with 1 key and 2 leaves: $l=2$, keys $=1=l-1$ ✓.",
+      "shortcut": "A signpost stands between two neighbouring leaves. $l$ leaves have $l - 1$ gaps, so **$l - 1$** keys.\n\n- **Works when:** every inner node has one child more than keys. Order and height do not matter.\n- **Fails when:** keys in **all** nodes are asked. Then add the keys in the leaves."
     },
     "cse-1997-b-64-b": {
       "approach": "To maximise internal nodes, give every node the minimum fan-out: non-root internal nodes need ≥ 4 keys = 5 children, root ≥ 2 children. Build level by level from the 52 leaves.",
@@ -4034,7 +4037,8 @@
         "Using $\\lceil52/5\\rceil=11$ — 11 nodes would need ≥ 55 leaves.",
         "Forgetting the root may have as few as 2 children."
       ],
-      "verification": "Any other split has ≤ 10 nodes above the leaves and then ≤ 2 above them, so 13 is the maximum."
+      "verification": "Any other split has ≤ 10 nodes above the leaves and then ≤ 2 above them, so 13 is the maximum.",
+      "shortcut": "Order 4 here: 5 to 9 children, the root at least 2. The most nodes means 5 children each, rounded **down**: $52 \\to 10 \\to 2 \\to 1$. Together $10 + 2 + 1 = 13$.\n\n- **Works when:** the most nodes are wanted.\n- **Fails when:** you round up. 11 nodes would need 55 leaves. For the fewest nodes, take 9 children and round up."
     },
     "cse-1997-b-64-c": {
       "approach": "Minimise fan-out at every level: the root has at least 2 children and every other internal node at least $d+1$ children; leaves are all at depth $h$.",
@@ -4068,7 +4072,8 @@
         "Using $d$ (keys) instead of $d+1$ (children) as the minimum fan-out.",
         "Giving the root $d+1$ children — it may have only 2."
       ],
-      "verification": "$h=1$: root with 2 leaves → $2(d+1)^0=2$ ✓. Cross-check with (b): $d=4,h=3$ minimum leaves $=2\\cdot25=50\\le52$, consistent with the 3-level tree found there."
+      "verification": "$h=1$: root with 2 leaves → $2(d+1)^0=2$ ✓. Cross-check with (b): $d=4,h=3$ minimum leaves $=2\\cdot25=50\\le52$, consistent with the 3-level tree found there.",
+      "shortcut": "The thinnest tree: 2 children at the root, then $d + 1$ in each step. $h$ steps lead to the leaves, and the first one is the root's: $2(d+1)^{h-1}$.\n\n- **Works when:** height counts steps and order $d$ means at least $d$ **keys**.\n- **Fails when:** height counts levels. Then the exponent is $h - 2$."
     },
     "cse-1997-b-65": {
       "approach": "Track two counters at once: $\\#a \\bmod 2$ and $\\#b \\bmod 3$. The product of a 2-state and a 3-state DFA gives 6 states, and all 6 are pairwise distinguishable, so 6 is minimum.",
@@ -5209,7 +5214,8 @@
       "pitfalls": [
         "Using natural join ⋈ — it is not in the allowed operator set {σ, π, ×, ∪, −}."
       ],
-      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result."
+      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result.",
+      "shortcut": "Clause by clause: FROM is $\\times$, WHERE is $\\sigma$, SELECT is $\\pi$. $\\pi_{eno}(\\sigma_{EMP.eno = INVOLVED.eno \\wedge pno = 3}(EMP \\times INVOLVED))$.\n\n- **Works when:** the query is a plain SELECT, FROM, WHERE.\n- **Fails when:** SQL is asked for the exact rows: it keeps copies without DISTINCT, and $\\pi$ does not. Here an employee stands once per project, so there are none."
     },
     "cse-1997-b-76-b-i": {
       "approach": "Recognise the standard division pattern: (all employees × all projects) − actual pairs gives the missing pairs; employees with a missing pair are removed.",
@@ -5246,7 +5252,8 @@
       "pitfalls": [
         "Reading it as \"employees not in any project\" — the subtraction removes only those who miss some project."
       ],
-      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects."
+      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects.",
+      "shortcut": "Two minus signs with a $\\times$ inside: candidates minus those who miss something. In words: “employees who are involved in **every** project”.\n\n- **Works when:** the same relation stands first and at the end.\n- **Fails when:** only the bracket after the first minus is asked for. That is “employees who miss at least one project”."
     },
     "cse-1997-b-76-b-ii": {
       "approach": "Read the second term as $\\pi_{E.age}(\\sigma_{E.age<EMP.age}(\\rho_E(EMP)\\times EMP))$: the ages that are smaller than some other age. Subtracting them from all ages leaves the largest age.",
@@ -5280,7 +5287,8 @@
       "pitfalls": [
         "Projecting EMP.age instead of E.age would remove the non-minimum ages and give the minimum — the projected attribute is E.age."
       ],
-      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum."
+      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum.",
+      "shortcut": "Right side: ages that are smaller than some other age. All ages minus these: the one age that is smaller than none. **The highest age among the employees.** On paper the $\\sigma$ has slipped into the index of $\\pi$; read it as $\\pi_{E.age}(\\sigma_{E.age < EMP.age}(\\dots))$.\n\n- **Works when:** both sides of the minus have only the column $age$.\n- **Fails when:** you answer “the oldest employees”. The result is an age, not a person."
     }
   }
 }

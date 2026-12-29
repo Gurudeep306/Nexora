@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "From eight passengers to one box",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Passenger",
+          "key": [
+            "pid"
+          ],
+          "attrs": [
+            "name",
+            "city"
+          ]
+        }
+      ],
+      "rels": []
+    },
+    "steps": [
+      {
+        "title": "One box for all of them",
+        "why": "Asha, Ravi, Meera and the others are entities. The rectangle stands for the kind of thing: the entity set.",
+        "add": [
+          "Passenger"
+        ]
+      },
+      {
+        "title": "What do we know about each?",
+        "why": "Every passenger has a name and lives in a city. An oval holds the name of such a property, not a value.",
+        "add": [
+          "Passenger-name",
+          "Passenger-city"
+        ]
+      },
+      {
+        "title": "What tells them apart?",
+        "why": "Two passengers are called Ravi Kumar. No two have the same number pid, so it is the key, and it is underlined.",
+        "result": "key: pid",
+        "add": [
+          "Passenger-pid"
+        ]
+      }
+    ]
+  }
+}

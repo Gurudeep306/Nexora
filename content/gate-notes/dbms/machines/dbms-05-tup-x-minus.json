@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "calculus/mirror",
+  "title": "A minus becomes ¬",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "A B",
+        "rows": [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "−",
+        "algebra": "r − s",
+        "calculus": "{ t | t ∈ r ∧ ¬(t ∈ s) }",
+        "why": "In the first table and not in the second."
+      }
+    ]
+  }
+}

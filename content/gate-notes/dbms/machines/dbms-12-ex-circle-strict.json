@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/gates",
+  "title": "Strict with a circle",
+  "data": {
+    "cases": [
+      {
+        "name": "Strict with a circle",
+        "schedule": "r1(X) r2(Y) w2(X) c2 w1(Y) c1"
+      }
+    ]
+  }
+}

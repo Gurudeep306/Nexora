@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "intro/shift",
+  "title": "The files move to a faster disk",
+  "data": {
+    "shifts": [
+      {
+        "name": "Files on a new disk",
+        "level": 2,
+        "before": "files on disk 1",
+        "after": "files on disk 2",
+        "map": "It is told the new place of each file.",
+        "still": "No table changed, and no program ever knew the disk."
+      }
+    ]
+  }
+}

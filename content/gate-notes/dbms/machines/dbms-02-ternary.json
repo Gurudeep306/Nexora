@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "er/ternary",
+  "title": "Three at once, or three pairs?",
+  "hint": "Compare the two sets of facts. Only one of them comes back unharmed.",
+  "wide": true,
+  "data": {
+    "names": [
+      "teacher",
+      "course",
+      "book"
+    ],
+    "cases": [
+      {
+        "name": "A false fact",
+        "facts": [
+          [
+            "Meera",
+            "DB",
+            "Red"
+          ],
+          [
+            "Arun",
+            "DB",
+            "Blue"
+          ],
+          [
+            "Meera",
+            "OS",
+            "Blue"
+          ]
+        ]
+      },
+      {
+        "name": "Lucky facts",
+        "facts": [
+          [
+            "Meera",
+            "DB",
+            "Red"
+          ],
+          [
+            "Arun",
+            "OS",
+            "Blue"
+          ]
+        ]
+      }
+    ]
+  }
+}

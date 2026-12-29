@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "locking/validation",
+  "title": "Both write the same item",
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 4,
+        "end": 5,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "C"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 1,
+        "check": 6,
+        "end": 7,
+        "reads": [
+          "B"
+        ],
+        "writes": [
+          "C"
+        ]
+      }
+    ]
+  }
+}

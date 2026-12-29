@@ -1,0 +1,97 @@
+{
+  "kind": "database",
+  "view": "dependencies/repeats",
+  "title": "The copies",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "booking_sheet",
+      "cols": [
+        "pnr",
+        "train_no",
+        "tname",
+        "pid",
+        "pname"
+      ],
+      "key": [
+        "pnr"
+      ],
+      "rows": [
+        [
+          4101,
+          29101,
+          "Aravalli Express",
+          1,
+          "Asha Verma"
+        ],
+        [
+          4102,
+          29205,
+          "Sabarmati Mail",
+          1,
+          "Asha Verma"
+        ],
+        [
+          4103,
+          29417,
+          "Western Night",
+          1,
+          "Asha Verma"
+        ],
+        [
+          4104,
+          29101,
+          "Aravalli Express",
+          2,
+          "Ravi Kumar"
+        ],
+        [
+          4105,
+          29205,
+          "Sabarmati Mail",
+          3,
+          "Meera Nair"
+        ],
+        [
+          4106,
+          29206,
+          "Sabarmati Mail",
+          3,
+          "Meera Nair"
+        ],
+        [
+          4107,
+          29311,
+          "Konkan Superfast",
+          4,
+          "Imran Khan"
+        ],
+        [
+          4108,
+          29101,
+          "Aravalli Express",
+          5,
+          "Divya Rao"
+        ],
+        [
+          4110,
+          29417,
+          "Western Night",
+          5,
+          "Divya Rao"
+        ],
+        [
+          4112,
+          29102,
+          "Aravalli Express",
+          7,
+          "John Mathew"
+        ]
+      ]
+    },
+    "fds": [
+      "pid -> pname",
+      "train_no -> tname"
+    ]
+  }
+}

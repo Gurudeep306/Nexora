@@ -1,0 +1,67 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "One floor lower, the same answer",
+  "hint": "Compare the thickness of the line below the top.",
+  "data": {
+    "steps": [
+      {
+        "title": "The condition on top",
+        "why": "All {rows} rows of the join are made. Then the condition looks for Asha Verma.",
+        "plan": [
+          "project",
+          "train_no",
+          [
+            "select",
+            "name = Asha Verma",
+            [
+              "join",
+              "pid",
+              "passenger",
+              "booking"
+            ]
+          ]
+        ],
+        "now": "⋈ pid"
+      },
+      {
+        "title": "The condition below",
+        "why": "name is a column of passenger. So look for her there first: {rows} row is left for the join.",
+        "plan": [
+          "project",
+          "train_no",
+          [
+            "join",
+            "pid",
+            [
+              "select",
+              "name = Asha Verma",
+              "passenger"
+            ],
+            "booking"
+          ]
+        ],
+        "now": "σ name = Asha Verma"
+      },
+      {
+        "title": "The same trains come out",
+        "why": "{rows} rows, exactly those that came out before.",
+        "plan": [
+          "project",
+          "train_no",
+          [
+            "join",
+            "pid",
+            [
+              "select",
+              "name = Asha Verma",
+              "passenger"
+            ],
+            "booking"
+          ]
+        ],
+        "now": "π train_no"
+      }
+    ]
+  }
+}

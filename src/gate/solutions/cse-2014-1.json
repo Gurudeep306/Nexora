@@ -1861,7 +1861,8 @@
           "reason": "$\\{E\\}^+ = \\{E\\}$."
         }
       ],
-      "verification": "Dropping any of $E, F, H$ loses that attribute itself, since nothing derives it."
+      "verification": "Dropping any of $E, F, H$ loses that attribute itself, since nothing derives it.",
+      "shortcut": "No arrow ends at $E$, $F$ or $H$, so every key holds all three. That strikes A and D. C contains B, so if B reaches everything, C has something to spare. It does: B.\n\n- **Works when:** one option is contained in another.\n- **Fails when:** the smaller one does not reach everything: with $E$ and $F$ alone, $K$ and $L$ are missing."
     },
     "cse-2014-1-cs-22": {
       "approach": "Test each statement against SQL semantics: a foreign key must reference a key of the parent table, and foreign keys carry referential actions that a CHECK assertion cannot reproduce.",
@@ -2300,7 +2301,8 @@
           }
         ],
         "edges": []
-      }
+      },
+      "shortcut": "One item only: find a foreign write between two steps of one transaction. A: $w_1$ between $r_2$ and $w_2$. B and C: $w_2$ between $r_1$ and $w_1$. In D nothing is split.\n\n- **Works when:** all steps are on one item.\n- **Fails when:** there are several items. A schedule without such a place can still have a circle across two items."
     },
     "cse-2014-1-cs-30": {
       "approach": "S1: with two attributes every non-trivial FD has a key on its left. S2: a cover must be equivalent to the original set — test whether it still implies $AB\\to E$.",
@@ -2356,7 +2358,8 @@
           "reason": "S1 is true."
         }
       ],
-      "verification": "Original set: $AB^+ = \\{A,B,C,E\\}$; proposed: $\\{A,B,C\\}$ — they differ."
+      "verification": "Original set: $AB^+ = \\{A,B,C,E\\}$; proposed: $\\{A,B,C\\}$ — they differ.",
+      "shortcut": "S1: with two attributes each left side is a key, so BCNF. S2: test **one** old arrow with the new list: $(AB)^+ = ABC$ lacks $E$. So S2 is false.\n\n- **Works when:** the claimed cover lost something. One closure shows it.\n- **Fails when:** the closures all agree. Then all arrows must be checked in both directions."
     },
     "cse-2014-1-cs-31": {
       "approach": "For each request: check it against Need and Available, pretend to grant it, then run the safety algorithm on the new state.",

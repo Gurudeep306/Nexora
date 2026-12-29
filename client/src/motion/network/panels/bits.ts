@@ -80,6 +80,7 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
           const top = tops[Math.floor(at / per)][r.id]
           out.push({ k: 'rect', id, cls: 'nt-cell', x: x(at) + 1, y: top, w: cell - 2, h: H, r: 4, tone: c.tone })
           if (c.v) out.push({ k: 'text', id: `${id}.v`, cls: 'nt-cell-v', x: x(at) + cell / 2, y: top + H / 2, t: c.v, anchor: 'middle', tone: c.tone })
+          if (c.tap) out.push({ k: 'tap', id: `${id}.tap`, x: x(at), y: top - 1, w: cell, h: H + 2, label: c.tap.label, set: c.tap.set })
         })
       }
       const marks: { id: string; tone?: Tone; t: string; x: number; y: number; half: number }[] = []

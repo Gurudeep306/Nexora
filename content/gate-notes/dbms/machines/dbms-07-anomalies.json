@@ -1,0 +1,152 @@
+{
+  "kind": "database",
+  "view": "dependencies/change",
+  "title": "Your turn at the ticket desk",
+  "hint": "Do each of the five and read the last step.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "booking_sheet",
+      "cols": [
+        "pnr",
+        "train_no",
+        "pid",
+        "pname",
+        "phone"
+      ],
+      "key": [
+        "pnr"
+      ],
+      "rows": [
+        [
+          4101,
+          29101,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4102,
+          29205,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4103,
+          29417,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4104,
+          29101,
+          2,
+          "Ravi Kumar",
+          "90000 11002"
+        ],
+        [
+          4105,
+          29205,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4106,
+          29206,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4107,
+          29311,
+          4,
+          "Imran Khan",
+          null
+        ],
+        [
+          4108,
+          29101,
+          5,
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4110,
+          29417,
+          5,
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4112,
+          29102,
+          7,
+          "John Mathew",
+          "90000 11007"
+        ]
+      ]
+    },
+    "fd": "pid -> pname, phone",
+    "acts": [
+      {
+        "name": "New phone, all rows",
+        "why": "Asha, passenger 1, has a new phone number",
+        "change": {
+          "value": 1,
+          "col": "phone",
+          "to": "90000 22001"
+        }
+      },
+      {
+        "name": "New phone, 1 row",
+        "why": "Asha, passenger 1, has a new phone number",
+        "change": {
+          "value": 1,
+          "col": "phone",
+          "to": "90000 22001",
+          "rows": 1
+        }
+      },
+      {
+        "name": "Register Zoya",
+        "why": "Zoya registers and has no ticket yet",
+        "add": {
+          "pid": 8,
+          "pname": "Zoya Sheikh",
+          "phone": "90000 11008"
+        }
+      },
+      {
+        "name": "Cancel 4101",
+        "why": "Asha cancels ticket 4101",
+        "remove": 0
+      },
+      {
+        "name": "Cancel 4112",
+        "why": "John cancels ticket 4112",
+        "remove": 9
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Make the sheet give two answers to one question.",
+        "why": "One copy was changed and two were not: an update anomaly.",
+        "act": 1
+      },
+      {
+        "ask": "Find a true fact that the sheet refuses.",
+        "why": "A passenger without a ticket has no row to stand in: an insertion anomaly.",
+        "act": 2
+      },
+      {
+        "ask": "Cancel a ticket so that a person disappears.",
+        "why": "It was the only row about John: a deletion anomaly.",
+        "act": 4
+      }
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import type { BookChapter } from './subjectData'
 
 const FIGURES: Record<string, { kind: string; view: string; title: string; hint: string }> = {
   cn: { kind: 'network', view: 'course/map', title: 'Where each chapter lives', hint: 'One small Internet, from your laptop to a web server. Go through the chapters step by step.' },
+  dbms: { kind: 'database', view: 'course/map', title: 'Where each chapter works', hint: 'The way of one question, from people to the tables on the disk. Go through the chapters step by step.' },
   coa: { kind: 'computer', view: 'course/map', title: 'Where each chapter lives', hint: 'One computer, opened up. Go through the chapters, or tap a part.' },
 }
 

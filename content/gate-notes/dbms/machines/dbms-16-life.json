@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "postgres/life",
+  "title": "One query through PostgreSQL",
+  "hint": "Then send the three broken queries. How far does each one get?",
+  "wide": true,
+  "data": {
+    "queries": [
+      "who waits",
+      "SELEC",
+      "nme",
+      "÷ 0"
+    ]
+  }
+}

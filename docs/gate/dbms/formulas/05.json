@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tuple-query",
+    "name": "A tuple calculus query as algebra",
+    "tex": "\\{\\, p.c \\mid p \\in r \\wedge \\exists b \\in s\\,(b.k = p.k \\wedge P(b)) \\,\\} = \\pi_{c}(r \\bowtie \\sigma_{P}(s))",
+    "when": "k is the only common column",
+    "wrong": "leaving out the tie b.k = p.k: then all rows of r come in, or none",
+    "lesson": "tuple-calculus",
+    "derive": "fig-tup-witness",
+    "example": "ex-no-tie"
+  },
+  {
+    "id": "forall-to-exists",
+    "name": "“For all” as “there is none that is not”",
+    "tex": "\\forall t \\in r\\,(P(t)) \\equiv \\neg\\exists t \\in r\\,(\\neg P(t))",
+    "when": "always, also over an empty table",
+    "wrong": "writing only one ¬, or changing t ∈ r into t ∉ r",
+    "lesson": "for-all",
+    "derive": "fig-all-forms",
+    "example": "ex-push"
+  },
+  {
+    "id": "implication",
+    "name": "“If … then” without the arrow",
+    "tex": "P \\Rightarrow Q \\equiv \\neg P \\vee Q",
+    "when": "always; it is false only when P is true and Q is false",
+    "wrong": "joining the condition with ∧ behind ∀",
+    "lesson": "for-all",
+    "derive": "fig-all-imply",
+    "example": "ex-translate"
+  },
+  {
+    "id": "forall-exists",
+    "name": "Division in calculus",
+    "tex": "\\{\\, x \\mid x \\in p \\wedge \\forall t \\in s\\,(\\exists y \\in r\\,(y.x = x \\wedge y.t = t)) \\,\\}",
+    "when": "the same as r ÷ s when s has a row and every x of r stands in p",
+    "wrong": "changing the order into ∃∀: one row would have to fit every t",
+    "lesson": "for-all",
+    "derive": "fig-all-every",
+    "example": "ex-swap"
+  },
+  {
+    "id": "domain-join",
+    "name": "A shared letter is a join",
+    "tex": "\\{\\langle u\\rangle \\mid \\exists v\\,\\exists w\\,(\\langle u, v\\rangle \\in R \\wedge \\langle w, v\\rangle \\in S)\\} = \\pi_{P}(R \\bowtie_{R.Q = S.Y} S)",
+    "when": "for R(P, Q) and S(X, Y): the position gives the column",
+    "wrong": "joining by the name of the letter or of the column instead of its position",
+    "lesson": "safe-queries",
+    "derive": "fig-dom-tie",
+    "example": "ex-positions"
+  },
+  {
+    "id": "codd",
+    "name": "Codd’s theorem",
+    "tex": "\\text{algebra} = \\text{safe tuple calculus} = \\text{safe domain calculus}",
+    "when": "only for safe queries",
+    "wrong": "leaving out “safe”: calculus alone says more",
+    "lesson": "safe-queries",
+    "derive": "fig-safe-mirror",
+    "example": "ex-more-or-equal"
+  }
+]

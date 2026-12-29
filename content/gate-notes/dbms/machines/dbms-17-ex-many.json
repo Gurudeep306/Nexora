@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "slow/one",
+  "title": "An index that finds too much",
+  "data": {
+    "query": 2,
+    "index": "day"
+  }
+}

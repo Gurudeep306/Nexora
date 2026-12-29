@@ -254,6 +254,16 @@ instruction is privileged (Popek-Goldberg), this runs the guest correctly and un
 :::viz{#viz-trap spec="os-virtual-machines-containers-trap" mode="animate" depth="standard"}
 :::
 
+**Try it: who does the work?** Choose what the guest does, and follow the bar from one part to the other.
+
+:::machine{#fig-trap spec="os-06-trap" depth="quick"}
+:::
+
+- **A normal instruction** never leaves the guest. It runs at full speed.
+- **Interrupts off:** the hardware refuses, and the hypervisor changes only a note about this guest.
+- **A system call** costs two traps, although the guest's kernel does the work.
+- **POPF on an old processor** does not trap. That is the one case that breaks the whole idea.
+
 :::derivation{#te-overhead of="trap-emulate" depth="standard"}
 Suppose a guest executes $n$ instructions, a fraction $p$ of them privileged, and each trap costs $T$
 extra cycles (save state, emulate, resume) on top of the instruction's own 1 cycle. Then

@@ -1,0 +1,130 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "One rule, four ways to write it",
+  "hint": "A booking has exactly one passenger. A passenger may have many bookings, or none yet.",
+  "data": {
+    "nodes": [
+      {
+        "id": "b",
+        "part": "entity",
+        "name": "Booking",
+        "at": [
+          0,
+          0
+        ],
+        "small": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "m",
+        "part": "rel",
+        "name": "made by",
+        "at": [
+          1.5,
+          0
+        ],
+        "small": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Passenger",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          0,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "b",
+        "b": "m"
+      },
+      {
+        "a": "p",
+        "b": "m"
+      },
+      {
+        "a": "b",
+        "b": "p",
+        "hidden": true,
+        "feet": [
+          "0..N",
+          "1..1"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Chen: letters and double lines",
+        "why": "N bookings, 1 passenger. The double line at Booking says: every booking takes part.",
+        "add": [
+          "b",
+          "m",
+          "p"
+        ],
+        "links": {
+          "b>m": {
+            "label": "N",
+            "total": true
+          },
+          "p>m": {
+            "label": "1"
+          }
+        }
+      },
+      {
+        "title": "Arrows",
+        "why": "The arrowhead points at the “one” side. Exam papers often draw it like this.",
+        "links": {
+          "b>m": {
+            "label": "",
+            "total": true
+          },
+          "p>m": {
+            "label": "",
+            "arrow": true
+          }
+        }
+      },
+      {
+        "title": "(min, max)",
+        "why": "Now the pair stands next to the thing it counts: each booking is in 1 to 1, each passenger in 0 to N.",
+        "result": "the numbers changed sides",
+        "links": {
+          "b>m": {
+            "label": "(1,1)",
+            "total": false
+          },
+          "p>m": {
+            "label": "(0,N)",
+            "arrow": false
+          }
+        }
+      },
+      {
+        "title": "Crow’s feet",
+        "why": "The diamond is gone. At each end the outer mark is the most, the inner one the least: many or none here, exactly one there.",
+        "result": "as in most design tools",
+        "drop": [
+          "m"
+        ],
+        "links": {
+          "b>p": {
+            "hidden": false
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "relations/tester",
+  "title": "Three fares for train 29311",
+  "data": {
+    "tries": [
+      {
+        "name": "3A for 700",
+        "line": "fare: 29311, 3A, 700"
+      },
+      {
+        "name": "2A for 0",
+        "line": "fare: 29311, 2A, 0"
+      },
+      {
+        "name": "1A for 900",
+        "line": "fare: 29311, 1A, 900"
+      }
+    ]
+  }
+}

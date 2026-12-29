@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Cut in two, joined again",
+  "data": {
+    "tables": {
+      "R": {
+        "cols": "A B C",
+        "rows": [
+          [
+            1,
+            5,
+            "x"
+          ],
+          [
+            2,
+            5,
+            "y"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "again",
+        "expr": "π[A, B](R) ⋈ π[B, C](R)"
+      }
+    ]
+  }
+}

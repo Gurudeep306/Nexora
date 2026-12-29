@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "processing/probe",
+  "title": "One dive for each row",
+  "hint": "Zoya has booked nothing. Is her row free of charge?",
+  "wide": true,
+  "data": {
+    "outer": "passenger",
+    "cols": [
+      "pid",
+      "name"
+    ],
+    "rows": [
+      "1",
+      "4",
+      "6",
+      "8"
+    ],
+    "inner": "booking",
+    "on": "pid"
+  }
+}

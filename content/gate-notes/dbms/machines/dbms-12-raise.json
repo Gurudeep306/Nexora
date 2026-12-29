@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/raise",
+  "title": "Which fares go up twice?",
+  "hint": "Watch the rows that stand near the limit.",
+  "data": {
+    "limit": 1200,
+    "low": 1.2,
+    "high": 1.1
+  }
+}

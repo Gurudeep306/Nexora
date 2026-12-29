@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "locking/ask-late",
+  "title": "Your turn: who is rolled back?",
+  "data": {
+    "run": "r2(A) w3(B) w1(A) r2(B) w3(A)",
+    "ask": "Basic timestamp ordering, the number is the stamp. Who is rolled back?",
+    "options": [
+      "T1",
+      "T2",
+      "T1, T2",
+      "nobody"
+    ]
+  }
+}

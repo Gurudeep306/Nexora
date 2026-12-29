@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "A chain, from the inside out",
+  "hint": "The number over a box says how many rows leave it.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid train_no status"
+      }
+    },
+    "label": "Expression",
+    "ask": [
+      {
+        "name": "σ, then π",
+        "expr": "π[pid](σ[status = 'CNF'](booking))"
+      },
+      {
+        "name": "Two σ, then π",
+        "expr": "π[pid](σ[train_no = 29205](σ[status = 'CNF'](booking)))"
+      },
+      {
+        "name": "π inside π",
+        "expr": "π[status](π[train_no, status](booking))"
+      }
+    ]
+  }
+}
