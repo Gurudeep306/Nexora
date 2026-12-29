@@ -146,6 +146,33 @@ key("02-q06", len(ask("SELECT a, b, count(*) FROM t GROUP BY a, b", t=("a b", [(
 assert (N, 2, 0) in ask("SELECT x, count(*), count(x) FROM t GROUP BY x", t=col(5, N, 5, N, 8))
 key("02-q07", ["B"])
 
+# ------------------------------------------------------------------ 03 having
+kv = "k v", [("a", 5), ("a", 7), ("b", 20), ("c", 3), ("c", 4), ("c", 5), ("d", 6), ("d", 4)]
+key("03-q01", len(ask("SELECT k, sum(v) FROM t GROUP BY k HAVING sum(v) > 10 AND count(*) > 1", t=kv)))
+fits = set("ABC")  # max(day) >= 3 compares a date with 3, so D is not looked at
+for v in itertools.product((1, 2, 3, 4), repeat=4):
+    r = ask("SELECT count(*) >= 3, count(x) >= 3, count(DISTINCT x) >= 3 FROM t", t=col(*v))[0]
+    fits -= {o for o, x in zip("ABC", r) if bool(x) != (len(set(v)) >= 3)}
+key("03-q02", sorted(fits))
+kv = "k v", [("a", 10), ("a", 2), ("b", 6), ("b", 6), ("c", 9), ("c", 1), ("c", 1), ("d", 4)]
+key("03-q03", len(ask("SELECT k, avg(v) FROM t WHERE v > 1 GROUP BY k HAVING avg(v) > 5", t=kv)))
+fits = set("ABCD")
+sql = "SELECT city FROM shop WHERE kind = 'food' GROUP BY city HAVING avg(price) < (SELECT avg(price) FROM shop)"
+for shops in itertools.combinations_with_replacement(list(itertools.product(("food", "toys"), ("P", "Q"), (1, 2, 5))), 4):
+    got = {r[0] for r in ask(sql, shop=("kind city price", shops))}
+    every, food = mean([s[2] for s in shops]), mean([s[2] for s in shops if s[0] == "food"])
+    here = lambda c, k=None: mean([s[2] for s in shops if s[1] == c and k in (None, s[0])])
+    test = {"A": lambda c: here(c, "food") < food, "B": lambda c: here(c, "food") < every, "C": lambda c: here(c) < every, "D": lambda c: here(c, "food") < here(c)}
+    fits -= {o for o, f in test.items() if got != {c for c in {s[1] for s in shops} if (o == "C" or here(c, "food") is not None) and f(c)}}
+key("03-q04", sorted(fits))
+fits = set("ABC")  # D, k = v, is no legal HAVING: v is neither in the key nor inside an aggregate
+for rows in itertools.combinations_with_replacement(list(itertools.product((N, 2, 5, 7), (1, 7))), 3):
+    for o, c in zip("ABC", ("k > 5", "k IS NOT NULL", "k < 3 OR k = 7")):
+        if sorted(ask(f"SELECT k, sum(v) FROM t WHERE {c} GROUP BY k", t=("k v", rows)), key=str) != sorted(ask(f"SELECT k, sum(v) FROM t GROUP BY k HAVING {c}", t=("k v", rows)), key=str):
+            fits.discard(o)
+key("03-q05", sorted(fits))
+key("03-q06", ["A", "C"])  # tests/sql-groups.test.js asks PostgreSQL
+
 left = sorted(set(MINE) - done)
 assert not left, f"not worked out: {left}"
 print(f"SQL chapter 5: {len(done)} answers agree")

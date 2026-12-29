@@ -434,5 +434,233 @@
    "fig-no-seat"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 5), (a, 7), (b, 20), (c, 3), (c, 4), (c, 5), (d, 6), (d, 4). How many rows come out?\n\n```sql\nSELECT k, sum(v)\nFROM t\nGROUP BY k\nHAVING sum(v) > 10 AND count(*) > 1\n```",
+  "answer": 2,
+  "solution": [
+   "The groups are a: 12 from 2 rows, b: 20 from 1 row, c: 12 from 3 rows, d: 10 from 2 rows.",
+   "b fails the count. d fails the sum, because 10 is not more than 10. Left are a and c."
+  ],
+  "concept": "HAVING may use an aggregate that is not selected.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "You left out the test on `count(*)`, or you let 10 pass as more than 10."
+   }
+  ],
+  "blocks": [
+   "fig-weigh"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`visit(cust, day, shop)` has a row for each visit. A customer can visit several shops on one day. Which `HAVING`, after `GROUP BY cust`, finds the customers who came on **at least three days**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(*) >= 3`"
+   },
+   {
+    "l": "B",
+    "t": "`count(day) >= 3`"
+   },
+   {
+    "l": "C",
+    "t": "`count(DISTINCT day) >= 3`"
+   },
+   {
+    "l": "D",
+    "t": "`max(day) >= 3`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One row is a visit, not a day. Three visits on one day are three rows.",
+   "Days are counted by `count(DISTINCT day)`."
+  ],
+  "concept": "Ask what one row of the group is.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`count(day)` counts all visits with a known day. It does not notice that a day is repeated."
+   },
+   {
+    "answer": "A",
+    "why": "This finds customers with three visits, perhaps all on one morning."
+   }
+  ],
+  "blocks": [
+   "trick-distinct",
+   "ex-people"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 10), (a, 2), (b, 6), (b, 6), (c, 9), (c, 1), (c, 1), (d, 4). How many rows come out?\n\n```sql\nSELECT k, avg(v)\nFROM t\nWHERE v > 1\nGROUP BY k\nHAVING avg(v) > 5\n```",
+  "answer": 3,
+  "solution": [
+   "`WHERE` takes the two ones of c away.",
+   "The averages are now a: 6, b: 6, c: 9, d: 4. Three of them are above 5."
+  ],
+  "concept": "WHERE changes the average that HAVING tests.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "With the ones, c has the average 11 / 3 and fails. But `WHERE` has removed them before."
+   }
+  ],
+  "blocks": [
+   "fig-order",
+   "trick-one-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`shop(name, kind, city, price)` lists shops. What does this query find?\n\n```sql\nSELECT city\nFROM shop\nWHERE kind = 'food'\nGROUP BY city\nHAVING avg(price) < (SELECT avg(price) FROM shop)\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Cities where the average price of the food shops is below the average of all food shops"
+   },
+   {
+    "l": "B",
+    "t": "Cities where the average price of the food shops is below the average of all shops in all cities"
+   },
+   {
+    "l": "C",
+    "t": "Cities where the average price of all shops is below the average of all shops in all cities"
+   },
+   {
+    "l": "D",
+    "t": "Cities where the average price of the food shops is below the average of all shops in the same city"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The outer average is made after `WHERE`, so it is that of the food shops of one city.",
+   "The brackets have no `WHERE` and do not mention the city. Their average is over the whole table."
+  ],
+  "concept": "Each avg takes the rows of its own FROM and WHERE.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The word food stands only in the outer query. The brackets do not see it."
+   },
+   {
+    "answer": "D",
+    "why": "For this the brackets would have to compare their city with the city outside."
+   }
+  ],
+  "blocks": [
+   "trick-brackets",
+   "ex-inner"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In `SELECT k, sum(v) FROM t WHERE … GROUP BY k` a condition is moved from `WHERE` to `HAVING`. For which conditions is the answer the same on **every** table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`k > 5`"
+   },
+   {
+    "l": "B",
+    "t": "`k IS NOT NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`k < 3 OR k = 7`"
+   },
+   {
+    "l": "D",
+    "t": "`k = v`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A), (B) and (C) use the key only. All rows of a group agree in it, so they pass or fail together.",
+   "(D) needs `v`, which has many values in a group. In `HAVING` it is not even allowed."
+  ],
+  "concept": "Only tests on the key can move.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`k = v` can be true for one row of the group and false for the next."
+   }
+  ],
+  "blocks": [
+   "ex-either",
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(name, dept, pay)` is a table. Which queries does PostgreSQL **run**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT sum(pay) FROM emp HAVING count(*) > 2`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT dept FROM emp HAVING count(*) > 2`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT count(*) FROM emp GROUP BY dept HAVING max(pay) > 5`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT dept FROM emp WHERE count(*) > 2 GROUP BY dept`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) has one group, the whole table. (C) neither shows the key nor its test, and need not.",
+   "(B) wants a `dept` of a group that has many. (D) asks for a count before the groups exist."
+  ],
+  "concept": "HAVING needs no GROUP BY; plain columns need the key; WHERE takes no aggregate.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`HAVING` without `GROUP BY` is fine, but then no plain column can be selected."
+   },
+   {
+    "answer": "D",
+    "why": "The condition on `count(*)` belongs after `HAVING`."
+   }
+  ],
+  "blocks": [
+   "fig-alone",
+   "ex-judge"
+  ],
+  "source": "nexora"
  }
 ]

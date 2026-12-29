@@ -1,0 +1,35 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A query around a query, or one word",
+  "hint": "Both keep the ways to pay with more than 1000 rupees on average.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "names": [
+      "A query around it",
+      "HAVING"
+    ],
+    "asks": {
+      "groups": "SELECT method, round(avg(amount), 2) AS average FROM payment GROUP BY method ORDER BY method",
+      "a": "SELECT method, average\nFROM (SELECT method,\n        round(avg(amount), 2) AS average\n      FROM payment\n      GROUP BY method) t\nWHERE average > 1000",
+      "b": "SELECT method,\n  round(avg(amount), 2) AS average\nFROM payment\nGROUP BY method\nHAVING avg(amount) > 1000"
+    },
+    "first": [
+      "groups"
+    ],
+    "lit": [
+      [
+        "WHERE average > 1000"
+      ],
+      [
+        "HAVING avg(amount) > 1000"
+      ]
+    ],
+    "say": [
+      "The inner query makes the groups. For the outer one its answer is a plain table, so WHERE can test the average.",
+      "The same test, written behind GROUP BY. It asks the finished groups.",
+      "The same row. HAVING is a WHERE that comes after the groups."
+    ]
+  }
+}

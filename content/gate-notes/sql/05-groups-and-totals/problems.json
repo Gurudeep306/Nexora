@@ -591,5 +591,284 @@
     "sql": "DELETE FROM payment; DELETE FROM booking;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-05-03-s01",
+  "title": "Names that are not enough",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Duplicates",
+   "Interview"
+  ],
+  "ask": "Print every `name` in `passenger` that belongs to more than one passenger, and `people`: how many have it.",
+  "hints": [
+   "Equal names in one group.",
+   "Then ask each group how many rows it has."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, count(*) AS people\nFROM passenger\nGROUP BY name\nHAVING count(*) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, count(*) FROM passenger GROUP BY name",
+    "why": "This lists every name. The groups with one person must go: `HAVING`."
+   },
+   {
+    "sql": "SELECT name, count(*) FROM passenger GROUP BY name HAVING count(*) = 2",
+    "why": "Three people can share a name as well. Ask for more than 1."
+   },
+   {
+    "sql": "SELECT name, count(DISTINCT city) FROM passenger GROUP BY name HAVING count(DISTINCT city) > 1",
+    "why": "This counts cities. Two people of one name can live in the same city."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three of one name",
+    "sql": "INSERT INTO passenger VALUES (9, 'Ravi Kumar', NULL, 'Delhi');"
+   },
+   {
+    "name": "the same name in the same city",
+    "sql": "INSERT INTO passenger VALUES (9, 'Asha Verma', NULL, 'Delhi'); DELETE FROM payment; DELETE FROM booking; DELETE FROM passenger WHERE pid = 6;"
+   },
+   {
+    "name": "no name twice",
+    "sql": "DELETE FROM payment WHERE pnr = 4111; DELETE FROM booking WHERE pid = 6; DELETE FROM passenger WHERE pid = 6;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-03-s02",
+  "title": "Trains worth an extra coach",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "WHERE and HAVING"
+  ],
+  "ask": "Print `train_no` and `confirmed` (the number of confirmed bookings) for all trains with **at least two** confirmed bookings.",
+  "hints": [
+   "Two conditions: one is about a booking, one about a train.",
+   "Confirmed goes before the groups, at least two after them."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, count(*) AS confirmed\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nHAVING count(*) >= 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, count(*) FROM booking GROUP BY train_no HAVING count(*) >= 2",
+    "why": "All bookings are counted, also waiting and cancelled ones."
+   },
+   {
+    "sql": "SELECT train_no, count(*) FROM booking WHERE status = 'CNF' GROUP BY train_no HAVING count(*) > 2",
+    "why": "“At least two” includes 2: use `>= 2`."
+   },
+   {
+    "sql": "SELECT train_no, count(*) FROM booking WHERE status = 'CNF' GROUP BY train_no",
+    "why": "The second condition is missing. Trains with one confirmed booking must go."
+   }
+  ],
+  "cases": [
+   {
+    "name": "many waiting, one confirmed",
+    "sql": "INSERT INTO booking VALUES (4120, 1, 29102, '2027-01-17', NULL, 'WL'), (4121, 3, 29102, '2027-01-17', NULL, 'WL');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-03-s03",
+  "title": "Who has spent more than 1500?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Join and HAVING"
+  ],
+  "ask": "Print `pid`, `name` and `paid` for every passenger whose payments together are **more than 1500**. Refunds are negative and count.",
+  "hints": [
+   "The name is in `passenger`, the money in `payment`, and `booking` lies between them.",
+   "“Together” is a sum over a group. Group by the passenger, not by the name."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, p.name, sum(y.amount) AS paid\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY p.pid, p.name\nHAVING sum(y.amount) > 1500;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name, sum(y.amount) FROM passenger p JOIN booking b ON b.pid = p.pid JOIN payment y ON y.pnr = b.pnr WHERE y.amount > 1500 GROUP BY p.pid, p.name",
+    "why": "This keeps single payments above 1500. Many small ones can add up to more."
+   },
+   {
+    "sql": "SELECT p.pid, p.name, sum(y.amount) FROM passenger p JOIN booking b ON b.pid = p.pid JOIN payment y ON y.pnr = b.pnr WHERE y.amount > 0 GROUP BY p.pid, p.name HAVING sum(y.amount) > 1500",
+    "why": "The refunds were left out, so the sums are too high."
+   },
+   {
+    "sql": "SELECT min(p.pid), p.name, sum(y.amount) FROM passenger p JOIN booking b ON b.pid = p.pid JOIN payment y ON y.pnr = b.pnr GROUP BY p.name HAVING sum(y.amount) > 1500",
+    "why": "Two passengers with one name were added together."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a large refund",
+    "sql": "INSERT INTO payment VALUES (40, 4105, -1180, 'Card'), (41, 4101, -540, 'UPI');"
+   },
+   {
+    "name": "two of one name who are rich only together",
+    "sql": "INSERT INTO payment VALUES (42, 4104, 900, 'UPI'), (43, 4111, 700, 'UPI');"
+   },
+   {
+    "name": "nobody has paid",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-03-s04",
+  "title": "Busy days",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "DISTINCT in HAVING"
+  ],
+  "ask": "Print each `day` on which **at least three different trains** have a booking that is not cancelled.",
+  "hints": [
+   "Which condition speaks about one booking?",
+   "Several bookings can be for the same train."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day\nFROM booking\nWHERE status <> 'CAN'\nGROUP BY day\nHAVING count(DISTINCT train_no) >= 3;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day FROM booking WHERE status <> 'CAN' GROUP BY day HAVING count(*) >= 3",
+    "why": "This counts bookings. Three bookings of one train are one train."
+   },
+   {
+    "sql": "SELECT day FROM booking GROUP BY day HAVING count(DISTINCT train_no) >= 3",
+    "why": "A train whose only booking is cancelled is counted."
+   },
+   {
+    "sql": "SELECT day FROM booking WHERE status <> 'CAN' GROUP BY day HAVING count(DISTINCT train_no) > 3",
+    "why": "“At least three” includes 3: use `>= 3`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one of the three is cancelled",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4107;"
+   },
+   {
+    "name": "three passengers on two trains",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr IN (4107); INSERT INTO booking VALUES (4120, 7, 29101, '2027-01-15', NULL, 'WL');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-03-s05",
+  "title": "Every train from Delhi",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Division",
+   "Interview"
+  ],
+  "ask": "Print `pid` and `name` of the passengers who have a booking (of any status) on **every** train that starts at station `NDLS`.",
+  "hints": [
+   "Keep the bookings of these trains only.",
+   "Somebody has all of them if the number of different trains equals the number there are.",
+   "Work that number out with a subquery. Tomorrow a new train may start."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY p.pid, p.name\nHAVING count(DISTINCT t.train_no) =\n  (SELECT count(*) FROM train WHERE from_code = 'NDLS');",
+    "name": "Count and compare"
+   },
+   {
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT 1 FROM train t\n  WHERE t.from_code = 'NDLS'\n    AND NOT EXISTS (\n      SELECT 1 FROM booking b\n      WHERE b.pid = p.pid AND b.train_no = t.train_no));",
+    "name": "No train is missing",
+    "note": "“Every” said as “there is no train that is not booked”."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p JOIN booking b ON b.pid = p.pid JOIN train t ON t.train_no = b.train_no WHERE t.from_code = 'NDLS' GROUP BY p.pid, p.name HAVING count(DISTINCT t.train_no) = 3",
+    "why": "Right today. When a fourth train starts, or one is stopped, 3 is wrong."
+   },
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p JOIN booking b ON b.pid = p.pid JOIN train t ON t.train_no = b.train_no WHERE t.from_code = 'NDLS' GROUP BY p.pid, p.name HAVING count(*) >= (SELECT count(*) FROM train WHERE from_code = 'NDLS')",
+    "why": "Three bookings on one train are three rows. Count different trains."
+   },
+   {
+    "sql": "SELECT DISTINCT p.pid, p.name FROM passenger p JOIN booking b ON b.pid = p.pid JOIN train t ON t.train_no = b.train_no WHERE t.from_code = 'NDLS'",
+    "why": "This finds who has booked **one** of these trains."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a fourth train from Delhi",
+    "sql": "INSERT INTO train VALUES (29500, 'Night Mail', 'NDLS', 'BPL', '22:00', NULL);"
+   },
+   {
+    "name": "one train booked three times",
+    "sql": "INSERT INTO booking VALUES (4120, 7, 29101, '2027-01-15', NULL, 'WL'), (4121, 7, 29101, '2027-01-15', NULL, 'WL'), (4122, 7, 29101, '2027-01-16', NULL, 'WL');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-03-s06",
+  "title": "Above the average payment",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Subquery in HAVING"
+  ],
+  "ask": "Leave refunds (negative amounts) out everywhere. Print each `method` whose average payment is **above the average of all payments**, and `average`, its own average.",
+  "hints": [
+   "The same rule holds for both averages.",
+   "The brackets do not see your outer `WHERE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT method, avg(amount) AS average\nFROM payment\nWHERE amount > 0\nGROUP BY method\nHAVING avg(amount) > (SELECT avg(amount) FROM payment WHERE amount > 0);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT method, avg(amount) FROM payment WHERE amount > 0 GROUP BY method HAVING avg(amount) > (SELECT avg(amount) FROM payment)",
+    "why": "The brackets still hold the refunds, so their average is too low."
+   },
+   {
+    "sql": "SELECT method, avg(amount) FROM payment GROUP BY method HAVING avg(amount) > (SELECT avg(amount) FROM payment)",
+    "why": "The refunds are in both averages."
+   },
+   {
+    "sql": "SELECT method, avg(amount) FROM payment WHERE amount > (SELECT avg(amount) FROM payment WHERE amount > 0) GROUP BY method",
+    "why": "This keeps single payments above the average, and then averages only those."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a refund to a card",
+    "sql": "INSERT INTO payment VALUES (40, 4103, -2150, 'Card');"
+   },
+   {
+    "name": "one way to pay only",
+    "sql": "UPDATE payment SET method = 'UPI';"
+   }
+  ]
  }
 ]

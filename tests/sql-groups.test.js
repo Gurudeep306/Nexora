@@ -41,3 +41,19 @@ test('every choice of a changeable query gives the rows of PostgreSQL', async ()
   assert.ok(asked > 20);
   await pg.close();
 });
+
+test('the queries that chapter 5 calls legal run, and the others are refused', async () => {
+  const { PGlite } = await import(pathToFileURL(createRequire(path.join(client, 'package.json')).resolve('@electric-sql/pglite')).href);
+  const pg = await PGlite.create();
+  await pg.exec('CREATE TABLE emp (name text, dept text, pay integer); CREATE TABLE train (train_no integer PRIMARY KEY, name text, from_code text, departs time);');
+  const file = JSON.parse(fs.readFileSync(path.join(root, 'content/gate-notes/sql/05-groups-and-totals/practice.json'), 'utf8'));
+  for (const [id, wants] of [['nx-sql-05-02-q01', 'refused'], ['nx-sql-05-03-q06', 'runs']]) {
+    const q = file.find((x) => x.id === id);
+    const right = [q.answer].flat();
+    for (const o of q.options) {
+      const runs = await pg.query(o.t.replace(/`/g, '')).then(() => true, () => false);
+      assert.equal(right.includes(o.l), wants === 'runs' ? runs : !runs, `${id} ${o.l}`);
+    }
+  }
+  await pg.close();
+});
