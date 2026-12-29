@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "CASE, or FILTER",
+  "hint": "Two ways to give one counter its own condition.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "CASE",
+      "FILTER"
+    ],
+    "asks": {
+      "a": "SELECT\n  count(CASE WHEN amount > 1000 THEN 1 END)\n    AS large,\n  sum(CASE WHEN method = 'UPI'\n    THEN amount END) AS upi\nFROM payment",
+      "b": "SELECT\n  count(*) FILTER (WHERE amount > 1000)\n    AS large,\n  sum(amount) FILTER (WHERE method = 'UPI')\n    AS upi\nFROM payment"
+    },
+    "lit": [
+      [
+        "CASE WHEN amount > 1000 THEN 1 END"
+      ],
+      [
+        "FILTER (WHERE amount > 1000)"
+      ]
+    ],
+    "say": [
+      "CASE runs in every database.",
+      "FILTER belongs to standard SQL. PostgreSQL and SQLite know it, MySQL and SQL Server do not.",
+      "The same row. FILTER is easier to read, CASE runs everywhere."
+    ]
+  }
+}

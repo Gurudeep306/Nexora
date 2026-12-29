@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Only the subtotals",
+  "hint": "Without the single pairs.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "names": [
+      "All levels",
+      "With HAVING"
+    ],
+    "asks": {
+      "a": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (train_no, method)\nORDER BY train_no NULLS LAST, method NULLS LAST",
+      "b": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (train_no, method)\nHAVING grouping(method) = 1\nORDER BY train_no NULLS LAST, method NULLS LAST"
+    },
+    "lit": [
+      [
+        "ROLLUP (train_no, method)"
+      ],
+      [
+        "HAVING grouping(method) = 1"
+      ]
+    ],
+    "say": [
+      "Seven rows on three levels.",
+      "HAVING runs after the grouping, so it can ask it. The pairs still have their method and go.",
+      "WHERE could not do this: it runs before there is any subtotal."
+    ]
+  }
+}

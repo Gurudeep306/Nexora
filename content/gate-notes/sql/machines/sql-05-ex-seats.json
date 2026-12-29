@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two seats, four bookings",
+  "hint": "Train 29101 has two seats and four bookings.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "count",
+      "count(DISTINCT …)"
+    ],
+    "asks": {
+      "a": "SELECT count(s.seat_no) AS seats,\n  count(b.pnr) AS bookings\nFROM seat s\nJOIN booking b USING (train_no)\nWHERE train_no = 29101",
+      "b": "SELECT count(DISTINCT s.seat_no) AS seats,\n  count(DISTINCT b.pnr) AS bookings\nFROM seat s\nJOIN booking b USING (train_no)\nWHERE train_no = 29101"
+    },
+    "lit": [
+      [
+        "count(s.seat_no)",
+        "count(b.pnr)"
+      ],
+      [
+        "DISTINCT",
+        "DISTINCT#2"
+      ]
+    ],
+    "say": [
+      "2 × 4 = 8 rows, and both counts see all of them.",
+      "Each seat and each booking has a key. Equal keys are counted once.",
+      "For counts, DISTINCT on the key is a full repair."
+    ]
+  }
+}

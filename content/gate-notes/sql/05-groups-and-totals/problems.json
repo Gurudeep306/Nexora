@@ -870,5 +870,826 @@
     "sql": "UPDATE payment SET method = 'UPI';"
    }
   ]
+ },
+ {
+  "id": "nx-sql-05-04-s01",
+  "title": "The report in one line",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CASE",
+   "Aggregates"
+  ],
+  "ask": "Print **one row** about `booking`: `total` (all bookings), `confirmed` (status `CNF`) and `others` (every other status).",
+  "hints": [
+   "No `GROUP BY`: one row is wanted.",
+   "Each number is a `count`, two of them with a `CASE` inside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT count(*) AS total,\n       count(CASE WHEN status = 'CNF' THEN 1 END) AS confirmed,\n       count(CASE WHEN status <> 'CNF' THEN 1 END) AS others\nFROM booking;",
+    "name": "CASE"
+   },
+   {
+    "sql": "SELECT count(*) AS total,\n       count(*) FILTER (WHERE status = 'CNF') AS confirmed,\n       count(*) FILTER (WHERE status <> 'CNF') AS others\nFROM booking;",
+    "name": "FILTER"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*), count(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), count(CASE WHEN status <> 'CNF' THEN 1 ELSE 0 END) FROM booking",
+    "why": "`ELSE 0` gives every row a value, and `count` counts them all."
+   },
+   {
+    "sql": "SELECT count(*), count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN status = 'WL' THEN 1 END) FROM booking",
+    "why": "Cancelled bookings belong to the others too."
+   },
+   {
+    "sql": "SELECT count(*), sum(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), sum(CASE WHEN status <> 'CNF' THEN 1 ELSE 0 END) FROM booking",
+    "why": "Right while there are bookings. In an empty table `sum` gives `NULL`, `count` gives 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing was cancelled",
+    "sql": "DELETE FROM payment WHERE pnr = 4113; DELETE FROM booking WHERE status = 'CAN';"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s02",
+  "title": "Money in, money out",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CASE in sum"
+  ],
+  "ask": "Print one row about `payment`: `received`, the sum of all positive amounts, and `refunded`, the sum of all refunds as a **positive** number. If there is none, print 0.",
+  "hints": [
+   "The value after `THEN` is what is added.",
+   "A minus sign turns −310 into 310."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(sum(CASE WHEN amount > 0 THEN amount END), 0) AS received,\n       coalesce(sum(CASE WHEN amount < 0 THEN -amount END), 0) AS refunded\nFROM payment;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT coalesce(sum(amount), 0), coalesce(sum(CASE WHEN amount < 0 THEN -amount END), 0) FROM payment",
+    "why": "The first sum still holds the refunds."
+   },
+   {
+    "sql": "SELECT coalesce(sum(CASE WHEN amount > 0 THEN amount END), 0), coalesce(sum(CASE WHEN amount < 0 THEN amount END), 0) FROM payment",
+    "why": "The refunds should be a positive number."
+   },
+   {
+    "sql": "SELECT sum(CASE WHEN amount > 0 THEN amount END), sum(CASE WHEN amount < 0 THEN -amount END) FROM payment",
+    "why": "Without any refund the sum is `NULL`, and 0 is asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no refunds",
+    "sql": "DELETE FROM payment WHERE amount < 0;"
+   },
+   {
+    "name": "no payments",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s03",
+  "title": "Trains against status",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Pivot"
+  ],
+  "ask": "For each train that has a booking print one line: `train_no`, `cnf`, `wl` and `can`, the number of its bookings with that status, 0 where there is none.",
+  "hints": [
+   "One line for each train: only the train is in the key.",
+   "Three headings, three `CASE`s."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       count(CASE WHEN status = 'CNF' THEN 1 END) AS cnf,\n       count(CASE WHEN status = 'WL' THEN 1 END) AS wl,\n       count(CASE WHEN status = 'CAN' THEN 1 END) AS can\nFROM booking\nGROUP BY train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN status = 'WL' THEN 1 END), count(CASE WHEN status = 'CAN' THEN 1 END) FROM booking GROUP BY train_no, status",
+    "why": "With `status` in the key a train is torn into several lines."
+   },
+   {
+    "sql": "SELECT train_no, max(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), max(CASE WHEN status = 'WL' THEN 1 ELSE 0 END), max(CASE WHEN status = 'CAN' THEN 1 ELSE 0 END) FROM booking GROUP BY train_no",
+    "why": "`max` only says whether there is one. Count them."
+   },
+   {
+    "sql": "SELECT train_no, sum(CASE WHEN status = 'CNF' THEN 1 END), sum(CASE WHEN status = 'WL' THEN 1 END), sum(CASE WHEN status = 'CAN' THEN 1 END) FROM booking GROUP BY train_no",
+    "why": "A box that no booking reaches is `NULL` with this `sum`. Use `count`, or `ELSE 0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "many are cancelled",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE train_no = 29101;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s04",
+  "title": "One line for each day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Pivot",
+   "Join"
+  ],
+  "ask": "For each travel `day` with a payment print `day`, `upi`, `card` and `cash`: the money paid for bookings of that day by each `method`. Where nothing was paid, print 0. Refunds count.",
+  "hints": [
+   "The day stands in `booking`, the money in `payment`.",
+   "The day is the key. The three methods go into `CASE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.day,\n       sum(CASE WHEN y.method = 'UPI' THEN y.amount ELSE 0 END) AS upi,\n       sum(CASE WHEN y.method = 'Card' THEN y.amount ELSE 0 END) AS card,\n       sum(CASE WHEN y.method = 'Cash' THEN y.amount ELSE 0 END) AS cash\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY b.day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.day, sum(CASE WHEN y.method = 'UPI' THEN y.amount END), sum(CASE WHEN y.method = 'Card' THEN y.amount END), sum(CASE WHEN y.method = 'Cash' THEN y.amount END) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.day",
+    "why": "Where nothing was paid stands `NULL`. Write `ELSE 0`."
+   },
+   {
+    "sql": "SELECT b.day, count(CASE WHEN y.method = 'UPI' THEN 1 END), count(CASE WHEN y.method = 'Card' THEN 1 END), count(CASE WHEN y.method = 'Cash' THEN 1 END) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.day",
+    "why": "This counts the payments. The money is asked."
+   },
+   {
+    "sql": "SELECT b.day, sum(CASE WHEN y.method = 'UPI' THEN y.amount ELSE 0 END), sum(CASE WHEN y.method = 'Card' THEN y.amount ELSE 0 END), sum(CASE WHEN y.method = 'Cash' THEN y.amount ELSE 0 END) FROM payment y JOIN booking b ON b.pnr = y.pnr WHERE y.amount > 0 GROUP BY b.day",
+    "why": "The refund on the 16th is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everything by card",
+    "sql": "UPDATE payment SET method = 'Card';"
+   },
+   {
+    "name": "no payments",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s05",
+  "title": "How sure is a seat?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Share"
+  ],
+  "ask": "For each train that has a booking print `train_no` and `percent`: how many percent of its bookings are confirmed (0 to 100). Do not round.",
+  "hints": [
+   "Part: the confirmed bookings of the train. Whole: all its bookings.",
+   "Two integers divide without a remainder. Where do you put the decimal?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       100.0 * count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) AS percent\nFROM booking\nGROUP BY train_no;",
+    "name": "Part over whole"
+   },
+   {
+    "sql": "SELECT train_no,\n       avg(CASE WHEN status = 'CNF' THEN 100.0 ELSE 0 END) AS percent\nFROM booking\nGROUP BY train_no;",
+    "name": "The average of 100 and 0"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, 100 * count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) FROM booking GROUP BY train_no",
+    "why": "All numbers are integers, so the part after the point is cut off: 66 in place of 66.67."
+   },
+   {
+    "sql": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) * 100.0 FROM booking GROUP BY train_no",
+    "why": "The integers are divided first, and 3 / 4 is 0. Put `100.0 *` in front."
+   },
+   {
+    "sql": "SELECT train_no, avg(CASE WHEN status = 'CNF' THEN 100.0 END) FROM booking GROUP BY train_no",
+    "why": "Without `ELSE 0` the others are `NULL`, and the average is always 100."
+   },
+   {
+    "sql": "SELECT train_no, 100.0 * count(CASE WHEN status = 'CNF' THEN 1 END) / (SELECT count(*) FROM booking) FROM booking GROUP BY train_no",
+    "why": "This divides by the bookings of all trains."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody is confirmed on one train",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE train_no = 29417;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s06",
+  "title": "Who can still hope?",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Share",
+   "Division by zero",
+   "Interview"
+  ],
+  "ask": "For each train that has a booking print `train_no` and `waiting`: the waiting bookings as a **fraction** (0 to 1) of those that are **not cancelled**. If all are cancelled, print `NULL`.",
+  "hints": [
+   "Now the whole has a condition too.",
+   "It can be 0, and a division by 0 stops the query.",
+   "`nullif(x, 0)` is `NULL` when x is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       1.0 * count(CASE WHEN status = 'WL' THEN 1 END)\n         / nullif(count(CASE WHEN status <> 'CAN' THEN 1 END), 0) AS waiting\nFROM booking\nGROUP BY train_no;",
+    "name": "nullif"
+   },
+   {
+    "sql": "SELECT train_no,\n       avg(CASE status WHEN 'WL' THEN 1.0 WHEN 'CNF' THEN 0 END) AS waiting\nFROM booking\nGROUP BY train_no;",
+    "name": "Three-way CASE",
+    "note": "A cancelled booking gives `NULL` and is in neither part. An average of nothing is `NULL` by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, 1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / count(*) FROM booking GROUP BY train_no",
+    "why": "Cancelled bookings are still in the whole."
+   },
+   {
+    "sql": "SELECT train_no, 1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / count(*) FROM booking WHERE status <> 'CAN' GROUP BY train_no",
+    "why": "`WHERE` removes trains on which all bookings are cancelled. They should be listed with `NULL`."
+   },
+   {
+    "sql": "SELECT train_no, coalesce(1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / nullif(count(CASE WHEN status <> 'CAN' THEN 1 END), 0), 0) FROM booking GROUP BY train_no",
+    "why": "0 would mean that nobody waits. If all are cancelled, the fraction is not known."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a waiting and a cancelled booking on one train",
+    "sql": "INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-16', NULL, 'WL');"
+   },
+   {
+    "name": "all bookings of a train are cancelled",
+    "sql": "INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-16', NULL, 'WL'); UPDATE booking SET status = 'CAN', seat_no = NULL WHERE train_no = 29102;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s01",
+  "title": "Seats and bookings",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Fan trap"
+  ],
+  "ask": "For **every** train print `train_no`, `seats` (its rows in `seat`) and `bookings` (its rows in `booking`, whatever their status). Print 0 where there is none.",
+  "hints": [
+   "Seats and bookings are two lists of the same train.",
+   "Either count keys with `DISTINCT`, or fold each list first.",
+   "Every train: start from `train` with `LEFT JOIN`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no,\n       count(DISTINCT s.seat_no) AS seats,\n       count(DISTINCT b.pnr) AS bookings\nFROM train t\nLEFT JOIN seat s ON s.train_no = t.train_no\nLEFT JOIN booking b ON b.train_no = t.train_no\nGROUP BY t.train_no;",
+    "name": "Count the keys"
+   },
+   {
+    "sql": "WITH s AS (\n  SELECT train_no, count(*) AS n FROM seat GROUP BY train_no\n), b AS (\n  SELECT train_no, count(*) AS n FROM booking GROUP BY train_no\n)\nSELECT t.train_no,\n       coalesce(s.n, 0) AS seats,\n       coalesce(b.n, 0) AS bookings\nFROM train t\nLEFT JOIN s ON s.train_no = t.train_no\nLEFT JOIN b ON b.train_no = t.train_no;",
+    "name": "Fold first"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, count(s.seat_no), count(b.pnr) FROM train t LEFT JOIN seat s ON s.train_no = t.train_no LEFT JOIN booking b ON b.train_no = t.train_no GROUP BY t.train_no",
+    "why": "Each seat meets each booking, so both counts are multiplied."
+   },
+   {
+    "sql": "SELECT s.train_no, count(DISTINCT s.seat_no), count(DISTINCT b.pnr) FROM seat s JOIN booking b ON b.train_no = s.train_no GROUP BY s.train_no",
+    "why": "Right while every train has a booking. A train without one disappears."
+   },
+   {
+    "sql": "SELECT t.train_no, count(DISTINCT s.seat_no), count(DISTINCT b.seat_no) FROM train t LEFT JOIN seat s ON s.train_no = t.train_no LEFT JOIN booking b ON b.train_no = t.train_no GROUP BY t.train_no",
+    "why": "A waiting booking has no seat, and one seat can be booked on several days. Count the `pnr`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   },
+   {
+    "name": "a train without seats",
+    "sql": "INSERT INTO train VALUES (29500, 'New Express', 'BPL', 'JP', '09:00', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s02",
+  "title": "Cheapest fare and money earned",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Fan trap",
+   "CTE"
+  ],
+  "ask": "For **every** train print `train_no`, `cheapest` (its lowest fare) and `earned` (the sum of all payments for its bookings, refunds included, 0 if there is none).",
+  "hints": [
+   "A train can have two fares and many payments.",
+   "Fold the payments to one row for each train.",
+   "A train without a payment must stay."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH m AS (\n  SELECT b.train_no, sum(y.amount) AS earned\n  FROM booking b JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT f.train_no, min(f.amount) AS cheapest,\n       coalesce(max(m.earned), 0) AS earned\nFROM fare f\nLEFT JOIN m ON m.train_no = f.train_no\nGROUP BY f.train_no;",
+    "name": "One side folded",
+    "note": "The total is the same in each row of the group, so `max` just takes it out."
+   },
+   {
+    "sql": "WITH f AS (\n  SELECT train_no, min(amount) AS cheapest\n  FROM fare GROUP BY train_no\n), m AS (\n  SELECT b.train_no, sum(y.amount) AS earned\n  FROM booking b JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT f.train_no, f.cheapest,\n       coalesce(m.earned, 0) AS earned\nFROM f LEFT JOIN m ON m.train_no = f.train_no;",
+    "name": "Both sides folded"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.train_no, min(f.amount), sum(y.amount) FROM booking b JOIN payment y ON y.pnr = b.pnr JOIN fare f ON f.train_no = b.train_no GROUP BY b.train_no",
+    "why": "Train 29417 has two fares, so its money is counted twice."
+   },
+   {
+    "sql": "SELECT b.train_no, min(f.amount), sum(DISTINCT y.amount) FROM booking b JOIN payment y ON y.pnr = b.pnr JOIN fare f ON f.train_no = b.train_no GROUP BY b.train_no",
+    "why": "`DISTINCT` takes equal payments of different people for one."
+   },
+   {
+    "sql": "WITH f AS (SELECT train_no, min(amount) AS cheapest FROM fare GROUP BY train_no), m AS (SELECT b.train_no, sum(y.amount) AS earned\n  FROM booking b JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no) SELECT f.train_no, f.cheapest, m.earned FROM f JOIN m ON m.train_no = f.train_no",
+    "why": "Right while every train has a payment. A train without one disappears."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody travels back from Ahmedabad",
+    "sql": "DELETE FROM payment WHERE pnr = 4106; DELETE FROM booking WHERE pnr = 4106;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s03",
+  "title": "What each passenger did",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Fan-out",
+   "LEFT JOIN"
+  ],
+  "ask": "For **every** passenger print `pid`, `bookings` (how many, whatever their status) and `paid` (the sum of all payments, refunds included, 0 if there is none).",
+  "hints": [
+   "A booking can have no payment, one, or two.",
+   "So a booking can stand in the join more than once. Count something that has a key."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid,\n       count(DISTINCT b.pnr) AS bookings,\n       coalesce(sum(y.amount), 0) AS paid\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nLEFT JOIN payment y ON y.pnr = b.pnr\nGROUP BY p.pid;",
+    "name": "One chain",
+    "note": "Each payment has one booking and one passenger, so the sum is safe. Only the bookings repeat."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, count(b.pnr), coalesce(sum(y.amount), 0) FROM passenger p LEFT JOIN booking b ON b.pid = p.pid LEFT JOIN payment y ON y.pnr = b.pnr GROUP BY p.pid",
+    "why": "Booking 4113 has two payments, so it is counted twice."
+   },
+   {
+    "sql": "SELECT p.pid, count(DISTINCT b.pnr), sum(y.amount) FROM passenger p LEFT JOIN booking b ON b.pid = p.pid LEFT JOIN payment y ON y.pnr = b.pnr GROUP BY p.pid",
+    "why": "Without any payment the sum is `NULL`. 0 is asked."
+   },
+   {
+    "sql": "SELECT p.pid, count(DISTINCT b.pnr), coalesce(sum(y.amount), 0) FROM passenger p JOIN booking b ON b.pid = p.pid JOIN payment y ON y.pnr = b.pnr GROUP BY p.pid",
+    "why": "Zoya has no booking and is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a payment in two parts",
+    "sql": "INSERT INTO payment VALUES (40, 4101, 60, 'Cash');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s04",
+  "title": "Each payment and its method",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Total joined back",
+   "Share"
+  ],
+  "ask": "Use positive payments only. For each one print `pay_id` and `percent`: how many percent (0 to 100) it is of **all positive payments with the same `method`**. Do not round.",
+  "hints": [
+   "Two grains: one payment, and one total for each method.",
+   "Write the totals into a CTE and join it by `method`.",
+   "Refunds must stay out of both."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH m AS (\n  SELECT method, sum(amount) AS total\n  FROM payment\n  WHERE amount > 0\n  GROUP BY method\n)\nSELECT y.pay_id, 100.0 * y.amount / m.total AS percent\nFROM payment y\nJOIN m ON m.method = y.method\nWHERE y.amount > 0;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH m AS (SELECT method, sum(amount) AS total FROM payment GROUP BY method) SELECT y.pay_id, 100.0 * y.amount / m.total FROM payment y JOIN m ON m.method = y.method WHERE y.amount > 0",
+    "why": "The refund is still inside the totals."
+   },
+   {
+    "sql": "SELECT pay_id, 100.0 * amount / (SELECT sum(amount) FROM payment WHERE amount > 0) FROM payment WHERE amount > 0",
+    "why": "This is the part of all money. The total of the same method is asked."
+   },
+   {
+    "sql": "WITH m AS (SELECT method, sum(amount) AS total FROM payment WHERE amount > 0 GROUP BY method) SELECT y.pay_id, 100 * y.amount / m.total FROM payment y JOIN m ON m.method = y.method WHERE y.amount > 0",
+    "why": "Integers are divided without the part after the point. Write `100.0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everything in cash",
+    "sql": "UPDATE payment SET method = 'Cash';"
+   },
+   {
+    "name": "no payments",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s05",
+  "title": "How long is the average list?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Query in FROM"
+  ],
+  "ask": "Print one number, `average`: how many bookings a train has on average. Take only trains **with at least one booking**. Do not round. `NULL` if there is no booking.",
+  "hints": [
+   "First the number of bookings of each train.",
+   "Then a query around it: `FROM ( … ) AS t`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT avg(n) AS average\nFROM (\n  SELECT count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t;",
+    "name": "Two floors"
+   },
+   {
+    "sql": "SELECT 1.0 * count(*) / nullif(count(DISTINCT train_no), 0) AS average\nFROM booking;",
+    "name": "Rows ÷ groups"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT 1.0 * count(*) / (SELECT count(*) FROM train) FROM booking",
+    "why": "Right while every train has a booking. Trains without one should not count."
+   },
+   {
+    "sql": "SELECT count(*) / nullif(count(DISTINCT train_no), 0) FROM booking",
+    "why": "Two integers: the part after the point is cut off."
+   },
+   {
+    "sql": "SELECT avg(n) FROM (SELECT count(*) AS n FROM booking GROUP BY pid) AS t",
+    "why": "This is the average for a passenger, not for a train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two trains are empty",
+    "sql": "DELETE FROM payment WHERE pnr IN (4106, 4112); DELETE FROM booking WHERE pnr IN (4106, 4112);"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-05-s06",
+  "title": "The best customer",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Largest total",
+   "Ties",
+   "Interview"
+  ],
+  "ask": "Print `pid` and `paid` of the passenger who paid the most in total (refunds included). If several are equal, print them all.",
+  "hints": [
+   "First the total of each passenger.",
+   "Then compare each total with the largest one.",
+   "With `WITH t AS (…)` you can use `t` twice."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH t AS (\n  SELECT b.pid, sum(y.amount) AS paid\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.pid\n)\nSELECT pid, paid\nFROM t\nWHERE paid = (SELECT max(paid) FROM t);",
+    "name": "CTE"
+   },
+   {
+    "sql": "SELECT b.pid, sum(y.amount) AS paid\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.pid\nHAVING sum(y.amount) >= ALL (\n  SELECT sum(y2.amount)\n  FROM booking b2\n  JOIN payment y2 ON y2.pnr = b2.pnr\n  GROUP BY b2.pid\n);",
+    "name": "HAVING and ALL"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.pid, sum(y.amount) FROM booking b JOIN payment y ON y.pnr = b.pnr GROUP BY b.pid ORDER BY sum(y.amount) DESC LIMIT 1",
+    "why": "`LIMIT 1` prints one passenger, also when two are equal."
+   },
+   {
+    "sql": "SELECT b.pid, y.amount FROM booking b JOIN payment y ON y.pnr = b.pnr WHERE y.amount = (SELECT max(amount) FROM payment)",
+    "why": "This is the largest single payment. The total is asked."
+   },
+   {
+    "sql": "SELECT p.name, sum(y.amount) FROM passenger p JOIN booking b ON b.pid = p.pid JOIN payment y ON y.pnr = b.pnr GROUP BY p.name ORDER BY 2 DESC LIMIT 1",
+    "why": "Print the `pid`. Two passengers have the same name."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two are equal",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4103, 4110); INSERT INTO payment VALUES (41, 4105, 2150, 'UPI');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s01",
+  "title": "A total under the list",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "ROLLUP"
+  ],
+  "ask": "Print `method` and `amount`: the sum of all payments for each method, and one more line with the method `all` and the sum of all payments.",
+  "hints": [
+   "`ROLLUP` with one column adds the line for all.",
+   "Its method is `NULL`. Give it a name."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(method, 'all') AS method, sum(amount) AS amount\nFROM payment\nGROUP BY ROLLUP (method);",
+    "name": "ROLLUP",
+    "note": "`method` is `NOT NULL`, so here `coalesce` can meet only the `NULL` of `ROLLUP`."
+   },
+   {
+    "sql": "SELECT method, sum(amount) AS amount\nFROM payment\nGROUP BY method\nUNION ALL\nSELECT 'all', sum(amount)\nFROM payment;",
+    "name": "Two queries"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY ROLLUP (method)",
+    "why": "The last line has no name. It should say `all`."
+   },
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY method",
+    "why": "The line for all is missing."
+   },
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY method UNION SELECT 'all', count(*) FROM payment",
+    "why": "The last line counts the payments. Their sum is asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only one method",
+    "sql": "UPDATE payment SET method = 'UPI';"
+   },
+   {
+    "name": "one more refund",
+    "sql": "INSERT INTO payment VALUES (40, 4103, -2150, 'Card');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s02",
+  "title": "Trains, status and all",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "ROLLUP"
+  ],
+  "ask": "Print `train_no`, `status` and `n`, the number of bookings: for each pair that occurs, for each train, and for all bookings. A column that is not used in a line shows `NULL`.",
+  "hints": [
+   "Three levels, and each has one column less.",
+   "Which column is dropped first?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY ROLLUP (train_no, status);",
+    "name": "ROLLUP"
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY GROUPING SETS ((train_no, status), (train_no), ());",
+    "name": "GROUPING SETS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY CUBE (train_no, status)",
+    "why": "This has totals for each status as well."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY ROLLUP (status, train_no)",
+    "why": "Now the train is dropped first, so you get totals for each status."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY train_no, ROLLUP (status)",
+    "why": "The train stays in every line, so the line for all is missing."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY train_no, status",
+    "why": "Only the pairs. The totals are missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody is confirmed or gone",
+    "sql": "DELETE FROM payment WHERE pnr IN (4111, 4113); DELETE FROM booking WHERE status <> 'CNF';"
+   },
+   {
+    "name": "one train only",
+    "sql": "DELETE FROM payment WHERE pnr > 4101; DELETE FROM booking WHERE pnr > 4101;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s03",
+  "title": "By train and by day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "GROUPING SETS"
+  ],
+  "ask": "Print `train_no`, `day` and `n`, the number of bookings: one line for each train with a booking, and one line for each day with a booking. **No pairs and no line for all.** The unused column shows `NULL`.",
+  "hints": [
+   "Neither `ROLLUP` nor `CUBE` fits. Write the list yourself.",
+   "Two grouping sets with one column each."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, day, count(*) AS n\nFROM booking\nGROUP BY GROUPING SETS ((train_no), (day));",
+    "name": "GROUPING SETS"
+   },
+   {
+    "sql": "SELECT train_no, NULL::date AS day, count(*) AS n\nFROM booking GROUP BY train_no\nUNION ALL\nSELECT NULL, day, count(*)\nFROM booking GROUP BY day;",
+    "name": "Two queries"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY GROUPING SETS ((train_no, day))",
+    "why": "One set with two columns gives the pairs. You need two sets with one column each."
+   },
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY CUBE (train_no, day)",
+    "why": "This has the pairs and the line for all as well."
+   },
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY ROLLUP (train_no, day)",
+    "why": "There is no total for a day here, but pairs and a line for all."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104, 4111); DELETE FROM booking WHERE day <> '2027-01-15';"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s04",
+  "title": "Coaches, and no coach",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "grouping()",
+   "NULL"
+  ],
+  "ask": "The coach is the part of the seat before the line: `left(seat_no, 2)`. Print `coach` and `n`, the number of bookings: one line for each coach, one line `no seat` for bookings without a seat (if there are any), and one line `all`.",
+  "hints": [
+   "After `ROLLUP` two lines can have `NULL` as coach.",
+   "`grouping(…)` with the same expression says which one is the total."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT CASE\n         WHEN grouping(left(seat_no, 2)) = 1 THEN 'all'\n         ELSE coalesce(left(seat_no, 2), 'no seat')\n       END AS coach,\n       count(*) AS n\nFROM booking\nGROUP BY ROLLUP (left(seat_no, 2));",
+    "name": "grouping"
+   },
+   {
+    "sql": "SELECT coalesce(coach, 'all') AS coach, count(*) AS n\nFROM (\n  SELECT coalesce(left(seat_no, 2), 'no seat') AS coach\n  FROM booking\n) AS b\nGROUP BY ROLLUP (coach);",
+    "name": "Name it first",
+    "note": "If the real `NULL`s get their name before the grouping, only one `NULL` is left."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT coalesce(left(seat_no, 2), 'all'), count(*) FROM booking GROUP BY ROLLUP (left(seat_no, 2))",
+    "why": "Bookings without a seat are called `all` too."
+   },
+   {
+    "sql": "SELECT coalesce(left(seat_no, 2), 'no seat'), count(*) FROM booking GROUP BY ROLLUP (left(seat_no, 2))",
+    "why": "The total is called `no seat`."
+   },
+   {
+    "sql": "SELECT left(seat_no, 2), count(*) FROM booking WHERE seat_no IS NOT NULL GROUP BY left(seat_no, 2) UNION ALL SELECT 'all', count(*) FROM booking",
+    "why": "The line `no seat` is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody has a seat",
+    "sql": "DELETE FROM payment WHERE pnr IN (4111, 4113); DELETE FROM booking WHERE seat_no IS NULL;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s05",
+  "title": "Only the totals",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "CUBE",
+   "HAVING"
+  ],
+  "ask": "Print `method`, `day` (the travel day of the booking) and `total`, the sum of the payments: one line for each method, one for each day, and one for all. **No pairs.** The unused column shows `NULL`.",
+  "hints": [
+   "`CUBE` has everything you need, and the pairs too.",
+   "On the level of the pairs `grouping(method, day)` is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) AS total\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY CUBE (y.method, b.day)\nHAVING grouping(y.method, b.day) > 0;",
+    "name": "CUBE and HAVING"
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) AS total\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY GROUPING SETS ((y.method), (b.day), ());",
+    "name": "GROUPING SETS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY CUBE (y.method, b.day)",
+    "why": "The pairs are still there."
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY GROUPING SETS ((y.method), (b.day))",
+    "why": "The line for all is missing. It is the empty set `()`."
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY ROLLUP (y.method, b.day) HAVING grouping(b.day) = 1",
+    "why": "`ROLLUP` never drops the method alone, so the lines for the days are missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one method only",
+    "sql": "UPDATE payment SET method = 'UPI';"
+   },
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104, 4111); DELETE FROM booking WHERE day <> '2027-01-15';"
+   }
+  ]
  }
 ]

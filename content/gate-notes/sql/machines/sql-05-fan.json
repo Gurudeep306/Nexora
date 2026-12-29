@@ -1,26 +1,26 @@
 {
   "kind": "sql",
   "view": "groups/fan",
-  "title": "One order, two items, two payments",
-  "hint": "The bill is 1000. Change the number of rows and watch the sums.",
+  "title": "One booking, two seats, two payments",
+  "hint": "The seats cost 1000, and 1000 was paid. Change the number of rows and watch the sums.",
   "wide": true,
   "data": {
-    "setup": "CREATE TABLE item (what text, amount integer);\nCREATE TABLE payment (way text, amount integer);\nINSERT INTO item VALUES ('Lamp', 750), ('Mug', 250), ('Pen', 100);\nINSERT INTO payment VALUES ('card', 600), ('cash', 400), ('gift', 100);",
+    "setup": "CREATE TABLE place (seat text, amount integer);\nCREATE TABLE paid (way text, amount integer);\nINSERT INTO place VALUES ('C1-12', 750), ('C1-13', 250), ('C1-14', 100);\nINSERT INTO paid VALUES ('Card', 600), ('UPI', 400), ('Cash', 100);",
     "asks": {
-      "a": "SELECT * FROM item ORDER BY amount DESC",
-      "b": "SELECT * FROM payment ORDER BY amount DESC",
-      "check": "SELECT sum(i.amount), sum(p.amount) FROM (SELECT * FROM item ORDER BY amount DESC LIMIT 2) i CROSS JOIN (SELECT * FROM payment ORDER BY amount DESC LIMIT 2) p"
+      "a": "SELECT * FROM place ORDER BY amount DESC",
+      "b": "SELECT * FROM paid ORDER BY amount DESC",
+      "check": "SELECT sum(i.amount), sum(p.amount) FROM (SELECT * FROM place ORDER BY amount DESC LIMIT 2) i CROSS JOIN (SELECT * FROM paid ORDER BY amount DESC LIMIT 2) p"
     },
-    "one": "one order",
+    "one": "one booking",
     "names": [
-      "item",
-      "payment"
+      "place",
+      "paid"
     ],
     "open": [
       2,
       2
     ],
-    "wrong": "SELECT sum(i.amount), sum(p.amount)\nFROM orders o\nJOIN item i USING (order_id)\nJOIN payment p USING (order_id)\nWHERE o.order_id = 1",
-    "right": "WITH i AS (\n  SELECT order_id, sum(amount) AS total\n  FROM item GROUP BY order_id\n), p AS (\n  SELECT order_id, sum(amount) AS total\n  FROM payment GROUP BY order_id\n)\nSELECT i.total, p.total\nFROM i JOIN p USING (order_id)"
+    "wrong": "SELECT sum(s.amount), sum(p.amount)\nFROM booking b\nJOIN place s USING (pnr)\nJOIN paid p USING (pnr)\nWHERE b.pnr = 5001",
+    "right": "WITH s AS (\n  SELECT pnr, sum(amount) AS total\n  FROM place GROUP BY pnr\n), p AS (\n  SELECT pnr, sum(amount) AS total\n  FROM paid GROUP BY pnr\n)\nSELECT s.total, p.total\nFROM s JOIN p USING (pnr)"
   }
 }

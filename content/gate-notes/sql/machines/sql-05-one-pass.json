@@ -1,0 +1,38 @@
+{
+  "kind": "sql",
+  "view": "groups/lights",
+  "title": "Nine bookings, three counters",
+  "hint": "4109 is on the 16th and has no seat. Which counters does it light?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, day, status FROM booking WHERE day <= '2027-01-16' ORDER BY pnr",
+      "answer": "SELECT count(*), count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN day = '2027-01-15' THEN 1 END) FROM booking WHERE day <= '2027-01-16'"
+    },
+    "table": "booking",
+    "sql": "SELECT count(*) AS total,\n  count(CASE WHEN status = 'CNF'\n    THEN 1 END) AS confirmed,\n  count(CASE WHEN day = '2027-01-15'\n    THEN 1 END) AS friday\nFROM booking\nWHERE day <= '2027-01-16'",
+    "counters": [
+      {
+        "name": "total"
+      },
+      {
+        "name": "confirmed",
+        "when": [
+          "status",
+          "=",
+          "CNF"
+        ]
+      },
+      {
+        "name": "friday",
+        "when": [
+          "day",
+          "=",
+          "2027-01-15"
+        ]
+      }
+    ],
+    "never": "0"
+  }
+}

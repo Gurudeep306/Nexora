@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One column too many in the key",
+  "hint": "Each train should be one line.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "GROUP BY both",
+      "GROUP BY the train"
+    ],
+    "asks": {
+      "a": "SELECT train_no,\n  count(CASE WHEN status = 'CNF' THEN 1 END)\n    AS cnf,\n  count(CASE WHEN status = 'WL' THEN 1 END)\n    AS wl\nFROM booking\nWHERE train_no < 29206\nGROUP BY train_no, status\nORDER BY train_no, status",
+      "b": "SELECT train_no,\n  count(CASE WHEN status = 'CNF' THEN 1 END)\n    AS cnf,\n  count(CASE WHEN status = 'WL' THEN 1 END)\n    AS wl\nFROM booking\nWHERE train_no < 29206\nGROUP BY train_no\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "GROUP BY train_no, status"
+      ],
+      [
+        "GROUP BY train_no"
+      ]
+    ],
+    "say": [
+      "A group with one status can fill only one of the two columns. The train is torn into two lines.",
+      "The whole train is one group, and both columns are filled from it.",
+      "What has become a column must leave the key."
+    ]
+  }
+}

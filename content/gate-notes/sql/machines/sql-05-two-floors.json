@@ -1,0 +1,72 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "How many bookings has a train on average?",
+  "hint": "The question has two totals in it. Which one comes first?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "booking": "SELECT pnr, train_no FROM booking ORDER BY train_no, pnr",
+      "t": "SELECT train_no, count(*) AS n FROM booking GROUP BY train_no ORDER BY train_no",
+      "answer": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT train_no, count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t"
+    },
+    "steps": [
+      {
+        "title": "Ground floor: the bookings",
+        "text": "13 bookings on 6 trains. An average of these rows says nothing: a pnr is only a number on a ticket.",
+        "sql": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT train_no, count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t",
+        "lit": [
+          "FROM booking"
+        ],
+        "show": [
+          "booking"
+        ]
+      },
+      {
+        "title": "First floor: one number for each train",
+        "text": "The inner query counts. Its answer is a table with a name of its own, t, and a column n.",
+        "sql": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT train_no, count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t",
+        "lit": [
+          "count(*) AS n",
+          "GROUP BY train_no"
+        ],
+        "result": "6 rows",
+        "show": [
+          {
+            "of": "t",
+            "name": "t",
+            "lit": {
+              "n": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Second floor: one number for all",
+        "text": "The outer query sees only t. It adds the six counts and divides by 6: 13 / 6 = 2.17.",
+        "sql": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT train_no, count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t",
+        "lit": [
+          "avg(n)",
+          "AS t"
+        ],
+        "result": "2.17 bookings for each train",
+        "show": [
+          {
+            "of": "t",
+            "name": "t",
+            "lit": {
+              "n": "seen"
+            }
+          },
+          {
+            "of": "answer",
+            "lit": {
+              "average": "now"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
