@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "fpu/multiply",
+ "title": "Fields of a product",
+ "wide": true,
+ "data": {
+  "tries": [
+   "1.5 * 12"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "hazards/branch",
+ "title": "Which way now?",
+ "wide": true,
+ "data": {
+  "stages": [
+   "IF",
+   "ID",
+   "EX",
+   "ME",
+   "WB"
+  ],
+  "decide": "EX",
+  "share": 20
+ }
+}

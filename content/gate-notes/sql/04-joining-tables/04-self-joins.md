@@ -45,9 +45,11 @@ Scope: **GATE 2027**, and the most asked interview question of all: “who earns
 :::sql{#sql-first db="railway" title="Each train and its return train"}
 ```sql
 SELECT t.train_no, t.departs,
-       b.train_no AS back, b.departs AS back_at
+       b.train_no AS back,
+       b.departs AS back_at
 FROM train t
-JOIN train b ON b.train_no = t.return_no
+JOIN train b
+  ON b.train_no = t.return_no
 ORDER BY t.train_no;
 ```
 :::

@@ -1,0 +1,269 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "A call while you cook",
+ "hint": "What has to be on the note?",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 27.9,
+   "plain": true,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "photo",
+     "photo": "notepad",
+     "name": "You",
+     "at": [
+      0.4,
+      6.97,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "pot",
+     "shape": "photo",
+     "photo": "pot",
+     "name": "The recipe",
+     "at": [
+      48.6,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "door",
+     "shape": "photo",
+     "photo": "door",
+     "name": "The door",
+     "at": [
+      48.6,
+      13.95,
+      13,
+      9.75
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-pot",
+     "pts": [
+      [
+       13.7,
+       10.65
+      ],
+      [
+       31.0,
+       10.65
+      ],
+      [
+       31.0,
+       4.88
+      ],
+      [
+       48.3,
+       4.88
+      ]
+     ]
+    },
+    {
+     "id": "w-door",
+     "pts": [
+      [
+       13.7,
+       13.05
+      ],
+      [
+       31.0,
+       13.05
+      ],
+      [
+       31.0,
+       18.82
+      ],
+      [
+       48.3,
+       18.82
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 26.4,
+   "plain": true,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "photo",
+     "photo": "notepad",
+     "name": "You",
+     "at": [
+      0.4,
+      6.6,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "pot",
+     "shape": "photo",
+     "photo": "pot",
+     "name": "The recipe",
+     "at": [
+      20.200000000000003,
+      0,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "door",
+     "shape": "photo",
+     "photo": "door",
+     "name": "The door",
+     "at": [
+      20.200000000000003,
+      13.2,
+      12,
+      9
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-pot",
+     "pts": [
+      [
+       12.7,
+       9.9
+      ],
+      [
+       16.3,
+       9.9
+      ],
+      [
+       16.3,
+       4.5
+      ],
+      [
+       19.9,
+       4.5
+      ]
+     ]
+    },
+    {
+     "id": "w-door",
+     "pts": [
+      [
+       12.7,
+       12.3
+      ],
+      [
+       16.3,
+       12.3
+      ],
+      [
+       16.3,
+       17.7
+      ],
+      [
+       19.9,
+       17.7
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "The bell rings at line 7",
+    "why": "You are pouring milk. If you ran off now, it would go on the floor. So you finish pouring first.",
+    "values": {
+     "you": "line 7: pour milk"
+    },
+    "tones": {
+     "pot": "now"
+    },
+    "tokens": [
+     {
+      "id": "b",
+      "name": "ring",
+      "via": [
+       "-w-door"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "You run at once, without a note",
+    "why": "You talk for ten minutes. When you come back, you do not know which line comes next. You add the milk twice.",
+    "values": {
+     "you": "which line?"
+    },
+    "tones": {
+     "you": "bad"
+    },
+    "result": "the cake is spoiled"
+   },
+   {
+    "title": "Now with a note: “go on at line 8”",
+    "why": "Line 7 is done, so the note names the line after it. With line 7 on it, you would pour the milk again.",
+    "values": {
+     "you": "note: line 8"
+    },
+    "tones": {
+     "you": "done"
+    }
+   },
+   {
+    "title": "You turn off the bell",
+    "why": "While you write the note a second ring would only confuse you. It may come later.",
+    "values": {
+     "you": "note: line 8, bell off"
+    },
+    "tones": {
+     "door": "seen"
+    }
+   },
+   {
+    "title": "You deal with the door",
+    "why": "This is the real work. It is quite different from the cake, and has a list of its own.",
+    "values": {
+     "door": "takes a parcel"
+    },
+    "tones": {
+     "door": "now"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "parcel",
+      "via": [
+       "-w-door"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Back to line 8, bell on",
+    "why": "The note tells you where to go on. The cake will never know that you were away.",
+    "values": {
+     "you": "line 8",
+     "door": ""
+    },
+    "tones": {
+     "pot": "done"
+    },
+    "result": "nothing lost"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "arbiter/wires",
+ "title": "What each way costs",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "sizes": [
+   4,
+   8,
+   16,
+   32
+  ]
+ }
+}

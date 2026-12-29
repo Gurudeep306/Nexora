@@ -23,7 +23,7 @@
         "p.pid IN"
       ],
       [
-        "DISTINCT"
+        "DISTINCT#2"
       ]
     ]
   }

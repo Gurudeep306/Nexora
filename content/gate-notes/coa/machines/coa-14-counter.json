@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "modern/counter",
+  "title": "A counter that guesses",
+  "wide": true,
+  "hint": "Choose how often the loop runs.",
+  "data": {
+    "rounds": 3
+  }
+}

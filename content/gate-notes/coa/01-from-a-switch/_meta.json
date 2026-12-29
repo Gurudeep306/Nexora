@@ -1,0 +1,5 @@
+{
+  "title": "From a switch to a memory",
+  "summary": "Start with one electrical switch and build upwards until you have a memory: gates, an adder, a register, a row of numbered boxes.",
+  "flow": true
+}

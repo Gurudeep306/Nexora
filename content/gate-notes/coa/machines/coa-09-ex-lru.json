@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Six accesses with LRU",
+ "data": {
+  "tries": [
+   "4, 9, 4, 6, 9, 4"
+  ],
+  "lines": 2,
+  "ways": 2,
+  "queue": true
+ }
+}

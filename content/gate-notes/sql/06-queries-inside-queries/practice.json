@@ -997,5 +997,486 @@
    "ex-all-only"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`A(x)` holds 1, 2, 3, `B(x)` holds 2, 3, 4 and `C(x)` holds 3, 4, 5. How many rows does this query print?\n\n```sql\nSELECT x FROM A\nUNION\nSELECT x FROM B\nINTERSECT\nSELECT x FROM C;\n```",
+  "answer": 4,
+  "solution": [
+   "`INTERSECT` comes first: {2, 3, 4} and {3, 4, 5} have {3, 4}.",
+   "`UNION` with {1, 2, 3} gives {1, 2, 3, 4}.",
+   "**4 rows.**"
+  ],
+  "concept": "INTERSECT binds more tightly than UNION.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is from top to bottom: {1, 2, 3, 4} and {3, 4, 5} have {3, 4}. It needs brackets."
+   },
+   {
+    "answer": 5,
+    "why": "3 stands in both parts and is kept once."
+   }
+  ],
+  "blocks": [
+   "ex-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`R(x)` and `S(x)` may hold repeats and `NULL`. Which queries print **the same rows** as `SELECT x FROM R INTERSECT SELECT x FROM S` for **all** tables?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT x FROM R WHERE x IN (SELECT x FROM S)`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT R.x FROM R JOIN S ON R.x = S.x`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT DISTINCT x FROM R WHERE x IN (SELECT x FROM S)`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT x FROM R EXCEPT (SELECT x FROM R EXCEPT SELECT x FROM S)`"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "solution": [
+   "Take R = {1, 1}, S = {1}. `INTERSECT` prints one 1. A and B print two.",
+   "Take a `NULL` on both sides. `INTERSECT` treats them as the same and prints one `NULL`. The `=` in A, B and C is unknown there, so C loses it.",
+   "D: what is in R but not only in R. `EXCEPT` treats `NULL` in the same way."
+  ],
+  "concept": "INTERSECT removes repeats, and two NULLs count as equal.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C",
+     "D"
+    ],
+    "why": "C is right without `NULL`. With a `NULL` on both sides the row is lost."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`IN` keeps the repeats of R."
+   }
+  ],
+  "blocks": [
+   "fig-either",
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A sorted table has the keys 5, 8, 12, 20, 31. The keys 8 and 20 are looked up one after the other by linear search from the top, and the search stops at the hit. How many comparisons of keys are made?",
+  "answer": 6,
+  "solution": [
+   "8 is the second row: 2 comparisons.",
+   "20 is the fourth row: 4 comparisons.",
+   "Together **6**."
+  ],
+  "concept": "With linear search a hit costs its place in the table.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "A full scan for each key. The search stops at the hit, because a key is there only once."
+   },
+   {
+    "answer": 4,
+    "why": "One pass for both keys. The question says one after the other."
+   }
+  ],
+  "blocks": [
+   "fig-either"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`R(x)` holds 1, 1, 2, 2, 2, 3 and `S(x)` holds 1, 2, 2, 4, 4. How many rows does this query print?\n\n```sql\nSELECT x FROM R\nEXCEPT ALL\nSELECT x FROM S;\n```",
+  "answer": 3,
+  "solution": [
+   "1: 2 − 1 = 1 copy.",
+   "2: 3 − 2 = 1 copy. 3: 1 − 0 = 1 copy.",
+   "4: 0 − 2 is below 0, so none. Together **3**."
+  ],
+  "concept": "EXCEPT ALL: m − n copies, never below 0.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is `EXCEPT` without `ALL`: only 3 is not in S at all."
+   },
+   {
+    "answer": 5,
+    "why": "The two 4s are only in S. They do not come in, and they do not count as minus either."
+   }
+  ],
+  "blocks": [
+   "fig-copies",
+   "ex-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`R(x)` holds 1, 1, 2, 2, 2, 3 and `S(x)` holds 1, 2, 2, 4, 4. Which numbers of rows are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`R UNION ALL S`: 11"
+   },
+   {
+    "l": "B",
+    "t": "`R UNION S`: 4"
+   },
+   {
+    "l": "C",
+    "t": "`R INTERSECT ALL S`: 2"
+   },
+   {
+    "l": "D",
+    "t": "`R INTERSECT S`: 2"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: 6 + 5 = 11.",
+   "B: the values 1, 2, 3, 4.",
+   "C: the smaller of m and n: 1 for 1, 2 for 2. That makes 3, not 2.",
+   "D: the values on both sides are 1 and 2."
+  ],
+  "concept": "m + n, min(m, n), and without ALL one of each.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "With `ALL` the 2 comes twice, because both sides have it at least twice."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "`UNION` keeps one of each of the four values."
+   }
+  ],
+  "blocks": [
+   "ex-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which name can stand in the `ORDER BY`?\n\n```sql\nSELECT roll AS nr, name\nFROM student\nUNION\nSELECT teacher_id, title\nFROM teacher\nORDER BY ______;\n```\n\nAll four columns are texts.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`nr`"
+   },
+   {
+    "l": "B",
+    "t": "`roll`"
+   },
+   {
+    "l": "C",
+    "t": "`teacher_id`"
+   },
+   {
+    "l": "D",
+    "t": "`title`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The first query names the columns of the answer: `nr` and `name`.",
+   "`ORDER BY` sorts the finished answer, so it knows only these two."
+  ],
+  "concept": "The first query gives the names, ORDER BY comes once at the end.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`roll` was renamed in the first query. The answer has no column `roll`."
+   },
+   {
+    "answer": "C",
+    "why": "The names of the second query are not used."
+   }
+  ],
+  "blocks": [
+   "fig-columns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, b)` holds (1, 2), (2, 1), (1, 1), (2, 3). How many rows does this query print?\n\n```sql\nSELECT a, b FROM t\nUNION\nSELECT b, a FROM t;\n```",
+  "answer": 5,
+  "solution": [
+   "The second part gives (2, 1), (1, 2), (1, 1), (3, 2).",
+   "New is only (3, 2). The other three are there already.",
+   "4 + 1 = **5**."
+  ],
+  "concept": "Whole rows are compared, place by place.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `UNION ALL`."
+   },
+   {
+    "answer": 4,
+    "why": "(2, 3) and (3, 2) are two different rows."
+   }
+  ],
+  "blocks": [
+   "ex-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sale(shop, amount)` holds (P, 10), (P, 30), (Q, 20), (R, 50), (R, 10), (S, 5), (S, 15). How many rows does this query print?\n\n```sql\nWITH t AS (\n  SELECT shop,\n         sum(amount) AS s\n  FROM sale\n  GROUP BY shop\n), m AS (\n  SELECT avg(s) AS a FROM t\n)\nSELECT shop FROM t, m\nWHERE t.s >= m.a;\n```",
+  "answer": 2,
+  "solution": [
+   "`t`: P 40, Q 20, R 60, S 20.",
+   "`m`: (40 + 20 + 60 + 20) / 4 = 35.",
+   "At least 35: P and R. **2 rows**."
+  ],
+  "concept": "Work out each named table once, in order.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "140 / 7 = 20 is the average of the seven rows. `m` reads `t`, which has four."
+   },
+   {
+    "answer": 1,
+    "why": "Only R is above 40. The average is 35."
+   }
+  ],
+  "blocks": [
+   "fig-chain",
+   "ex-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about `WITH x AS (…) SELECT …` are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The name `x` can be used only inside this statement"
+   },
+   {
+    "l": "B",
+    "t": "The next statement can read `x` too"
+   },
+   {
+    "l": "C",
+    "t": "A second part `y` of the same `WITH` may read `x`"
+   },
+   {
+    "l": "D",
+    "t": "`x` may stand only once after `FROM`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the names live as long as the statement.",
+   "B: the next statement does not know `x`. A view does that.",
+   "C: a later part may read the parts before it.",
+   "D: `FROM x a, x b` is allowed: the same rows under two aliases."
+  ],
+  "concept": "A WITH name belongs to one statement and can be read many times.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "After the semicolon the name is gone."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "Otherwise steps could not build on each other."
+   }
+  ],
+  "blocks": [
+   "fig-chain",
+   "ex-twice-used"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a)` holds 1, 2, 3, 4. What does the last query print?\n\n```sql\nCREATE VIEW big AS\n  SELECT a FROM t\n  WHERE a > 2;\n\nINSERT INTO t VALUES (5), (0);\nUPDATE t SET a = 1\nWHERE a = 3;\n\nSELECT count(*) FROM big;\n```",
+  "answer": 2,
+  "solution": [
+   "The view stores the query, not the rows.",
+   "`t` at the end: 1, 2, 1, 4, 5, 0.",
+   "Above 2: 4 and 5. **2**."
+  ],
+  "concept": "A view is worked out when it is read.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "5 comes in, but the 3 has become 1 and is out."
+   },
+   {
+    "answer": 1,
+    "why": "4 stays, and the new 5 is seen as well."
+   }
+  ],
+  "blocks": [
+   "fig-view",
+   "ex-live"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`v(acct, day, amount)` holds (A, 1, 40), (A, 2, 40), (A, 2, −30), (A, 3, 40), (A, 3, −30), (A, 3, 25): for each day, **all** amounts up to this day. What is the smallest balance that this query prints for A?\n\n```sql\nWITH b AS (\n  SELECT acct, day,\n         sum(amount) AS bal\n  FROM v\n  GROUP BY acct, day\n)\nSELECT acct, min(bal)\nFROM b\nGROUP BY acct;\n```",
+  "answer": 10,
+  "solution": [
+   "Day 1: 40. Day 2: 40 − 30 = 10. Day 3: 40 − 30 + 25 = 35.",
+   "The smallest is **10**."
+  ],
+  "concept": "First the sum for each day, then the minimum of the sums.",
+  "common_wrong": [
+   {
+    "answer": -30,
+    "why": "This is the smallest amount, `min(amount)`, not a balance."
+   },
+   {
+    "answer": 35,
+    "why": "This is the last balance, not the lowest."
+   }
+  ],
+  "blocks": [
+   "ex-lowest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`dept(d)` holds 1, 2, 3, 4. `emp(name, d, sal)` holds 5 people in department 1, 2 in department 2, 3 in department 3 and nobody in 4. How many rows does this query print?\n\n```sql\nSELECT d.d, e.name\nFROM dept d\nLEFT JOIN LATERAL (\n  SELECT name FROM emp\n  WHERE emp.d = d.d\n  ORDER BY sal DESC\n  LIMIT 3\n) e ON true;\n```",
+  "answer": 9,
+  "solution": [
+   "At most 3 for each department: 3, 2, 3.",
+   "Department 4 gets an empty table. `LEFT JOIN` keeps it with `NULL`: 1 row.",
+   "3 + 2 + 3 + 1 = **9**."
+  ],
+  "concept": "LIMIT works for each outer row; LEFT JOIN keeps rows without a partner.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `CROSS JOIN LATERAL`. `LEFT JOIN` keeps department 4."
+   },
+   {
+    "answer": 3,
+    "why": "`LIMIT 3` counts anew for each department."
+   },
+   {
+    "answer": 11,
+    "why": "Department 1 has 5 people, but only 3 come back."
+   }
+  ],
+  "blocks": [
+   "fig-lateral",
+   "ex-left"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`orders(id, cust, day)` is to give the latest order of **every** customer in `cust(c)` who has one. Which `FROM` part does it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`cust c JOIN (SELECT * FROM orders ORDER BY day DESC LIMIT 1) o ON o.cust = c.c`"
+   },
+   {
+    "l": "B",
+    "t": "`cust c CROSS JOIN LATERAL (SELECT * FROM orders WHERE cust = c.c ORDER BY day DESC LIMIT 1) o`"
+   },
+   {
+    "l": "C",
+    "t": "`cust c CROSS JOIN (SELECT * FROM orders WHERE cust = c.c ORDER BY day DESC LIMIT 1) o`"
+   },
+   {
+    "l": "D",
+    "t": "`cust c JOIN orders o ON o.cust = c.c`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The inner query must know the customer: `LATERAL`, with the condition inside.",
+   "A runs the inner query once and keeps the latest order of all.",
+   "C: without `LATERAL` the inner query cannot see `c.c`. PostgreSQL gives an error.",
+   "D has every order of a customer. Nothing is cut."
+  ],
+  "concept": "The condition must stand inside, before LIMIT.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`LIMIT 1` cuts before the join. Only one customer is left."
+   },
+   {
+    "answer": "C",
+    "why": "A subquery in `FROM` cannot see its neighbour unless `LATERAL` stands there."
+   }
+  ],
+  "blocks": [
+   "ex-limit",
+   "fig-lateral"
+  ],
+  "source": "nexora"
  }
 ]

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/writes",
+ "title": "A write that misses",
+ "data": {
+  "tries": [
+   "W 6, R 6"
+  ],
+  "lines": 4
+ }
+}

@@ -1,0 +1,11 @@
+/* A laptop chip and a card side by side. */
+.ch-size { display: block; flex: 1 1 220px; max-width: 340px; color: var(--text-2); font-size: var(--t-sm); }
+.ch-size span { display: block; margin-bottom: 8px; }
+.ch-size b { color: var(--text); }
+.ch-size input { width: 100%; accent-color: var(--text); }
+.ch-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ch-two > div { opacity: .5; transition: opacity .3s; }
+.ch-two > [data-on] { opacity: 1; }
+.lx .ch-two p { margin: 6px 0 0; color: var(--text-2); font-size: var(--t-sm); text-align: center; }
+.ch-two .lx-name { font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .ch-two > div { transition: none; } }

@@ -822,6 +822,16 @@ from a range, since test files run in parallel and a clash fails the run.
   **Never type a result**: PostgreSQL (PGlite, in `client/src/sql/`) answers every figure (`kind: "sql"`), every `:::sql` query and every problem
   (`problems.json`, shown with `:::solve`) while the notes are built (`scripts/gate-notes/sql.mjs`), and proves that each solution passes and each
   listed wrong answer fails. The same database runs in the reader's browser (`/learn/sql-editor`); “How it runs” (`motion/sql/lens.ts`) draws any SELECT.
+  A notes chapter can show lessons of another subject (`"shared"` in its `_meta.json`, `notes-pipeline/README.md` §2): DBMS chapter 6 is SQL lessons.
+- **GATE Computer Organisation** (`content/gate-notes/coa/`; GATE part is chapters 1–12, 2026-12; the extra part, how computers evolved, is chapters 13 up, `scope: beyond`, outline `docs/gate/coa/BEYOND.md`). Job book and parts
+  `docs/gate/notes-pipeline/coa.md`, outline `docs/gate/coa/OUTLINE.md`, figures `docs/ui/computer-figures.md`. Circuits and block diagrams are **live**: the reader
+  taps switches and runs own programs on N16, the course's one machine (`client/src/motion/computer/rules/n16.ts`, second engine `_checks/coa/_n16.py`). The model
+  lesson is `instruction-cycle`. The board pictures are rendered by `scripts/coa/boards.mjs` (`--check` says which are missing); a figure that is a scaled scene
+  of pictures carries `data-zoom-skip`, or the reader's enlarge button lands outside the page.
+- **GATE Operating Systems** (`content/gate-notes/os/`) is getting one live figure per lesson that the reader changes and runs (chapters 2 and 3, scheduling and synchronisation, are done;
+  2026-12). Plan, order of work and how a figure is made: `docs/gate/os/LIVE.md`. Figures are kind `"system"` (`client/src/motion/system/`): a rule in `rules/` with a second
+  engine in `content/gate-notes/_checks/os/`, and one views file per topic. The recorded animations, questions and text stay. Lesson `round-robin` also has Hindi and Hinglish copies
+  in `_i18n/`, which must keep the same blocks in the same order.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

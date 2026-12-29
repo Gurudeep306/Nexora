@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Two walks over one matrix",
+ "hint": "Which walk misses less, and with how many lines does it stop to matter?",
+ "wide": true,
+ "data": {
+  "rows": 8,
+  "cols": 8,
+  "per": 8,
+  "lines": 4,
+  "turn": true,
+  "by": "cols",
+  "linesOf": [
+   4,
+   8
+  ]
+ }
+}

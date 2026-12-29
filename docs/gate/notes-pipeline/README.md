@@ -111,6 +111,11 @@ The production build (`npm run notes:build`) ships only lessons with
 `status: published` and `needs_review: false`. Drafts never reach users, so
 merging a draft chapter is safe.
 
+**A chapter can show another subject's lessons.** Put `"shared": ["sql/inner-join", "sql/group-by"]` in its `_meta.json`, in reading order, in place of
+lesson files (a chapter has its own lessons or shared ones, not both). The lesson stays one file, with one address and one progress; opened from there it
+carries `?in=<subject>`, so the list, the crumbs and next/previous are those of the subject the reader came from. Members can open a shared lesson even while
+its own subject is hidden. A name with no lesson is a warning in a draft subject and an error in a published one.
+
 ---
 
 ## 3. The reference notes (`GATE_NOTES/`)

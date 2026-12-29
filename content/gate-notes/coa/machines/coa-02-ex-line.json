@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cpu/line",
+ "title": "Two variables, one constant",
+ "hint": "Count how often memory is needed.",
+ "data": {
+  "tries": [
+   "y = x - 5",
+   "y = x + x",
+   "x = 0"
+  ],
+  "vars": {
+   "x": 12,
+   "y": 0
+  },
+  "from": 30
+ }
+}

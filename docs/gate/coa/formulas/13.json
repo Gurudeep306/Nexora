@@ -1,0 +1,12 @@
+[
+ {
+  "id": "baby-word",
+  "name": "A word of the Baby",
+  "tex": "\\text{word} = \\text{line} + \\text{operation} \\times 2^{13}",
+  "when": "the lowest 5 bits name a line, bits 13 to 15 the operation",
+  "wrong": "the operation put into the highest bits: the Baby is read from the lowest bit on",
+  "lesson": "stored-program",
+  "derive": "fig-words",
+  "example": "ex-word"
+ }
+]

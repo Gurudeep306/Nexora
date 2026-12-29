@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/race",
+  "title": "One job, every machine",
+  "wide": true,
+  "hint": "Each mark on the line is a thousand times the one before it. Choose the size of the job.",
+  "data": {}
+}

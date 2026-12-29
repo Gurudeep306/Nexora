@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/swap",
+ "title": "A and B exchange their words",
+ "hint": "What stands before each register at the edge?",
+ "data": {
+  "a": "3",
+  "b": "5",
+  "edges": 2
+ }
+}

@@ -47,9 +47,11 @@ The third step is the whole difference. In SQL it is one word:
 
 :::sql{#sql-first db="railway" title="Every passenger, with the bookings"}
 ```sql
-SELECT p.name, b.pnr, b.train_no, b.status
+SELECT p.name, b.pnr,
+       b.train_no, b.status
 FROM passenger p
-LEFT JOIN booking b ON b.pid = p.pid
+LEFT JOIN booking b
+  ON b.pid = p.pid
 ORDER BY p.pid, b.pnr;
 ```
 :::

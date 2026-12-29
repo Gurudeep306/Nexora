@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/split",
+ "title": "Two levels, 32 bits",
+ "hint": "What if the page were larger?",
+ "data": {
+  "bits": 32,
+  "levels": 2,
+  "entry": 4,
+  "p": 12
+ }
+}

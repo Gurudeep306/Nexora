@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "From A to J, and John?",
+  "hint": "John begins with J. Is John in the answer?",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT pid, name\nFROM passenger\nWHERE name BETWEEN 'A' AND 'J'"
+  }
+}

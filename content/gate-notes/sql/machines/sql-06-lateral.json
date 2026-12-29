@@ -1,0 +1,38 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "The last two bookings of each passenger",
+  "hint": "Each passenger gets a small table back.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "outer": "SELECT pid, name FROM passenger ORDER BY pid",
+      "inner": "SELECT pnr, pid, to_char(day, 'DD Mon') AS day FROM booking ORDER BY pnr",
+      "pairs": "SELECT p.pid, b.pnr FROM passenger p CROSS JOIN LATERAL (SELECT x.pnr FROM booking x WHERE x.pid = p.pid ORDER BY x.day DESC, x.pnr DESC LIMIT 2) b ORDER BY 1, 2",
+      "answer": "SELECT p.pid, coalesce((SELECT string_agg(b.pnr::text, ' ' ORDER BY b.pnr) FROM (SELECT x.pnr FROM booking x WHERE x.pid = p.pid ORDER BY x.day DESC, x.pnr DESC LIMIT 2) b), 'nothing') FROM passenger p ORDER BY 1"
+    },
+    "names": [
+      "passenger p",
+      "booking x"
+    ],
+    "query": "SELECT p.name, b.pnr, b.day\nFROM passenger p\nCROSS JOIN LATERAL (\n  SELECT x.pnr, x.day\n  FROM booking x\n  WHERE x.pid = p.pid\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 2\n) b",
+    "borrow": "p.pid",
+    "lend": [
+      "pid",
+      "pid"
+    ],
+    "back": "last two",
+    "just": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "8"
+    ],
+    "say": "{name}: {n} of booking, at most two, the latest first. LIMIT counts from the beginning again for every passenger.",
+    "none": "No booking with number {pid}. An empty table comes back, and CROSS JOIN drops the passenger.",
+    "start": "The query after LATERAL uses p.pid, a value of the table on its left. So it runs once for each passenger.",
+    "end": "2 + 2 + 2 + 1 + 2 + 1 + 1 + 0: eleven rows. Nobody has more than two, and the last passenger is not in the answer."
+  }
+}

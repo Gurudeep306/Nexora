@@ -317,8 +317,94 @@ for n in (["a"], ["a", "b"]):
                 fits.discard(o)
 key(own("04-q05"), sorted(fits))
 
+# ------------------------------------------------------------ lesson 5
+t = printed("it-2006-cs-84")
+D, R_, C = t
+sub = "SELECT R.did FROM C, R WHERE R.cid = C.cid AND C.color = '%s'"
+q = db(D=D, R=R_, C=C)
+got = [r[0] for r in q(f"SELECT D.dname FROM D WHERE D.did IN ({sub % 'red'} INTERSECT {sub % 'green'})")]
+key("it-2006-cs-84", {("Karthikeyan", "Boris"): "A", ("Sachin", "Salman"): "B", ("Karthikeyan", "Boris", "Sachin"): "C", ("Schumacher", "Senna"): "D"}[tuple(got)])
+
+
+def linear(x, keys):
+    """Comparisons to find x from the top; the whole list when it is not there."""
+    return keys.index(x) + 1 if x in keys else len(keys)
+
+
+cars, res, drivers = [(r[0], r[2]) for r in C[1]], [(r[0], r[1]) for r in R_[1]], [r[0] for r in D[1]]
+for once in (True, False):  # the red list with and without repeats
+    n, lists = 0, []
+    for colour in ("red", "green"):
+        n += len(cars)
+        cids = [c for c, k in cars if k == colour]
+        n += sum(linear(c, cids) for _, c in res)
+        dids = [d for d, c in res if c in cids]
+        lists.append(list(dict.fromkeys(dids)) if once else dids)
+    n += sum(linear(d, lists[1]) for d in lists[0])
+    n += sum(linear(d, drivers) for d in dict.fromkeys(lists[0]) if d in lists[1])
+    assert n == (45 if once else 48) and 44 <= n <= 48, n
+key("it-2006-cs-85", "B")
+
+A, B, C3 = {1, 2, 3}, {2, 3, 4}, {3, 4, 5}
+key(own("05-q01"), len(A | (B & C3)))
+want = "SELECT x FROM R INTERSECT SELECT x FROM S"
+fits = {"A": "SELECT x FROM R WHERE x IN (SELECT x FROM S)", "B": "SELECT R.x FROM R JOIN S ON R.x = S.x", "C": "SELECT DISTINCT x FROM R WHERE x IN (SELECT x FROM S)", "D": "SELECT x FROM R EXCEPT SELECT * FROM (SELECT x FROM R EXCEPT SELECT x FROM S)"}
+lists = [c for k in range(4) for c in itertools.product((1, 2, None), repeat=k)]
+for r in lists:
+    for s in lists:
+        q = db(R=one("x", *r), S=one("x", *s))
+        w = sorted(map(str, q(want)))
+        fits = {o: f for o, f in fits.items() if sorted(map(str, q(f))) == w}
+key(own("05-q02"), sorted(fits))
+key(own("05-q03"), sum(linear(x, [5, 8, 12, 20, 31]) for x in (8, 20)))
+R5, S5 = [1, 1, 2, 2, 2, 3], [1, 2, 2, 4, 4]
+vals = set(R5) | set(S5)
+key(own("05-q04"), sum(max(0, R5.count(v) - S5.count(v)) for v in vals))
+real = {"A": len(R5) + len(S5) == 11, "B": len(vals) == 4, "C": sum(min(R5.count(v), S5.count(v)) for v in vals) == 2, "D": len(set(R5) & set(S5)) == 2}
+key(own("05-q05"), [o for o, v in real.items() if v])
+cols = ["nr", "name"]  # the SQL standard: the first query names the columns
+key(own("05-q06"), [o for o, n in {"A": "nr", "B": "roll", "C": "teacher_id", "D": "title"}.items() if n in cols])
+q = db(t=(["a", "b"], [[1, 2], [2, 1], [1, 1], [2, 3]]))
+key(own("05-q07"), len(q("SELECT a, b FROM t UNION SELECT b, a FROM t")))
+
+# ------------------------------------------------------------ lesson 6
+t = printed("cse-2016-2-cs-52")[0]
+q = db(water_schemes=t)
+key("cse-2016-2-cs-52", len(q("WITH total(name, capacity) AS (SELECT district_name, sum(capacity) FROM water_schemes GROUP BY district_name), total_avg(capacity) AS (SELECT avg(capacity) FROM total) SELECT name FROM total, total_avg WHERE total.capacity >= total_avg.capacity")))
+
+# 2000: a query to write. The two steps give the true lowest balance, for every order of payments.
+for pays in itertools.product((50, -20, -70), repeat=3):
+    q = db(tr=(["acctno", "date", "amount"], [[1, i, a] for i, a in enumerate(pays)] + [[2, 0, 5]]))
+    got = q("WITH tp AS (SELECT a.acctno, a.date, b.amount FROM tr a, tr b WHERE a.acctno = b.acctno AND a.date >= b.date), v AS (SELECT acctno, date, sum(amount) AS balance FROM tp GROUP BY acctno, date) SELECT acctno, min(balance) FROM v GROUP BY acctno ORDER BY 1")
+    assert got == [(1, min(itertools.accumulate(pays))), (2, 5)]
+
+q = db(sale=(["shop", "amount"], [["P", 10], ["P", 30], ["Q", 20], ["R", 50], ["R", 10], ["S", 5], ["S", 15]]))
+key(own("06-q01"), len(q("WITH t AS (SELECT shop, sum(amount) AS s FROM sale GROUP BY shop), m AS (SELECT avg(s) AS a FROM t) SELECT shop FROM t, m WHERE t.s >= m.a")))
+
+
+def runs(sql):
+    try:
+        db(t=one("a", 1))(sql)
+        return True
+    except sqlite3.OperationalError:
+        return False
+
+
+true = [o for o, ok in {"A": runs("WITH x AS (SELECT a FROM t) SELECT * FROM x") and not runs("SELECT * FROM x"), "B": runs("SELECT * FROM x"), "C": runs("WITH x AS (SELECT a FROM t), y AS (SELECT a FROM x) SELECT * FROM y"), "D": not runs("WITH x AS (SELECT a FROM t) SELECT * FROM x a, x b")}.items() if ok]
+key(own("06-q02"), true)
+key(own("06-q03"), sum(a > 2 for a in (1, 2, 1, 4, 5, 0)))
+q = db(v=(["acct", "day", "amount"], [["A", 1, 40], ["A", 2, 40], ["A", 2, -30], ["A", 3, 40], ["A", 3, -30], ["A", 3, 25]]))
+key(own("06-q04"), q("WITH b AS (SELECT acct, day, sum(amount) AS bal FROM v GROUP BY acct, day) SELECT min(bal) FROM b GROUP BY acct")[0][0])
+key(own("06-q05"), sum(max(1, min(3, n)) for n in (5, 2, 3, 0)))
+orders = [(1, "x", 1), (2, "x", 5), (3, "y", 2)]
+want = {("x", 2), ("y", 3)}
+latest = max(orders, key=lambda o: o[2])
+# C cannot run: without LATERAL a subquery in FROM does not see its neighbour.
+forms = {"A": {(latest[1], latest[0])}, "B": {(c, max((o for o in orders if o[1] == c), key=lambda o: o[2])[0]) for c in "xyz" if any(o[1] == c for o in orders)}, "C": None, "D": {(o[1], o[0]) for o in orders}}
+key(own("06-q06"), [o for o, f in forms.items() if f == want])
+
 # ------------------------------------------------------------ nothing forgotten
-CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
+CHECKED_BY_HAND = {"cse-2001-b-69-b", "cse-2000-b-22-b"}  # queries to write; PostgreSQL runs them in the lessons
 missing = set(MINE) - done
 assert not missing, f"not worked out again: {sorted(missing)}"
 used = set()

@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "logic/latch",
+ "title": "Start and stop",
+ "wide": true,
+ "rest": "last",
+ "hint": "Press start by tapping it, then tap it again to let go. Then try stop.",
+ "data": {
+  "box": [
+   "start",
+   "stop",
+   "motor"
+  ],
+  "start": "0:10"
+ }
+}

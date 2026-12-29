@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "cache/two",
+ "title": "Large L2, but one place",
+ "data": {
+  "tries": [
+   "0, 4, 0, 4"
+  ],
+  "l1": {
+   "sets": 1,
+   "ways": 2
+  },
+  "l2": {
+   "sets": 4,
+   "ways": 1
+  },
+  "inclusive": true
+ }
+}

@@ -1,0 +1,150 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Each name is a table for the next step",
+  "hint": "Three small queries in place of one big one.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "p": "SELECT y.pay_id, b.train_no, y.amount FROM booking b JOIN payment y ON y.pnr = b.pnr ORDER BY b.train_no, y.pay_id",
+      "inc": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n) SELECT train_no, total FROM income ORDER BY 1",
+      "mid": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n) SELECT round(mean) AS mean FROM middle",
+      "ans": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "WITH income: this query runs first",
+        "text": "Thirteen payments, each with the train of its booking.",
+        "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean",
+        "lit": [
+          "FROM booking b\n  JOIN payment y ON y.pnr = b.pnr"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "booking and payment"
+          }
+        ],
+        "result": "13 rows"
+      },
+      {
+        "title": "Its answer gets the name income",
+        "text": "Four payments of 540 become one row for train 29101. After this step nobody sees the payments any more.",
+        "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean",
+        "lit": [
+          "income",
+          "GROUP BY b.train_no"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "booking and payment",
+            "lit": {
+              "1": "now",
+              "4": "now",
+              "8": "now",
+              "10": "now"
+            }
+          },
+          {
+            "of": "inc",
+            "name": "income",
+            "lit": {
+              "29101": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "p:1",
+            "inc:29101"
+          ],
+          [
+            "p:4",
+            "inc:29101"
+          ],
+          [
+            "p:8",
+            "inc:29101"
+          ],
+          [
+            "p:10",
+            "inc:29101"
+          ]
+        ],
+        "result": "6 rows"
+      },
+      {
+        "title": "middle reads income, not the payments",
+        "text": "So it is the average of 6 totals, not of 13 payments.",
+        "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean",
+        "lit": [
+          "middle",
+          "FROM income"
+        ],
+        "show": [
+          {
+            "of": "inc",
+            "name": "income",
+            "lit": {
+              "total": "seen"
+            }
+          },
+          {
+            "of": "mid",
+            "name": "middle",
+            "lit": {
+              "mean": "now"
+            }
+          }
+        ],
+        "result": "1 row"
+      },
+      {
+        "title": "The last query reads both names",
+        "text": "One row in middle, so every train meets the average once.",
+        "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean",
+        "lit": [
+          "FROM income i, middle m\nWHERE i.total > m.mean"
+        ],
+        "show": [
+          {
+            "of": "inc",
+            "name": "income",
+            "marks": {
+              "29101": "yes",
+              "29102": "no",
+              "29205": "yes",
+              "29206": "no",
+              "29311": "no",
+              "29417": "yes"
+            }
+          },
+          {
+            "of": "mid",
+            "name": "middle",
+            "lit": {
+              "mean": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Three trains are above the average",
+        "text": "When the statement ends, the names income and middle are gone.",
+        "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean",
+        "lit": [
+          "SELECT i.train_no, i.total"
+        ],
+        "show": [
+          {
+            "of": "ans",
+            "name": "answer"
+          }
+        ],
+        "result": "3 rows"
+      }
+    ]
+  }
+}

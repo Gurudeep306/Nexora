@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "io/share",
+ "title": "One period of a device that calls",
+ "hint": "Change how often it calls.",
+ "wide": true,
+ "data": {
+  "unit": "µs",
+  "period": 100,
+  "parts": [
+   {
+    "name": "Get there",
+    "takes": 20
+   },
+   {
+    "name": "Handle",
+    "takes": 20
+   },
+   {
+    "name": "Go back",
+    "takes": 10
+   }
+  ]
+ }
+}

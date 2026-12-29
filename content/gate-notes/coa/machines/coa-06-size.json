@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "control/size",
+ "title": "How large is the control memory?",
+ "hint": "Pull the numbers. The address field grows only when the words double.",
+ "wide": true,
+ "data": {
+  "instructions": 100,
+  "steps": 6,
+  "signals": 60,
+  "conditions": 8
+ }
+}

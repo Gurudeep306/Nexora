@@ -775,7 +775,8 @@
       "pitfalls": [
         "Assuming 'fewer instructions' (reduced set) implies opcode tricks."
       ],
-      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field."
+      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field.",
+      "shortcut": "The decoder of a RISC machine shall look once, at a fixed place. An opcode that grows makes it look in steps. So **false**.\n\n- **Works when:** “commonly” is asked, the usual style.\n- **Fails when:** a single machine is meant: RISC-V has short forms with other opcode bits."
     },
     "cse-1994-a-3-3": {
       "approach": "Feed the two numbers serially, least-significant digit pair first; the only thing to remember between steps is the carry (0 or 1) — a finite amount of state.",
@@ -2964,7 +2965,8 @@
       "pitfalls": [
         "Mixing up source and destination: here the second operand $R_j$ is the destination."
       ],
-      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$."
+      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$.",
+      "shortcut": "Here the **second** register is written. Three XORs, the target alternating: `XOR R1, R2`, `XOR R2, R1`, `XOR R1, R2`.\n\n- **Works when:** the two registers are different.\n- **Fails when:** both operands are the same register: it becomes 0."
     },
     "cse-1994-b-35-b": {
       "approach": "Concept tested: **finding a test vector for a stuck-at fault**. A test must **activate** the fault (drive line $p$ to the opposite of its stuck value in the good circuit) and **propagate** it (set the side input of every gate between $p$ and the output to its non-controlling value), so that the good and faulty outputs differ.",
@@ -3322,7 +3324,8 @@
       "pitfalls": [
         "Thinking the MOT is used only in pass 2 for code generation — pass 1 needs instruction lengths from it."
       ],
-      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT."
+      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT.",
+      "shortcut": "To give a label its address, pass 1 must know how long every line before it is. Lengths stand in the opcode table, so it is used in pass 1: **True**.\n\n- **Works when:** instructions have different lengths, as in the classical two-pass design.\n- **Fails when:** the question asks for the bits of the operation code. Those are written in pass 2."
     },
     "cse-1994-b-40-a": {
       "approach": "A macro is expanded at assembly time and can generate different code for different arguments; a subroutine is one fixed piece of code executed at run time. Find a macro use that a run-time call cannot reproduce.",

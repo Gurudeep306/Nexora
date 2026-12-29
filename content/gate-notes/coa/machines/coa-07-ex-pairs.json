@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Two trips to one memory",
+ "data": {
+  "machine": {
+   "oneMemory": true
+  },
+  "toggles": [
+   "oneMemory"
+  ],
+  "programs": [
+   {
+    "name": "Two LOADs",
+    "lines": [
+     "LOAD R1, 4(R2)",
+     "LOAD R3, 8(R2)",
+     "ADD R6, R4, R5",
+     "ADD R7, R4, R5"
+    ]
+   }
+  ]
+ }
+}

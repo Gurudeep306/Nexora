@@ -1,0 +1,322 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "Ordering in a big canteen",
+ "hint": "Three different things go wrong here. Which?",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 41.85,
+   "plain": true,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "photo",
+     "photo": "tray",
+     "name": "You",
+     "at": [
+      0.4,
+      13.95,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "c1",
+     "shape": "photo",
+     "photo": "counter-1",
+     "name": "Counter 1, tea",
+     "at": [
+      48.6,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "c2",
+     "shape": "photo",
+     "photo": "counter-2",
+     "name": "Counter 2, dosa",
+     "at": [
+      48.6,
+      13.95,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "c3",
+     "shape": "photo",
+     "photo": "counter-3",
+     "name": "Counter 3, juice",
+     "at": [
+      48.6,
+      27.9,
+      13,
+      9.75
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-c1",
+     "pts": [
+      [
+       13.7,
+       16.42
+      ],
+      [
+       31.0,
+       16.42
+      ],
+      [
+       31.0,
+       4.88
+      ],
+      [
+       48.3,
+       4.88
+      ]
+     ]
+    },
+    {
+     "id": "w-c2",
+     "pts": [
+      [
+       13.7,
+       18.82
+      ],
+      [
+       48.3,
+       18.82
+      ]
+     ]
+    },
+    {
+     "id": "w-c3",
+     "pts": [
+      [
+       13.7,
+       21.22
+      ],
+      [
+       31.0,
+       21.22
+      ],
+      [
+       31.0,
+       32.77
+      ],
+      [
+       48.3,
+       32.77
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 39.6,
+   "plain": true,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "photo",
+     "photo": "tray",
+     "name": "You",
+     "at": [
+      0.4,
+      13.2,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "c1",
+     "shape": "photo",
+     "photo": "counter-1",
+     "name": "Counter 1, tea",
+     "at": [
+      20.200000000000003,
+      0,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "c2",
+     "shape": "photo",
+     "photo": "counter-2",
+     "name": "Counter 2, dosa",
+     "at": [
+      20.200000000000003,
+      13.2,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "c3",
+     "shape": "photo",
+     "photo": "counter-3",
+     "name": "Counter 3, juice",
+     "at": [
+      20.200000000000003,
+      26.4,
+      12,
+      9
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-c1",
+     "pts": [
+      [
+       12.7,
+       15.3
+      ],
+      [
+       16.3,
+       15.3
+      ],
+      [
+       16.3,
+       4.5
+      ],
+      [
+       19.9,
+       4.5
+      ]
+     ]
+    },
+    {
+     "id": "w-c2",
+     "pts": [
+      [
+       12.7,
+       17.7
+      ],
+      [
+       19.9,
+       17.7
+      ]
+     ]
+    },
+    {
+     "id": "w-c3",
+     "pts": [
+      [
+       12.7,
+       20.1
+      ],
+      [
+       16.3,
+       20.1
+      ],
+      [
+       16.3,
+       30.9
+      ],
+      [
+       19.9,
+       30.9
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "You call “One dosa!” into the hall",
+    "why": "Three counters hear you, and each thinks that another one is meant. Nobody starts.",
+    "values": {
+     "you": "one dosa!"
+    },
+    "tones": {
+     "c1": "seen",
+     "c2": "seen",
+     "c3": "seen"
+    },
+    "result": "no dosa"
+   },
+   {
+    "title": "A number says who is meant",
+    "why": "“Counter 2: one dosa.” Now everybody else can go on with their work. A device needs such a number too: its address.",
+    "values": {
+     "you": "counter 2"
+    },
+    "tones": {
+     "c2": "now"
+    },
+    "tokens": [
+     {
+      "id": "o",
+      "name": "2",
+      "via": [
+       "w-c2"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "You order the next one too fast",
+    "why": "The cook is still writing. The second order is never heard. You are quicker than the counter, just as a processor is quicker than its devices.",
+    "tokens": [
+     {
+      "id": "p",
+      "name": "2",
+      "via": [
+       "w-c2"
+      ],
+      "tone": "bad"
+     }
+    ],
+    "result": "an order is lost"
+   },
+   {
+    "title": "The cook nods",
+    "why": "You agree on a rule: no new order before the nod. Now it does not matter how slow the counter is.",
+    "values": {
+     "you": "waits for the nod"
+    },
+    "tones": {
+     "c2": "done"
+    },
+    "tokens": [
+     {
+      "id": "n",
+      "name": "nod",
+      "via": [
+       "-w-c2"
+      ],
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "Is it ready? Is it ready?",
+    "why": "Nobody calls you, so you walk over again and again. Most of the walks are for nothing. This is polling.",
+    "values": {
+     "you": "asks again"
+    },
+    "tokens": [
+     {
+      "id": "q",
+      "name": "ready?",
+      "via": [
+       "w-c2"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "many walks, one dosa"
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The first column goes under the first column",
+  "hint": "Which names does the answer have?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi' ORDER BY 1",
+      "b": "SELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS' ORDER BY 1",
+      "ans": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi'\nUNION\nSELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY nr"
+    },
+    "steps": [
+      {
+        "title": "Two answers of the same shape",
+        "text": "Both have two columns: a number, then a text. That is all that UNION asks for.",
+        "sql": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi'\nUNION\nSELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY nr",
+        "lit": [
+          "SELECT pid AS nr, name",
+          "SELECT train_no, name"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "first"
+          },
+          {
+            "of": "b",
+            "name": "second"
+          }
+        ]
+      },
+      {
+        "title": "Place decides, not the name",
+        "text": "train_no goes under nr because both stand first. The database does not ask whether that makes sense.",
+        "sql": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi'\nUNION\nSELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY nr",
+        "lit": [
+          "pid AS nr",
+          "train_no"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "first",
+            "lit": {
+              "nr": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "second",
+            "lit": {
+              "train_no": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The first query gives the names",
+        "text": "The answer has the columns nr and name. The name train_no is gone.",
+        "sql": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi'\nUNION\nSELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY nr",
+        "lit": [
+          "AS nr"
+        ],
+        "show": [
+          {
+            "of": "ans",
+            "name": "answer",
+            "lit": {
+              "nr": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "ORDER BY comes once, at the very end",
+        "text": "It sorts the finished answer, so it knows only the names of the answer: nr and name.",
+        "sql": "SELECT pid AS nr, name\nFROM passenger\nWHERE city = 'Delhi'\nUNION\nSELECT train_no, name\nFROM train\nWHERE from_code = 'NDLS'\nORDER BY nr",
+        "lit": [
+          "ORDER BY nr"
+        ],
+        "show": [
+          {
+            "of": "ans",
+            "name": "answer"
+          }
+        ],
+        "result": "6 rows"
+      }
+    ]
+  }
+}

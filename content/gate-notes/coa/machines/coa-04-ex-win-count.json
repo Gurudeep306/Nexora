@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "modes/windows",
+ "title": "Count each register once",
+ "data": {
+  "windows": 5,
+  "ins": 4,
+  "locals": 6,
+  "globals": 10,
+  "depth": 2
+ }
+}

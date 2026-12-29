@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "control/size",
+ "title": "With 12 conditions",
+ "wide": true,
+ "data": {
+  "instructions": 64,
+  "steps": 8,
+  "signals": 30,
+  "conditions": 12,
+  "fixed": true
+ }
+}

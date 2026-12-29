@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "cache/fields",
+ "title": "Fields of a set associative cache",
+ "hint": "Change the lines in a set: one bit moves.",
+ "wide": true,
+ "data": {
+  "bits": 32,
+  "size": 32768,
+  "block": 64,
+  "ways": 4,
+  "sizes": [
+   16384,
+   32768,
+   262144
+  ],
+  "waysOf": [
+   1,
+   2,
+   4,
+   8
+  ]
+ }
+}

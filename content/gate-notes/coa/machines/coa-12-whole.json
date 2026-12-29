@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "title": "One program through the whole machine",
+ "hint": "Before each step, say which part will work next.",
+ "acts": [
+  "coa-12-act1",
+  "coa-12-act2",
+  "coa-12-act3",
+  "coa-12-act4",
+  "coa-12-act5",
+  "coa-12-act6",
+  "coa-12-act7"
+ ]
+}

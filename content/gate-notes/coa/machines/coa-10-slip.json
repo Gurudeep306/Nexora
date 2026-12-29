@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "disk/slip",
+ "title": "Your number, the real door",
+ "hint": "Choose another drawer.",
+ "wide": true,
+ "data": {
+  "page": 2
+ }
+}

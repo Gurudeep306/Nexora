@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "revision/access",
+ "title": "One address, and everything that can go wrong",
+ "hint": "Set the three answers, and guess the time first.",
+ "wide": true,
+ "data": {}
+}

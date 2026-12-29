@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "revision/doubt",
+ "title": "A trick, and one changed word",
+ "wide": true,
+ "hint": "Which word of the question changed?",
+ "data": {
+  "about": [
+   "words",
+   "load",
+   "steps"
+  ]
+ }
+}

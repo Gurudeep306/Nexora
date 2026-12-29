@@ -1,0 +1,46 @@
+{
+ "kind": "system",
+ "view": "sync/run",
+ "title": "Two threads change the same variable",
+ "wide": true,
+ "hint": "You are the scheduler: tap a key to move a thread, or tap a result to see an order that gives it.",
+ "data": {
+  "cut": true,
+  "ask": "results",
+  "first": "turns",
+  "programs": [
+   {
+    "name": "Both add 1",
+    "lines": [
+     "start x = 0",
+     "A: x = x + 1",
+     "B: x = x + 1"
+    ]
+   },
+   {
+    "name": "Add 10, and double",
+    "lines": [
+     "start x = 5",
+     "A: x = x + 10",
+     "B: x = x * 2"
+    ]
+   },
+   {
+    "name": "GATE 2015",
+    "lines": [
+     "start B = 2",
+     "P1: C = B - 1; B = 2 * C",
+     "P2: D = 2 * B; B = D - 1"
+    ]
+   },
+   {
+    "name": "Different variables",
+    "lines": [
+     "start x = 0, y = 0",
+     "A: x = x + 1",
+     "B: y = y + 1"
+    ]
+   }
+  ]
+ }
+}

@@ -1,5 +1,398 @@
 [
   {
+    "id": "nx-sql-02-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`t(x)` holds 3, 5, 5, 7, 9. How many rows does `SELECT x FROM t WHERE x >= 5 AND x < 9` give?",
+    "answer": 3,
+    "solution": [
+      "`x >= 5` keeps 5, 5, 7, 9. Equal is allowed.",
+      "`x < 9` removes 9. Left are 5, 5 and 7: 3 rows, because equal rows stay."
+    ],
+    "concept": "Each row is tested alone; equal rows stay.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "That counts 5 once. Without DISTINCT, both rows with 5 are printed."
+      },
+      {
+        "answer": 4,
+        "why": "9 is not less than 9."
+      }
+    ],
+    "blocks": [
+      "fig-one-test",
+      "trick-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`SELECT * FROM fare WHERE class = \"3A\"` stops in PostgreSQL. Why?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`class` is a key word"
+      },
+      {
+        "l": "B",
+        "t": "`\"3A\"` is read as the name of a column"
+      },
+      {
+        "l": "C",
+        "t": "`3A` must be written small"
+      },
+      {
+        "l": "D",
+        "t": "`WHERE` needs a number"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Double quotes surround names, single quotes surround texts.",
+      "PostgreSQL looks for a column called 3A and does not find it."
+    ],
+    "concept": "Texts stand in single quotes.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The spelling inside the quotes is right. The kind of quotes is wrong."
+      }
+    ],
+    "blocks": [
+      "ex-case"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which conditions keep the same rows as `NOT (a = 1 OR b > 5)`? No value is `NULL`.",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a <> 1 AND b <= 5`"
+      },
+      {
+        "l": "B",
+        "t": "`a <> 1 OR b <= 5`"
+      },
+      {
+        "l": "C",
+        "t": "`NOT a = 1 AND NOT b > 5`"
+      },
+      {
+        "l": "D",
+        "t": "`a <> 1 AND b < 5`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "NOT turns OR into AND, and each part into its opposite: `a <> 1 AND b <= 5`. That is (A).",
+      "(C) says the same with two NOTs. NOT binds before AND."
+    ],
+    "concept": "NOT (p OR q) is NOT p AND NOT q.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The opposite of `b > 5` is `b <= 5`. With `b < 5` the row with b = 5 is lost."
+      }
+    ],
+    "blocks": [
+      "ex-neither",
+      "fig-and-or"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`t(a, b)` holds (1, 1), (1, 2), (2, 1), (2, 2), (3, 1), (3, 3). How many rows does `WHERE a = 1 OR a = 2 AND b = 1` keep?",
+    "answer": 3,
+    "solution": [
+      "AND binds first: `a = 1 OR (a = 2 AND b = 1)`.",
+      "a = 1 keeps two rows, the bracket keeps (2, 1): 3 rows."
+    ],
+    "concept": "AND is worked out before OR.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "That is `(a = 1 OR a = 2) AND b = 1`. Without brackets AND comes first."
+      }
+    ],
+    "blocks": [
+      "fig-and-or",
+      "trick-and-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`x` holds the whole numbers from 1 to 20, each once. How many rows does `WHERE x NOT BETWEEN 5 AND 15 OR x IN (5, 10, 25)` keep?",
+    "answer": 11,
+    "solution": [
+      "BETWEEN 5 AND 15 covers 11 numbers, both ends included. Outside are 20 − 11 = 9.",
+      "From the list, 5 and 10 lie inside, so they come back. 25 is in no row. 9 + 2 = 11."
+    ],
+    "concept": "BETWEEN includes both ends; IN takes only values that exist.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "That counts 25 as well, but no row holds it."
+      },
+      {
+        "answer": 13,
+        "why": "That treats 5 and 15 as outside."
+      }
+    ],
+    "blocks": [
+      "fig-range",
+      "ex-in"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-01-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which condition is written most safely for “passengers from Delhi or Jaipur with pid over 4”?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`city = 'Delhi' OR 'Jaipur' AND pid > 4`"
+      },
+      {
+        "l": "B",
+        "t": "`city = 'Delhi' OR city = 'Jaipur' AND pid > 4`"
+      },
+      {
+        "l": "C",
+        "t": "`city IN ('Delhi', 'Jaipur') AND pid > 4`"
+      },
+      {
+        "l": "D",
+        "t": "`city BETWEEN 'Delhi' AND 'Jaipur' AND pid > 4`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "(C) has only one AND, so nothing can bind in the wrong way.",
+      "(A) is an error. (B) keeps every passenger from Delhi. (D) also keeps cities such as Goa, between D and J."
+    ],
+    "concept": "IN needs no brackets around an OR.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "AND binds first, so `pid > 4` belongs only to Jaipur."
+      }
+    ],
+    "blocks": [
+      "ex-or-value",
+      "ex-in"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which pattern finds all names with **at least three** letters?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`LIKE '___'`"
+      },
+      {
+        "l": "B",
+        "t": "`LIKE '___%'`"
+      },
+      {
+        "l": "C",
+        "t": "`LIKE '%___'`"
+      },
+      {
+        "l": "D",
+        "t": "Both (B) and (C)"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Three `_` ask for three letters. `%` covers the rest, also when there is none.",
+      "It does not matter on which side `%` stands: (B) and (C) find the same."
+    ],
+    "concept": "_ counts exactly, % covers any rest.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without `%` only names of exactly three letters fit."
+      }
+    ],
+    "blocks": [
+      "fig-like",
+      "ex-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A column holds every string of length 3 over the letters a and b, each once. How many rows does `LIKE 'a%' ` together with `OR s LIKE '%bb'` keep?",
+    "answer": 5,
+    "solution": [
+      "Beginning with a: 2 × 2 = 4 strings.",
+      "Ending with bb: abb and bbb. abb is counted already. 4 + 1 = 5."
+    ],
+    "concept": "Count each pattern, then take away what both have.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "4 + 2 counts abb twice."
+      }
+    ],
+    "blocks": [
+      "ex-strings"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which patterns match the text `x_y%`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`LIKE 'x_y%'`"
+      },
+      {
+        "l": "B",
+        "t": "`LIKE 'x\\_y\\%'`"
+      },
+      {
+        "l": "C",
+        "t": "`LIKE '%\\_%'`"
+      },
+      {
+        "l": "D",
+        "t": "`LIKE 'x\\%y%'`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "(A): `_` covers the real `_`, `%` covers the real `%`. (B) asks for exactly these signs.",
+      "(C) asks for a real `_` somewhere. (D) wants a real `%` after x, but there stands `_`."
+    ],
+    "concept": "A backslash makes % and _ ordinary signs.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "After x stands `_`, not `%`."
+      }
+    ],
+    "blocks": [
+      "fig-case",
+      "ex-escape"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In PostgreSQL, `name = 'ravi%'` finds …",
+    "options": [
+      {
+        "l": "A",
+        "t": "all names that begin with ravi"
+      },
+      {
+        "l": "B",
+        "t": "the same rows as `name LIKE 'ravi%'`"
+      },
+      {
+        "l": "C",
+        "t": "only rows with the text `ravi%`"
+      },
+      {
+        "l": "D",
+        "t": "nothing, it is an error"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "`=` compares sign by sign. For it `%` is a sign like any other."
+    ],
+    "concept": "% and _ have a meaning only after LIKE.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Only `LIKE` reads the pattern. `=` does not."
+      }
+    ],
+    "blocks": [
+      "ex-whole"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which texts does `~ '^[a-c]+[0-9]?$'` match?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`abc`"
+      },
+      {
+        "l": "B",
+        "t": "`cab7`"
+      },
+      {
+        "l": "C",
+        "t": "`7`"
+      },
+      {
+        "l": "D",
+        "t": "`ab12`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "`[a-c]+` wants one or more of a, b, c. `[0-9]?` allows one digit or none.",
+      "(C) has no letter. (D) has two digits, and `$` forbids a rest."
+    ],
+    "concept": "+ is one or more, ? is none or one, $ is the end.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "`?` allows one digit only, and after it the text must end."
+      }
+    ],
+    "blocks": [
+      "fig-regex",
+      "ex-seat"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-sql-02-03-q01",
     "type": "NAT",
     "marks": 1,

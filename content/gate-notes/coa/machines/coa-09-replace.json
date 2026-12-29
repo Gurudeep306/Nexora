@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Who has to go?",
+ "hint": "Switch the rule, and watch the queue under the picture.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "7, 0, 1, 7, 2, 7, 0, 3",
+   "1, 2, 3, 1, 4, 1, 2",
+   "1, 2, 3, 4, 1, 2, 3, 4"
+  ],
+  "lines": 3,
+  "ways": 3,
+  "queue": true,
+  "policies": [
+   "lru",
+   "fifo",
+   "opt"
+  ],
+  "policy": "lru"
+ }
+}

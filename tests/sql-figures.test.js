@@ -33,8 +33,16 @@ test('every figure of the built lessons is sound, on the stage, and moves smooth
   for (const [name, spec] of all) {
     assert.deepEqual(S.sqlFigureProblems(spec), [], name);
     const view = S.viewOf(spec.view);
-    const run = view.make(spec.data, V.firstInput(view.controls?.(spec.data) ?? []));
-    if (!P.isNet(run)) continue;
+    // A task has no steps of its own: what it draws for the right answer is looked at.
+    let run;
+    if (view.make) run = view.make(spec.data, V.firstInput(view.controls?.(spec.data) ?? []));
+    else {
+      const task = view.task(spec.data);
+      const said = task.check(task.answer);
+      assert.ok(said.ok, `${name}: its own answer is refused`);
+      run = said.show;
+    }
+    if (!run || !P.isNet(run)) continue;
     for (const w of [spec.wide ? N.PHONE_WIDE : N.PHONE, 640, 860]) {
       const lay = L.layoutNet(run.panels, w);
       lay.steps.forEach((items, i) => {

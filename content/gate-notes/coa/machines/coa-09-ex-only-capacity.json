@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/kinds",
+ "title": "Too many for any cache of this size",
+ "data": {
+  "tries": [
+   "0, 1, 2, 3, 4, 0, 1, 2, 3, 4"
+  ],
+  "lines": 4,
+  "ways": 4
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/kinds",
+ "title": "Room enough, but not here",
+ "data": {
+  "tries": [
+   "2, 10, 2, 10, 2"
+  ],
+  "lines": 8,
+  "ways": 1
+ }
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A slip of paper for each question",
+  "hint": "Which trains bring in more than the average train?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "inc": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n) SELECT train_no, total FROM income ORDER BY 1",
+      "mid": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n) SELECT round(mean) AS mean FROM middle",
+      "ans": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "First slip: the income of each train",
+        "text": "Add up the payments of each train. Write the six totals on a slip and give it a name: income.",
+        "show": [
+          {
+            "of": "inc",
+            "name": "income"
+          }
+        ],
+        "result": "6 trains"
+      },
+      {
+        "title": "Second slip: the average of the first",
+        "text": "Now only the first slip is needed. The payments are out of sight.",
+        "show": [
+          {
+            "of": "inc",
+            "name": "income",
+            "lit": {
+              "total": "now"
+            }
+          },
+          {
+            "of": "mid",
+            "name": "middle",
+            "lit": {
+              "mean": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Last question: compare the two slips",
+        "text": "Each total is compared with the one number on the second slip.",
+        "show": [
+          {
+            "of": "inc",
+            "name": "income",
+            "marks": {
+              "29101": "yes",
+              "29102": "no",
+              "29205": "yes",
+              "29206": "no",
+              "29311": "no",
+              "29417": "yes"
+            }
+          },
+          {
+            "of": "mid",
+            "name": "middle"
+          }
+        ],
+        "result": "3 of 6 trains"
+      },
+      {
+        "title": "Three small questions, one answer",
+        "text": "Each slip can be checked alone. That is what WITH does inside one statement.",
+        "show": [
+          {
+            "of": "ans",
+            "name": "answer"
+          }
+        ]
+      }
+    ]
+  }
+}

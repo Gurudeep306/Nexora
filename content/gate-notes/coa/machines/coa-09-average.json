@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/average",
+ "title": "Twenty accesses on one clock",
+ "hint": "Change the hit rate, then read the number the other way.",
+ "wide": true,
+ "data": {
+  "hit": 90,
+  "t": 2,
+  "miss": 60,
+  "both": true
+ }
+}

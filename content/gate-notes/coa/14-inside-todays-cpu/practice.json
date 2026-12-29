@@ -1,0 +1,1176 @@
+[
+ {
+  "id": "nx-coa-14-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A core is “4 wide”. What does that mean?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its registers have 4 bytes"
+   },
+   {
+    "l": "B",
+    "t": "It has four cores in one"
+   },
+   {
+    "l": "C",
+    "t": "It can start up to four instructions in one cycle"
+   },
+   {
+    "l": "D",
+    "t": "Each instruction takes four cycles"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The width counts how many instructions the core can take in, start and finish in one cycle, at most.",
+   "How many it really does depends on the program."
+  ],
+  "concept": "Width is the most, IPC is what the program gets out of it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "All four places belong to one core and one program."
+   },
+   {
+    "answer": "D",
+    "why": "That would describe the length of an instruction, not how many run side by side."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which two instructions can start in the same cycle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "r1 = r2 + r3 and r4 = r1 + r5"
+   },
+   {
+    "l": "B",
+    "t": "r1 = r2 + r3 and r4 = r2 + r5"
+   },
+   {
+    "l": "C",
+    "t": "r1 = load A and r2 = r1 + 1"
+   },
+   {
+    "l": "D",
+    "t": "r6 = r5 × r5 and r7 = r6 + r6"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In B both read r2, but neither makes something that the other needs.",
+   "In A, C and D the second reads the result of the first."
+  ],
+  "concept": "Reading the same number is no dependence. Reading a result that is not there yet is one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "r1 is made by the first and read by the second."
+   }
+  ],
+  "blocks": [
+   "fig-widths"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two loads (4 cycles each) fetch A and B. Then p = A × B (3 cycles), s = A + B (1 cycle) and r = p + s (1 cycle). How many cycles does the work take at least, on a core as wide as you like?",
+  "answer": 8,
+  "solution": [
+   "Both loads together: 4 cycles.",
+   "p is ready after 4 + 3 = 7, s after 5. r needs both, so it is ready after 8."
+  ],
+  "concept": "The longest chain is load, multiply, add: 4 + 3 + 1.",
+  "common_wrong": [
+   {
+    "answer": "13",
+    "why": "That adds up all five, as if nothing could run side by side."
+   },
+   {
+    "answer": "6",
+    "why": "That follows the chain through s. The way through p is longer."
+   }
+  ],
+  "blocks": [
+   "ex-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program has 6 billion instructions. The core runs at 3 GHz and reaches an IPC of 2.5. How many **seconds** does the program take?",
+  "answer": 0.8,
+  "solution": [
+   "3 × 2.5 = 7.5 billion instructions a second.",
+   "6 / 7.5 = 0.8 s."
+  ],
+  "concept": "Time = instructions / (clock × IPC).",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "That leaves out the IPC."
+   },
+   {
+    "answer": "5",
+    "why": "That multiplies by the IPC instead of dividing."
+   }
+  ],
+  "blocks": [
+   "ex-ipc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A core takes 6 instructions at once. For each **pair** of them it must check whether one needs the other. How many pairs are there?",
+  "answer": 15,
+  "solution": [
+   "The first can be paired with 5 others, the second with 4 more, and so on.",
+   "5 + 4 + 3 + 2 + 1 = 15."
+  ],
+  "concept": "Pairs grow with the square of the width: n(n − 1) / 2.",
+  "common_wrong": [
+   {
+    "answer": "36",
+    "why": "That counts each pair twice, and each instruction with itself."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In an out-of-order core, when may an instruction start?",
+  "options": [
+   {
+    "l": "A",
+    "t": "When all earlier instructions have finished"
+   },
+   {
+    "l": "B",
+    "t": "When all its inputs are there and a unit is free"
+   },
+   {
+    "l": "C",
+    "t": "When it is the oldest in the window"
+   },
+   {
+    "l": "D",
+    "t": "At any time, and the inputs are filled in later"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The core looks for ready instructions in its window: all inputs known, a unit free.",
+   "Its age matters only for leaving the core."
+  ],
+  "concept": "Readiness decides about starting, age about leaving.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is not even needed in a simple pipeline."
+   },
+   {
+    "answer": "C",
+    "why": "That would be starting in order."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why do instructions leave the core in the order of the program, although they started in another one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Because the adders can only count upwards"
+   },
+   {
+    "l": "B",
+    "t": "To make the clock faster"
+   },
+   {
+    "l": "C",
+    "t": "So that after an error or a wrong guess everything looks as if done one by one"
+   },
+   {
+    "l": "D",
+    "t": "Because otherwise the cache would be full"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "If instruction 5 fails, results of 6 and 7 must not count, even if they are finished.",
+   "Finished results are kept back until everything before them is certain."
+  ],
+  "concept": "Out of order inside, in order to the outside.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It costs hardware. It is needed for correctness, not for speed."
+   }
+  ],
+  "blocks": [
+   "fig-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "1: r1 = load A.  2: r2 = r1 + 5.  3: r1 = load B.  4: r3 = r1 × 2. The core renames registers. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2 has to wait for 1"
+   },
+   {
+    "l": "B",
+    "t": "3 has to wait for 2"
+   },
+   {
+    "l": "C",
+    "t": "4 has to wait for 3"
+   },
+   {
+    "l": "D",
+    "t": "4 has to wait for 1"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "2 reads the r1 made by 1. 4 reads the r1 made by 3.",
+   "3 only uses the name r1 again. It gets another box, so it need not wait for anybody."
+  ],
+  "concept": "Only reading a result is a true need.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That would be so without renaming: 3 would overwrite what 2 still needs."
+   },
+   {
+    "answer": "D",
+    "why": "The last r1 before line 4 comes from line 3."
+   }
+  ],
+  "blocks": [
+   "ex-needs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The oldest instruction is a load of 200 cycles. The core takes in 4 instructions a cycle and its window holds 320. For how many cycles can it take in nothing more?",
+  "answer": 120,
+  "solution": [
+   "The window is full after 320 / 4 = 80 cycles.",
+   "200 − 80 = 120 cycles."
+  ],
+  "concept": "A window hides a wait only for as long as it takes to fill.",
+  "common_wrong": [
+   {
+    "answer": "80",
+    "why": "That is the time during which it is still taking in."
+   }
+  ],
+  "blocks": [
+   "ex-window"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A program writes r1 = …, r1 = …, r2 = …, r1 = … one after the other. How many boxes does the core use for these results, if it renames each one?",
+  "answer": 4,
+  "solution": [
+   "Each result gets a new box, whatever its name.",
+   "Four results, four boxes."
+  ],
+  "concept": "Boxes count results, not names.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "That counts the names r1 and r2."
+   }
+  ],
+  "blocks": [
+   "fig-rename"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why does a core not simply wait at each branch until the answer is known?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The answer is never known for certain"
+   },
+   {
+    "l": "B",
+    "t": "Branches are so frequent that it would stand still much of the time"
+   },
+   {
+    "l": "C",
+    "t": "Waiting makes more heat than working"
+   },
+   {
+    "l": "D",
+    "t": "The operating system forbids it"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "About every fifth instruction is a branch, and an answer takes many cycles.",
+   "A wide core would lose dozens of places at each of them."
+  ],
+  "concept": "Frequent × costly = worth a guess.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is known, only some cycles later."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A loop runs 10 times and is started again and again. Its branch says yes nine times, then no. A two-bit counter has settled in. What **percentage** of its guesses is right?",
+  "answer": 90,
+  "solution": [
+   "The counter stands at 3 in the loop, so it guesses yes. Nine times that is right.",
+   "The last time is a no: wrong. It falls to 2, so the next yes is guessed right."
+  ],
+  "concept": "A two-bit counter is wrong once in a round of the loop.",
+  "common_wrong": [
+   {
+    "answer": "80",
+    "why": "That is what one bit reaches: wrong at the end and at the next beginning."
+   }
+  ],
+  "blocks": [
+   "fig-counter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A predictor looks up the last **two** outcomes and keeps a counter for each of the four pasts. Which patterns, repeated for ever, does it learn without any mistakes?",
+  "options": [
+   {
+    "l": "A",
+    "t": "yes, no"
+   },
+   {
+    "l": "B",
+    "t": "yes, yes, no"
+   },
+   {
+    "l": "C",
+    "t": "yes, yes, yes, no"
+   },
+   {
+    "l": "D",
+    "t": "yes, yes, yes, yes"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "In A, B and D each past is always followed by the same outcome.",
+   "In C, “yes, yes” is followed once by yes and once by no. The two pasts look alike."
+  ],
+  "concept": "A history learns a pattern if the past it sees decides what comes next.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It needs three outcomes to tell the two places apart."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A core does 5 instructions a cycle. Every fourth instruction is a branch, 98% are guessed right, and a wrong guess costs 16 cycles. How many cycles do 1,000 instructions take?",
+  "answer": 280,
+  "solution": [
+   "Without mistakes: 1000 / 5 = 200 cycles.",
+   "250 branches, 2% wrong: 5 mistakes, 5 × 16 = 80 cycles.",
+   "200 + 80 = 280."
+  ],
+  "concept": "Cycles = work / width + mistakes × cost.",
+  "common_wrong": [
+   {
+    "answer": "200",
+    "why": "That forgets the wrong guesses."
+   }
+  ],
+  "blocks": [
+   "ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "How does a Spectre attack learn a secret number that the core has already thrown away?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It reads the registers before they are cleared"
+   },
+   {
+    "l": "B",
+    "t": "It opens the chip and looks"
+   },
+   {
+    "l": "C",
+    "t": "It asks the operating system"
+   },
+   {
+    "l": "D",
+    "t": "It measures which cache line loads quickly"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The number itself is gone. But on trial it was used to choose a line that was loaded into the cache.",
+   "A line in the cache answers sooner. The time gives the number away."
+  ],
+  "concept": "What is undone in the registers is not undone in the cache.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The registers are restored correctly. That was never the hole."
+   }
+  ],
+  "blocks": [
+   "fig-spectre"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does one vector instruction save compared with a loop over single numbers?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Bits in memory"
+   },
+   {
+    "l": "B",
+    "t": "Fetching, decoding and guessing for each single number"
+   },
+   {
+    "l": "C",
+    "t": "The additions themselves"
+   },
+   {
+    "l": "D",
+    "t": "The need for registers"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The same number of additions is done, but side by side.",
+   "The order for them is fetched and decoded only once."
+  ],
+  "concept": "One order, many lanes.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "All sums are still done, each in its lane."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A vector register has 512 bits. How many numbers of 16 bits does one instruction handle?",
+  "answer": 32,
+  "solution": [
+   "512 / 16 = 32."
+  ],
+  "concept": "Lanes = width of the register / size of a number.",
+  "common_wrong": [
+   {
+    "answer": "16",
+    "why": "That is the count for numbers of 32 bits."
+   }
+  ],
+  "blocks": [
+   "ex-lanes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-04-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which loops fit vector instructions as they stand?",
+  "options": [
+   {
+    "l": "A",
+    "t": "c[i] = a[i] + b[i]"
+   },
+   {
+    "l": "B",
+    "t": "x[i] = x[i − 1] × 3 + 1"
+   },
+   {
+    "l": "C",
+    "t": "p[i] = 2 × p[i]"
+   },
+   {
+    "l": "D",
+    "t": "Follow a linked list to its end"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "In A and C each round uses only its own numbers.",
+   "In B each round needs the result of the one before. In D the next address is known only after the load."
+  ],
+  "concept": "Lanes must not need each other.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "x[i − 1] is made in the round before, so the lanes would have to wait for each other."
+   }
+  ],
+  "blocks": [
+   "world"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An array has 100 numbers of 32 bits. The registers have 256 bits. How many vector additions are needed to add 1 to all of them?",
+  "answer": 13,
+  "solution": [
+   "256 / 32 = 8 lanes.",
+   "100 / 8 = 12.5, so 13. The last one is half empty."
+  ],
+  "concept": "Round up: the rest needs an instruction too.",
+  "common_wrong": [
+   {
+    "answer": "12.5",
+    "why": "There is no half instruction."
+   },
+   {
+    "answer": "12",
+    "why": "Then the last four numbers would be left out."
+   }
+  ],
+  "blocks": [
+   "fig-leftover"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program spends 80% of its time in sums that become 8 times faster with vectors. The other 20% stay as they are. How many times faster is the whole program? (one decimal)",
+  "answer": [
+   3.3,
+   3.4
+  ],
+  "solution": [
+   "New time: 0.2 + 0.8 / 8 = 0.3 of the old one.",
+   "1 / 0.3 = 3.3."
+  ],
+  "concept": "Amdahl's law: the part that is not improved sets the limit.",
+  "common_wrong": [
+   {
+    "answer": "8",
+    "why": "Only the sums become 8 times faster, not the rest."
+   },
+   {
+    "answer": "6.4",
+    "why": "That multiplies 0.8 by 8 and forgets that the rest still takes its time."
+   }
+  ],
+  "blocks": [
+   "ex-photo"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two cores have a copy of a line (state S). Core 1 wants to write. What happens first?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Core 1 writes, and core 2 notices when it reads again"
+   },
+   {
+    "l": "B",
+    "t": "Core 2 is told to throw its copy away"
+   },
+   {
+    "l": "C",
+    "t": "Both copies are changed at once"
+   },
+   {
+    "l": "D",
+    "t": "The line is deleted from memory"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Only one cache may hold a changed line.",
+   "So the other copy becomes invalid first. When core 2 needs it again, it fetches the new value."
+  ],
+  "concept": "Many readers or one writer.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then core 2 would go on using an old value."
+   }
+  ],
+  "blocks": [
+   "fig-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-05-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "No core has the line. Core 1 reads, core 1 writes, core 2 reads. Which states do core 1 and core 2 have now?",
+  "options": [
+   {
+    "l": "A",
+    "t": "M and I"
+   },
+   {
+    "l": "B",
+    "t": "S and S"
+   },
+   {
+    "l": "C",
+    "t": "E and S"
+   },
+   {
+    "l": "D",
+    "t": "M and S"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "After the read core 1 has E, after the write M, without a message.",
+   "When core 2 reads, core 1 writes the value back, and both have S."
+  ],
+  "concept": "Changed and shared at the same time is not possible.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "A changed line may not have a second copy."
+   }
+  ],
+  "blocks": [
+   "ex-mesi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A counter stands at 10. Two cores each add 1 to it three times, in three separate steps and without any lock. What is the **smallest** value that can stand there in the end?",
+  "answer": 12,
+  "solution": [
+   "Core 1 reads 10. Core 2 then does two complete additions and writes 11, 12. Core 1 writes 11.",
+   "Now core 2 reads 11 for its third addition. Core 1 does its second and third: 12, 13. Core 2 writes 12.",
+   "It cannot be 11: the last write of a core comes after its own two earlier additions or after others that it has seen."
+  ],
+  "concept": "One late write can cover everything that was done since its read.",
+  "common_wrong": [
+   {
+    "answer": "16",
+    "why": "That is what it should be, and may be if the cores never meet."
+   },
+   {
+    "answer": "13",
+    "why": "That happens when they always read together. A late write can lose still more."
+   }
+  ],
+  "blocks": [
+   "fig-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-05-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A line has 64 bytes. Four cores each write a counter of 8 bytes, and all four lie side by side in one line. How many bytes does the array need, if each counter gets a line of its own?",
+  "answer": 256,
+  "solution": [
+   "4 lines of 64 bytes = 256 bytes instead of 32."
+  ],
+  "concept": "Room is the price for not disturbing each other.",
+  "common_wrong": [
+   {
+    "answer": "32",
+    "why": "That is the size as it is now."
+   }
+  ],
+  "blocks": [
+   "ex-false"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-05-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two cores that only read the same line do not disturb each other"
+   },
+   {
+    "l": "B",
+    "t": "A write to a line in state E needs no message"
+   },
+   {
+    "l": "C",
+    "t": "Coherence alone makes counter = counter + 1 safe"
+   },
+   {
+    "l": "D",
+    "t": "False sharing can happen although no number is shared"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Readers share a line in peace, and E means: I am the only one.",
+   "Counting is three steps. Another core can come in between, so it needs an atomic instruction."
+  ],
+  "concept": "Coherence is about one place at one moment, not about a sequence of steps.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "See the two cores that both read 7."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why do phones and laptops have small cores beside the large ones?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Because there was no room for large ones"
+   },
+   {
+    "l": "B",
+    "t": "Because small cores have a higher clock"
+   },
+   {
+    "l": "C",
+    "t": "Because a task that nobody waits for costs much less energy on them"
+   },
+   {
+    "l": "D",
+    "t": "Because old programs run only on small cores"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A small core takes longer, but its power is much lower.",
+   "For mail and backups nobody notices the longer time."
+  ],
+  "concept": "The right question is not how fast, but who is waiting.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Their clock is usually lower."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a large core a task takes 4 s at 2 W. A small core has 40% of the speed and needs 0.25 W. How many **joules** does the task take on the small core?",
+  "answer": 2.5,
+  "solution": [
+   "Time: 4 / 0.4 = 10 s.",
+   "Energy: 0.25 × 10 = 2.5 J, against 8 J on the large core."
+  ],
+  "concept": "Energy = power × time, with the longer time.",
+  "common_wrong": [
+   {
+    "answer": "1",
+    "why": "That uses 4 s, as if the small core were as fast."
+   },
+   {
+    "answer": "8",
+    "why": "That is the large core."
+   }
+  ],
+  "blocks": [
+   "ex-energy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-06-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which tasks belong on a small core?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Backing up photos at night"
+   },
+   {
+    "l": "B",
+    "t": "Drawing the page you scroll"
+   },
+   {
+    "l": "C",
+    "t": "Fetching new mail in the background"
+   },
+   {
+    "l": "D",
+    "t": "Starting the game you just tapped"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Nobody waits for the backup or the mail.",
+   "Scrolling and starting are waited for, so they go to a large core."
+  ],
+  "concept": "Somebody waits: large. Nobody waits: small.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A page that follows the finger late is noticed at once."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Alone, program A needs 30 cycles and program B 24. As two threads in one core both are done after 36. How many times as fast is that as one after the other?",
+  "answer": 1.5,
+  "solution": [
+   "One after the other: 30 + 24 = 54 cycles.",
+   "54 / 36 = 1.5."
+  ],
+  "concept": "Threads fill gaps. The gain lies between 1 and 2.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "Two threads are not two cores: they share the units."
+   }
+  ],
+  "blocks": [
+   "ex-smt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A laptop shows “8 cores, 16 threads”. What is in it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "16 full cores, of which 8 are asleep"
+   },
+   {
+    "l": "B",
+    "t": "8 cores, each with two sets of registers and one set of units"
+   },
+   {
+    "l": "C",
+    "t": "8 large and 8 small cores"
+   },
+   {
+    "l": "D",
+    "t": "8 cores that run at twice the clock"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each core keeps the state of two threads, and they share its adders and caches.",
+   "To the operating system each thread looks like a processor."
+  ],
+  "concept": "A thread is a second set of registers, not a second core.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Then it would say 16 cores."
+   }
+  ],
+  "blocks": [
+   "fig-threads"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "One instruction multiplies 16 pairs of numbers at the same time. Which class of Flynn is this?",
+  "options": [
+   {
+    "l": "A",
+    "t": "SISD"
+   },
+   {
+    "l": "B",
+    "t": "SIMD"
+   },
+   {
+    "l": "C",
+    "t": "MISD"
+   },
+   {
+    "l": "D",
+    "t": "MIMD"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "There is one instruction for all: single instruction.",
+   "It works on 16 pairs: multiple data."
+  ],
+  "concept": "Count the instructions first, then the data.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That would need 16 units with an instruction each."
+   }
+  ],
+  "blocks": [
+   "fig-classes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has **one** way to memory. An instruction is fetched in one cycle, and if it needs data, they are read in the next cycle. Nothing can be fetched in that cycle. The program is: load, load, add, add. After how many cycles have all instructions been fetched and all data been read?",
+  "answer": 6,
+  "solution": [
+   "Four fetches and two reads of data: six uses of the one way.",
+   "Cycles: fetch 1, data 1, fetch 2, data 2, fetch 3, fetch 4."
+  ],
+  "concept": "With one way in, all uses add up.",
+  "common_wrong": [
+   {
+    "answer": "4",
+    "why": "That is with separate ways for instructions and data."
+   }
+  ],
+  "blocks": [
+   "fig-ports"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A server has two processors with a memory each. A near piece takes 90 ns, a far one 150 ns. Each processor needs three pieces, and each memory hands out one after the other. How many **ns** sooner is all done if every piece lies at its own processor, compared with all six in memory 1?",
+  "answer": 450,
+  "solution": [
+   "All in memory 1: 3 × 90 + 3 × 150 = 720 ns.",
+   "Each at home: both memories work at once, 3 × 90 = 270 ns.",
+   "720 − 270 = 450 ns."
+  ],
+  "concept": "Near is faster, and two memories do more than one.",
+  "common_wrong": [
+   {
+    "answer": "180",
+    "why": "That counts only the shorter way, 3 × 60 ns, and forgets that both memories work at once."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program runs on 100 computers that are joined by a network and have no common memory. Computer 5 needs a number that computer 8 has worked out. What must happen?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Computer 5 reads the address of the variable"
+   },
+   {
+    "l": "B",
+    "t": "Computer 8 sends it in a message, and computer 5 receives it"
+   },
+   {
+    "l": "C",
+    "t": "The caches agree by themselves"
+   },
+   {
+    "l": "D",
+    "t": "The number is in the memory of both anyway"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "An address of computer 5 means a place in its own memory only.",
+   "So the program must say it: send here, receive there."
+  ],
+  "concept": "Without shared memory, everything that is needed must travel as a message.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Caches agree only among the cores of one computer."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A laptop can be MIMD and SIMD at the same time"
+   },
+   {
+    "l": "B",
+    "t": "A split level 1 cache lets a core fetch an instruction and read a number in the same cycle"
+   },
+   {
+    "l": "C",
+    "t": "In a NUMA machine a processor cannot read the memory of the other one"
+   },
+   {
+    "l": "D",
+    "t": "MISD machines are the most common kind of parallel computer"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: several cores, and rows of adders in each.",
+   "B: that is the Harvard idea, just behind one common memory.",
+   "C is false: it can, but it takes longer.",
+   "D is false: hardly any exist."
+  ],
+  "concept": "Three questions, and each machine has an answer to all.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Non-uniform means other times, not no access."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ }
+]

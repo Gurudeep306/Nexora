@@ -1,0 +1,105 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The lowest balance of each account",
+  "hint": "First the balance of every day, then the smallest one.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ledger (acct text, day int, amount int, PRIMARY KEY (acct, day)); INSERT INTO ledger VALUES ('A', 1, 500), ('A', 2, -300), ('A', 3, 200), ('A', 4, -350), ('B', 1, 100), ('B', 3, 50);",
+    "asks": {
+      "l": "SELECT acct || t.day AS id, t.day, t.amount FROM ledger t ORDER BY 1",
+      "b": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n) SELECT acct || day AS id, day, total FROM balance ORDER BY 1",
+      "ans": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "Money in, money out",
+        "text": "A positive amount is paid in, a negative one is taken out. Nowhere stands a balance.",
+        "sql": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct",
+        "lit": [
+          "FROM ledger t"
+        ],
+        "show": [
+          {
+            "of": "l",
+            "name": "ledger"
+          }
+        ]
+      },
+      {
+        "title": "The balance of a day: everything up to it",
+        "text": "Account A on day 3: 500 − 300 + 200 = 400. The self-join finds all rows with a day that is not later.",
+        "sql": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct",
+        "lit": [
+          "u.day <= t.day",
+          "sum(u.amount)"
+        ],
+        "show": [
+          {
+            "of": "l",
+            "name": "ledger",
+            "lit": {
+              "A1": "now",
+              "A2": "now",
+              "A3": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "balance",
+            "lit": {
+              "A3": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "l:A1",
+            "b:A3"
+          ],
+          [
+            "l:A2",
+            "b:A3"
+          ],
+          [
+            "l:A3",
+            "b:A3"
+          ]
+        ]
+      },
+      {
+        "title": "Then the smallest for each account",
+        "text": "The lowest balance of A is 50, on the last day. The smallest amount, −350, is something else.",
+        "sql": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct",
+        "lit": [
+          "min(total)"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "name": "balance",
+            "lit": {
+              "A4": "now",
+              "B1": "now"
+            }
+          },
+          {
+            "of": "ans",
+            "name": "answer"
+          }
+        ],
+        "links": [
+          [
+            "b:A4",
+            "ans:A"
+          ],
+          [
+            "b:B1",
+            "ans:B"
+          ]
+        ],
+        "result": "A 50, B 100"
+      }
+    ]
+  }
+}

@@ -114,3 +114,8 @@ POSIX semaphores, `mmap`. Pseudocode in the GATE notation (`P`/`V`, `wait`/
 N0 → N1 for the whole subject (outline, this table confirmed against the
 PYQs), then one chapter per pull request: chapter 2 (scheduling) first, as it
 is the most animation-heavy and sets the pattern, then 5, 6, 3, 4, 1, 7.
+
+## Live figures
+
+The recorded animations stay. On top of them every lesson gets a figure the reader changes and runs: the plan, the order of work and
+the way a figure is made are in [`docs/gate/os/LIVE.md`](../os/LIVE.md).

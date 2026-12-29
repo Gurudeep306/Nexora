@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/walk",
+ "title": "Column by column",
+ "hint": "Does a larger block help here?",
+ "data": {
+  "way": "col",
+  "block": 4
+ }
+}

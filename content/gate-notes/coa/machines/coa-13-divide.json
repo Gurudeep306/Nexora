@@ -1,0 +1,14 @@
+{
+  "kind": "computer",
+  "view": "evolution/divide",
+  "title": "Does this number divide that one?",
+  "hint": "Choose a pair. The five lines are the real ones of 1948.",
+  "data": {
+    "tries": [
+      "12/5",
+      "12/6",
+      "15/5",
+      "7/4"
+    ]
+  }
+}

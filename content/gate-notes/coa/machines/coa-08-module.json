@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/module",
+ "title": "One word out of eight chips",
+ "hint": "What if each chip gave 16 bits?",
+ "wide": true,
+ "data": {
+  "row": 5
+ }
+}

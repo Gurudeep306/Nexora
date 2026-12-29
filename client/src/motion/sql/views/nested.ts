@@ -354,7 +354,7 @@ const sets = view<Sets>({
       id: 'rel', kind: 'rel', beside: true, links,
       tables: [a, b].map((t, s) => ({ ...t, rows: t.rows.map((r, i) => ({ ...r, tone: tone(s as 0 | 1, i) })) })),
     })
-    f.step('Two finished lists', `Both queries have run. Copies are still there: ${rows(ka.length)} and ${rows(kb.length)}.`, [q, two(() => undefined)], { result: `${ka.length} and ${kb.length} rows` })
+    f.step('Two finished lists', `Both queries have run: ${rows(ka.length)} and ${rows(kb.length)}.${new Set(ka).size < ka.length || new Set(kb).size < kb.length ? ' Equal rows are still there as often as they come.' : ''}`, [q, two(() => undefined)], { result: `${ka.length} and ${kb.length} rows` })
     const pairs = values.flatMap((v) => {
       const [x, y] = [ka.flatMap((k, i) => (k === v ? [i] : [])), kb.flatMap((k, i) => (k === v ? [i] : []))]
       return all ? x.slice(0, y.length).map((i, j) => [i, y[j]]) : x.length && y.length ? [[x[0], y[0]]] : []

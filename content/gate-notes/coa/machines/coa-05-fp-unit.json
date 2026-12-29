@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "fpu/adder",
+ "title": "Two numbers on their way through the adder",
+ "hint": "Choose 9 − 8: watch the exponent fall.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "10 + 1.75",
+   "13 + 3.5",
+   "9 - 8",
+   "16 + 0.5"
+  ]
+ }
+}

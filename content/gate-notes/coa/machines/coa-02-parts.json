@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "cpu/parts",
+ "title": "The parts of a computer, one by one",
+ "hint": "Tap any part to go to it.",
+ "wide": true,
+ "data": {
+  "lines": [
+   "LOAD R1, 5",
+   "LOAD R2, 6",
+   "ADD R3, R1, R2",
+   "STORE R3, 7",
+   "HALT",
+   "30",
+   "12",
+   "0"
+  ]
+ }
+}

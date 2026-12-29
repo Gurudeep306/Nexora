@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "Drawer, cellar, shop",
+ "hint": "Nobody goes to the shop without looking in the drawer and the cellar.",
+ "wide": true,
+ "data": {
+  "many": 1000,
+  "m1": 20,
+  "m2": 25,
+  "t1": 1,
+  "t2": 5,
+  "t3": 40,
+  "names": {
+   "who": "wishes",
+   "l1": "the drawer",
+   "l2": "the cellar",
+   "mem": "the shop",
+   "unit": "min"
+  }
+ }
+}

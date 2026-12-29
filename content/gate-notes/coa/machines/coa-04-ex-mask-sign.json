@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "modes/mask",
+ "title": "The highest bit",
+ "data": {
+  "value": "10000110",
+  "pos": 7,
+  "how": "one"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "memory/cost",
+ "title": "A cache in transistors",
+ "hint": "Make the cache larger.",
+ "data": {
+  "kb": 256
+ }
+}

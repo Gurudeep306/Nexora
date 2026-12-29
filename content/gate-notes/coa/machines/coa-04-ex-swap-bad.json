@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "modes/swap",
+ "title": "The wrong order",
+ "data": {
+  "a": 9,
+  "b": 6,
+  "programs": [
+   {
+    "name": "The question",
+    "lines": [
+     "XOR R1, R2",
+     "XOR R1, R2",
+     "XOR R2, R1"
+    ]
+   }
+  ]
+ }
+}

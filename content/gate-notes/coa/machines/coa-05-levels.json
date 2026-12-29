@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "fpu/levels",
+ "title": "How many levels?",
+ "hint": "Double the rows: it takes only one or two levels more.",
+ "wide": true,
+ "data": {
+  "n": 32,
+  "sizes": [
+   8,
+   16,
+   24,
+   32,
+   53,
+   64
+  ]
+ }
+}

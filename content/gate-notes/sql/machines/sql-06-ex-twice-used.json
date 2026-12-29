@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The best train: one name, used twice",
+  "hint": "income is worked out once and read twice.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT train_no, total\nFROM income\nWHERE total = (SELECT max(total)\n               FROM income)"
+  }
+}

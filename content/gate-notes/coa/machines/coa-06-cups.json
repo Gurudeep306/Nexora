@@ -1,0 +1,504 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "Swap two drinks",
+ "hint": "Tea in A, milk in B. They shall change places.",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 58,
+   "rows": 29,
+   "plain": true,
+   "parts": [
+    {
+     "id": "a-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "A",
+     "at": [
+      1,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "a-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "A",
+     "at": [
+      1,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "a-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "A",
+     "at": [
+      1,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "b-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "B",
+     "at": [
+      41,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "b-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "B",
+     "at": [
+      41,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "b-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "B",
+     "at": [
+      41,
+      0,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "c-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "C",
+     "at": [
+      21,
+      14,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "c-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "C",
+     "at": [
+      21,
+      14,
+      16,
+      12.0
+     ]
+    },
+    {
+     "id": "c-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "C",
+     "at": [
+      21,
+      14,
+      16,
+      12.0
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-ac",
+     "pts": [
+      [
+       17.5,
+       9
+      ],
+      [
+       29,
+       9
+      ],
+      [
+       29,
+       13.7
+      ]
+     ]
+    },
+    {
+     "id": "w-cb",
+     "pts": [
+      [
+       37.5,
+       20
+      ],
+      [
+       39,
+       20
+      ],
+      [
+       39,
+       9
+      ],
+      [
+       40.6,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "w-ba",
+     "pts": [
+      [
+       40.5,
+       4.5
+      ],
+      [
+       17.5,
+       4.5
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 28.2,
+   "plain": true,
+   "parts": [
+    {
+     "id": "a-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "A",
+     "at": [
+      0.4,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "a-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "A",
+     "at": [
+      0.4,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "a-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "A",
+     "at": [
+      0.4,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "b-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "B",
+     "at": [
+      20.2,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "b-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "B",
+     "at": [
+      20.2,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "b-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "B",
+     "at": [
+      20.2,
+      0,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "c-tea",
+     "shape": "photo",
+     "photo": "cup-tea",
+     "name": "C",
+     "at": [
+      10.3,
+      15.5,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "c-milk",
+     "shape": "photo",
+     "photo": "cup-milk",
+     "name": "C",
+     "at": [
+      10.3,
+      15.5,
+      12,
+      9.0
+     ]
+    },
+    {
+     "id": "c-empty",
+     "shape": "photo",
+     "photo": "cup-empty",
+     "name": "C",
+     "at": [
+      10.3,
+      15.5,
+      12,
+      9.0
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-ac",
+     "pts": [
+      [
+       12.7,
+       7
+      ],
+      [
+       16.3,
+       7
+      ],
+      [
+       16.3,
+       15.2
+      ]
+     ]
+    },
+    {
+     "id": "w-cb",
+     "pts": [
+      [
+       22.6,
+       20
+      ],
+      [
+       31.5,
+       20
+      ],
+      [
+       31.5,
+       9.3
+      ]
+     ]
+    },
+    {
+     "id": "w-ba",
+     "pts": [
+      [
+       19.9,
+       3
+      ],
+      [
+       12.7,
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "Tea in A, milk in B",
+    "why": "They shall change places. A third cup, C, is empty.",
+    "hide": [
+     "a-milk",
+     "a-empty",
+     "b-tea",
+     "b-empty",
+     "c-tea",
+     "c-milk"
+    ],
+    "values": {
+     "a-tea": "tea",
+     "b-milk": "milk",
+     "c-empty": "empty"
+    }
+   },
+   {
+    "title": "C ← A",
+    "why": "Tea goes to the empty cup. A register copies: A still shows tea, but now it may be overwritten.",
+    "hide": [
+     "a-milk",
+     "a-empty",
+     "b-tea",
+     "b-empty",
+     "c-milk",
+     "c-empty"
+    ],
+    "values": {
+     "a-tea": "tea",
+     "b-milk": "milk",
+     "c-tea": "tea"
+    },
+    "tones": {
+     "c-tea": "now"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "tea",
+      "via": [
+       "w-ac"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "A ← B",
+    "why": "Milk goes to A. The tea there is lost, but C has kept it.",
+    "hide": [
+     "a-tea",
+     "a-empty",
+     "b-tea",
+     "b-empty",
+     "c-milk",
+     "c-empty"
+    ],
+    "values": {
+     "a-milk": "milk",
+     "b-milk": "milk",
+     "c-tea": "tea"
+    },
+    "tones": {
+     "a-milk": "now"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "milk",
+      "via": [
+       "w-ba"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "B ← C",
+    "why": "The tea comes back from C.",
+    "hide": [
+     "a-tea",
+     "a-empty",
+     "b-milk",
+     "b-empty",
+     "c-milk",
+     "c-empty"
+    ],
+    "values": {
+     "a-milk": "milk",
+     "b-tea": "tea",
+     "c-tea": "tea"
+    },
+    "tones": {
+     "b-tea": "now"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "tea",
+      "via": [
+       "w-cb"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "three moves, and the drinks are swapped"
+   },
+   {
+    "title": "Now without the third cup",
+    "why": "Tea in A, milk in B again. What happens after A ← B?",
+    "hide": [
+     "a-milk",
+     "a-empty",
+     "b-tea",
+     "b-empty",
+     "c-tea",
+     "c-milk",
+     "c-empty",
+     "w-ac",
+     "w-cb"
+    ],
+    "values": {
+     "a-tea": "tea",
+     "b-milk": "milk"
+    }
+   },
+   {
+    "title": "A ← B",
+    "why": "Milk goes to A. Nobody has kept the tea. B ← A can only bring milk back to B.",
+    "hide": [
+     "a-tea",
+     "a-empty",
+     "b-tea",
+     "b-empty",
+     "c-tea",
+     "c-milk",
+     "c-empty",
+     "w-ac",
+     "w-cb"
+    ],
+    "values": {
+     "a-milk": "milk",
+     "b-milk": "milk"
+    },
+    "tones": {
+     "a-milk": "bad"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "milk",
+      "via": [
+       "w-ba"
+      ],
+      "tone": "bad"
+     }
+    ],
+    "result": "the tea is gone"
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "speed/race",
+ "title": "Fewer instructions, more cycles",
+ "hint": "Which CPI makes both equally fast?",
+ "data": {
+  "a": {
+   "name": "A",
+   "n": 12,
+   "cpi": 1,
+   "ghz": 2
+  },
+  "b": {
+   "name": "B",
+   "n": 6,
+   "cpi": 3,
+   "ghz": 2
+  },
+  "most": {
+   "cpi": 4,
+   "ghz": 4
+  },
+  "least": 2
+ }
+}

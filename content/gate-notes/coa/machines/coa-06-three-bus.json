@@ -1,0 +1,52 @@
+{
+ "kind": "computer",
+ "view": "control/bus",
+ "title": "The same machine with three buses",
+ "hint": "Switch between one bus and three, and count the steps.",
+ "wide": true,
+ "data": {
+  "both": true,
+  "buses": 3,
+  "tries": [
+   {
+    "name": "ADD",
+    "line": "ADD R3, R1, R2",
+    "regs": {
+     "1": 5,
+     "2": 7,
+     "3": 0
+    }
+   },
+   {
+    "name": "LOAD",
+    "line": "LOAD R3, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7
+    },
+    "mem": {
+     "7": 42
+    }
+   },
+   {
+    "name": "STORE",
+    "line": "STORE R2, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7
+    },
+    "mem": {
+     "7": 42
+    }
+   },
+   {
+    "name": "BEQ, equal",
+    "line": "BEQ R1, R2, 6",
+    "regs": {
+     "1": 5,
+     "2": 5
+    }
+   }
+  ]
+ }
+}

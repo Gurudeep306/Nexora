@@ -1730,6 +1730,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Small numbers: $v = 4$ sets, $k = 2$ lines, block 6. Set $6 \\bmod 4 = 2$, lines 4 and 5. A gives 4 to 5, B gives 2 to 3, C and D begin at 0. So A.\n\n- **Works when:** the numbers are all different and the block is not 0.\n- **Fails when:** you take $v = k$ or block 0: several options agree.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -2208,7 +2209,8 @@
           "reason": "Correct: old PC saved to memory, PC loaded with handler address."
         }
       ],
-      "verification": "Only an interrupt (or call) writes PC to memory; there is no return-address instruction field, so it is interrupt initiation."
+      "verification": "Only an interrupt (or call) writes PC to memory; there is no return-address instruction field, so it is interrupt initiation.",
+      "shortcut": "Follow PC. It goes to memory, so somebody wants to come back. Its new value Y stands in no instruction, so it is no call but an interrupt.\n\n- **Works when:** the list saves PC in memory and then replaces it.\n- **Fails when:** the new address is a field of the instruction. Then it is a subroutine call."
     },
     "cse-2013-cs-29": {
       "approach": "Convert the file to sectors, find the linear sector offset of the start inside cylinder 1200, then divide by sectors per cylinder.",
@@ -2268,7 +2270,8 @@
         "Treating KB as 1000 bytes.",
         "Ignoring that the file starts at surface 9, sector 40 instead of the cylinder boundary."
       ],
-      "verification": "Cylinder 1200 holds $1024-616=408$ sectors; $85594-408=85186=83\\times1024+194$, so 83 full cylinders (1201–1283) and 194 sectors in 1284."
+      "verification": "Cylinder 1200 holds $1024-616=408$ sectors; $85594-408=85186=83\\times1024+194$, so 83 full cylinders (1201–1283) and 194 sectors in 1284.",
+      "shortcut": "Count in cylinders of $16 \\times 64 = 1024$ sectors. The start is 616 into cylinder 1200. $616 + 85{,}594 - 1 = 86{,}209$, and $86{,}209/1024 = 84.2$: cylinder 1284, option (D).\n\n- **Works when:** the file stands in a row.\n- **Fails when:** you forget the 616. Then the file seems to end one cylinder too early."
     },
     "cse-2013-cs-30": {
       "approach": "Heap sort of $k$ elements costs $\\Theta(k\\log k)$; set $k\\log k=\\Theta(\\log n)$ and solve for $k$.",
@@ -3613,7 +3616,7 @@
           "reason": "328 ns is roughly a non-pipelined estimate (8 instructions × 41 ns) — ignores pipelining."
         }
       ],
-      "shortcut": "Branch resolved in stage $s$ ⇒ penalty $s-1$ cycles. Here $s=4$ (EI), so $T = (5+8-1+3)\\times 11$.",
+      "shortcut": "Lines that run: I1 to I4 and I9 to I12, so 8. $5 + 7 = 12$ cycles, plus $4 - 1 = 3$ for the branch decided in EI. $15 \\cdot (10 + 1) = 165$ ns, option (B).\n\n- **Works when:** the target is fetched after EI has finished.\n- **Fails when:** you count all 12 lines, or 4 lost cycles, which gives 176, option (C).",
       "pitfalls": [
         "Using the sum of stage delays (36 ns) as the cycle time.",
         "Forgetting the 1 ns buffer delay.",
@@ -3772,7 +3775,8 @@
         "Decoding 32 chips individually — chips in the same row are selected together.",
         "Forgetting the top-level decoder that drives the enables."
       ],
-      "verification": "Level sizes of a 2×4 decoder tree for 16 outputs: 16/4 = 4 leaf decoders, 4/4 = 1 root decoder; 4 + 1 = 5."
+      "verification": "Level sizes of a 2×4 decoder tree for 16 outputs: 16/4 = 4 leaf decoders, 4/4 = 1 root decoder; 4 + 1 = 5.",
+      "shortcut": "Only rows count: $16\\text{K}/1\\text{K} = 16$. Divide by 4 outputs until 1 is left: $4 + 1 = 5$, option (B).\n\n- **Works when:** every decoder has an enable input.\n- **Fails when:** a decoder in front may be replaced by other gates. Then 4 could be enough."
     },
     "cse-2013-cs-47": {
       "approach": "Concept tested: **pushing ¬ through ∃ and rewriting implications**. Abbreviate P = ∀y α, Q = ∀z β; then ∃y¬α = ¬P and ∃z¬β = ¬Q.",
@@ -4241,7 +4245,8 @@
       "pitfalls": [
         "Using PTE = 32 bytes instead of 32 bits."
       ],
-      "verification": "Plug back: offset 13 bits, three 11-bit indices (2048 entries × 4 B = 8 KB per table page). $13+33=46$ ✓."
+      "verification": "Plug back: offset 13 bits, three 11-bit indices (2048 entries × 4 B = 8 KB per table page). $13+33=46$ ✓.",
+      "shortcut": "Add levels times 2 for the 4-byte entries and divide by levels plus one: $(46 + 6)/4 = 13$, so 8 KB, option (C).\n\n- **Works when:** every table fills exactly one page.\n- **Fails when:** the entry has another size. For 8 bytes, add levels times 3."
     },
     "cse-2013-cs-53": {
       "approach": "In a VIPT cache, synonyms can land in different sets only through index bits that lie above the page offset. Page colours = 2^(number of such bits).",
@@ -4301,7 +4306,8 @@
         "Using total sets (1024) instead of comparing index span with page offset.",
         "Forgetting the associativity when computing sets."
       ],
-      "verification": "Way size = 1 MB / 16 = 64 KB; colours = way size / page size = 64 KB / 8 KB = 8."
+      "verification": "Way size = 1 MB / 16 = 64 KB; colours = way size / page size = 64 KB / 8 KB = 8.",
+      "shortcut": "One way: $1\\ \\text{MB}/16 = 64$ KB. In pages: $64/8 = 8$ colours, option (C). Block size and address length are not needed.\n\n- **Works when:** the cache is indexed with the virtual address.\n- **Fails when:** the result is below 1. Then one colour is enough."
     },
     "cse-2013-cs-54": {
       "approach": "D never appears on a right side, so it is in every key. Find which single attributes X give (XD)+ = all.",

@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "logic/paper",
+ "title": "The same with only two digits",
+ "wide": true,
+ "hint": "Type two binary numbers of your own.",
+ "data": {
+  "base": 2,
+  "tries": [
+   "0110 + 0011",
+   "1011 + 0110",
+   "1111 + 0001"
+  ]
+ }
+}

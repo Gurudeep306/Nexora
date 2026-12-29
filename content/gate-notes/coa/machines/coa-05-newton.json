@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "fpu/newton",
+ "title": "A quotient without shift and subtract",
+ "hint": "Look only at the last column.",
+ "wide": true,
+ "data": {
+  "ys": [
+   1.2,
+   1.5,
+   1.7
+  ],
+  "bits": 5
+ }
+}

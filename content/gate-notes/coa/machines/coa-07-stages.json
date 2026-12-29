@@ -1,0 +1,36 @@
+{
+ "kind": "computer",
+ "view": "pipeline/board",
+ "title": "One instruction, five stages",
+ "wide": true,
+ "hint": "Register Rn holds 10·n, and place a of memory holds 100 + a. Choose another instruction.",
+ "data": {
+  "one": true,
+  "programs": [
+   {
+    "name": "ADD",
+    "lines": [
+     "ADD R3, R1, R2"
+    ]
+   },
+   {
+    "name": "LOAD",
+    "lines": [
+     "LOAD R3, 4(R2)"
+    ]
+   },
+   {
+    "name": "STORE",
+    "lines": [
+     "STORE R3, 4(R2)"
+    ]
+   },
+   {
+    "name": "BEQ",
+    "lines": [
+     "BEQ R1, R2, 8"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,940 @@
+[
+ {
+  "id": "nx-coa-15-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A phone has 2,000 × 1,000 pixels and shows 120 pictures a second. How many **million** pixels a second want a colour?",
+  "answer": 240,
+  "solution": [
+   "2,000 × 1,000 = 2 million pixels.",
+   "2 million × 120 = 240 million."
+  ],
+  "concept": "Pixels a second = pixels × pictures a second.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "That is one picture only."
+   }
+  ],
+  "blocks": [
+   "fig-screen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why can thousands of pixels be worked out at the same time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All of them have the same colour"
+   },
+   {
+    "l": "B",
+    "t": "No pixel needs the result of another"
+   },
+   {
+    "l": "C",
+    "t": "The screen shows them one after the other anyway"
+   },
+   {
+    "l": "D",
+    "t": "Neighbours share their registers"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each pixel has the lamp, the material and its own place, and nothing more is needed.",
+   "So it does not matter who is finished first."
+  ],
+  "concept": "Work without dependences can be spread as wide as you like.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The same rule is used for all, but it gives other results."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A triangle has the corners (0, 0), (4, 0) and (0, 4). A pixel is covered when its centre lies inside; centres are at (0.5, 0.5), (1.5, 0.5) and so on. How many pixels does it cover? A centre exactly on the slanted side does **not** count.",
+  "answer": 6,
+  "solution": [
+   "Inside means x + y < 4.",
+   "Row 0.5: x = 0.5, 1.5, 2.5 (3.5 lies on the side). Row 1.5: 0.5, 1.5. Row 2.5: 0.5. Row 3.5: none.",
+   "3 + 2 + 1 = 6."
+  ],
+  "concept": "Only the centre decides, not how much of the pixel is covered.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "That also counts the four centres on the side."
+   },
+   {
+    "answer": "8",
+    "why": "That is the area of the triangle. The number of centres is close to it, but not the same."
+   }
+  ],
+  "blocks": [
+   "ex-inside"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A pixel holds the colour red at distance 7. A green triangle wants it at distance 9, then a blue one at distance 4. Which colour has it in the end, and which distance is noted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Green, 9"
+   },
+   {
+    "l": "B",
+    "t": "Blue, 4"
+   },
+   {
+    "l": "C",
+    "t": "Red, 7"
+   },
+   {
+    "l": "D",
+    "t": "Blue, 9"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "9 is not nearer than 7: green is refused.",
+   "4 is nearer than 7: blue comes in, and 4 is noted."
+  ],
+  "concept": "Compare, and replace colour and distance together.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The last one farther away may not cover a nearer one."
+   }
+  ],
+  "blocks": [
+   "fig-nearer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A curved cup can be drawn with flat triangles if there are enough of them"
+   },
+   {
+    "l": "B",
+    "t": "The triangles must be sorted from far to near before drawing"
+   },
+   {
+    "l": "C",
+    "t": "The order of drawing can change the amount of work, though not the picture"
+   },
+   {
+    "l": "D",
+    "t": "Each pixel remembers a distance beside its colour"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: that is the difference between the rough and the fine model.",
+   "B is false: the noted distance makes sorting unnecessary.",
+   "C: near things first saves working out light that is covered later."
+  ],
+  "concept": "The depth test makes the picture right in any order, and a good order makes it cheap.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Without the distance it would be needed. With it, it is not."
+   }
+  ],
+  "blocks": [
+   "fig-nearer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A chip has fixed places for corners and for pixels. A wall fills the whole screen. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The pixel places wait for work"
+   },
+   {
+    "l": "B",
+    "t": "The corner places wait for work"
+   },
+   {
+    "l": "C",
+    "t": "All places have work"
+   },
+   {
+    "l": "D",
+    "t": "The wall cannot be drawn"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Two large triangles have few corners and very many pixels.",
+   "The corner places are done at once and have nothing to do."
+  ],
+  "concept": "Large triangles: pixel work. Tiny ones: corner work.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the tree with its many small leaves."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A chip has 8 places for corners and 24 for pixels. A picture has 80 corner jobs and 120 pixel jobs, one step each. How many steps does it take at least?",
+  "answer": 10,
+  "solution": [
+   "Corners: 80 / 8 = 10 steps. Pixels: 120 / 24 = 5 steps.",
+   "Both must be done: 10 steps."
+  ],
+  "concept": "The fuller queue sets the time.",
+  "common_wrong": [
+   {
+    "answer": "15",
+    "why": "That does one after the other, but both kinds of places work side by side."
+   },
+   {
+    "answer": "7",
+    "why": "200 / 32 rounded up is the time with equal places."
+   }
+  ],
+  "blocks": [
+   "ex-queues"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The same picture, 80 corner jobs and 120 pixel jobs, on 40 equal places. How many steps does it take at least?",
+  "answer": 5,
+  "solution": [
+   "80 + 120 = 200 jobs.",
+   "200 / 40 = 5."
+  ],
+  "concept": "With equal places only the total counts.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "That is the chip with fixed places."
+   }
+  ],
+  "blocks": [
+   "ex-queues"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is a shader?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A circuit that makes pictures darker"
+   },
+   {
+    "l": "B",
+    "t": "A small program that runs once for each corner or pixel"
+   },
+   {
+    "l": "C",
+    "t": "The memory for the finished picture"
+   },
+   {
+    "l": "D",
+    "t": "A place that has no work"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The name comes from its first use, light and shade.",
+   "Today it can be any small program."
+  ],
+  "concept": "One program, many runs, each on its own data.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It was named after shading, but it is a program, not a circuit."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which job is still done by a fixed circuit in today's GPUs?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Working out the light in a game that comes out next year"
+   },
+   {
+    "l": "B",
+    "t": "Finding the pixels that a triangle covers"
+   },
+   {
+    "l": "C",
+    "t": "The forces between atoms"
+   },
+   {
+    "l": "D",
+    "t": "Whatever a programmer has written"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Cutting triangles into pixels is the same for every picture and will not change.",
+   "The others differ from program to program."
+  ],
+  "concept": "A fixed circuit pays when the job never changes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This changes with each game, so it must be a program."
+   }
+  ],
+  "blocks": [
+   "world"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A data sheet of a graphics card says “4,096 cores”. What is closest to it in a CPU?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4,096 whole cores"
+   },
+   {
+    "l": "B",
+    "t": "4,096 lanes of vector units"
+   },
+   {
+    "l": "C",
+    "t": "4,096 threads of the operating system"
+   },
+   {
+    "l": "D",
+    "t": "4,096 instructions a cycle, all different"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Such a “core” has an adder and a multiplier, but no fetch and no decoder of its own.",
+   "That is a lane, like in a vector register."
+  ],
+  "concept": "Compare lanes with lanes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A CPU core fetches, decodes, guesses and has vector units with many lanes."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A graphics chip has 60 groups with 4 rows of 32 lanes each. How many lanes does it have?",
+  "answer": 7680,
+  "solution": [
+   "4 × 32 = 128 lanes in a group.",
+   "60 × 128 = 7,680."
+  ],
+  "concept": "Groups × lanes in a group.",
+  "common_wrong": [
+   {
+    "answer": "1920",
+    "why": "That counts one row for each group."
+   }
+  ],
+  "blocks": [
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each warp does 5 instructions and then waits 45 cycles, again and again. One instruction starts in each cycle. How many warps keep the lanes always busy?",
+  "answer": 10,
+  "solution": [
+   "One round takes 5 + 45 = 50 cycles, and 5 of them are work.",
+   "50 / 5 = 10."
+  ],
+  "concept": "Warps = (work + wait) / work.",
+  "common_wrong": [
+   {
+    "answer": "9",
+    "why": "45 / 5 are the others. The warp itself counts too."
+   }
+  ],
+  "blocks": [
+   "ex-hide"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same warps, 5 instructions and 45 cycles of waiting, but there are only 4 of them. What share of the cycles do the lanes work, in **per cent**?",
+  "answer": 40,
+  "solution": [
+   "In 50 cycles 4 warps give 4 × 5 = 20 instructions.",
+   "20 / 50 = 40%."
+  ],
+  "concept": "Share = warps × work / (work + wait), and never more than 1.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "That is one warp alone."
+   }
+  ],
+  "blocks": [
+   "fig-turns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program has a single thread, and each step needs the result of the one before. Where does it run faster?",
+  "options": [
+   {
+    "l": "A",
+    "t": "On the GPU, it has more cores"
+   },
+   {
+    "l": "B",
+    "t": "On the CPU, it makes the wait for each step short"
+   },
+   {
+    "l": "C",
+    "t": "On both the same"
+   },
+   {
+    "l": "D",
+    "t": "On the GPU if the memory is large enough"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The GPU is strong when other threads can fill the gaps. Here there are none.",
+   "The CPU has the faster clock, the larger cache for each thread, and guesses ahead."
+  ],
+  "concept": "GPU: much done in total. CPU: one thing done soon.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "31 of 32 lanes would have nothing to do, and the other groups nothing at all."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What happens in a lane whose mask bit is 0?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It runs the other way of the `if` at the same time"
+   },
+   {
+    "l": "B",
+    "t": "It hears the instruction and changes nothing"
+   },
+   {
+    "l": "C",
+    "t": "It takes a thread of another warp"
+   },
+   {
+    "l": "D",
+    "t": "It switches the instruction off for all"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "There is one instruction for all lanes.",
+   "The mask only says in which lanes its result counts."
+  ],
+  "concept": "A lane that is masked off is lost time, not free time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For this it would need an instruction of its own."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An `if` has 12 instructions in one way and 30 in the other. In a warp, 20 lanes take the first and 12 lanes the second. How many instructions does the warp walk through?",
+  "answer": 42,
+  "solution": [
+   "Both ways are taken by at least one lane.",
+   "12 + 30 = 42."
+  ],
+  "concept": "The ways are walked one after the other.",
+  "common_wrong": [
+   {
+    "answer": "30",
+    "why": "That would need two voices, one for each way."
+   }
+  ],
+  "blocks": [
+   "ex-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same `if`, 12 and 30 instructions. There are 10 warps. In 8 of them all lanes take the first way, in 2 the lanes disagree. How many instructions are walked in all?",
+  "answer": 180,
+  "solution": [
+   "8 × 12 = 96.",
+   "2 × 42 = 84.",
+   "96 + 84 = 180."
+  ],
+  "concept": "Only the warps that disagree pay for both.",
+  "common_wrong": [
+   {
+    "answer": "420",
+    "why": "That lets all ten warps walk both ways."
+   }
+  ],
+  "blocks": [
+   "fig-sorted"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a warp of 8 lanes the loop runs 2, 2, 2, 2, 4, 4, 4 and 20 times. What share of the places does useful work, in **per cent**?",
+  "answer": 25,
+  "solution": [
+   "The warp needs 20 rounds: 20 × 8 = 160 places.",
+   "Useful: 4 × 2 + 3 × 4 + 20 = 40.",
+   "40 / 160 = 25%."
+  ],
+  "concept": "The slowest lane sets the time for all.",
+  "common_wrong": [
+   {
+    "answer": "100",
+    "why": "No lane works after its own loop has ended."
+   }
+  ],
+  "blocks": [
+   "ex-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which program suits a GPU best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Follow one long chain of links in memory"
+   },
+   {
+    "l": "B",
+    "t": "Add the same number to each element of a large array"
+   },
+   {
+    "l": "C",
+    "t": "Play a game of chess move by move"
+   },
+   {
+    "l": "D",
+    "t": "Read a text with rules that depend on the word before"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The same instruction for every element, no question, no dependence.",
+   "The others ask at every step what to do next."
+  ],
+  "concept": "Large, equal, without questions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Each step needs the address that the one before has found."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does a neuron work out?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The largest of its inputs"
+   },
+   {
+    "l": "B",
+    "t": "The sum of inputs times weights"
+   },
+   {
+    "l": "C",
+    "t": "The number of its weights"
+   },
+   {
+    "l": "D",
+    "t": "Whether two pictures are the same"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each input is multiplied by its weight, and the products are added.",
+   "A large sum means: this fits well to what the weights describe."
+  ],
+  "concept": "Multiply, then add. That is all.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It gives a degree of fit, and other pictures can fit well too."
+   }
+  ],
+  "blocks": [
+   "fig-neuron"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Inputs 2, 0, 3, 1. Weights 4, 7, −2, 5. What is the sum of the neuron?",
+  "answer": 7,
+  "solution": [
+   "Products: 8, 0, −6, 5.",
+   "8 + 0 − 6 + 5 = 7."
+  ],
+  "concept": "An input of 0 makes its weight silent.",
+  "common_wrong": [
+   {
+    "answer": "19",
+    "why": "That takes −2 for 2."
+   }
+  ],
+  "blocks": [
+   "ex-neuron"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Two 100 × 100 matrices are multiplied. How many **million** multiplications is that?",
+  "answer": 1,
+  "solution": [
+   "100 × 100 results, each from 100 products.",
+   "100³ = 1,000,000."
+  ],
+  "concept": "n³ products for n × n matrices.",
+  "common_wrong": [
+   {
+    "answer": "0.01",
+    "why": "That is the number of results. Each needs 100 products."
+   }
+  ],
+  "blocks": [
+   "fig-grow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same matrices run through a grid of 100 × 100 cells. After how many ticks is the last result there?",
+  "answer": 298,
+  "solution": [
+   "3n − 2 with n = 100.",
+   "300 − 2 = 298."
+  ],
+  "concept": "n rows run in, then each number still has to cross the grid both ways.",
+  "common_wrong": [
+   {
+    "answer": "100",
+    "why": "That forgets the time to run in and out."
+   }
+  ],
+  "blocks": [
+   "fig-grow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Why does a systolic grid need so little energy for each product?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A number is fetched once and used in many cells"
+   },
+   {
+    "l": "B",
+    "t": "No instruction has to be fetched and decoded for each product"
+   },
+   {
+    "l": "C",
+    "t": "Its multipliers work without electricity"
+   },
+   {
+    "l": "D",
+    "t": "Sums move only to the neighbouring cell"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Fetching from memory costs far more than multiplying. The grid does it once for a whole row.",
+   "The cells always do the same, so nobody has to tell them.",
+   "C is nonsense: a multiplier always needs energy."
+  ],
+  "concept": "The saving comes from everything around the product.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Each product costs energy, only much less than fetching its numbers."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program adds up 50 numbers, once. Who should do it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The GPU, it has most adders"
+   },
+   {
+    "l": "B",
+    "t": "The NPU, it needs least energy"
+   },
+   {
+    "l": "C",
+    "t": "The CPU"
+   },
+   {
+    "l": "D",
+    "t": "A graphics card with its own memory"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "50 additions take some ten nanoseconds on the CPU.",
+   "Waking any of the others takes many microseconds."
+  ],
+  "concept": "A small job is done before the others have begun.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It would be ready long after the CPU has finished."
+   }
+  ],
+  "blocks": [
+   "ex-send"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "3 GB must go to a card and 3 GB back, at 60 GB/s. The card works for 20 ms. How many **milliseconds** does all of it take?",
+  "answer": 120,
+  "solution": [
+   "6 GB / 60 GB/s = 0.1 s = 100 ms.",
+   "100 + 20 = 120 ms."
+  ],
+  "concept": "Way there + work + way back.",
+  "common_wrong": [
+   {
+    "answer": "70",
+    "why": "That forgets the way back."
+   },
+   {
+    "answer": "20",
+    "why": "That is only the work."
+   }
+  ],
+  "blocks": [
+   "ex-send"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The CPU does 1 million numbers in 1 ms, the card 1 million in 0.05 ms. The way there and back takes 0.15 ms for 1 million, and waking the card takes 0.4 ms. From how many **million** numbers on is the card faster?",
+  "answer": 0.5,
+  "solution": [
+   "CPU: 1 ms for each million. Card: 0.05 + 0.15 = 0.2 ms for each million, plus 0.4 ms once.",
+   "n = 0.4 + 0.2 n, so 0.8 n = 0.4 and n = 0.5."
+  ],
+  "concept": "The start is paid once, the way for each number.",
+  "common_wrong": [
+   {
+    "answer": "0.42",
+    "why": "That leaves out the way: 0.4 / 0.95."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program takes 20 s. 15 s of it can go to a GPU that is 15 times faster at it. How many seconds does it take now?",
+  "answer": 6,
+  "solution": [
+   "5 s stay on the CPU.",
+   "15 / 15 = 1 s on the GPU.",
+   "5 + 1 = 6 s."
+  ],
+  "concept": "The part that stays decides (Amdahl's law).",
+  "common_wrong": [
+   {
+    "answer": "1.33",
+    "why": "That speeds up everything, also what cannot be sent."
+   }
+  ],
+  "blocks": [
+   "ex-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-15-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a laptop chip CPU and GPU share one memory. What is the main gain?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The GPU has more lanes"
+   },
+   {
+    "l": "B",
+    "t": "Nothing has to be copied to the GPU and back"
+   },
+   {
+    "l": "C",
+    "t": "The memory never fills up"
+   },
+   {
+    "l": "D",
+    "t": "The CPU no longer needs a cache"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Both read the same place, so the way there and back falls away.",
+   "The price: they also share how much the memory can deliver."
+  ],
+  "concept": "No journey, but one road for all.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The number of lanes has nothing to do with where the memory is."
+   }
+  ],
+  "blocks": [
+   "world"
+  ],
+  "source": "nexora"
+ }
+]

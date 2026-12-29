@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "io/identify",
+ "title": "Who called?",
+ "hint": "Compare the two ways.",
+ "wide": true,
+ "data": {
+  "devices": [
+   "Disk",
+   "Network",
+   "Printer",
+   "Keyboard"
+  ]
+ }
+}

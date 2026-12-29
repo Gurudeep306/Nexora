@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "control/race",
+ "title": "A memory of 5 ns",
+ "wide": true,
+ "data": {
+  "gate": 2,
+  "levels": 4,
+  "memory": 5,
+  "decoder": 3
+ }
+}

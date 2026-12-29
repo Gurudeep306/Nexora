@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "cache/entry",
+ "title": "What stands beside the data",
+ "hint": "Change the lines in a set and follow the tag.",
+ "wide": true,
+ "data": {
+  "bits": 32,
+  "size": 65536,
+  "block": 32,
+  "ways": 4,
+  "waysOf": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "sizes": [
+   16384,
+   65536,
+   524288
+  ],
+  "extra": [
+   {
+    "name": "Valid",
+    "short": "V",
+    "bits": 1,
+    "why": "After switching on, the lines hold rubbish. This bit says whether the line counts at all."
+   },
+   {
+    "name": "Dirty",
+    "short": "D",
+    "bits": 1,
+    "why": "Only with write back: 1 means that the line is newer than memory and has to go home."
+   },
+   {
+    "name": "Replacement",
+    "short": "R",
+    "bits": 2,
+    "why": "To choose who goes, the cache remembers something about the last uses. A question says how many bits; here 2."
+   }
+  ]
+ }
+}

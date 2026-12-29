@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "modern/widths",
+  "title": "Is twice as wide twice as fast?",
+  "wide": true,
+  "hint": "Choose a program.",
+  "data": {}
+}

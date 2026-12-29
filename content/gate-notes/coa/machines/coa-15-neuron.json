@@ -1,0 +1,15 @@
+{
+  "kind": "computer",
+  "view": "gpu/neuron",
+  "title": "A neuron at work",
+  "wide": true,
+  "hint": "Show it another shape.",
+  "data": {
+    "shapes": {
+      "plus": "010111010",
+      "cross": "101010101",
+      "ring": "111101111"
+    },
+    "knows": "plus"
+  }
+}

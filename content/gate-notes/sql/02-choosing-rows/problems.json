@@ -1,5 +1,340 @@
 [
   {
+    "id": "nx-sql-02-01-s01",
+    "title": "Cheap seats in 3A",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "WHERE"
+    ],
+    "ask": "Print `train_no` and `amount` of the fares in class `3A` that cost **at most 1200**.",
+    "hints": [
+      "Two tests that must both be true.",
+      "“At most” includes the number itself: `<=`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, amount\nFROM fare\nWHERE class = '3A' AND amount <= 1200;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A'",
+        "why": "The price is not tested yet."
+      },
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A' AND amount < 1200",
+        "why": "A fare of exactly 1200 belongs to “at most 1200”."
+      },
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A' OR amount <= 1200",
+        "why": "With `OR` one true test is enough. Cheap seats of other classes come in."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a fare of exactly 1200",
+        "sql": "INSERT INTO fare VALUES (29101, '3A', 1200);"
+      },
+      {
+        "name": "no 3A",
+        "sql": "DELETE FROM payment; DELETE FROM booking; DELETE FROM seat; DELETE FROM fare WHERE class = '3A';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s02",
+    "title": "Two cities, one limit",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "AND",
+      "OR"
+    ],
+    "ask": "Print `pid` and `name` of the passengers from Delhi or Jaipur whose `pid` is **more than 2**. The query in the editor gives too many. Repair it.",
+    "start": "SELECT pid, name\nFROM passenger\nWHERE city = 'Delhi' OR city = 'Jaipur' AND pid > 2;",
+    "hints": [
+      "`AND` is worked out before `OR`.",
+      "Put the two cities into brackets, or into a list."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE city IN ('Delhi', 'Jaipur') AND pid > 2;",
+        "name": "IN"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE (city = 'Delhi' OR city = 'Jaipur') AND pid > 2;",
+        "name": "Brackets"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city = 'Delhi' OR city = 'Jaipur' AND pid > 2",
+        "why": "Every passenger from Delhi stays, whatever the `pid` is. `AND` holds only for Jaipur."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city IN ('Delhi', 'Jaipur')",
+        "why": "The limit on `pid` is missing."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city IN ('Delhi', 'Jaipur') AND pid >= 2",
+        "why": "“More than 2” does not include 2."
+      }
+    ],
+    "cases": [
+      {
+        "name": "nobody from Delhi",
+        "sql": "UPDATE passenger SET city = 'Bhopal' WHERE city = 'Delhi';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s03",
+    "title": "Trains of the afternoon",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "BETWEEN",
+      "time"
+    ],
+    "ask": "Print `train_no` and `departs` of all trains that leave from 13:00 up to and including 18:00, **except** those that start in `NDLS`.",
+    "hints": [
+      "A time is written like a text: `'13:00'`.",
+      "`BETWEEN` includes both ends.",
+      "“Except”: `from_code <> 'NDLS'`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, departs\nFROM train\nWHERE departs BETWEEN '13:00' AND '18:00'\n  AND from_code <> 'NDLS';"
+      },
+      {
+        "sql": "SELECT train_no, departs\nFROM train\nWHERE departs >= '13:00' AND departs <= '18:00'\n  AND NOT from_code = 'NDLS';",
+        "name": "Two comparisons"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, departs FROM train WHERE departs BETWEEN '13:00' AND '18:00'",
+        "why": "Trains from NDLS are still in the list."
+      },
+      {
+        "sql": "SELECT train_no, departs FROM train WHERE departs > '13:00' AND departs < '18:00' AND from_code <> 'NDLS'",
+        "why": "A train at exactly 13:00 or 18:00 belongs to the answer."
+      }
+    ],
+    "cases": [
+      {
+        "name": "trains on the two ends",
+        "sql": "UPDATE train SET departs = '13:00' WHERE train_no = 29311; UPDATE train SET departs = '18:00' WHERE train_no = 29206;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s04",
+    "title": "Neither paid by card nor small",
+    "level": "hard",
+    "db": "railway",
+    "tags": [
+      "NOT",
+      "OR"
+    ],
+    "ask": "Print `pay_id`, `amount` and `method` of the payments for which **neither** of these is true: the method is `Card`; the amount is under 500.",
+    "hints": [
+      "Neither p nor q: `NOT (p OR q)`.",
+      "Or: `method <> 'Card' AND amount >= 500`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pay_id, amount, method\nFROM payment\nWHERE NOT (method = 'Card' OR amount < 500);",
+        "name": "NOT with brackets"
+      },
+      {
+        "sql": "SELECT pay_id, amount, method\nFROM payment\nWHERE method <> 'Card' AND amount >= 500;",
+        "name": "NOT taken inside"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE NOT method = 'Card' OR amount < 500",
+        "why": "Without brackets `NOT` holds only for the first test."
+      },
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE method <> 'Card' OR amount >= 500",
+        "why": "`NOT` turns `OR` into `AND`. With `OR` one of the two is enough."
+      },
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE method <> 'Card' AND amount > 500",
+        "why": "The opposite of “under 500” includes 500 itself."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a payment of exactly 500",
+        "sql": "INSERT INTO payment VALUES (30, 4107, 500, 'Cash');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s01",
+    "title": "Express trains",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "LIKE"
+    ],
+    "ask": "Print `train_no` and `name` of the trains whose name **ends** with `Express`.",
+    "hints": [
+      "Anything may stand before it: `%`.",
+      "Nothing may stand after it."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, name\nFROM train\nWHERE name LIKE '%Express';"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, name FROM train WHERE name LIKE 'Express'",
+        "why": "Without `%` the whole name must be Express."
+      },
+      {
+        "sql": "SELECT train_no, name FROM train WHERE name LIKE '%Express%'",
+        "why": "This also finds names that go on after Express."
+      }
+    ],
+    "cases": [
+      {
+        "name": "Express in the middle",
+        "sql": "UPDATE train SET name = 'Express Link' WHERE train_no = 29417; UPDATE train SET name = 'Night Express Two' WHERE train_no = 29311;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s02",
+    "title": "The third letter",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "LIKE",
+      "_"
+    ],
+    "ask": "Print `pid` and `name` of the passengers whose name has `h` as its **third** letter.",
+    "hints": [
+      "Two letters stand before it: `__`.",
+      "Then `h`, then any rest."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name LIKE '__h%';"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name ~ '^..h';",
+        "name": "Regular expression",
+        "note": "A dot stands for one letter."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '%h%'",
+        "why": "An h at any place is found. It should be the third letter."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '_h%'",
+        "why": "One `_` stands for one letter: here h is the second."
+      }
+    ],
+    "cases": [
+      {
+        "name": "an h in second place",
+        "sql": "UPDATE passenger SET name = 'Shah Alam' WHERE pid = 5; UPDATE passenger SET name = 'Uthra Devi' WHERE pid = 8;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s03",
+    "title": "Search in any size",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "ILIKE",
+      "lower"
+    ],
+    "ask": "Somebody types `NAIR` into the search field. Print `pid` and `name` of all passengers whose name **contains** these letters, whatever is small or capital.",
+    "hints": [
+      "`ILIKE` does not look at capitals.",
+      "Or make both sides small with `lower()`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name ILIKE '%nair%';",
+        "name": "ILIKE"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE lower(name) LIKE '%' || lower('NAIR') || '%';",
+        "name": "lower",
+        "note": "Works in every database that has `||`."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '%Nair%'",
+        "why": "Only this one spelling is found. NAIR and nair are missing."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name ILIKE 'nair%'",
+        "why": "Names that only **begin** with nair. The letters may stand anywhere."
+      }
+    ],
+    "cases": [
+      {
+        "name": "three spellings",
+        "sql": "UPDATE passenger SET name = 'ANIL NAIR' WHERE pid = 5; UPDATE passenger SET name = 'nair leela' WHERE pid = 8;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s04",
+    "title": "Numbers that are no numbers",
+    "level": "hard",
+    "db": "empty",
+    "setup": "CREATE TABLE contact (id integer PRIMARY KEY, phone text);\nINSERT INTO contact VALUES (1, '90000 11001'), (2, '+91 90000 11002'), (3, '90000-11003'), (4, '9000 11004'), (5, 'call me'), (6, 'x90000 11006');",
+    "tags": [
+      "~",
+      "Regular expression"
+    ],
+    "ask": "A good entry is exactly: five digits, one blank, five digits. Print `id` and `phone` of all entries that are **not** good.",
+    "hints": [
+      "Five digits: `[0-9]{5}`.",
+      "Hold the pattern at both ends with `^` and `$`.",
+      "`!~` means: does not match."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, phone\nFROM contact\nWHERE phone !~ '^[0-9]{5} [0-9]{5}$';"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone !~ '[0-9]{5} [0-9]{5}'",
+        "why": "Without `^` and `$` a good number inside a longer text is enough."
+      },
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone NOT LIKE '_____ _____'",
+        "why": "`_` is any letter, not only a digit."
+      },
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone ~ '^[0-9]{5} [0-9]{5}$'",
+        "why": "These are the good ones."
+      }
+    ],
+    "cases": [
+      {
+        "name": "letters in the right shape",
+        "sql": "INSERT INTO contact VALUES (7, 'abcde fghij'), (8, '90000 11008');"
+      }
+    ]
+  },
+  {
     "id": "nx-sql-02-03-s01",
     "title": "No phone number",
     "level": "easy",

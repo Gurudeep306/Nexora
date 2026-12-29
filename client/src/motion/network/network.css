@@ -186,6 +186,11 @@
 .nt-grab { fill: transparent; }
 .nt-handle:focus-visible .nt-grab { fill: none; stroke: var(--link); stroke-width: 2px; }
 
+/* a place in the drawing that is a button */
+.nt-tap { fill: transparent; stroke: none; cursor: pointer; outline: none; touch-action: manipulation; }
+.nt-tap:hover { stroke: var(--fig-quiet); stroke-width: 1.5px; }
+.nt-tap:focus-visible { stroke: var(--link); stroke-width: 2.5px; }
+
 /* space across, time down (panels/time.ts) */
 .nt-life { fill: none; stroke: var(--fig-line); stroke-width: 1px; }
 .nt-lane { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }

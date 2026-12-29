@@ -1,0 +1,48 @@
+{
+ "kind": "computer",
+ "view": "control/price",
+ "title": "Bits against steps",
+ "hint": "Compare the three words. The work is the same.",
+ "wide": true,
+ "data": {
+  "steps": [
+   [
+    "PCout",
+    "MARin",
+    "Read",
+    "Add",
+    "Zin"
+   ],
+   [
+    "Zout",
+    "PCin"
+   ],
+   [
+    "MDRout",
+    "IRin"
+   ]
+  ],
+  "groups": [
+   [
+    "PCout",
+    "MDRout",
+    "Zout"
+   ],
+   [
+    "MARin",
+    "PCin",
+    "IRin"
+   ],
+   [
+    "Read"
+   ],
+   [
+    "Add",
+    "Sub"
+   ],
+   [
+    "Zin"
+   ]
+  ]
+ }
+}

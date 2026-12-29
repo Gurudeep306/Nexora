@@ -22,7 +22,7 @@
       ]
     ],
     "say": [
-      "Imran is missing: for him the answer is unknown.",
+      "Imran is missing: for this row the answer is unknown.",
       "The test in brackets is unknown for Imran. NOT unknown is unknown again.",
       "NOT turns true into false and false into true. Unknown stays where it is."
     ]

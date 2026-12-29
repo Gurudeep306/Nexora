@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "A chain with forwarding",
+ "data": {
+  "machine": {
+   "stages": [
+    "IF",
+    "ID",
+    "EX",
+    "WB"
+   ],
+   "mem": "",
+   "forward": true
+  },
+  "cycles": {
+   "MUL": 3
+  },
+  "programs": [
+   {
+    "name": "Chain",
+    "lines": [
+     "ADD R1, R2, R3",
+     "MUL R4, R1, R5",
+     "SUB R6, R4, R2"
+    ]
+   }
+  ]
+ }
+}

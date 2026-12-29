@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "control/pairs",
+ "title": "Only the right side has a choice",
+ "data": {
+  "a": [
+   {
+    "name": "RA",
+    "value": 8
+   }
+  ],
+  "b": [
+   {
+    "name": "RB",
+    "value": 3
+   },
+   {
+    "name": "Imm",
+    "value": 20
+   }
+  ],
+  "out": "RZ"
+ }
+}

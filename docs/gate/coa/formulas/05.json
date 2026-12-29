@@ -1,0 +1,162 @@
+[
+  {
+    "id": "choosing-wires",
+    "name": "Choosing wires of an ALU",
+    "tex": "\\lceil \\log_2 k \\rceil",
+    "when": "k operations; all slices share the wires",
+    "wrong": "multiplying by the number of bits",
+    "lesson": "one-bit-alu",
+    "derive": "fig-slice",
+    "example": "ex-wires"
+  },
+  {
+    "id": "one-adder",
+    "name": "What an adder with a choice calculates",
+    "tex": "F = A + Y + c",
+    "when": "Y is what the choosing wires let through, c the first carry",
+    "wrong": "reading B' as −B; it is −B − 1",
+    "lesson": "one-bit-alu",
+    "derive": "fig-codes",
+    "example": "ex-code"
+  },
+  {
+    "id": "subtract",
+    "name": "Subtract with an adder",
+    "tex": "A - B = A + B' + 1",
+    "when": "n bits are kept; the last carry is 1 when nothing was borrowed",
+    "wrong": "without the 1: one too small",
+    "lesson": "whole-alu",
+    "derive": "fig-sub",
+    "example": "ex-hex"
+  },
+  {
+    "id": "overflow",
+    "name": "Overflow flag",
+    "tex": "V = c_n \\oplus c_{n-1}",
+    "when": "numbers with a sign",
+    "wrong": "taking the last carry for the overflow",
+    "lesson": "whole-alu",
+    "derive": "fig-flags",
+    "example": "ex-flags"
+  },
+  {
+    "id": "less-signed",
+    "name": "A < B with a sign",
+    "tex": "N \\oplus V = 1",
+    "when": "after A − B; without a sign it is C = 0",
+    "wrong": "N alone",
+    "lesson": "whole-alu",
+    "derive": "fig-compare",
+    "example": "ex-less"
+  },
+  {
+    "id": "ripple-adder-time",
+    "name": "Time of a ripple carry adder",
+    "tex": "\\max(t_x + n \\cdot 2t_g,\\ 2t_x + (n-1) \\cdot 2t_g)",
+    "when": "carry = ab + (a ⊕ b)c in every slice",
+    "wrong": "n times the time of one full adder",
+    "lesson": "faster-carry",
+    "derive": "fig-ripple",
+    "example": "ex-eight"
+  },
+  {
+    "id": "ripple-blocks",
+    "name": "The same from times of a full adder",
+    "tex": "(n-1)\\,t_c + \\max(t_c, t_s)",
+    "when": "all bits arrive together",
+    "wrong": "n times the sum time",
+    "lesson": "faster-carry",
+    "derive": "fig-ripple",
+    "example": "ex-clock"
+  },
+  {
+    "id": "look-ahead",
+    "name": "Time with look-ahead groups",
+    "tex": "2 \\cdot \\frac{n}{k} + 2",
+    "when": "in gates; the carry goes from group to group",
+    "wrong": "4 gates for every group",
+    "lesson": "faster-carry",
+    "derive": "fig-ahead",
+    "example": "ex-wide"
+  },
+  {
+    "id": "barrel",
+    "name": "Multiplexers of a barrel shifter",
+    "tex": "n \\log_2 n",
+    "when": "2-to-1 multiplexers, one direction",
+    "wrong": "n times n",
+    "lesson": "faster-carry",
+    "derive": "fig-shift",
+    "example": "ex-count"
+  },
+  {
+    "id": "multiply-additions",
+    "name": "Additions of shift and add",
+    "tex": "\\text{ones in the multiplier}",
+    "when": "no sign, zeros are skipped; the cycles are always n",
+    "wrong": "n additions",
+    "lesson": "multiply-and-divide",
+    "derive": "fig-trace",
+    "example": "ex-swap"
+  },
+  {
+    "id": "divide-additions",
+    "name": "Operations of restoring division",
+    "tex": "n + \\text{zeros in the quotient}",
+    "when": "every failed try is added back; zeros among all n bits",
+    "wrong": "leaving out the zeros in front",
+    "lesson": "multiply-and-divide",
+    "derive": "fig-divide",
+    "example": "ex-steps"
+  },
+  {
+    "id": "float-align",
+    "name": "Places to shift before a float sum",
+    "tex": "E_{\\text{larger}} - E_{\\text{smaller}}",
+    "when": "the digits of the smaller number go right",
+    "wrong": "subtracting the bias as well",
+    "lesson": "floating-point-unit",
+    "derive": "fig-unit",
+    "example": "ex-shift"
+  },
+  {
+    "id": "float-product",
+    "name": "Exponent field of a float product",
+    "tex": "E = E_1 + E_2 - \\text{bias}",
+    "when": "plus 1 if the digits give 2 or more",
+    "wrong": "keeping the bias twice",
+    "lesson": "floating-point-unit",
+    "derive": "fig-multiply",
+    "example": "ex-field"
+  },
+  {
+    "id": "tree-level",
+    "name": "Rows after one level of carry-save adders",
+    "tex": "2\\lfloor r/3 \\rfloor + (r \\bmod 3)",
+    "when": "until two rows are left",
+    "wrong": "forgetting the rows left over",
+    "lesson": "floating-point-unit",
+    "derive": "fig-levels",
+    "example": "ex-levels"
+  },
+  {
+    "id": "tree-time",
+    "name": "Time of a tree multiplier",
+    "tex": "T_{\\text{AND}} + \\text{levels} \\times T_{\\text{FA}} + T_{\\text{last}}",
+    "when": "all rows are written at once",
+    "wrong": "leaving out the last real addition",
+    "lesson": "floating-point-unit",
+    "derive": "fig-race",
+    "example": "ex-tree-time"
+  },
+  {
+    "id": "newton-bits",
+    "name": "Right bits of a guessed reciprocal",
+    "tex": "2^k \\times \\text{right bits at the start}",
+    "when": "k steps of r(2 − yr)",
+    "wrong": "one bit for each step",
+    "lesson": "floating-point-unit",
+    "derive": "fig-newton",
+    "example": "ex-newton"
+  }
+]

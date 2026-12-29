@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "memory/doors",
+ "title": "Two walls, one number",
+ "hint": "Choose a number above 15.",
+ "wide": true,
+ "data": {
+  "walls": 2,
+  "start": 21
+ }
+}
