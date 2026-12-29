@@ -102,7 +102,85 @@ for (const [t, name] of [['big.passenger', 'passenger'], ['archive', 'archive']]
   memory.scans.push({ name, pages: n, runs })
 }
 
-const facts = { version: (await one('SHOW server_version')).server_version, life, broken, sizes, pages, memory }
+/* ------------------------------------------------ chapter 17: slow queries, on 6000 passengers and 24,000 bookings */
+await say(`CREATE TABLE big.booking (pnr int PRIMARY KEY, pid int NOT NULL REFERENCES big.passenger, train_no int NOT NULL, day date NOT NULL, seat_no text, status text NOT NULL);
+  INSERT INTO big.booking SELECT 100000 + i, 1 + (i * 7919) % 6000, 29101 + (i / 30) % 20, date '2027-01-01' + i % 30, CASE WHEN w THEN NULL ELSE 'S' || (1 + i % 72) END, CASE WHEN w THEN 'WL' ELSE 'CNF' END
+    FROM (SELECT i, i % 30 = 14 AND i % 7 < 5 AS w FROM generate_series(1, 24000) i) x; VACUUM ANALYZE big.booking`)
+await pg.exec('SET search_path = big, public')
+/** The plan as PostgreSQL prints it, without the lines about planning. */
+const print = async (sql) => {
+  const lines = (await all(`EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF) ${sql}`)).map((r) => r['QUERY PLAN'])
+  return lines.slice(0, lines.includes('Planning:') ? lines.indexOf('Planning:') : undefined).filter((l) => !l.includes('Index Searches')).map((l) => l.replace(/shared hit=(\d+)(?: read=(\d+))?/, (_, h, r) => `shared hit=${Number(h) + Number(r ?? 0)}`).replaceAll('::text', '').replaceAll('::date', ''))
+}
+/** The first run after a change also tidies its pages: it does not count. */
+const both = async (name, sql) => { await all(sql); return { name, sql, plan: await plan(sql), text: await print(sql) } }
+const size = async (t) => one(`SELECT relpages AS pages, reltuples::int AS rows FROM pg_class WHERE oid = '${t}'::regclass`)
+const big = { passenger: await size('big.passenger'), booking: await size('big.booking'), explain: [], sorts: [], joins: [], lab: { queries: [], indexes: [] } }
+big.first = await both('my bookings', 'SELECT pnr, day FROM booking WHERE pid = 4000')
+/* Guesses: two columns that depend on each other, then rows that came after the last ANALYZE. */
+const HOLIDAY = "SELECT name FROM booking JOIN passenger USING (pid) WHERE day = '2027-01-15' AND status = 'WL'"
+big.explain.push(await both('holiday', HOLIDAY))
+await pg.exec('CREATE STATISTICS big.holiday (mcv) ON day, status FROM big.booking; ANALYZE big.booking')
+big.explain.push(await both('holiday, new statistics', HOLIDAY))
+await pg.exec('DROP STATISTICS big.holiday; ANALYZE big.booking')
+await pg.exec("INSERT INTO big.booking SELECT 200000 + i, 1 + (i * 7919) % 6000, 29101 + i % 20, date '2027-02-01', 'S1', 'CNF' FROM generate_series(1, 4000) i")
+const FEB = "SELECT name FROM booking JOIN passenger USING (pid) WHERE day = '2027-02-01'"
+big.explain.push(await both('february', FEB))
+await pg.exec('ANALYZE big.booking')
+big.explain.push(await both('february, new statistics', FEB))
+for (const s of ['DELETE FROM big.booking WHERE pnr > 200000', 'VACUUM FULL big.booking', 'ANALYZE big.booking']) await pg.exec(s)
+/* One sort with little and with enough memory. */
+for (const mem of ['64kB', '1MB', '4MB']) {
+  await pg.exec(`SET work_mem = '${mem}'`)
+  const line = (await print('SELECT * FROM booking ORDER BY day, pid')).find((l) => l.includes('Sort Method'))
+  const [, method, where, kb] = /Sort Method: (.+?)  (Disk|Memory): (\d+)kB/.exec(line)
+  big.sorts.push({ mem, method, where, kb: Number(kb) })
+}
+/* One join, done in three ways. */
+const PAIRS = 'SELECT name, day FROM passenger JOIN booking USING (pid)'
+const WAYS = ['hashjoin', 'mergejoin', 'nestloop']
+for (const way of WAYS) {
+  for (const w of WAYS) await pg.exec(`SET enable_${w} = ${w === way ? 'on' : 'off'}`)
+  await pg.exec('SET enable_memoize = off')
+  big.joins.push(await both(way, PAIRS))
+}
+for (const w of [...WAYS, 'memoize']) await pg.exec(`RESET enable_${w}`)
+/* The index lab: three queries, one index at a time, and what a new booking then costs. */
+const ASKS = [
+  ['my bookings', 'SELECT pnr, day FROM booking WHERE pid = 4000'],
+  ['one day', "SELECT count(*) FROM booking WHERE day = '2027-01-11'"],
+  ['one train, one day', "SELECT count(*) FROM booking WHERE train_no = 29105 AND day = '2027-01-11'"],
+]
+big.lab.queries = ASKS.map(([name, sql]) => ({ name, sql }))
+for (const cols of ['', 'pid', 'day', 'train_no, day', 'day, train_no', 'status']) {
+  if (cols) await pg.exec(`CREATE INDEX lab ON big.booking (${cols})`)
+  await say('VACUUM ANALYZE big.booking')
+  const plans = []
+  for (const [, sql] of ASKS) plans.push(await plan(sql))
+  await pg.exec('BEGIN')
+  const add = await plan("INSERT INTO booking VALUES (300000, 5, 29101, '2027-01-02', 'S1', 'CNF')")
+  await pg.exec('ROLLBACK')
+  big.lab.indexes.push({ cols, pages: cols ? (await size('big.lab')).pages : 0, plans, insert: add.pages })
+  if (cols) await pg.exec('DROP INDEX big.lab')
+}
+
+/* A stored copy: the seats left, kept beside the run, against counting them. */
+await say(`CREATE INDEX ON big.booking (day, train_no); CREATE TABLE big.run AS SELECT train_no, day, count(*)::int AS taken FROM big.booking GROUP BY 1, 2; ALTER TABLE big.run ADD PRIMARY KEY (train_no, day); VACUUM ANALYZE big.booking`)
+await pg.exec('VACUUM ANALYZE big.run')
+const RUN = "train_no = 29105 AND day = '2027-01-11'"
+await pg.exec('CREATE TABLE big.sold AS SELECT count(*)::int AS taken FROM big.booking')
+await pg.exec('VACUUM ANALYZE big.sold')
+big.copy = []
+for (const [name, count, table, where] of [['one train, one day', ASKS[2][1], 'run', `WHERE ${RUN}`], ['all tickets', 'SELECT count(*) FROM booking', 'sold', '']]) {
+  const c = { name, count: (await plan(count)).pages, read: (await plan(`SELECT taken FROM ${table} ${where}`)).pages }
+  await pg.exec('BEGIN')
+  await plan(`UPDATE ${table} SET taken = taken + 1 ${where}`)
+  c.write = (await plan(`UPDATE ${table} SET taken = taken + 1 ${where}`)).pages
+  await pg.exec('ROLLBACK')
+  big.copy.push(c)
+}
+
+const facts = { version: (await one('SHOW server_version')).server_version, life, broken, sizes, pages, memory, big }
 const files = {
   [OUT.ts]: `/* Written by scripts/gate-notes/postgres.mjs: what PostgreSQL ${facts.version} answered. Do not edit by hand. */\nexport const POSTGRES = ${JSON.stringify(facts, null, 1)}\n`,
   [OUT.json]: `${JSON.stringify(facts)}\n`,

@@ -1,28 +1,20 @@
 """The answers of chapter 17's own practice questions, worked out from the words of each question."""
 
 from _lib_cost import external_sort, hash_join, merge_join
-from _practice import BANK, all_answered, answer, choices
+from _practice import all_answered, answer, choices
 
 one = lambda b: [[0]] * b  # noqa: E731
 runs = lambda b, m: external_sort(one(b), m)[0]  # noqa: E731
-number = lambda x: int(x) if x == int(x) else float(x)  # noqa: E731
 
-
-def the(qid, holds):
-    """The one option for which holds(text) is true."""
-    got = [o["l"] for o in BANK[qid]["options"] if holds(o["t"])]
-    assert len(got) == 1, (qid, got)
-    answer(qid, got[0])
-
-
-def first_out(op, data):
-    """How many rows an operator reads before its first row comes out."""
-    seen = []
-    for i, x in enumerate(data, 1):
-        seen.append(x)
-        if op(seen):
-            return i
-    return len(data)
+# ── reading-explain ─────────────────────────────────────────────────────────
+answer("nx-dbms-17-01-q01", sum(2 for _ in range(350)))
+answer("nx-dbms-17-01-q02", 5000 - sum([4700, 250]))
+answer("nx-dbms-17-01-q03", round(500 * 1 + 40_000 * 0.01 + 40_000 * 0.0025))
+answer("nx-dbms-17-01-q04", choices(A=False, B=True, C=False, D=True))  # the PostgreSQL documentation, Using EXPLAIN
+people = [(i % 20, i % 400) for i in range(60_000)]
+real = sum(city == 3 and pin == 3 for city, pin in people)
+guess = len(people) * (sum(c == 3 for c, _ in people) / len(people)) * (sum(p == 3 for _, p in people) / len(people))
+answer("nx-dbms-17-01-q05", round(real / guess))
 
 
 # ── external-sorting ────────────────────────────────────────────────────────
@@ -54,5 +46,24 @@ loops = {(a, b) for a in x for b in y if a < b}
 answer("nx-dbms-17-03-q04", next(k for k, got in dict(A=in_buckets, B=equal, C=loops, D=equal).items() if got == less))
 answer("nx-dbms-17-03-q05", next(m for m in range(3, 99) if hash_join(90, 700, m) == 3 * 790))
 
-all_answered("nx-dbms-17-02-")
-all_answered("nx-dbms-17-03-")
+
+# ── choosing-indexes ────────────────────────────────────────────────────────
+index = sorted((m, d) for m in ("Card", "Cash", "UPI") for d in range(10, 20) for _ in range(3))
+
+
+def in_one_piece(test):
+    """The entries that pass stand side by side."""
+    at = [i for i, e in enumerate(index) if test(*e)]
+    return at[-1] - at[0] + 1 == len(at)
+
+
+tests = dict(A=lambda m, d: d == 15, B=lambda m, d: m == "UPI" and d > 15, C=lambda m, d: m == "UPI" or d == 15, D=lambda m, d: m != "UPI" and d == 15)
+[only] = [k for k, f in tests.items() if in_one_piece(f)]
+answer("nx-dbms-17-04-q01", only)
+answer("nx-dbms-17-04-q02", sum(t == 7 and 20 <= d < 27 for t in range(50) for d in range(60) for _ in range(20)))
+has = {"pid", "status", "day"}
+answer("nx-dbms-17-04-q03", choices(A={"day", "pid"} <= has, B={"seat_no", "pid"} <= has, C={"pid", "status"} <= has, D={"pid", "train_no"} <= has))
+answer("nx-dbms-17-04-q04", next(r for r in range(999) if r * 90 > r * 2 + 440 * 4))
+answer("nx-dbms-17-04-q05", choices(A=True, B=False, C=False, D=True))
+
+all_answered("nx-dbms-17-")

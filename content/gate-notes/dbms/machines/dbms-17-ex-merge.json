@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "slow/explain",
+  "title": "A plan with a sort",
+  "data": {
+    "cases": [
+      "mergejoin"
+    ]
+  }
+}

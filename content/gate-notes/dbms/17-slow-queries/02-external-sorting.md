@@ -11,12 +11,15 @@ difficulty: core
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, examples and figures. Every number of runs, passes and blocks is counted by really sorting a file with few frames, in _checks/dbms/_lib_cost.py."
+  - "Nexora's own text, examples and figures. Every number of runs, passes and blocks is counted by really sorting a file with few frames, in _checks/dbms/_lib_cost.py. The three sorts with different memory were run by a real PostgreSQL 19 (scripts/gate-notes/postgres.mjs)."
   - "The method and its cost checked against Silberschatz, Korth and Sudarshan, Database System Concepts (external sort-merge), and Ramakrishnan and Gehrke, Database Management Systems (external sorting)."
-updated: "2026-12-26"
+  - "PostgreSQL documentation, work_mem: https://www.postgresql.org/docs/current/runtime-config-resource.html"
+updated: "2026-12-29"
 ---
 
-You have 800 answer sheets to put in order of roll number, and a desk with room for 50. The other sheets lie on the floor. How do you sort more than you can look at?
+The railway wants all 24,000 bookings in order of the day. For one sort, the database may use a small piece of memory, and the bookings do not fit into it. How do you sort more than you can look at?
+
+This lesson is **beyond the GATE syllabus**, but the counting is of the same kind.
 
 :::why{#why}
 - **The problem:** A file has 100 blocks. Memory has room for 5. The rows are wanted in order.
@@ -33,11 +36,11 @@ You have 800 answer sheets to put in order of roll number, and a desk with room 
 - **Block transfer:** One block read or written. This is what we count.
 :::
 
-## A desk that is too small
+## Memory that is too small
 
 Take a small file: 8 blocks with 2 records each, and 3 frames.
 
-:::machine{#fig-sort spec="dbms-11-sort" depth="quick"}
+:::machine{#fig-sort spec="dbms-17-sort" depth="quick"}
 :::
 
 - **First** nothing is in order. We load 3 blocks, sort them in memory and write them back. That gives 3 runs.
@@ -48,7 +51,7 @@ Take a small file: 8 blocks with 2 records each, and 3 frames.
 
 Look into one merge. Two runs are sorted, and we want one.
 
-:::machine{#fig-merge spec="dbms-11-merge" depth="quick"}
+:::machine{#fig-merge spec="dbms-17-merge" depth="quick"}
 :::
 
 1. The smallest record of a run is always at its **front**. So one block of each run is enough to see the smallest of all.
@@ -61,8 +64,13 @@ With $M$ frames, one is for the output. So at most $M - 1$ runs can be merged at
 Sorted piles with their smallest sheet on top. You look only at the tops, take the smallest one and put it on the new pile. The piles may be as high as they like: your desk only holds the tops.
 :::
 
+Here is the real sort of the 24,000 bookings:
+
+:::machine{#fig-memory spec="dbms-17-memory" depth="quick"}
+:::
+
 :::world{#world}
-- **PostgreSQL:** When a sort does not fit into `work_mem`, `EXPLAIN ANALYZE` says “external merge” and how much disk was used.
+- **PostgreSQL:** The setting [`work_mem`](https://www.postgresql.org/docs/current/runtime-config-resource.html) says how much memory one sort may use. `EXPLAIN ANALYZE` prints the method.
 - **The `sort` command of Linux:** It sorts files larger than memory in this way, with temporary files for the runs.
 - **More than sorting:** Removing duplicates, grouping, and building an index from many rows use the same runs.
 :::
@@ -74,7 +82,7 @@ Sorted piles with their smallest sheet on top. You look only at the tops, take t
 - Pass 0 makes the runs. They are as long as memory: $M$ blocks.
 - Every further pass divides the number of runs by $M - 1$.
 
-:::machine{#fig-passes spec="dbms-11-passes" depth="quick"}
+:::machine{#fig-passes spec="dbms-17-passes" depth="quick"}
 :::
 
 :::note{#rule-passes title="Rule: passes and block transfers" depth="quick"}
@@ -140,7 +148,7 @@ one run after pass 0
 One pass: $2 \cdot 3 = $ **6 transfers**.
 :::
 
-:::machine{#fig-x-fits spec="dbms-11-ex-fits" depth="quick"}
+:::machine{#fig-x-fits spec="dbms-17-ex-fits" depth="quick"}
 :::
 ::::
 
@@ -160,7 +168,7 @@ one frame for the output
 **4 frames.**
 :::
 
-:::machine{#fig-x-three-way spec="dbms-11-ex-three-way" depth="quick"}
+:::machine{#fig-x-three-way spec="dbms-17-ex-three-way" depth="quick"}
 :::
 ::::
 
@@ -180,7 +188,7 @@ A file has 240 blocks. Compare 16 frames with 17, and then with 60.
 All need $2 \cdot 240 \cdot 2 = $ **960 transfers**. With 15 frames it would be $16 \to 2 \to 1$: 3 passes and 1440.
 :::
 
-:::machine{#fig-x-one-more spec="dbms-11-ex-one-more" depth="quick"}
+:::machine{#fig-x-one-more spec="dbms-17-ex-one-more" depth="quick"}
 :::
 ::::
 
@@ -237,4 +245,4 @@ $2 \cdot 500 \cdot 3 - 500$
 - Two passes are enough up to $M(M-1)$ blocks.
 :::
 
-Next: joining two tables with nested loops, and why it matters which one is outside.
+Next: two joins that read each table only a few times. One of them begins with a sort.

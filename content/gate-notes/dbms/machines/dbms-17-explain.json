@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "slow/explain",
+  "title": "A real plan, step by step",
+  "hint": "Which step reads the most pages? Then give the planner new statistics.",
+  "wide": true,
+  "data": {
+    "cases": [
+      "holiday",
+      "holiday, new statistics"
+    ]
+  }
+}

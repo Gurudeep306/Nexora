@@ -23,10 +23,11 @@ import { views as recovery } from './views/recovery.ts'
 import { views as relations } from './views/relations.ts'
 import { views as revision } from './views/revision.ts'
 import { views as schedules } from './views/schedules.ts'
+import { views as slow } from './views/slow.ts'
 import { views as storage } from './views/storage.ts'
 import { views as story } from './views/story.ts'
 
 /** One file for each chapter, or a part of it; DatabaseFigure.tsx loads only the one that a figure needs. */
-export const MODULES: Record<string, Views> = { algebra, beyond, calculus, course, dependencies, er, example, finale, forms, index, intro, locking, postgres, processing, recovery, relations, revision, schedules, storage, story }
+export const MODULES: Record<string, Views> = { algebra, beyond, calculus, course, dependencies, er, example, finale, forms, index, intro, locking, postgres, processing, recovery, relations, revision, schedules, slow, storage, story }
 export const viewOf = (name: string) => viewIn(MODULES, name)
 export const databaseProblems = (v: unknown): string[] => figureFileProblems(v, MODULES)
