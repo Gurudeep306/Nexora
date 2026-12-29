@@ -44,7 +44,7 @@ The first three steps answer every “there is” question. The fourth decides b
 :::machine{#fig-write-build spec="dbms-04-write-build" depth="quick"}
 :::
 
-Three small tasks stand under the figure. Try a wrong order as well: the table says what is missing.
+Three small tasks stand above the tables. Try a wrong order as well: the table says what is missing.
 
 ## Write your own
 

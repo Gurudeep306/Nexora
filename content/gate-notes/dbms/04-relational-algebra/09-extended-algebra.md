@@ -325,7 +325,7 @@ Ask: can I decide it with a single row in my hand? Then the $\sigma$ stands insi
 
 - **Works when:** the sentence has two numbers in it, such as “at least 2 … over 1000”.
 - **Fails when:** a test on the grouping column itself. It gives the same result on both sides, and inside is cheaper.
-- **Example:** $\sigma_{n \ge 2}(\gamma_{method;\ count(*) \to n}(\sigma_{amount > 1000}(t)))$
+- **Example:** First $\sigma_{amount > 1000}$, then $\gamma_{method;\ count(*) \to n}$, last $\sigma_{n \ge 2}$
 :::
 
 :::trick{#trick-star-or-column title="count(*) or count(column)?" depth="quick"}

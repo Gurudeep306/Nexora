@@ -57,6 +57,16 @@ All network panels work as well: `table` (a matrix, a log), `formula`, `plot`, `
 - Ids with a dot are refused; `p` and `a` are not ids for a table.
 - A story on the map without code: `"view": "story/tell"`, as in `cn/TEACHING.md` §3.
 
+## Queries: `algebra/…` and `calculus/…`
+
+A figure of chapters 4 and 5 holds a query and names its tables; the rows of every step are worked out (`rules/algebra.ts`, `rules/calculus.ts`). No code is needed for a new one.
+
+- **`tables`**: `"booking"`, or `{ "of": "booking", "cols": "pid status", "keep": ["4101", "4102"] }` (`keep` names rows by their key, a key of two columns as `29417-3A`), `{ "ask": "π[pid](booking)" }`, or rows of its own `{ "cols": "A* B", "rows": [[1, 2]] }`. The train bookings and the college are both found by name.
+- **Algebra**: `rows` (one operator, row by row), `run` (a whole expression with its tree), `lab` (the reader's own expression; `goals` are small tasks, judged by the rows), `build` (an expression put together from `parts`, with `goals`; a part that comes too early says what it needs), `same` (two expressions side by side), `partners`, `missing`, `atleast`, `way`, `size`, `push`, `swap`, `fill`, `sql`.
+- **Calculus**: `walk` (each row is a candidate, with witness or counterexample), `lab`, `all`, `imply`, `share`, `letters`, `grows` (is it safe?), `languages` (one question in algebra, both calculi and SQL; `tests/database-queries.test.js` asks PostgreSQL), `mirror`, `ring`.
+
+In `relations`, a place may show one table after another (`result 1`, then `result 2`, under one id). Each name has columns of its own, in the middle of the place.
+
 ## A new panel kind
 
 Its type in `picture.ts`, a file in `panels/` (numbers in, shapes out, no React), one line in `panels/register.ts`, an example in `views/example.ts`, a row here. A commit of its own.
