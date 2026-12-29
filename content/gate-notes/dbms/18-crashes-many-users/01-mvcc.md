@@ -16,8 +16,10 @@ sources:
   - "The statements about PostgreSQL were run on PostgreSQL 16 by _checks/dbms/_pg13.py; its documentation, chapter Concurrency Control (https://www.postgresql.org/docs/current/mvcc.html)."
   - "Snapshot isolation and write skew after H. Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995 (https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/)."
   - "Validation after H. T. Kung and J. T. Robinson, On Optimistic Methods for Concurrency Control, ACM TODS 1981."
-updated: "2026-12-28"
+updated: "2026-12-29"
 ---
+
+**Extra: GATE does not ask this.** It is how PostgreSQL, Oracle and MySQL let readers and writers work side by side.
 
 At midnight the railway adds up all bookings of the day. The report reads millions of rows and runs for ten minutes. With read locks nobody could book a seat in this time. Yet bookings go on, and the
 report is still right. How?
@@ -39,11 +41,11 @@ report is still right. How?
 
 ## A reader keeps its own moment
 
-Coach S1 has $A = 12$ free seats. $T_1$ is the long report, $T_2$ sells two seats while it runs.
+$S$ is `seats_left` of train 29101 on 15 January, and it is 2. $T_1$ is the long report. $T_2$ books a seat for Asha while it runs.
 
-- $T_2$ does not wait for the reader. It adds the version 10.
-- $T_3$ begins after that commit and sees 10.
-- $T_1$ began before it and sees 12, also the second time.
+- $T_2$ does not wait for the reader. It adds the version 1.
+- $T_3$ begins after that commit and sees 1.
+- $T_1$ began before it and sees 2, also the second time.
 
 :::machine{#fig-versions spec="dbms-13-versions" depth="quick"}
 :::
@@ -57,16 +59,17 @@ Each version of a row carries two numbers:
 1. The number of the transaction that **made** it. PostgreSQL calls it `xmin`.
 2. The number of the transaction that **ended** it, or 0. This is `xmax`.
 
-You can look at both. While an older snapshot is open, another session has changed 12 to 10:
+You can look at both. While an older snapshot is open, another session has changed 2 to 1:
 
 ```sql
-SELECT xmin, xmax, free FROM coach WHERE coach = 'S1';
+SELECT xmin, xmax, seats_left
+FROM run WHERE train_no = 29101 AND day = '2027-01-15';
 ```
 
-| Asked by | `xmin` | `xmax` | `free` |
+| Asked by | `xmin` | `xmax` | `seats_left` |
 |---|---|---|---|
-| the old snapshot | 740 | 741 | 12 |
-| everybody else | 741 | 0 | 10 |
+| the old snapshot | 740 | 741 | 2 |
+| everybody else | 741 | 0 | 1 |
 
 The numbers will be others on your machine. What stays: the `xmax` of the old version is the `xmin` of the new one.
 
@@ -401,5 +404,7 @@ $T_1$ and $T_3$. The $B$ of $T_2$ was never written.
 - Validation: what others wrote must not meet what I read.
 - Optimistic methods are good when conflicts are rare. With many conflicts the work is thrown away.
 :::
+
+**Read the originals:** [PostgreSQL, Concurrency Control](https://www.postgresql.org/docs/current/mvcc.html); [Berenson and others, A Critique of ANSI SQL Isolation Levels, 1995](https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/); [Kung and Robinson, On Optimistic Methods for Concurrency Control, 1981](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf).
 
 Next: SQL lets you choose how much of all this you want, with four levels.

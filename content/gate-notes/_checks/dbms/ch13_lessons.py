@@ -61,7 +61,7 @@ s = plain(FIGS["late"]["run"])
 assert [o[0] for o, how in zip(s, fates(s)) if how == "late"] == ["1", "2"] and "T1, T2" in FIGS["late"]["options"]
 
 # ── mvcc ────────────────────────────────────────────────────────────────────
-seen = lambda run: [u for _, _, u in snapshot_run(plain(run), dict(A=0, B=0, M=0))["seen"]]  # noqa: E731
+seen = lambda run: [u for _, _, u in snapshot_run(plain(run), dict(A=0, B=0, M=0, S=0))["seen"]]  # noqa: E731
 assert seen(FIGS["versions"]["run"]) == ["0", "2", "0"] and seen("w1(A) r2(A) c1 r2(A) r3(A)") == ["0", "0", "1"]
 f = FIGS["seen"]
 assert snapshot_run(plain(f["run"]), f["start"])["seen"][-1] == ("2", "A", "0") and f["options"][0] == str(f["start"]["A"])

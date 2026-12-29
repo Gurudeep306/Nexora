@@ -16,8 +16,10 @@ sources:
   - "What PostgreSQL does was run on PostgreSQL 16 by _checks/dbms/_pg13.py; its documentation, Transaction Isolation (https://www.postgresql.org/docs/current/transaction-iso.html)."
   - "H. Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995 (https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/)."
   - "MySQL Reference Manual, InnoDB Locking (https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)."
-updated: "2026-12-28"
+updated: "2026-12-29"
 ---
+
+**Extra: GATE does not ask this.** It is what you choose in every real program, and interviewers like to ask it.
 
 A board in the station hall shows how many seats are free. Must it be exact to the second? No. The payment for a seat must be exact. Both read the same row. Should both pay the same price for it?
 
@@ -38,10 +40,10 @@ A board in the station hall shows how many seats are free. Must it be exact to t
 
 ## Three things that go wrong
 
-Coach S1 has 12 free seats. In the figure $T_1$ writes 10 and is then rolled back, but $T_2$ has read the 10.
+$S$ is `seats_left` of train 29101 on 15 January, and it is 2. In the figure $T_1$ writes 1 and is then rolled back, but $T_2$ has read the 1.
 
 - Look at the column of $T_2$: it knows a number that the database never had.
-- Then raise the level by one and run it again. $T_2$ has to wait, and reads 12.
+- Then raise the level by one and run it again. $T_2$ has to wait, and reads 2.
 
 :::machine{#fig-read-dirty spec="dbms-13-read-dirty" depth="quick"}
 :::
@@ -66,7 +68,8 @@ You set the level at the beginning of a transaction:
 
 ```sql
 BEGIN ISOLATION LEVEL REPEATABLE READ;
-SELECT free FROM coach WHERE coach = 'S1';
+SELECT seats_left
+FROM run WHERE train_no = 29101 AND day = '2027-01-15';
 COMMIT;
 ```
 
@@ -170,18 +173,18 @@ Read committed ends with **9**: a **lost update**. Repeatable read ends with **7
 ::::
 
 ::::example{#ex-in-one-step view="row" level="gate" title="The same in one statement" adds="let the database do the reading" depth="quick"}
-Both send `UPDATE coach SET free = free - 2` (or `- 3`) for coach S1 to PostgreSQL at read committed. Is an update lost now?
+Two seats are left. Both send `UPDATE run SET seats_left = seats_left - 1` for the same train and day to PostgreSQL at read committed. Is an update lost now?
 
 :::step{why="$T_2$ waits for the row lock of $T_1$."}
 waits
 :::
 
-:::step{why="After the commit it reads the row again: 10."}
-$10 - 3 = 7$
+:::step{why="After the commit it reads the row again: 1."}
+$1 - 1 = 0$
 :::
 
 :::answer
-**No**, 7 seats are left. The danger is the pause between reading in the program and writing.
+**No**: 0 seats are left, as it should be. The danger is the pause between reading in the program and writing.
 :::
 ::::
 
@@ -306,7 +309,6 @@ not serializable
 - Real systems differ: PostgreSQL has no dirty read at all, and no phantom at repeatable read.
 :::
 
-:::machine{#fig-whole spec="dbms-13-whole" depth="quick"}
-:::
+**Read the originals:** [PostgreSQL, Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html); [Berenson and others, A Critique of ANSI SQL Isolation Levels, 1995](https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/); [MySQL, InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html).
 
-Next: the power fails. What of all this is still there?
+Next: how a lock on one row is noticed by somebody who wants the whole table.

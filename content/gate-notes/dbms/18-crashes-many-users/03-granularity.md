@@ -14,8 +14,10 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every walk is worked out by rules/tree.ts and compared with the rows that two transactions really share, _checks/dbms/ch13_tricks.py and tests/database-concurrency.test.js."
   - "The definitions checked against Gray, Lorie, Putzolu and Traiger, Granularity of Locks and Degrees of Consistency in a Shared Data Base, 1976, and Silberschatz, Korth and Sudarshan, Database System Concepts (multiple granularity)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
+
+**Extra: GATE does not ask this.** It explains why one small change can hold up a whole table.
 
 A clerk holds a lock on one row out of ten million. Now somebody wants to lock the whole table. The database has to find out whether any row is locked. Does it look at ten million rows?
 
@@ -218,4 +220,6 @@ $1 + 1 + 200 + 8000 = 8202$
 - SIX is S and IX together. It goes with IS only.
 :::
 
-Next: a way without any waiting, by the age of the transactions.
+**Read the originals:** [PostgreSQL, Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html); [Gray, Lorie, Putzolu and Traiger, Granularity of Locks and Degrees of Consistency in a Shared Data Base, 1976](https://www.cs.purdue.edu/homes/bb/cs542-20Spr/readings/cc/granularity-locks.pdf).
+
+Next: how real systems recover, with checkpoints that stop nobody.

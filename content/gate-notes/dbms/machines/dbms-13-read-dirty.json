@@ -5,13 +5,13 @@
   "hint": "Raise the level by one.",
   "wide": true,
   "data": {
-    "run": "w1(A) r2(A) a1 c2",
+    "run": "w1(S) r2(S) a1 c2",
     "money": {
       "start": {
-        "A": 12
+        "S": 2
       },
       "add": {
-        "w1A": -2
+        "w1S": -1
       }
     }
   }

@@ -315,4 +315,7 @@ It **starves**, although there is no deadlock.
 - With Thomas’ rule: view serializable, not always conflict serializable.
 :::
 
-Next: work first and ask at the end whether it was allowed.
+:::machine{#fig-whole spec="dbms-13-whole" depth="quick"}
+:::
+
+Next: the power fails. What of all this work is still there?
