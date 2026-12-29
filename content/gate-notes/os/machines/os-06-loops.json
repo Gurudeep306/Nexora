@@ -1,0 +1,8 @@
+{
+ "kind": "system",
+ "view": "memory/loops",
+ "title": "The same sum, two walks",
+ "wide": true,
+ "hint": "Change the walk and compare the faults.",
+ "data": { "size": 6, "frames": 3 }
+}

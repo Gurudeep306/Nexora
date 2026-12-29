@@ -175,3 +175,64 @@ test('threads: what the lessons tell is what the figures show, and a tap goes on
   // An order made for one program means nothing in another.
   assert.equal(make('os-03-race', 'GATE 2015', { order }).at, undefined);
 });
+
+test('virtual memory: what the lessons tell is what the figures show, and the reader can play as well as OPT', async () => {
+  const { views } = await load('system/views/memory.ts');
+  const { firstInput } = await load('compiler/view.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/06-virtual-memory');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const make = (name, input = {}) => {
+    const { view, data } = all.get(`os-06-${name}`);
+    const v = views[view.split('/')[1]];
+    return v.make(data, { ...firstInput(v.controls(data)), ...input });
+  };
+  const strings = (name) => all.get(`os-06-${name}`).data.strings;
+  for (const [n, name, input, shown, told] of [
+    ['01', 'cost', { e: '3' }, '"81 times as long"', '81 times slower'],
+    ['01', 'cost', { e: '5' }, '"1.8 times as long"', 'nearly twice as slow'],
+    ['01', 'cost', { e: '6' }, '"1.08 times as long"', 'below 10 %'],
+    ['01', 'cost', { e: '4', disk: 'ssd' }, '"1.1 times as long"', 'costs 10 %'],
+    ['02', 'replace', {}, '9 page faults in 12 touches; the least possible is 7', 'FIFO makes 9 faults, LRU 10, and OPT 7'],
+    ['02', 'replace', { rule: 'lru' }, '10 page faults in 12 touches', 'LRU 10'],
+    ['02', 'replace', { refs: strings('replace')[2], rule: 'lru' }, '6 page faults', 'makes 6 faults, FIFO 8'],
+    ['02', 'replace', { refs: strings('replace')[2] }, '8 page faults', 'makes 6 faults, FIFO 8'],
+    ['02', 'clock', {}, '5 page faults', 'second chance makes 5 faults, FIFO 6'],
+    ['02', 'clock', { rule: 'fifo' }, '6 page faults', 'second chance makes 5 faults, FIFO 6'],
+    ['02', 'clock', { refs: strings('clock')[2] }, '9 page faults', 'gives 9 faults, exactly like FIFO'],
+    ['02', 'frames', {}, '4 frames give 10 faults, 3 frames only 9', '9 faults against 10'],
+    ['03', 'window', {}, '5 faults;', '5 faults, and the program needs between 1 and 4 frames'],
+    ['03', 'window', { refs: strings('window')[1] }, '10 faults;', 'With Δ = 4 every touch is a fault'],
+    ['03', 'window', { refs: strings('window')[1], d: '5' }, '"5 faults;', 'With Δ = 5 only the first five are'],
+    ['03', 'crowd', {}, '57 % busy with 3 inside', 'busy 57 % of the time'],
+    ['03', 'crowd', { n: '7' }, '10 % busy with 7 inside', 'falls to 10 %'],
+    ['03', 'crowd', { n: '7', let: 'fit' }, 'busy with 6 inside', 'the seventh waits outside'],
+    ['03', 'loops', {}, '36 faults, the other way 6', '36 faults, one for every number'],
+    ['03', 'loops', { n: '6' }, '6 faults, the other way 6', 'now both walks cost 6'],
+  ]) {
+    assert.ok(JSON.stringify(make(name, input)).includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  // Under LRU and OPT nothing is ever only in the smaller memory.
+  for (const rule of ['lru', 'opt']) for (const refs of strings('frames')) assert.ok(!JSON.stringify(make('frames', { rule, refs }).panels.map((s) => s.find((p) => p.id === 'two'))).includes('"bad"'));
+  // The game: always send away the page that is needed last, and it goes on from the choice that was made.
+  const refs = strings('replace')[0].split(' ');
+  let run = make('replace', { rule: 'mine' });
+  for (let k = 0; k < 12; k++) {
+    const mem = run.panels.at(-1).find((p) => p.kind === 'frames');
+    if (!mem.frames[0].tap) break;
+    const now = run.frames.length - 1;
+    const later = mem.frames.map((_, f) => { const page = mem.pages.find((p) => p.at === f).name; const j = refs.findIndex((r, i) => i > now && r === page); return j < 0 ? 99 : j; });
+    run = make('replace', { rule: mem.frames[later.indexOf(Math.max(...later))].tap.set.value });
+    assert.equal(run.at, now);
+  }
+  assert.ok(JSON.stringify(run).includes('7 page faults in 12 touches, and fewer is not possible'));
+  // A tap on a page is the next touch, and the figure goes on with it.
+  const first = make('fault');
+  const tap = first.panels.at(-1).find((p) => p.id === 'table').rows[0].cells[5].tap;
+  const next = make('fault', { go: tap.set.value });
+  assert.match(next.frames[next.at].note.title, /reads page 5: a page fault/);
+  const fork = make('fork', { go: 'c1' });
+  assert.match(fork.frames[fork.at].note.title, /copied/);
+  assert.match(make('fork', { go: 'c1p1' }).frames.at(-1).note.title, /nobody shares it any more/);
+});

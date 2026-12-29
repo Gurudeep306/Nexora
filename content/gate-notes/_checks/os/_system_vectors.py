@@ -7,12 +7,14 @@ Reads cases as JSON from stdin and answers with what mlfqlib, rtlib and mplib ma
   {"kind": "orders", "text": "A: x = x + 1\\nB: x = 2", "cut": true}   how every order ends (_threads.py)
   {"kind": "demands", "text": "..."}   the three demands on a critical section
   {"kind": "arrows", "edges": [["S1", "S2"]]}   which arrows are needed, and how many orders are left (oslib_c3_05)
+  {"kind": "replace", "refs": [1, 2, 3], "n": 2, "rule": "lru"}, "window", "cow" and "crowd": virtual memory (_memory.py)
 Run by itself with nothing to read, it does nothing."""
 import json
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import _memory  # noqa: E402
 import _threads  # noqa: E402
 import mplib  # noqa: E402
 import oslib_c3_05  # noqa: E402
@@ -25,6 +27,8 @@ def bars(segments):
 
 
 def answer(c):
+    if c["kind"] in ("replace", "window", "cow", "crowd"):
+        return _memory.answer(c)
     if c["kind"] == "orders":
         return _threads.results(c["text"], c["cut"])
     if c["kind"] == "demands":

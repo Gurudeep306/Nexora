@@ -179,6 +179,8 @@ export interface Cell {
   id?: string
   v: string
   tone?: Tone
+  /** The reader can tap it: it sets this control. */
+  tap?: { label: string; set: { key: string; value: string } }
 }
 export interface BitRow {
   id: string
@@ -351,6 +353,8 @@ export interface NetLesson extends Lesson {
   panels: Panel[][]
   /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
   at?: number
+  /** With `at`: it plays on from there, up to the reader's next choice. */
+  on?: boolean
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 

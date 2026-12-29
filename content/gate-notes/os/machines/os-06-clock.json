@@ -1,0 +1,12 @@
+{
+ "kind": "system",
+ "view": "memory/replace",
+ "title": "The hand of the clock",
+ "wide": true,
+ "hint": "R is the mark of use, D means changed. Write 3w for a page that is written.",
+ "data": {
+  "strings": ["6 6 2 3 5 2 4 5 4 2", "1w 2 3 1 4 2 5 1w 3 4", "1 2 3 4 1 2 5 1 2 3 4 5"],
+  "frames": 3,
+  "rules": ["clock", "enh", "fifo", "lru"]
+ }
+}

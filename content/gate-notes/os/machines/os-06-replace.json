@@ -1,0 +1,13 @@
+{
+ "kind": "system",
+ "view": "memory/replace",
+ "title": "Memory is full. Who leaves?",
+ "wide": true,
+ "hint": "Watch a rule, then choose “You” and send pages away yourself. Can you reach OPT?",
+ "data": {
+  "strings": ["1 2 3 4 1 2 5 1 2 3 4 5", "7 0 1 2 0 3 0 4 2 3 0 3 2", "1 2 3 1 2 4 1 2 5 1 2 6"],
+  "frames": 3,
+  "rules": ["fifo", "lru", "clock", "opt"],
+  "mine": true
+ }
+}

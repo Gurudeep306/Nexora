@@ -98,3 +98,27 @@
 .nt text.sy-mark-t { font: 600 11px var(--fig-mono); }
 .nt text.sy-mark-t[data-tone='now'] { fill: var(--fig-on-ink); }
 .nt text.sy-mark-t[data-tone='done'] { fill: var(--text-2); }
+
+/* memory and the disk (panels/frames.ts); the module and the drive are the rendered ones of public/coa/memory */
+.sy-pcb { fill: #14242a; stroke: #35525a; stroke-width: 1px; }
+.sy-gold { opacity: 0.92; }
+.sy-disk { opacity: 0.6; }
+.sy-frame { fill: #0c1216; stroke: #4d6068; stroke-width: 1.25px; }
+.sy-frame[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-frame[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-frame[data-tone='seen'] { stroke: #c9d2d6; }
+.nt text.sy-frame-n { font: 500 11px var(--fig-mono); fill: #9fb0b7; }
+.nt text.sy-mark-r { font: 600 11px var(--fig-mono); fill: #dfe6e9; }
+.sy-page { fill: var(--nt-key); stroke: #7d8d95; stroke-width: 1px; }
+.sy-page[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-page[data-tone='seen'] { stroke: #7ef0c0; stroke-width: 2px; }
+.sy-page[data-tone='bad'] { fill: #4a1d22; stroke: var(--err); }
+.sy-page[data-tone='gone'] { fill: #1b242a; stroke: #7d8d95; stroke-dasharray: 3 3; }
+.nt text.sy-page-n { font: 600 17px var(--fig-mono); }
+.nt text.sy-page-s { font-size: 11px; font-weight: 500; fill: #c9d2d6; }
+.nt text:is(.sy-page-n, .sy-page-s)[data-tone='now'] { fill: var(--fig-on-ink); }
+.sy-dirty { fill: #ff7d6b; }
+.sy-hand { fill: var(--fig-accent); }
+.sy-stored { fill: rgb(18 26 32 / 0.92); stroke: #8b9ba3; stroke-width: 1px; }
+.sy-stored[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt text.sy-stored-n { font: 600 13px var(--fig-mono); fill: #eef2f4; }

@@ -110,7 +110,23 @@ export interface GraphPanel {
   nodes: { id: string; name: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
   edges: { id: string; a: string; b: string; label?: string; tone?: Tone; /** The label's own tone. */ mark?: Tone }[]
 }
-export type SystemPanel = PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+/** Main memory with its frames, and the disk under or beside it. A page on the disk stays there; what lies in a frame is a copy. */
+export interface FramesPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'frames'
+  /** The frames in order; the same through a run. `mark`: a small word under the frame ("R 1"). `tap`: this frame is the reader's choice. */
+  frames: { id: string; name: string; mark?: string; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** The clock's hand points at this frame. */
+  hand?: number
+  /** What lies in a frame. `out`: it is on its way out, drawn above the frame. */
+  pages: { id: string; name: string; at: number; sub?: string; dirty?: boolean; out?: boolean; tone?: Tone }[]
+  /** Every page there is, always at the same place; ids are those of `pages`. Left out: no disk in the picture. */
+  disk?: { id: string; name: string; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  diskName?: string
+}
+export type SystemPanel = FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

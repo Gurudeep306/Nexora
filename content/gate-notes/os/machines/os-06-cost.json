@@ -1,0 +1,8 @@
+{
+ "kind": "system",
+ "view": "memory/cost",
+ "title": "How rare must a fault be?",
+ "wide": true,
+ "hint": "Pull the point along the curve.",
+ "data": { "power": 3 }
+}

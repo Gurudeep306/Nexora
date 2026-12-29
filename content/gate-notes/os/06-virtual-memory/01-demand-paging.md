@@ -250,6 +250,16 @@ Follow the handler line by line as it services one fault:
 :::viz{#viz-fault-steps spec="os-demand-paging-fault-steps" mode="animate" depth="standard"}
 :::
 
+**Try it: be the program.** Tap a page number in the table, and the program touches this page. Choose "writes" if it should change it.
+
+:::machine{#fig-fault spec="os-06-fault" depth="quick"}
+:::
+
+- **Touch a page twice.** The first time costs a trip to the disk, the second time 100 ns.
+- **Look at V and D.** V says whether the page is in memory. D says whether the copy on the disk is out of date.
+- **Fill all frames, then touch another page.** The one that was not used for longest leaves. If its corner is red, it was changed: two trips instead of one.
+- **Take away frames.** With one frame, nearly every change of page is a fault.
+
 :::definition{#fault-service term="Page-fault service time" depth="standard"}
 The **page-fault service time** is everything from the failed reference to the successful retry: the trap, writing back a dirty victim if there is one, reading the page, and updating the table.
 
@@ -319,6 +329,15 @@ Watch the two paths and the rare-but-huge fault term add up:
 
 :::viz{#viz-emat spec="os-demand-paging-emat" mode="animate" depth="standard"}
 :::
+
+**Try it: how rare is rare enough?** Each step to the right makes faults ten times rarer.
+
+:::machine{#fig-cost spec="os-06-cost" depth="quick"}
+:::
+
+- **One fault in 1,000 touches** sounds rare, and still the program is 81 times slower.
+- **One in 100,000:** still nearly twice as slow. Only at one in a million the loss is below 10 %.
+- **An SSD** is 80 times faster than the hard disk here. One fault in 10,000 touches costs 10 %.
 
 :::definition{#emat-instr term="Effective time per instruction" depth="standard"}
 When the question is per **instruction** rather than per access: an instruction takes $i$ time units, a
@@ -503,6 +522,15 @@ marking; the first write to a shared page traps and copies only that page.
 
 :::viz{#viz-cow spec="os-demand-paging-cow" mode="animate" depth="standard"}
 :::
+
+**Try it: write to a page.** Tap a letter in the parent's or in the child's table.
+
+:::machine{#fig-fork spec="os-06-fork" depth="quick"}
+:::
+
+- **After fork** both tables name the same three frames, and all entries say "no" to writing.
+- **The child writes to B:** one page is copied, B' appears, and only the child's entry changes.
+- **Now the parent writes to B:** nothing is copied. It is the only user left, so its entry is set to "yes".
 
 Here is the actual mechanism in a small, complete C program. `fork()` returns 0 in the child and the
 child's PID in the parent; the child's write to `x` does not affect the parent because the page is
