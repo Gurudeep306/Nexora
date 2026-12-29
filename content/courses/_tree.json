@@ -2607,9 +2607,9 @@
     1756,
     210
    ],
-   "lessons": 36,
+   "lessons": 38,
    "pyqs": 376,
-   "written": 7,
+   "written": 8,
    "size": {
     "w": 800,
     "h": 460
@@ -2638,6 +2638,10 @@
     [
      "05-memory-management",
      "06-virtual-memory"
+    ],
+    [
+     "07-files-disks-io",
+     "08-whole-system"
     ]
    ],
    "chapters": [
@@ -3082,6 +3086,29 @@
      "zone": 7,
      "at": [
       400,
+      65
+     ]
+    },
+    {
+     "id": "08-whole-system",
+     "title": "The whole system",
+     "written": true,
+     "lessons": [
+      {
+       "id": "whole-system",
+       "title": "One tap, and the whole system works",
+       "href": "/courses/os/whole-system",
+       "minutes": 60
+      },
+      {
+       "id": "trick-sheet",
+       "title": "Every trick, and when it fails",
+       "href": "/courses/os/trick-sheet",
+       "minutes": 45
+      }
+     ],
+     "at": [
+      674,
       65
      ]
     }

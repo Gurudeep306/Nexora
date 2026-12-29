@@ -1,0 +1,71 @@
+{
+  "kind": "system",
+  "view": "whole/signs",
+  "title": "Which chapter is asked?",
+  "wide": true,
+  "hint": "Read the words and tap the chapter. One word gives it away.",
+  "data": {
+    "chapters": [
+      {
+        "name": "Processes",
+        "about": "fork, threads, states"
+      },
+      {
+        "name": "Scheduling",
+        "about": "who gets the processor"
+      },
+      {
+        "name": "Synchronisation",
+        "about": "a shared variable"
+      },
+      {
+        "name": "Deadlock",
+        "about": "units that are held"
+      },
+      {
+        "name": "Memory",
+        "about": "addresses, pages, tables"
+      },
+      {
+        "name": "Virtual memory",
+        "about": "frames and faults"
+      },
+      {
+        "name": "Files and disks",
+        "about": "blocks, tracks, inodes"
+      }
+    ],
+    "asks": [
+      {
+        "words": "“How many times is hello printed?”",
+        "chapter": 0,
+        "because": "Lines printed by copies of one program. Draw the tree of fork(), and count who reaches the printf."
+      },
+      {
+        "words": "“S starts at 1. Can both be inside?”",
+        "chapter": 2,
+        "because": "A counter, and two at the same time. Look for the worst order of the steps, one step of each in turn."
+      },
+      {
+        "words": "“How many units are enough for all?”",
+        "chapter": 3,
+        "because": "Processes that hold units and want more. Give each one unit less than it needs, then add one."
+      },
+      {
+        "words": "“Find the average waiting time.”",
+        "chapter": 1,
+        "because": "Bursts and waiting. Draw the clock with its bars first, then fill in the table."
+      },
+      {
+        "words": "“How many bits for the page number?”",
+        "chapter": 4,
+        "because": "An address is cut into pieces. Begin on the right with the size of a page, the rest is the page number."
+      },
+      {
+        "words": "“How many faults with 3 frames?”",
+        "chapter": 5,
+        "because": "Fewer frames than pages. Keep a small table of the frames, with one column for each page wanted."
+      }
+    ]
+  }
+}

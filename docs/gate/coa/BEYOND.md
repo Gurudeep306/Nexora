@@ -215,8 +215,8 @@ rendered with real light, and the reader works on the picture.
   `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `models_gpu.py` and `models_mem.py` the
   graphics card, its chip, a memory bank, stacked memory and flash, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
 - **Pictures:** `public/coa/` `zoom/`, `old/`, `gpu/` and `mem/`, `fab/` and `today/`. After a change of a model, delete its pictures and run
-  `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
-  (only missing pictures are made; all of them take about two hours on four cores) or `python scripts/coa/parts/models_old.py public/coa/old relay`
+  `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest`
+  (only missing pictures are made; the zoom itself is drawn live, see docs/ui/live-3d.md) or `python scripts/coa/parts/models_old.py public/coa/old relay`
   (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front; `models_fab.py public/coa/fab` for chapter 17, `models_safe.py public/coa/safe` for 14-07 and 16-04, and `models_machines.py public/coa/today` for chapter 18 without it).
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
@@ -248,7 +248,7 @@ rendered with real light, and the reader works on the picture.
 | `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
 | `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
 | `wafer-yield`, `chiplet-parts` | 17-03 | `fab/` |
-| `laptop-zoom` | 18-01 | `zoom/` |
+| `inside-the-computer` | 18-01 | `../live/` (docs/ui/live-3d.md) |
 | `app-blocks` | 18-02 | `today/BlocksLab.tsx` |
 | `power-on` | 18-03 | `today/PowerLab.tsx` |
 | `key-way` | 18-04 | `today/KeyLab.tsx` |

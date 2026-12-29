@@ -59,7 +59,7 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   // Operating Systems labs.
   "scheduler-lab": ["gantt", "compare"],
   // Computer Organisation, how computers evolved (no tabs).
-  "carry-wheels": [], "core-plane": [], "first-program": [], "laptop-zoom": [], "relay-parts": [], "three-switches": [],
+  "carry-wheels": [], "core-plane": [], "first-program": [], "inside-the-computer": [], "relay-parts": [], "three-switches": [],
   "core-wide": [], "core-window": [], "beat-the-predictor": [], "photo-lanes": [], "shared-line": [], "who-works": [],
   "one-triangle": [], "cup-stages": [], "gpu-pool": [], "warp-turns": [], "lanes-if": [], "shape-grid": [], "who-computes": [], "card-parts": [],
   "open-rows": [], "line-walk": [], "one-read": [], "wear-out": [], "tower-parts": [], "nand-parts": [], "module-parts": [], "pull-a-drive": [], "whose-memory": [],

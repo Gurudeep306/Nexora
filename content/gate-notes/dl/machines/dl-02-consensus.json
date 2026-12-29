@@ -1,0 +1,14 @@
+{
+ "kind": "chip",
+ "title": "The term that adds nothing.",
+ "hint": "F has the consensus term BC, G does not. Look for a row in which BC alone gives the 1.",
+ "same": true,
+ "apart": true,
+ "circuits": [
+  {
+   "name": "One circuit with it, one without",
+   "made": "F = AB + A'C + BC; G = AB + A'C",
+   "start": "011"
+  }
+ ]
+}

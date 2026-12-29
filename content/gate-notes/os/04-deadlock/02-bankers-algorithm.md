@@ -397,6 +397,16 @@ When process $P_i$ requests vector Request:
 :::viz{#deny-viz spec="os-bankers-algorithm-deny" mode="animate" depth="standard"}
 :::
 
+**Try it: be the banker.** Tap a row that says yes, and this process ends next. "Write your own" takes the tables of any question.
+
+:::machine{#fig-bank spec="os-04-bank" depth="quick"}
+:::
+
+- **The running example:** at first only P3 fits. After that you can choose, and every way leads to the end: the state is safe.
+- **P1 asks for (1, 0, 1):** the pencilled tables are safe, so P1 gets it.
+- **P4 asks for (1, 0, 2):** all of it is there, but afterwards nobody fits into (3, 1, 1). So P4 waits.
+- **The scan gets stuck:** P0 and P1 can end, but P2 and P3 need 4 of the first kind and only 3 are free. Unsafe.
+
 :::trap{#trap-request-order title="The order of the checks matters" depth="standard"}
 Request > Need is an **error** (the process lied about its maximum), but Request > Available is a normal **wait**. GATE questions love to swap them. Also remember: the safety test is run **after** the pretend-grant, on the trial state — testing the current state instead is the classic wrong answer.
 :::

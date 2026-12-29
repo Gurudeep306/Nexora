@@ -539,6 +539,16 @@ child status: 0
 :::viz{#fds-viz spec="os-inter-process-communication-fds" mode="animate" depth="standard"}
 :::
 
+**Try it: a pipe at work.** Choose how much fits into the pipe and how fast each side is. Then forget to close an end.
+
+:::machine{#fig-pipe spec="os-01-pipe" depth="quick"}
+:::
+
+- **A fast writer and a slow reader:** the pipe fills up, and the writer sleeps in `write()`. Nobody had to program this.
+- **Room for one or for five:** the end comes at 19 both times. A bigger pipe lets the writer finish earlier, but it does not make the reader faster.
+- **One end forgotten:** everything has been read, and still the reader sleeps for ever.
+- **Reader leaves early:** the next `write()` brings SIGPIPE, because nobody could ever read it.
+
 :::definition{#eof-def term="EOF on a pipe" depth="standard"}
 How does the kernel know that nobody will ever write again? It **counts**. The write end has a counter: one for each file descriptor, in any process, that points to it.
 

@@ -1,0 +1,407 @@
+/*
+  A live circuit the reader can go into (docs/ui/chip-figures.md): switches to
+  tap, wires that carry each change from gate to gate, and gates that open
+  when the camera comes near, down to the silicon of one transistor.
+*/
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useInView } from '../inView.ts'
+import { usePrefersReduced } from '../MotionStage.tsx'
+import { useFigureNumber } from '../figureNumber.ts'
+import { useFigureSpeed, useFiguresPaused } from '../figurePrefs.ts'
+import { Icon } from '@/components/icon/Icon'
+import { ChevronRight, Maximize, Minus, Plus } from '@/components/icon/lucide'
+import { Dropdown } from '@/components/sc/dropdown'
+import { Clock } from './clock.ts'
+import { row, table, type Bit } from './net.ts'
+import { opened, paint, paintWave, type Camera, type Hit } from './paint.ts'
+import { formula, gateName, say } from './say.ts'
+import { plan as planOf, spot, trail, up, type Box } from './scene.ts'
+import { agree, circuitOf, firstPick, FORM, formsOf, formulaOf, sizeOf, startOf, type ChipSpec, type Pick } from './spec.ts'
+import '../figure.css'
+import './chip.css'
+
+/** One gate time on the screen, in ms at 1×; and how long a row stands while the figure plays by itself. */
+const UNIT = 620
+const REST = 2600
+const FLY = 850
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
+
+export function ChipFigure({ spec }: { spec: ChipSpec }) {
+  const number = useFigureNumber(undefined)
+  const reduced = usePrefersReduced()
+  const pausedAll = useFiguresPaused()
+  const speed = useFigureSpeed()
+  const [pick, setPick] = useState<Pick>(() => firstPick(spec))
+  const [draft, setDraft] = useState('')
+  const [wrong, setWrong] = useState('')
+  const [touched, setTouched] = useState(false)
+  const [path, setPath] = useState('')
+
+  const plan = useMemo(() => planOf(circuitOf(spec, pick)), [spec, pick])
+  const { circuit } = plan
+  const rows = useMemo(() => table(circuit), [circuit])
+  const size = useMemo(() => sizeOf(circuit), [circuit])
+  const [at, setAt] = useState<Record<string, Bit>>(() => startOf(spec, pick, circuit))
+  // Another circuit: the switches both have stay as they are.
+  const [last, setLast] = useState(plan)
+  if (last !== plan) {
+    setLast(plan)
+    const start = startOf(spec, pick, circuit)
+    const kept = last.circuit.ins.join() === circuit.ins.join()
+    setAt(kept ? at : start)
+    setPath('')
+  }
+
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scope = useRef<HTMLCanvasElement>(null)
+  const root = useRef<HTMLElement>(null)
+  const { seen, on: onScreen } = useInView(stage)
+  const still = reduced || pausedAll
+
+  /* ---- everything that changes with every picture lives outside React */
+  const live = useRef({ clock: null as Clock | null, cam: { x: 0, y: 0, k: 1 } as Camera, fly: null as null | { from: Camera; to: Camera; t0: number }, W: 0, H: 0, hits: [] as Hit[], hover: null as string | null, raf: 0, before: 0, path: '', fitted: true })
+  const waves = useMemo(() => {
+    if (!spec.wave) return []
+    const outs = new Set(circuit.outs.map((o) => o.from))
+    return [...circuit.ins.map((n) => ({ name: n, net: n })), ...circuit.gates.filter((g) => !outs.has(g.id)).map((g) => ({ name: formula(circuit, g.id), net: g.id })), ...circuit.outs.map((o) => ({ name: o.name, net: o.from }))]
+  }, [spec, circuit])
+  const span = spec.wave?.span ?? 12
+
+  const fit = useCallback((b: Box, air: number): Camera => {
+    const { W, H } = live.current
+    return { x: b.x + b.w / 2, y: b.y + b.h / 2, k: Math.min((W * air) / b.w, (H * air) / b.h) }
+  }, [])
+  const home = useCallback((): Camera => {
+    const c = fit(spot(plan, '')!.box, 0.94)
+    // A single gate must not open by itself.
+    return { ...c, k: Math.min(c.k, 30) }
+  }, [plan, fit])
+
+  const frame = useCallback(function step(now: number) {
+    const l = live.current
+    const { clock } = l
+    const ctx = canvas.current?.getContext('2d')
+    l.raf = 0
+    if (!clock || !ctx || !l.W) return
+    const dt = Math.min(64, now - (l.before || now))
+    l.before = now
+    if (l.fly) {
+      const { from, to, t0 } = l.fly
+      const t = Math.min(1, Math.max(0, now - t0) / FLY)
+      const e = ease(t)
+      const k = from.k * (to.k / from.k) ** e
+      // Straight towards the target: the place moves as fast as the scale allows.
+      const m = Math.abs(to.k / from.k - 1) < 0.02 ? e : (1 / from.k - 1 / k) / (1 / from.k - 1 / to.k)
+      l.cam = t === 1 ? to : { k, x: from.x + (to.x - from.x) * m, y: from.y + (to.y - from.y) * m }
+      if (t === 1) l.fly = null
+    }
+    const tail = spec.wave ? 3 : 0
+    const busy = !clock.still || clock.now < clock.end + tail
+    if (busy) clock.run((dt / UNIT) * speed)
+    const dpr = ctx.canvas.width / l.W
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    l.hits = paint(ctx, l.W, l.H, plan, clock, l.cam, l.hover)
+    const wave = scope.current?.getContext('2d')
+    if (wave) {
+      const r = wave.canvas.width / wave.canvas.clientWidth
+      wave.setTransform(r, 0, 0, r, 0, 0)
+      paintWave(wave, wave.canvas.clientWidth, wave.canvas.clientHeight, clock, waves, span, circuit.outs.map((o) => o.from))
+    }
+    if (l.fly || busy) l.raf = requestAnimationFrame(step)
+    else l.before = 0
+  }, [plan, circuit, waves, span, speed, spec])
+  const wake = useCallback(() => {
+    if (!live.current.raf) live.current.raf = requestAnimationFrame(frame)
+  }, [frame])
+  useEffect(() => {
+    wake()
+    const l = live.current
+    return () => { cancelAnimationFrame(l.raf); l.raf = 0 }
+  }, [wake])
+
+  // A new circuit gets a new clock, at rest; and the camera goes back to the whole.
+  useLayoutEffect(() => {
+    const l = live.current
+    l.clock = new Clock(circuit, at, spec.delays)
+    l.fly = null
+    l.path = ''
+    l.fitted = true
+    if (l.W) l.cam = home()
+    // The switches are set below; only the circuit decides when to start again.
+  }, [circuit, plan]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const { clock } = live.current
+    if (!clock) return
+    for (const n of circuit.ins) clock.set(n, at[n] ?? 0)
+    if (still) clock.finish()
+    wake()
+  }, [at, circuit, still, wake])
+
+  useEffect(() => {
+    const [box, el] = [stage.current!, canvas.current!]
+    const size = () => {
+      const l = live.current
+      const [W, H] = [box.clientWidth, box.clientHeight]
+      if (!W || (W === l.W && H === l.H)) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5)
+      for (const c of [el, scope.current]) if (c) { c.width = Math.round(c.clientWidth * dpr); c.height = Math.round(c.clientHeight * dpr) }
+      l.W = W
+      l.H = H
+      l.fly = null
+      l.cam = l.path ? fit(spot(plan, l.path)!.box, 0.86) : home()
+      wake()
+    }
+    const ro = new ResizeObserver(size)
+    ro.observe(box)
+    size()
+    return () => ro.disconnect()
+  }, [plan, fit, home, wake])
+
+  const go = useCallback((to: string) => {
+    const l = live.current
+    const s = spot(plan, to)
+    if (!s) return
+    const target = to ? fit(s.box, 0.86) : home()
+    l.path = to
+    l.fitted = !to
+    setPath(to)
+    if (still) { l.cam = target; l.fly = null } else l.fly = { from: l.cam, to: target, t0: performance.now() }
+    wake()
+  }, [plan, fit, home, still, wake])
+
+  /** After a free move of the camera: which place fills the view now? */
+  const where = useCallback(() => {
+    const l = live.current
+    let here = ''
+    for (;;) {
+      const s = spot(plan, here)!
+      const next = (s.within ? s.within.laid.nodes.filter((n) => n.kind === 'gate').map((n) => (here ? `${here}/` : '') + n.id) : s.cmos && !s.fet ? s.cmos.fets.map((f) => `${here}#${f.id}`) : [])
+        .find((p) => {
+          const b = spot(plan, p)!.box
+          return opened(b.w * l.cam.k, l.W, l.H) > 0.6 && l.cam.x > b.x && l.cam.x < b.x + b.w && l.cam.y > b.y && l.cam.y < b.y + b.h
+        })
+      if (!next) break
+      here = next
+    }
+    l.path = here
+    setPath(here)
+  }, [plan])
+  const zoom = useCallback((by: number, px?: number, py?: number) => {
+    const l = live.current
+    const base = l.fly ? l.fly.to : l.cam
+    const k = Math.max(home().k, Math.min(base.k * by, 9e5))
+    const [dx, dy] = [(px ?? l.W / 2) - l.W / 2, (py ?? l.H / 2) - l.H / 2]
+    const to = k <= home().k ? home() : { k, x: base.x + dx / base.k - dx / k, y: base.y + dy / base.k - dy / k }
+    l.fly = null
+    l.cam = to
+    l.fitted = k <= home().k
+    where()
+    wake()
+  }, [home, where, wake])
+
+  /* ---- plays by itself until the reader takes over */
+  const flip = useCallback((n: string) => setAt((a) => ({ ...a, [n]: a[n] ? 0 : 1 })), [])
+  const auto = seen && onScreen && !touched && !still
+  useEffect(() => {
+    if (!auto || !circuit.ins.length) return
+    const names = [...(spec.plays ?? circuit.ins)]
+    let n = 0
+    // As in a Gray code: one switch at a time, and every row comes.
+    const id = window.setInterval(() => {
+      if (document.hidden) return
+      n++
+      let i = names.length - 1
+      for (let q = n; q % 2 === 0 && i > 0; q /= 2) i--
+      flip(names[i])
+    }, Math.max(REST, (size.depth + 2) * UNIT + (spec.wave ? 3 * UNIT : 0)) / speed)
+    return () => window.clearInterval(id)
+  }, [auto, circuit, spec, flip, speed, size])
+
+  const press = (n: string) => { setTouched(true); flip(n) }
+  const choose = (p: Partial<Pick>) => { setTouched(true); setWrong(''); setPick((was) => ({ ...was, ...p })) }
+  const own = () => {
+    setTouched(true)
+    try {
+      circuitOf(spec, { ...pick, own: draft })
+      choose({ own: draft })
+    } catch (e) { setWrong((e as Error).message) }
+  }
+
+  /* ---- fingers, mouse and trackpad on the drawing */
+  const fingers = useRef(new Map<number, { x: number; y: number }>())
+  const drag = useRef({ moved: 0, wide: 0 })
+  const local = (e: { clientX: number; clientY: number }) => { const r = canvas.current!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
+  const under = ({ x, y }: { x: number; y: number }) => {
+    const inThere = live.current.hits.filter((h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h)
+    const now = live.current.path
+    // One level at a time: a tap opens the thing right below what is on the screen.
+    return inThere.find((h) => h.input) ?? inThere.filter((h) => h.path !== now && up(h.path) === now)[0] ?? inThere.filter((h) => !now.startsWith(h.path) && up(h.path) === up(now))[0]
+  }
+  const down = (e: React.PointerEvent) => {
+    fingers.current.set(e.pointerId, local(e))
+    if (fingers.current.size === 1) drag.current = { moved: 0, wide: 0 }
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+  }
+  const move = (e: React.PointerEvent) => {
+    const l = live.current
+    const p = local(e)
+    const was = fingers.current.get(e.pointerId)
+    if (!was) {
+      const h = under(p)
+      const hover = h ? (h.input ? `in:${h.input}` : h.path) : null
+      if (hover !== l.hover) { l.hover = hover; canvas.current!.style.cursor = hover ? 'pointer' : l.fitted ? '' : 'grab'; wake() }
+      return
+    }
+    fingers.current.set(e.pointerId, p)
+    drag.current.moved += Math.hypot(p.x - was.x, p.y - was.y)
+    if (fingers.current.size === 2) {
+      const [a, b] = [...fingers.current.values()]
+      const wide = Math.hypot(a.x - b.x, a.y - b.y)
+      if (drag.current.wide) zoom(wide / drag.current.wide, (a.x + b.x) / 2, (a.y + b.y) / 2)
+      drag.current.wide = wide
+      setTouched(true)
+    } else if (!l.fitted && drag.current.moved > 6) {
+      l.fly = null
+      const b = spot(plan, '')!.box
+      l.cam = { ...l.cam, x: Math.max(b.x, Math.min(b.x + b.w, l.cam.x - (p.x - was.x) / l.cam.k)), y: Math.max(b.y, Math.min(b.y + b.h, l.cam.y - (p.y - was.y) / l.cam.k)) }
+      where()
+      wake()
+    }
+  }
+  const lift = (e: React.PointerEvent) => {
+    const p = fingers.current.get(e.pointerId)
+    fingers.current.delete(e.pointerId)
+    if (fingers.current.size < 2) drag.current.wide = 0
+    if (!p || e.type === 'pointercancel' || drag.current.moved > 8) return
+    const h = under(p)
+    if (!h) return
+    setTouched(true)
+    if (h.input) flip(h.input)
+    else go(h.path)
+  }
+  useEffect(() => {
+    const el = canvas.current!
+    // A pinch on a trackpad, or the wheel with Ctrl or ⌘; the wheel alone scrolls the page.
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return
+      e.preventDefault()
+      const r = el.getBoundingClientRect()
+      setTouched(true)
+      zoom(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top)
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [zoom])
+
+  const fullScreen = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void root.current?.requestFullscreen?.() }
+
+  const said = say(plan, at, path)
+  const here = spot(plan, path)
+  const label = (p: string) => {
+    const s = spot(plan, p)!
+    if (!p) return 'Circuit'
+    if (s.fet) return s.fet.type === 'n' ? 'n-type transistor' : 'p-type transistor'
+    return gateName(s.node!.op!)
+  }
+  // The gates one level down, for those who do not point: keyboard and screen reader.
+  const below = here?.within ? here.within.laid.nodes.filter((n) => n.kind === 'gate').map((n) => (path ? `${path}/` : '') + n.id) : here?.cmos && !here.fet ? here.cmos.fets.map((f) => `${path}#${f.id}`) : []
+  const nowRow = circuit.ins.reduce((r, n) => r * 2 + (at[n] ?? 0), 0)
+  const forms = formsOf(spec)
+  const equal = spec.same ? agree(circuit) : 0
+  const tall = Math.min(1, plan.laid.h / plan.laid.w)
+
+  return (
+    <figure ref={root} className="nm fig chip" data-width="wide" aria-label={spec.title}>
+      {(spec.circuits.length > 1 || forms.length > 1 || spec.own) && (
+        <div className="chip-top">
+          {spec.circuits.length > 1 && (spec.circuits.length <= 7 ? (
+            <div className="chip-seg" role="group" aria-label="Circuit">
+              {spec.circuits.map((c, i) => <button key={c.name} type="button" aria-pressed={pick.own === null && pick.which === i} onClick={() => choose({ which: i, own: null })}>{c.name}</button>)}
+            </div>
+          ) : (
+            <Dropdown aria-label="Circuit" value={pick.own === null ? String(pick.which) : ''} onChange={(e) => choose({ which: Number(e.target.value), own: null })} options={spec.circuits.map((c, i) => ({ value: String(i), label: c.name }))} />
+          ))}
+          {forms.length > 1 && (
+            <div className="chip-seg" role="group" aria-label="Built from">
+              {forms.map((f) => <button key={f} type="button" aria-pressed={pick.form === f} onClick={() => choose({ form: f })}>{FORM[f]}</button>)}
+            </div>
+          )}
+          {spec.own && (
+            <form className="chip-own" onSubmit={(e) => { e.preventDefault(); own() }}>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)}  placeholder={spec.same ? 'F = A(B+C); G = AB+AC' : "Your own: AB + C'"} aria-label="Your own formula" aria-invalid={!!wrong} autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={90} />
+              <button type="submit" disabled={!draft.trim()}>Build it</button>
+            </form>
+          )}
+          {wrong && <p className="chip-wrong" role="alert">{wrong}</p>}
+        </div>
+      )}
+      <div className="chip-desk">
+        <div className="chip-bar">
+          <nav aria-label="Where you are in the circuit">
+            {trail(path).map((p, i, a) => (
+              <span key={p || 'top'}>
+                {i > 0 && <Icon icon={ChevronRight} size={16} />}
+                <button type="button" aria-current={i === a.length - 1 ? 'location' : undefined} onClick={() => { setTouched(true); go(p) }}>{label(p)}</button>
+              </span>
+            ))}
+          </nav>
+          <span className="chip-tools">
+            <button type="button" aria-label="Zoom out" onClick={() => { setTouched(true); zoom(1 / 1.6) }}><Icon icon={Minus} size={16} /></button>
+            <button type="button" aria-label="Zoom in" onClick={() => { setTouched(true); zoom(1.6) }}><Icon icon={Plus} size={16} /></button>
+            <button type="button" aria-label="Full screen" onClick={fullScreen}><Icon icon={Maximize} size={16} /></button>
+          </span>
+        </div>
+        <div className="chip-body" data-table={rows.length <= 16 || undefined}>
+          <div>
+            <div ref={stage} className="chip-stage" data-zoom-skip style={{ ['--tall' as string]: tall }}>
+              <canvas ref={canvas} data-in={path ? '' : undefined} role="img" aria-label={`${said.title} ${said.text}`} onPointerDown={down} onPointerMove={move} onPointerUp={lift} onPointerCancel={lift} onPointerLeave={() => { if (live.current.hover) { live.current.hover = null; wake() } }} />
+            </div>
+            {spec.wave && <div className="chip-wave"><canvas ref={scope} style={{ height: waves.length * 30 }} role="img" aria-label="The signals over the last moments" /></div>}
+            <div className="chip-keys" role="group" aria-label="Switches">
+              {circuit.ins.map((n) => <button key={n} type="button" aria-pressed={!!at[n]} onClick={() => press(n)}>{n} = {at[n] ?? 0}</button>)}
+            </div>
+          </div>
+          {rows.length <= 16 && rows.length > 1 && (
+            <div className="chip-table">
+              <table>
+                <thead><tr>{circuit.ins.map((n) => <th key={n} scope="col">{n}</th>)}{circuit.outs.map((o) => <th key={o.name} scope="col" className="is-out">{o.name}</th>)}</tr></thead>
+                <tbody>
+                  {rows.map((out, r) => {
+                    const v = row(circuit.ins, r)
+                    const go = () => { setTouched(true); setAt(v) }
+                    return (
+                      <tr key={r} data-now={r === nowRow || undefined} data-off={(spec.same && out[0] !== out[1]) || undefined} onClick={go}>
+                        {circuit.ins.map((n, i) => <td key={n}>{i ? v[n] : <button type="button" aria-label={`Set ${circuit.ins.map((m) => `${m} = ${v[m]}`).join(', ')}`} onClick={(e) => { e.stopPropagation(); go() }}>{v[n]}</button>}</td>)}
+                        {out.map((b, i) => (
+                          <td key={i} className="is-out" data-one={b || undefined}>
+                            {spec.rows ? <button type="button" className="chip-cell" aria-label={`Row ${r}: the output is ${b}. Change it.`} onClick={(e) => { e.stopPropagation(); choose({ ones: b ? pick.ones.filter((x) => x !== r) : [...pick.ones, r].sort((x, y) => x - y) }) }}>{b}</button> : b}
+                          </td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+        {below.length > 0 && <div className="sr-only">{below.map((p) => <button key={p} type="button" onClick={() => { setTouched(true); go(p) }}>Go into {label(p)} {p.split(/[/#]/).at(-1)}</button>)}</div>}
+      </div>
+      <figcaption className="fig-caption">
+        <p className="fig-title">
+          {number && <span className="fig-num">Fig. {number}</span>}
+          <span className="fig-cap-text">{spec.title}</span>
+          {spec.hint && <span className="fig-legend"> {spec.hint}</span>}
+        </p>
+      </figcaption>
+      <p className="chip-say" aria-live={touched ? 'polite' : 'off'}><b>{said.title}</b> {said.text}</p>
+      <p className="chip-size">
+        {spec.rows || pick.own !== null || spec.circuits.length > 0 ? <span className="chip-formula">{(spec.rows ? 'F = ' : '') + formulaOf(spec, pick).replace(/;\s*/g, ' ;  ')}</span> : null}
+        <span>{size.gates} {size.gates === 1 ? 'gate' : 'gates'}, {size.transistors} transistors, at most {size.depth} {size.depth === 1 ? 'gate' : 'gates'} in a row</span>
+        {spec.rows && <span>Σ({pick.ones.join(', ')}) = Π({rows.flatMap((_, r) => (pick.ones.includes(r) ? [] : [r])).join(', ')})</span>}
+        {spec.same && <span data-good={equal === rows.length || undefined}>{equal === rows.length ? `Equal in all ${rows.length} rows: the same function` : `Equal in ${equal} of ${rows.length} rows: not the same`}</span>}
+      </p>
+    </figure>
+  )
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "chip",
+ "title": "A lamp that every switch can flip.",
+ "hint": "Any switch you tap changes the lamp.",
+ "circuits": [
+  {
+   "name": "XOR of 3",
+   "made": "F = A ^ B ^ C",
+   "start": "100"
+  },
+  {
+   "name": "XOR of 4",
+   "made": "F = A ^ B ^ C ^ D",
+   "start": "1000"
+  },
+  {
+   "name": "XNOR chain of 3",
+   "made": "F = A ~ B ~ C",
+   "start": "100"
+  },
+  {
+   "name": "XNOR chain of 4",
+   "made": "F = A ~ B ~ C ~ D",
+   "start": "1000"
+  }
+ ]
+}

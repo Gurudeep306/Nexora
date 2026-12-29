@@ -1,0 +1,17 @@
+{
+  "kind": "system",
+  "view": "process/fork",
+  "title": "Your own fork program",
+  "wide": true,
+  "hint": "Tap one process to move it alone, or the key to move all. Or write your own program.",
+  "data": {
+    "programs": [
+      { "name": "Two forks", "lines": ["fork();", "fork();", "printf(\"hello\");"] },
+      { "name": "In a loop", "lines": ["int i;", "for (i = 0; i < 3; i++)", "  fork();", "printf(\"proc\");"] },
+      { "name": "Each other turn", "lines": ["int i;", "for (i = 0; i < 6; i++)", "  if (i % 2 == 0) fork();", "printf(\"x\");"] },
+      { "name": "Child and parent", "lines": ["int a = 0;", "if (fork() == 0) {", "  a = a + 5;", "  printf(\"%d\", a);", "} else {", "  a = a - 5;", "  printf(\"%d\", a);", "}"] },
+      { "name": "With wait", "lines": ["int x = 3;", "while (x > 0) {", "  fork();", "  printf(\"hello\");", "  wait(NULL);", "  x--;", "}"] },
+      { "name": "Like a shell", "lines": ["if (fork() == 0) {", "  execlp(\"ls\", \"ls\", NULL);", "  printf(\"never\");", "}", "wait(NULL);", "printf(\"done\");"] }
+    ]
+  }
+}

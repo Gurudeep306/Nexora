@@ -1,0 +1,31 @@
+{
+  "kind": "system",
+  "view": "process/image",
+  "title": "You are the program",
+  "wide": true,
+  "hint": "Call, return, malloc. Tap a block of the heap to free it.",
+  "data": {
+    "runs": [
+      {
+        "id": "a",
+        "name": "a few calls",
+        "does": "cmcmrr1"
+      },
+      {
+        "id": "b",
+        "name": "a hole in the heap",
+        "does": "mmm2mcr"
+      },
+      {
+        "id": "c",
+        "name": "calls without end",
+        "does": "ccccccc"
+      },
+      {
+        "id": "d",
+        "name": "never freed",
+        "does": "cmrcmrcmrcmrcmrcmrcmrcmr"
+      }
+    ]
+  }
+}

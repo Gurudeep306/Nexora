@@ -871,6 +871,16 @@ In memory this is called **compaction**. It works only if a process may be moved
 :::viz{#compaction-viz spec="os-mem-compaction" mode="animate" depth="standard"}
 :::
 
+**Try it: which hole?** Tap a rule and watch it fill memory. Then tap "You" and choose the holes yourself.
+
+:::machine{#fig-fit spec="os-05-fit" depth="quick"}
+:::
+
+- **The first row:** best fit gets 6 of the 7 in, the other rules all 7. It left rests of 60 KB and 100 KB, and G needs 140 KB.
+- **The second row:** now first fit fails and best fit wins. No rule is best for every row, so an exam question has to be worked through.
+- **The third row:** every rule fails at E. It needs 340 KB, and 360 KB are free, but in two holes. Choose "push all together", and E gets in.
+- **Your own row:** type the numbers of a question, up to 1000 KB in all.
+
 Compaction is worth doing only when fragmentation is severe; otherwise the copying costs more than the
 recovered space. The alternative — never compact — is to allow non-contiguous allocation, which is
 what paging (the next lessons) does.

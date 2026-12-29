@@ -185,8 +185,8 @@ test('caches always agree: a read gives the last value written', async () => {
   }
 });
 
-test('the zoom: nine NAND gates add, and what the reader flips stays true', async () => {
-  const { columns, wires, flip, GATES, DOOR_BIT, COUNT, MOST } = await load('../zoom/logic');
+test('the zoom: nine NAND gates add', async () => {
+  const { columns, wires, GATES, COUNT } = await load('../zoom/logic');
   for (const a of [0, 1]) for (const b of [0, 1]) for (const c of [0, 1]) {
     const w = wires(a, b, c);
     assert.equal(w.g8 + 2 * w.g9, a + b + c);
@@ -194,13 +194,8 @@ test('the zoom: nine NAND gates add, and what the reader flips stays true', asyn
   assert.equal(COUNT.adder, 2304);
   const roll = dice(9);
   for (let i = 0; i < 200; i++) {
-    const s = { x: Math.floor(roll() * (MOST + 1)), y: Math.floor(roll() * (MOST + 1)) };
+    const s = { x: Math.floor(roll() * 10000), y: Math.floor(roll() * 10000) };
     assert.equal(columns(s).reduce((n, k, p) => n + k.sum * 2 ** p, 0), s.x + s.y);
-    const old = columns(s)[DOOR_BIT];
-    for (const [key, field] of [['a', 'a'], ['b', 'b'], ['c', 'carry']]) {
-      const now = columns(flip(s, key))[DOOR_BIT];
-      for (const f of ['a', 'b', 'carry']) assert.equal(now[f], f === field ? 1 - old[f] : old[f], `${key} changes only ${field}`);
-    }
   }
   assert.equal(GATES.length, 9);
 });
@@ -208,7 +203,6 @@ test('the zoom: nine NAND gates add, and what the reader flips stays true', asyn
 test('the zoom: every door has the shape of the next plate, nothing overlaps, and the wires follow the gates', async () => {
   const { STOPS, smaller, ROLES } = await load('../zoom/stops');
   const { GATES, length } = await load('../zoom/logic');
-  const { live } = await load('../zoom/live');
   STOPS.forEach((s, i) => {
     assert.equal(new Set(s.parts.map((p) => p.id)).size, s.parts.length);
     const [W, D] = s.plate;
@@ -228,8 +222,6 @@ test('the zoom: every door has the shape of the next plate, nothing overlaps, an
       }
       w.points.slice(1).forEach((p, j) => assert.ok(p[0] === w.points[j][0] || p[1] === w.points[j][1], 'straight pieces'));
     }
-    const state = live(s.id, { x: 25, y: 17 });
-    if (state) for (const id of [...state.on, ...Object.keys(state.value)]) assert.ok(id === 'c' || s.parts.some((p) => p.id === id), `${s.id}: ${id}`);
     if (i === STOPS.length - 1) return assert.equal(s.door, undefined);
     const door = s.parts.find((p) => p.id === s.door);
     const next = STOPS[i + 1].plate;
@@ -244,7 +236,7 @@ test('the zoom: every door has the shape of the next plate, nothing overlaps, an
 
 test('the zoom: the camera lands where the next stop rests, and a point stays in place on the way', async () => {
   const { STOPS } = await load('../zoom/stops');
-  const { REST, inner, onTheWay, outline, point, seen, area, holds } = await load('../zoom/camera');
+  const { REST, inner, onTheWay, point, seen } = await load('../zoom/camera');
   assert.equal(REST.length, STOPS.length);
   STOPS.slice(0, -1).forEach((s, i) => {
     const { at, scale } = inner(i);
@@ -256,13 +248,11 @@ test('the zoom: the camera lands where the next stop rests, and a point stays in
     const [a, b] = [seen(to, at), seen(REST[i + 1], [0, 0, 0])];
     assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 1e-9, `${s.id}: no jump`);
   });
-  // Every named part can be seen at its stop, and its outline holds its own middle.
+  // Every named part can be seen at its stop.
   STOPS.forEach((s, i) => s.parts.filter((p) => !p.quiet).forEach((p) => {
     const open = i === 0 ? 1 : 0;
     const c = seen(REST[i], point(i, p, p.x, p.y + p.h / 2, p.z, open));
     assert.ok(Math.abs(c.x) < 1.34 && Math.abs(c.y) < 0.9, `${s.id}/${p.id} is in the picture (${c.x.toFixed(2)}, ${c.y.toFixed(2)})`);
-    const o = outline(i, p, REST[i], open);
-    assert.ok(area(o) > 0 && holds(o, c.x, c.y), `${s.id}/${p.id}`);
   }));
 });
 

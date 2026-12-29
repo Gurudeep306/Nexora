@@ -1,0 +1,10 @@
+{
+  "kind": "system",
+  "view": "files/crash",
+  "title": "The power fails now",
+  "wide": true,
+  "hint": "Tap the write after which the power fails. Then do the same with a journal.",
+  "data": {
+    "at": 1
+  }
+}
