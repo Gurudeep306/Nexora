@@ -254,8 +254,7 @@
         "join-sizes",
         "outer-joins",
         "division",
-        "nested-loop-joins",
-        "sort-hash-joins"
+        "nested-loop-joins"
       ]
     },
     {
@@ -321,8 +320,14 @@
         "gate-cs:db.relational-model-relational-algebra-tupl"
       ],
       "lessons": [
-        "life-of-a-query",
-        "reading-explain"
+        "sql/how-a-query-runs",
+        "sql/null-logic",
+        "sql/inner-join",
+        "sql/outer-joins",
+        "sql/algebra-to-sql",
+        "sql/constraints",
+        "sql/foreign-keys",
+        "sql/insert-update-delete"
       ]
     },
     {
@@ -354,6 +359,10 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "sql/group-by",
+        "sql/having"
       ]
     },
     {
@@ -388,6 +397,14 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "sql/scalar-subqueries",
+        "sql/in-any-all",
+        "sql/correlated-and-exists",
+        "sql/for-all",
+        "sql/set-operations",
+        "sql/with-queries"
       ]
     },
     {
@@ -709,13 +726,7 @@
         "locks",
         "two-phase-locking",
         "deadlocks",
-        "timestamp-ordering",
-        "granularity",
-        "mvcc",
-        "isolation-levels",
-        "replication",
-        "sharding",
-        "consistency"
+        "timestamp-ordering"
       ]
     },
     {
@@ -753,9 +764,7 @@
       "lessons": [
         "write-ahead-log",
         "undo-redo",
-        "checkpoints",
-        "aries",
-        "backups"
+        "checkpoints"
       ]
     },
     {
@@ -796,12 +805,9 @@
         "disks-and-pages",
         "records-in-blocks",
         "file-organisations",
-        "buffer-manager",
-        "external-sorting",
         "index-kinds",
         "index-sizes",
-        "hash-indexes",
-        "choosing-indexes"
+        "hash-indexes"
       ]
     },
     {

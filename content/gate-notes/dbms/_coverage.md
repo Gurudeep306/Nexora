@@ -253,7 +253,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (22)
+## Lessons with no PYQs (25)
 
 - extended-er
 - why-redundancy-hurts
@@ -277,3 +277,6 @@ _None._
 - replication
 - sharding
 - consistency
+- key-value
+- document
+- graph-and-vector

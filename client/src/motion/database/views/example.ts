@@ -227,15 +227,4 @@ export const views: Views = {
       return d.done()
     },
   }),
-  /** Panel `cube`: a cube of numbers, and one slab drawn out of it. */
-  cube: view({
-    make: () => {
-      const d = db('A cube of numbers')
-      const cells = [[3, 1], [2, 4]]
-      const at = (out: boolean): AnyPanel[] => [{ id: 'c', kind: 'cube', cols: { name: 'month', values: ['Jan', 'Feb'] }, rows: { name: 'book', values: ['A', 'B'] }, slabs: [{ id: 'p', name: 'Pune', cells, out, tone: out ? 'now' : undefined }, { id: 'd', name: 'Delhi', cells }] }]
-      d.step('Three dimensions', 'Months across, books down, and one slab for each city.', at(false))
-      d.step('One slab', 'The city is fixed, so a table is left.', at(true))
-      return d.done()
-    },
-  }),
 }

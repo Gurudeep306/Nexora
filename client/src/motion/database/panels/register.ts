@@ -2,7 +2,6 @@
    its type in ../picture.ts, a file here, one line below, an example in ../views/example.ts. */
 import { addPanels } from '../../network/panels/index.ts'
 import { blocksProblems, layout as blocks } from './blocks.ts'
-import { cubeProblems, layout as cube } from './cube.ts'
 import { layout as er, erProblems } from './er.ts'
 import { layout as fds, fdsProblems } from './fds.ts'
 import { layout as graph, graphProblems } from './graph.ts'
@@ -20,7 +19,6 @@ import { layout as sessions, sessionsProblems } from './sessions.ts'
 addPanels(
   {
     blockset: blocks,
-    cube,
     er,
     fds,
     net: graph,
@@ -37,7 +35,6 @@ addPanels(
   },
   {
     blockset: blocksProblems,
-    cube: cubeProblems,
     er: erProblems,
     fds: fdsProblems,
     net: graphProblems,

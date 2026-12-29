@@ -238,13 +238,15 @@ function zoneForChapter(s, book, ch, index) {
  */
 function bookTeachesMap(s, book) {
   const nodes = s.nodes ?? []
-  return nodes.length > 0 && nodes.every((n) => n.lessons?.length && n.lessons.every((l) => book.lessons[l]))
+  return nodes.length > 0 && nodes.every((n) => n.lessons?.length && n.lessons.every((l) => lessonAt(book, l)))
 }
+/** A lesson named on the map: of the subject's own book, or "sql/having" of another one. */
+const lessonAt = (book, l) => (l.includes('/') ? bookOf(l.split('/')[0])?.lessons[l.split('/')[1]] : book.lessons[l])
 
 /** The zone most of a chapter's concepts sit in (the earlier one on a tie), from those named lessons. */
 function zoneTaughtBy(s, ch) {
   const count = new Map()
-  for (const n of s.nodes ?? []) if (n.lessons.some((l) => ch.lessons.includes(l))) count.set(n.zone, (count.get(n.zone) ?? 0) + 1)
+  for (const n of s.nodes ?? []) if (n.lessons.some((l) => ch.lessons.includes(l) || ch.shared?.includes(l))) count.set(n.zone, (count.get(n.zone) ?? 0) + 1)
   return [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]
 }
 

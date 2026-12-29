@@ -147,7 +147,7 @@ export function SubjectWeb({ subjectId }: { subjectId: string }) {
             return (
               <Link key={c.id} to={openAt(c)} className="sw-chapter ui-solid" data-state={state} style={{ left: b.x, top: b.y, width: b.w, height: b.h }}>
                 <span className="sw-top" aria-hidden="true">
-                  <span className="sw-n">{i + 1}</span>
+                  {!layout.tight && <span className="sw-n">{i + 1}</span>}
                   {!layout.compact && <span className="sw-meta">{layout.short && has ? `${lessonsDone(c)} of ${c.lessons.length}` : count}</span>}
                   {layout.compact && <span className="sw-title">{c.title}</span>}
                 </span>
