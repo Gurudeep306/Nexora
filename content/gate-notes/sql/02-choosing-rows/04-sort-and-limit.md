@@ -21,7 +21,7 @@ A report shows “the three largest payments”. On Monday it lists payment 2, o
 
 Three payments of 1180 compete for one last place, and the query does not say who wins. This lesson is about orders that you can rely on.
 
-Scope: **GATE 2027**. The second highest value is the most asked SQL question in interviews.
+Scope: **GATE 2027**. The second highest value is a classic of interviews.
 
 :::why{#why}
 - **The problem:** People want the best three, the newest ten, the next page.

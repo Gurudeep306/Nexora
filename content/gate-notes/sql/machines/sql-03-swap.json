@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Change two labels at once",
+  "hint": "Two statements against one.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE seat (no integer PRIMARY KEY, side text); INSERT INTO seat VALUES (1, 'left'), (2, 'right'), (3, 'left'), (4, 'right');",
+    "script": [
+      "UPDATE seat SET side = CASE side\n  WHEN 'left' THEN 'right'\n  WHEN 'right' THEN 'left' END",
+      "UPDATE seat SET side = 'right'\nWHERE side = 'left'",
+      "UPDATE seat SET side = 'left'\nWHERE side = 'right'"
+    ],
+    "watch": {
+      "seat": "SELECT * FROM seat ORDER BY no"
+    },
+    "start": "Four seats. Left and right have been mixed up.",
+    "say": [
+      [
+        "One statement with CASE",
+        "Each row looks at its old value and gets the other one. All four are swapped."
+      ],
+      [
+        "Now without CASE: first statement",
+        "Every left becomes right. Four seats are right, and nobody knows which were left before."
+      ],
+      [
+        "Second statement",
+        "Every right becomes left. The sides are lost for good."
+      ]
+    ]
+  }
+}

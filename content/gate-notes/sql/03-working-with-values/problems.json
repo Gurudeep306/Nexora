@@ -472,5 +472,162 @@
         "sql": "INSERT INTO trip VALUES (4, '2027-05-01 08:00', '2027-05-03 09:00');"
       }
     ]
+  },
+  {
+    "id": "nx-sql-03-04-s01",
+    "title": "Low, middle, high",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "CASE"
+    ],
+    "ask": "Print `train_no`, `class` and a label for each fare: `low` below 500, `middle` from 500 to 1499, `high` from 1500 on.",
+    "hints": [
+      "Begin with the smallest limit.",
+      "`ELSE` takes the rest."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, class,\n  CASE WHEN amount < 500 THEN 'low'\n       WHEN amount < 1500 THEN 'middle'\n       ELSE 'high' END AS label\nFROM fare;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, class, CASE WHEN amount < 1500 THEN 'middle' WHEN amount < 500 THEN 'low' ELSE 'high' END FROM fare",
+        "why": "The first branch takes the low fares too. Nobody reaches `low`."
+      },
+      {
+        "sql": "SELECT train_no, class, CASE WHEN amount < 500 THEN 'low' WHEN amount < 1500 THEN 'middle' END FROM fare",
+        "why": "Without `ELSE` the high fares get `NULL`."
+      },
+      {
+        "sql": "SELECT train_no, class, CASE WHEN amount <= 500 THEN 'low' WHEN amount <= 1500 THEN 'middle' ELSE 'high' END FROM fare",
+        "why": "The limits 500 and 1500 belong to the next label."
+      }
+    ],
+    "cases": [
+      {
+        "name": "on the limits",
+        "sql": "UPDATE fare SET amount = 500 WHERE class = 'CC'; UPDATE fare SET amount = 1500 WHERE class = '3A';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-04-s02",
+    "title": "How to reach them",
+    "level": "easy",
+    "db": "empty",
+    "setup": "CREATE TABLE contact (id integer PRIMARY KEY, mobile text, home text, email text); INSERT INTO contact VALUES (1, '9801', '0141', NULL), (2, NULL, '0112', 'r@x.in'), (3, NULL, NULL, 'm@x.in'), (4, NULL, NULL, NULL);",
+    "tags": [
+      "coalesce"
+    ],
+    "ask": "`contact(id, mobile, home, email)`. Print `id` and one way to reach each person: the mobile number; if there is none, the home number; if there is none, the e-mail address; else the text `none`.",
+    "hints": [
+      "`coalesce` takes as many values as you like."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, coalesce(mobile, home, email, 'none') AS reach\nFROM contact;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, coalesce(mobile, home, email) FROM contact",
+        "why": "A person without any of them gets `NULL`, not `none`."
+      },
+      {
+        "sql": "SELECT id, coalesce(email, home, mobile, 'none') FROM contact",
+        "why": "The order is turned round: the mobile number should come first."
+      }
+    ],
+    "cases": [
+      {
+        "name": "everything there",
+        "sql": "INSERT INTO contact VALUES (5, '9805', '0225', 'k@x.in');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-04-s03",
+    "title": "Swap left and right",
+    "level": "medium",
+    "db": "empty",
+    "setup": "CREATE TABLE seat (no integer PRIMARY KEY, side text NOT NULL); INSERT INTO seat VALUES (1, 'left'), (2, 'right'), (3, 'middle'), (4, 'left');",
+    "tags": [
+      "UPDATE",
+      "CASE"
+    ],
+    "ask": "In `seat(no, side)`, change every `left` to `right` and every `right` to `left`, with **one** statement. Other values stay as they are.",
+    "probe": "SELECT no, side FROM seat",
+    "hints": [
+      "`UPDATE seat SET side = CASE …`",
+      "What should happen to `middle`?"
+    ],
+    "solutions": [
+      {
+        "sql": "UPDATE seat\nSET side = CASE side WHEN 'left' THEN 'right' WHEN 'right' THEN 'left' ELSE side END;"
+      },
+      {
+        "sql": "UPDATE seat\nSET side = CASE side WHEN 'left' THEN 'right' ELSE 'left' END\nWHERE side IN ('left', 'right');",
+        "name": "With WHERE",
+        "note": "Only the rows that change are written."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "UPDATE seat SET side = CASE side WHEN 'left' THEN 'right' ELSE 'left' END",
+        "why": "`middle` has become `left`."
+      },
+      {
+        "sql": "UPDATE seat SET side = 'right' WHERE side = 'left'",
+        "why": "Only one half of the swap."
+      }
+    ],
+    "cases": [
+      {
+        "name": "no left seat",
+        "sql": "UPDATE seat SET side = 'right' WHERE side = 'left';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-04-s04",
+    "title": "Clicks per 100 views",
+    "level": "medium",
+    "db": "empty",
+    "setup": "CREATE TABLE ad (id integer PRIMARY KEY, clicks integer, views integer); INSERT INTO ad VALUES (1, 6, 200), (2, 0, 0), (3, 5, 40);",
+    "tags": [
+      "nullif"
+    ],
+    "ask": "`ad(id, clicks, views)`. Print `id` and the clicks per 100 views, rounded to **one digit**. An ad without views gets `NULL`.",
+    "hints": [
+      "A division by 0 stops the query.",
+      "`nullif(views, 0)`"
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, round(100.0 * clicks / nullif(views, 0), 1) AS rate\nFROM ad;"
+      },
+      {
+        "sql": "SELECT id, CASE WHEN views > 0 THEN round(100.0 * clicks / views, 1) END AS rate\nFROM ad;",
+        "name": "CASE"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, coalesce(round(100.0 * clicks / nullif(views, 0), 1), 0) FROM ad",
+        "why": "0 says that nobody clicked. But nobody saw the ad, so the rate is not known."
+      },
+      {
+        "sql": "SELECT id, round(100 * clicks / nullif(views, 0), 1) FROM ad",
+        "why": "Whole numbers are cut before `round`. Write `100.0`."
+      }
+    ],
+    "cases": [
+      {
+        "name": "odd numbers",
+        "sql": "INSERT INTO ad VALUES (4, 1, 3);"
+      }
+    ]
   }
 ]
