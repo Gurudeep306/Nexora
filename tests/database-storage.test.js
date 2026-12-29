@@ -120,3 +120,57 @@ test('a slotted page never lets records overlap, and binary search finds what is
     assert.ok(reads.length <= S.lg(20 + 1));
   }
 });
+
+test('the tree lab counts the blocks that Python reads and writes', async () => {
+  const { replay } = await load('../index/lab.ts');
+  const rnd = random(77);
+  const cases = Array.from({ length: 400 }, () => {
+    const inside = new Set();
+    const ops = [];
+    for (let i = 0; i < 40; i++) {
+      const what = inside.size > 3 && rnd(2) ? 'delete' : rnd(5) ? 'insert' : 'find';
+      const v = what === 'delete' ? [...inside][rnd(inside.size)] : 1 + rnd(99);
+      if (what === 'insert' && inside.has(v)) continue;
+      if (what === 'insert') inside.add(v);
+      if (what === 'delete') inside.delete(v);
+      ops.push([what, v]);
+    }
+    return { order: 3 + rnd(5), type: rnd(2) ? 'b' : 'b+', ops };
+  });
+  const said = python('_lib_btree.py', cases);
+  cases.forEach((c, i) => {
+    const done = replay(c.ops.map(([what, key]) => ({ what, key })), { type: c.type, order: c.order });
+    assert.equal(done.length, c.ops.length);
+    done.forEach((d, j) => assert.deepEqual([d.cost.read, d.cost.written], said[i][j], `${c.type} of order ${c.order}: ${JSON.stringify(c.ops.slice(0, j + 1))}`));
+  });
+});
+
+test('full leaves and nodes over a number of records, as in Python', async () => {
+  const { packed } = await load('../index/nodes.ts');
+  const rnd = random(12);
+  const cases = Array.from({ length: 200 }, () => ({ records: 1 + rnd(200000), leaf: 2 + rnd(60), fan: 3 + rnd(60) }));
+  const said = python('_lib_btree.py', cases);
+  cases.forEach((c, i) => assert.deepEqual(packed(c.records, c.leaf, c.fan), said[i], JSON.stringify(c)));
+});
+
+test('three ways to keep a file: the same blocks, reads and writes as in Python', async () => {
+  const S = await load('storage.ts');
+  const rnd = random(31);
+  const cases = Array.from({ length: 600 }, () => {
+    const keys = some(rnd, 4 + rnd(30), 99);
+    const op = ['scan', 'find', 'range', 'insert'][rnd(4)];
+    let a = 1 + rnd(99);
+    while (op === 'insert' && keys.includes(a)) a = 1 + rnd(99);
+    return { keys, per: 2 + rnd(4), org: ['heap', 'sorted', 'hash'][rnd(3)], op, a, b: a + rnd(30) };
+  });
+  const numbers = Array.from({ length: 18 }, (_, i) => [{ digits: i + 1, signed: true }, { digits: i + 1, signed: false }]).flat();
+  const said = python('_lib_storage.py', [...cases, ...numbers]);
+  const set = (t, how) => [...new Set(t.filter((x) => x.how === how).map((x) => x.block))].sort((x, y) => x - y);
+  cases.forEach((c, i) => {
+    const blocks = S.organise(c.keys, c.per, c.org);
+    const t = S.touches(blocks, c.org, c.op, c.a, c.b);
+    assert.deepEqual([blocks, [set(t, 'read'), set(t, 'write')]], said[i], JSON.stringify(c));
+    assert.equal(t.filter((x) => x.how === 'read').length, set(t, 'read').length, 'no block is read twice');
+  });
+  numbers.forEach((n, i) => assert.equal(S.intBytes(n.digits, n.signed), said[cases.length + i], JSON.stringify(n)));
+});
