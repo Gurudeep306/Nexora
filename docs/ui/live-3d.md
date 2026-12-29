@@ -22,7 +22,9 @@ figure on it is the computer you can go into (`client/src/motion/computer/live/`
 ## The computer you can go into
 
 `program.ts` compiles the reader's small language for N16 and runs it; `signals.ts` says what is lit at each of the nine
-stops at that moment; `World.ts` draws it; `Explorer.tsx` is the page round it. Stops, names and sizes are in
+stops at that moment; `World.ts` draws it; `Explorer.tsx` is the page round it. It is the lab
+`inside-the-computer` (`:::lab`), used in lesson `open-a-laptop`. Its CSS repeats `.lx` so that the lesson's own text rules do
+not win. Stops, names and sizes are in
 `computer/beyond/zoom/stops.ts`.
 
 The models are made by `scripts/coa/parts/live.py` (Blender as a Python package: `pip install bpy pillow scipy`) and

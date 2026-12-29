@@ -47,7 +47,7 @@ function roomy(spots: Spot[], wide: (id: string) => number, first: (id: string) 
   for (const s of [...spots].filter((q) => !q.behind).sort((a, b) => first(b.id) - first(a.id) || b.y - a.y)) {
     const w = wide(s.id)
     // The right edge belongs to the list of stops.
-    const x = Math.min(width - w / 2 - (width > 560 ? 116 : 34), Math.max(w / 2 + 6, s.x))
+    const x = Math.min(width - w / 2 - (width > 560 ? 116 : 30), Math.max(w / 2 + 6, s.x))
     if (Math.abs(x - s.x) > 60) continue
     if (kept.every((k) => Math.abs(k.x - x) > (k.w + w) / 2 + 4 || Math.abs(k.y - s.y) > 30)) kept.push({ id: s.id, x, y: s.y, w })
   }
@@ -83,6 +83,9 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
   const [screen] = useState(() => { const c = document.createElement('canvas'); [c.width, c.height] = SCREEN; return c })
 
   const now = STOPS[stop]
+  const [flat, setFlat] = useState(false)
+  const noStage = useCallback(() => { setFlat(true); setShare(1) }, [])
+  const go = (to: number) => (world && !flat ? world.go(to) : setStop(Math.min(STOPS.length - 1, Math.max(0, to))))
   const m = ran?.list[at] ?? null
   const all = useMemo(() => STOPS.map((s) => signals(s.id, m)), [m])
   const sig = all[stop]
@@ -213,14 +216,14 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
   const roles = [...new Set(now.parts.filter((p) => !p.quiet).map((p) => p.role))]
   const idle = stop >= 5 && m && m.phase !== 'calculate'
   const caption = !m ? 'Press Run, then go inside. Every stop shows your own program at work.' : idle ? `The adder still holds its last sum. Right now: ${m.says}` : m.says
-  const apartable = stop < 5 || stop === 8
+  const apartable = !flat && (stop < 5 || stop === 8)
 
   return (
     <section className="lx" data-page={page || undefined} ref={root} aria-label="Inside the computer">
       <div className="lx-both">
       <div className="lx-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         {load && (
-          <Stage3D label={`${now.title}. ${now.says}`} active={on} pool={world?.pool} fallback={<p className="lx-none">This device cannot draw the 3D view. The program below still runs step by step.</p>}>
+          <Stage3D label={`${now.title}. ${now.says}`} active={on} pool={world?.pool} fallback={<Still stop={stop} onShow={noStage} />}>
             <Eye hold={camera} />
             <Scene onWorld={setWorld} canvas={screen} />
           </Stage3D>
@@ -235,12 +238,12 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
         {share < 1 && <p className="lx-load" role="status">{share ? `The inside is loading: ${Math.round(share * 100)}%` : 'The computer is loading'}</p>}
         <ol className="lx-rail" aria-label="How deep you are">
           {STOPS.map((s, i) => (
-            <li key={s.id}><button type="button" aria-current={i === stop ? 'step' : undefined} disabled={(i + 1) / STOPS.length > share + 0.001} onClick={() => world?.go(i)}><i aria-hidden="true" /><span>{s.name}</span></button></li>
+            <li key={s.id}><button type="button" aria-current={i === stop ? 'step' : undefined} disabled={(i + 1) / STOPS.length > share + 0.001} onClick={() => go(i)}><i aria-hidden="true" /><span>{s.name}</span></button></li>
           ))}
         </ol>
         <div className="lx-go">
-          <button type="button" className="lx-btn" disabled={stop === 0} onClick={() => world?.go(stop - 1)}><ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
-          <button type="button" className="lx-btn" data-main="" disabled={!door || (stop + 2) / STOPS.length > share + 0.001} onClick={() => world?.go(stop + 1)}><ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />{door ? 'Go inside' : 'The smallest part'}</button>
+          <button type="button" className="lx-btn" disabled={stop === 0} onClick={() => go(stop - 1)}><ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
+          <button type="button" className="lx-btn" data-main="" disabled={!door || (stop + 2) / STOPS.length > share + 0.001} onClick={() => go(stop + 1)}><ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />{door ? 'Go inside' : 'The smallest part'}</button>
           {apartable && <button type="button" className="lx-btn" aria-pressed={apart} onClick={() => setApart(!apart)}><Layers size={16} strokeWidth={1.75} aria-hidden="true" />{apart ? 'Put together' : 'Pull apart'}</button>}
           {turned && <button type="button" className="lx-btn" onClick={() => world?.straight()}><RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />Reset view</button>}
         </div>
@@ -280,6 +283,12 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
       </div>
     </section>
   )
+}
+
+/** Without 3D: a still picture of each stop. The program, the steps and the words are the same. */
+function Still({ stop, onShow }: { stop: number; onShow: () => void }) {
+  useEffect(onShow, [onShow])
+  return <img className="lx-still" src={`${import.meta.env?.BASE_URL ?? '/'}coa/zoom/rest-${stop}.webp`} alt={STOPS[stop].says} draggable={false} />
 }
 
 function Eye({ hold }: { hold: React.RefObject<PerspectiveCamera | null> }) {
