@@ -78,22 +78,47 @@ export function find(s: Lsm, key: number): { opened: number; value?: string } {
   return { opened }
 }
 
-/* ------------------------------------------------ rows or columns */
+/* ------------------------------------------------ a leader dies */
 
-/** Blocks read for some columns of all rows: a row store reads everything, a column store the columns that are asked for. */
-export const rowBlocks = (rows: number, widths: number[], block: number) => Math.ceil(rows / Math.floor(block / widths.reduce((a, b) => a + b, 0)))
-export const columnBlocks = (rows: number, widths: number[], block: number) => widths.reduce((a, w) => a + Math.ceil(rows / Math.floor(block / w)), 0)
-/** Runs of equal neighbours: value and how often. */
-export const runLength = (xs: string[]) => xs.reduce<[string, number][]>((out, x) => { const l = out.at(-1); if (l?.[0] === x) l[1]++; else out.push([x, 1]); return out }, [])
-
-/* ------------------------------------------------ cubes */
-
-/** Facts: one value of each dimension, and a number. */
-export type Fact = [string[], number]
-export function sums(facts: Fact[], dims: number[]): Map<string, number> {
-  const out = new Map<string, number>()
-  for (const [d, n] of facts) { const k = dims.map((i) => d[i]).join('|'); out.set(k, (out.get(k) ?? 0) + n) }
-  return out
+export type Waits = 'none' | 'one' | 'all'
+export interface Copy { up: boolean; /** ms from the leader to this follower, one way. */ away: number }
+/** Bookings are committed on the leader at `commits`. Who has them at the crash, who was told “booked”, and what is lost? */
+export function failover(commits: number[], copies: Copy[], waits: Waits, crash: number) {
+  const need = waits === 'none' ? 0 : waits === 'one' ? 1 : copies.length
+  const rows = commits.map((at) => {
+    const has = copies.map((c) => c.up && at + c.away <= crash)
+    const answers = copies.map((c) => (c.up ? at + 2 * c.away : Infinity)).toSorted((a, b) => a - b)
+    const told = need ? answers[need - 1] : at
+    return { at, has, told: told <= crash ? told : undefined }
+  })
+  const count = copies.map((_, i) => rows.filter((r) => r.has[i]).length)
+  // The follower that has the most of the log takes over.
+  const next = count.indexOf(Math.max(...count))
+  return { rows, next, lost: rows.flatMap((r, i) => (r.told !== undefined && !r.has[next] ? [i] : [])) }
 }
-/** Rows of all groupings together when every combination occurs: a dimension with v values also has “all”. */
-export const cubeRows = (sizes: number[]) => sizes.reduce((a, v) => a * (v + 1), 1)
+
+/* ------------------------------------------------ what is near? */
+
+export type Point = [x: number, y: number]
+export const far = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
+/** The point with the smallest distance; every point is compared. */
+export const nearest = (ps: Point[], q: Point) => ps.reduce((best, p, i) => (far(p, q) < far(ps[best], q) ? i : best), 0)
+/** Each point is linked to its k nearest, and links count in both directions. */
+export function near(ps: Point[], k: number): number[][] {
+  const out = ps.map(() => new Set<number>())
+  ps.forEach((p, i) => { for (const j of ps.map((_, x) => x).filter((x) => x !== i).toSorted((a, b) => far(p, ps[a]) - far(p, ps[b]) || a - b).slice(0, k)) { out[i].add(j); out[j].add(i) } })
+  return out.map((s) => [...s].toSorted((a, b) => a - b))
+}
+/** From the entry always on to the neighbour that is nearest to q, until none is nearer. */
+export function walk(ps: Point[], links: number[][], entry: number, q: Point): { at: number; seen: number[] }[] {
+  const seen = new Set([entry])
+  const out = [{ at: entry, seen: [entry] }]
+  for (let at = entry; ;) {
+    for (const j of links[at]) seen.add(j)
+    const best = links[at].reduce((b, j) => (far(ps[j], q) < far(ps[b], q) ? j : b), at)
+    if (best === at) { out[out.length - 1] = { at, seen: [...seen] }; return out }
+    out[out.length - 1] = { at, seen: [...seen] }
+    at = best
+    out.push({ at, seen: [...seen] })
+  }
+}

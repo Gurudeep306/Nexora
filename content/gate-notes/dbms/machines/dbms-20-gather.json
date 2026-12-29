@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "beyond/gather",
+  "title": "One ticket from four tables",
+  "hint": "Each value goes to one place of the document.",
+  "wide": true,
+  "data": {
+    "pnr": 4101
+  }
+}

@@ -1,5 +1,5 @@
 'use strict';
-// Chapters 11 and 15 of the Databases course: the formulas behind the figures against programs that count
+// Chapters 11, 16, 17, 19 and 20 of the Databases course: the formulas behind the figures against programs that count
 // (content/gate-notes/_checks/dbms/_lib_cost.py and _lib_beyond.py), on random input.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -84,7 +84,7 @@ test('operator trees give the same rows after every allowed rewrite', async () =
   assert.throws(() => P.run(['select', 'marks > 80', 'course']), /not a column/);
 });
 
-test('machines, copies, files and cubes are what trying every case gives', async () => {
+test('machines, copies, a dying leader, files and near points are what trying every case gives', async () => {
   const B = await load('rules/beyond.ts');
   const cases = Array.from({ length: 80 }, () => {
     const n = rnd(1, 6);
@@ -92,8 +92,8 @@ test('machines, copies, files and cubes are what trying every case gives', async
     return {
       ring: Object.fromEntries(places.map((p, i) => [`M${i}`, p])), keys: Array.from({ length: 20 }, () => rnd(0, 99)),
       nrw: [n, rnd(1, n), rnd(1, n)], size: rnd(1, 4), files: rnd(2, 4), writes: Array.from({ length: rnd(1, 30) }, (_, i) => [rnd(0, 9), rnd(0, 6) ? `v${i}` : '×']),
-      rows: rnd(1, 300), widths: Array.from({ length: rnd(1, 5) }, () => rnd(1, 40)),
-      facts: ['a', 'b'].flatMap((x) => ['p', 'q', 'r'].flatMap((y) => ['1', '2'].map((z) => [[x, y, z], rnd(1, 9)]))),
+      failover: [Array.from({ length: 5 }, (_, i) => i * 30), Array.from({ length: rnd(1, 4) }, () => [rnd(0, 3) > 0, rnd(5, 90)]), ['none', 'one', 'all'][rnd(0, 2)], rnd(1, 200)],
+      points: Array.from({ length: rnd(4, 14) }, () => [rnd(0, 9999) / 1000, rnd(0, 9999) / 1000]), q: [rnd(0, 9999) / 1000, rnd(0, 9999) / 1000],
     };
   });
   count('_lib_beyond.py', cases).forEach((py, i) => {
@@ -107,12 +107,14 @@ test('machines, copies, files and cubes are what trying every case gives', async
     assert.ok(py.right);
     assert.deepEqual([t.written, t.flushes, t.merges], [py.written, py.flushes, py.merges], at);
     for (let k = 0; k < 12; k++) assert.deepEqual([B.find(t, k).opened, B.find(t, k).value ?? null], py.finds[k], `${at}: key ${k}`);
-    assert.equal(B.rowBlocks(c.rows, c.widths, 256), py.row, at);
-    assert.equal(B.columnBlocks(c.rows, c.widths, 256), py.col, at);
-    assert.equal(B.cubeRows([2, 3, 2]), py.cube);
-    assert.deepEqual(Object.fromEntries(B.sums(c.facts, [0, 2])), py.sums, at);
+    const [commits, copies, waits, crash] = c.failover;
+    const f = B.failover(commits, copies.map(([up, away]) => ({ up, away })), waits, crash);
+    const which = (has) => f.rows.flatMap((r, i) => (has(r) ? [i] : []));
+    assert.deepEqual({ told: which((r) => r.told !== undefined), has: copies.map((_, k) => which((r) => r.has[k])), next: f.next, lost: f.lost }, py.failover, at);
+    const links = B.near(c.points, 2);
+    const steps = B.walk(c.points, links, 0, c.q);
+    assert.deepEqual([B.nearest(c.points, c.q), links, steps.map((s) => s.at), steps.at(-1).seen.length], [py.nearest, py.near, ...py.walk], at);
   });
-  assert.deepEqual(B.runLength(['a', 'a', 'b', 'a']), [['a', 2], ['b', 1], ['a', 1]]);
   assert.deepEqual(B.commit2([true, false], 'none'), { end: 'abort', blocked: [] });
   assert.deepEqual(B.commit2([true, true], 'coordinator').blocked, [0, 1]);
 });

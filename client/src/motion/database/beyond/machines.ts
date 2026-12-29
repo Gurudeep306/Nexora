@@ -1,26 +1,167 @@
 /* Data on many machines: which machine keeps a row, how all of them commit together, and what a reader sees when copies differ. */
-import type { MapPanel, TimePanel } from '../../network/picture.ts'
-import { view, type Views } from '../../compiler/view.ts'
-import { table, type TableName } from '../college.ts'
-import { db, type AnyPanel, type Page, type RingPanel } from '../picture.ts'
-import { byMod, byRange, byRing, commit2, messages2, moved, overlap, quorum, type Crash, type Spot } from '../rules/beyond.ts'
+import type { LanesPanel, TimePanel } from '../../network/picture.ts'
+import { view, type Goal, type Views } from '../../compiler/view.ts'
+import { db, type AnyPanel, type Page, type Relation, type RingPanel, type Row, type Tone, type Value } from '../picture.ts'
+import { rail } from '../railway.ts'
+import { byMod, byRange, byRing, commit2, failover, messages2, moved, overlap, quorum, type Crash, type Spot, type Waits } from '../rules/beyond.ts'
 
 const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`
 const list = (xs: (string | number)[]) => xs.join(', ').replace(/, ([^,]+)$/, ' and $1')
 
 export const views: Views = {
-  /** One table: on one machine, cut into parts, or kept as copies. */
-  split: view<{ table: TableName; cols: string[] }>({
+  /** What a leader sends: its log. The followers repeat it. */
+  log: view({
+    make: () => {
+      const n = db('The log travels')
+      const run = rail('run', { rows: (r) => r.train_no === 29417 && r.day === '21 Jan' })
+      const LOG = ['INSERT booking 4114', 'UPDATE run: 1 left', 'COMMIT']
+      const log = (id: string, name: string, k: number, from?: string, tone?: Tone): Relation => ({ id, name, cols: ['no', 'log'], rows: LOG.slice(0, k).map((x, i) => ({ id: `${i + 1}`, cells: [i + 1, x], tone, from: from && `${from}.${i + 1}` })) })
+      const table = (id: string, name: string, left: number, lit?: boolean): Relation => ({ ...run, id, name, rows: run.rows.map((r) => ({ ...r, cells: [...r.cells.slice(0, -1), left], tone: lit ? 'now' as const : undefined })) })
+      const show = (...tables: Relation[]): AnyPanel[] => [{ id: 't', kind: 'relations', order: ['lead', 'leadlog', 'follow', 'followlog'], tables }]
+      n.step('Two machines, one table', 'The leader takes every change. The follower has the same rows and only answers questions.', show(table('lead', 'Leader: run', 2), table('follow', 'Follower: run', 2)), { result: '2 seats on both' })
+      n.step('A seat is booked', 'The leader writes its log first, as always. That is the log which saves it after a power cut.', show(table('lead', 'Leader: run', 1, true), log('leadlog', 'Log', 3, undefined, 'now'), table('follow', 'Follower: run', 2)), { result: 'the follower still says 2' })
+      n.step('The same log is sent on', 'Not the query is sent, but what was changed. So both machines must end with the same rows.', show(table('lead', 'Leader: run', 1), log('leadlog', 'Log', 3), table('follow', 'Follower: run', 2), log('followlog', 'Log, received', 3, 'leadlog', 'now')), { result: '3 entries on their way' })
+      n.step('The follower repeats it', 'It does what a database does after a crash: it reads the log and changes its pages. Then it waits for the next entry, for ever.', show(table('lead', 'Leader: run', 1), log('leadlog', 'Log', 3), table('follow', 'Follower: run', 1, true), log('followlog', 'Log, received', 3)), { result: '1 seat on both' })
+      return n.done()
+    },
+  }),
+  /** A wrong DELETE travels as fast as a right one. */
+  wipe: view<{ copy: 'follower' | 'backup' }>({
+    controls: (d) => [{ kind: 'choice', key: 'copy', label: 'The second copy is', options: [['follower', 'a follower'], ['backup', 'a backup with the log']], value: d.copy }],
+    make: (d, input) => {
+      const back = (input.copy ?? d.copy) === 'backup'
+      const n = db(back ? 'A backup and the log' : 'A follower')
+      const all = rail('payment', { cols: ['pay_id', 'pnr', 'amount'], rows: (r) => Number(r.pay_id) <= 4 })
+      const T = (id: string, name: string, k: number, from?: string, tone?: Tone): Relation => ({ ...all, id, name, rows: all.rows.slice(0, k).map((r) => ({ ...r, tone, from: from && `${from}.${r.id}` })) })
+      const show = (...tables: Relation[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables }]
+      const name = back ? 'Backup of last night' : 'Follower: payment'
+      const kept = back ? 3 : 4
+      n.step(back ? 'A copy from last night' : 'Two copies', back ? 'It has the payments of yesterday. The log of today is kept beside it: payment 4 is in there.' : 'Every change of the leader is repeated at once.', show(T('lead', 'Leader: payment', 4), T('copy', name, kept)))
+      n.step('Somebody forgets the WHERE', 'DELETE FROM payment; removes every row. For the leader this is an order like any other.', show(T('lead', 'Leader: payment', 0), T('copy', name, kept)), { result: 'the leader has 0 rows' })
+      if (back) n.step('Go back in time', 'The backup is copied to a new machine. Then the log is repeated, up to the moment before the DELETE.', show({ ...T('lead', 'New machine: payment', 4, undefined, 'now'), rows: all.rows.map((r, i) => ({ ...r, tone: 'now' as const, from: i < 3 ? `copy.${r.id}` : undefined })) }, T('copy', name, 3)), { result: '4 rows are back' })
+      else n.step('The follower repeats it', 'It does its duty. A moment later both copies are empty, and nobody has the rows any more.', show(T('lead', 'Leader: payment', 0), T('copy', name, 0)), { result: '0 rows on every machine' })
+      return n.done()
+    },
+  }),
+  /** One change, followers with a delay, and one read somewhere. */
+  lag: view<{ delays: number[]; at: number; on: number; from: string; to: string; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'on', label: 'You read from', options: [['0', 'leader'], ...d.delays.map((_, i): [string, string] => [`${i + 1}`, `follower ${i + 1}`])], value: `${d.on}` }, { kind: 'number', key: 'at', label: 'ms after the booking', min: 0, max: 200, step: 10, value: d.at }]),
+    goals: (d): Goal[] => (d.fixed ? [] : [
+      { ask: 'Get the new answer from follower 2, as early as you can.', why: `Its log is ${d.delays[1]} ms behind, so every read before that is old.`, solution: { on: '2', at: `${d.delays[1]}` }, met: (i) => i.on === '2' && Number(i.at) === d.delays[1] },
+      { ask: 'Read at 0 ms and see the new value.', why: 'Only the leader has it at once. So a program sends the reads of whoever has just written to the leader.', solution: { on: '0', at: '0' }, met: (i) => i.on === '0' && Number(i.at) === 0 },
+    ]),
+    make: (d, input) => {
+      const [on, at] = [Number(input.on ?? d.on), Number(input.at ?? d.at)]
+      const all = [0, ...d.delays]
+      const [start, end] = [40, 260]
+      const name = (i: number) => (i ? `Follower ${i}` : 'Leader')
+      const n = db('Who knows of the booking?')
+      const show = (now: number, read = false): AnyPanel[] => {
+        const p: LanesPanel = { id: 'l', kind: 'lanes', title: `ms, the booking is made at ${start}`, span: end, now, ticks: [0, start, 100, 150, 200, 250], rows: [...all.map((_, i) => ({ id: `m${i}`, name: name(i) })), { id: 'you', name: 'You' }], bars: [
+          ...all.flatMap((lag, i) => [{ id: `o${i}`, row: `m${i}`, from: 0, to: start + lag, name: d.from, short: d.from[0], tone: read && i === on && at < lag ? 'bad' as const : undefined }, { id: `n${i}`, row: `m${i}`, from: start + lag, to: end, name: d.to, short: d.to[0], tone: read && i === on && at >= lag ? 'now' as const : 'done' as const }]),
+          ...(read ? [{ id: 'r', row: 'you', from: start + at, to: Math.min(end, start + at + 12), tone: 'now' as const }] : []),
+        ] }
+        return [p]
+      }
+      const old = at < all[on]
+      n.step('A seat is booked', `The leader changes “${d.from}” to “${d.to}”. From this moment its answer is new.`, show(start + 2))
+      n.step('The log arrives', `Follower 1 needs ${d.delays[0]} ms, follower 2 needs ${d.delays[1]} ms${d.delays[1] > 100 ? ', because it is busy with a long report' : ''}. Until then they give the old answer.`, show(end), { result: `behind by ${d.delays[0]} and ${d.delays[1]} ms` })
+      n.step(`You read from ${on ? name(on).toLowerCase() : 'the leader'}`, old ? `${at} ms after the booking its log has not arrived: ${all[on] - at} ms are missing. The answer looks quite normal, and nothing warns you.` : on ? `The log was there after ${all[on]} ms, and you came after ${at} ms.` : 'It made the change itself. It is always right, but it has to do all of this work alone.', show(end, true), { result: old ? `“${d.from}”: an old answer` : `“${d.to}”: right` })
+      return n.done()
+    },
+  }),
+  /** The leader dies: who was told “booked”, and whose booking is still there? */
+  failover: view<{ first: number; commits: number[]; away: [number, number]; crash: number; waits?: Waits; down?: boolean; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'waits', label: 'The leader waits for', options: [['none', 'nobody'], ['one', 'one follower'], ['all', 'both']], value: d.waits ?? 'none' }, { kind: 'choice', key: 'f2', label: 'Follower 2 is', options: [['up', 'working'], ['down', 'broken']], value: d.down ? 'down' : 'up' }]),
+    goals: (d): Goal[] => (d.fixed ? [] : [
+      { ask: 'Lose no booking that a passenger was told about, although follower 2 is broken.', why: 'One follower is enough. Whoever has the most of the log takes over, and it has every booking that was confirmed.', solution: { waits: 'one', f2: 'down' }, met: (i) => i.waits === 'one' && i.f2 === 'down' },
+      { ask: 'Find the choice with which one broken follower stops everything.', why: 'Waiting for all means that every machine must work. More copies then make it stop more often, not less.', solution: { waits: 'all', f2: 'down' }, met: (i) => i.waits === 'all' && i.f2 === 'down' },
+    ]),
+    make: (d, input) => {
+      const waits = (input.waits ?? d.waits ?? 'none') as Waits
+      const down = input.f2 ? input.f2 === 'down' : !!d.down
+      const f = failover(d.commits, [{ up: true, away: d.away[0] }, { up: !down, away: d.away[1] }], waits, d.crash)
+      const n = db(waits === 'none' ? 'The leader waits for nobody' : waits === 'one' ? 'The leader waits for one follower' : 'The leader waits for both')
+      const T = (told: boolean, has: boolean, end: boolean): AnyPanel[] => [{ id: 't', kind: 'table', title: 'Booking, and when it was written and confirmed (ms)', cols: ['pnr', 'Written', 'Told', 'F1', 'F2'], rows: f.rows.map((r, i) => ({
+        id: `b${i}`, cells: [`${d.first + i}`, `${r.at}`, told ? (r.told === undefined ? 'no' : `${r.told}`) : '', ...r.has.map((h, k) => (k && down ? 'down' : has ? (h ? 'yes' : 'no') : ''))],
+        tone: end && f.lost.includes(i) ? 'bad' as const : end && r.told !== undefined ? 'done' as const : undefined,
+        tones: end && r.told === undefined ? [undefined, undefined, 'gone' as const] : undefined,
+      })) }]
+      const told = f.rows.filter((r) => r.told !== undefined).length
+      n.step(`${d.commits.length} bookings`, `The leader writes them into its log. The way to follower 1 takes ${d.away[0]} ms${down ? ', and follower 2 is broken' : `, to follower 2 ${d.away[1]} ms`}.`, T(false, false, false))
+      n.step('When is the passenger told?', waits === 'none' ? 'At once. That is as fast as with one machine.' : waits === 'one' ? 'When one follower has answered: there and back.' : down ? 'When both have answered. One of them never will, so nobody is told anything.' : 'When both have answered. The slowest one sets the pace.', T(true, false, false), { result: waits === 'none' ? 'wait: 0 ms' : waits === 'one' ? `wait: ${2 * d.away[0]} ms` : down ? 'everything stands still' : `wait: ${2 * d.away[1]} ms` })
+      n.step(`The leader dies at ${d.crash} ms`, 'What was on its way at this moment never arrives. F1 and F2 say which followers have the booking.', T(true, true, false), { result: `follower 1 has ${f.rows.filter((r) => r.has[0]).length}, follower 2 has ${f.rows.filter((r) => r.has[1]).length}` })
+      n.step(`Follower ${f.next + 1} takes over`, f.lost.length ? `It has the most of the log. But ${list(f.lost.map((i) => d.first + i))} ${f.lost.length === 1 ? 'was' : 'were'} confirmed and ${f.lost.length === 1 ? 'is' : 'are'} not in it. The seat will be sold again.` : told ? 'It has the most of the log, and every confirmed booking is in it. Whoever was not told tries again.' : 'Nothing was promised, so nothing is lost. But nobody could book.', T(true, true, true), { result: `${count(f.lost.length, 'confirmed booking')} lost` })
+      return n.done()
+    },
+  }),
+  /** The bookings: on one machine, cut into parts, or kept as copies. */
+  split: view<{ cols: string[]; rows: number }>({
     make: (d) => {
-      const T = table(d.table, { cols: d.cols })
+      const T = rail('booking', { cols: d.cols, rows: (r) => Number(r.pnr) <= 4100 + d.rows })
       const half = Math.ceil(T.rows.length / 2)
-      const n = db(`${d.table} on more than one machine`)
+      const n = db('Bookings on more than one machine')
       const part = (id: string, name: string, from: number, to: number, out?: string) => ({ ...T, id, name, rows: T.rows.slice(from, to).map((r) => ({ ...r, from: out && `${out}.${r.id}` })) })
       const show = (...tables: ReturnType<typeof part>[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables }]
       const all = T.rows.length
-      n.step('One machine', `All ${all} rows stand here. When the machine is full, or slow, or broken, everybody waits.`, show(part('m1', 'Machine 1', 0, all)), { result: `${all} rows in one place` })
-      n.step('Cut into parts', `Each machine keeps some of the rows, and together they have all of them. Two machines hold twice as much and answer twice as many questions. But if one breaks, its rows are gone.`, show(part('m1', 'Machine 1', 0, half), part('m2', 'Machine 2', half, all, 'm1')), { result: 'partitioning: more room' })
-      n.step('Or copy it', 'Each machine keeps every row. If one breaks, the other one answers. But no room is won, and each change must be made twice.', show(part('m1', 'Machine 1', 0, all), part('m2', 'Machine 2', 0, all, 'm1')), { result: 'replication: more safety' })
+      n.step('One machine', `All ${all} rows stand here. When the disk is full, or too many people book at once, everybody waits.`, show(part('m1', 'Machine 1', 0, all)), { result: `${all} rows in one place` })
+      n.step('Copies do not help here', 'Each machine has every row. The questions can be shared out, but each new booking must still be written on both.', show(part('m1', 'Machine 1', 0, all), part('m2', 'Machine 2', 0, all, 'm1')), { result: 'every write twice' })
+      n.step('Cut the table', 'Each machine has some of the rows, and together they have all. Twice the room, and each booking is written on one of them.', show(part('m1', 'Machine 1', 0, half), part('m2', 'Machine 2', half, all, 'm1')), { result: `${half} and ${all - half} rows` })
+      return n.done()
+    },
+  }),
+  /** Three questions to bookings that are spread by one column. */
+  ask: view<{ machines: number; keys: string[]; key?: string; only?: number; fixed?: boolean }>({
+    problems: (d) => (d.keys.every((k) => ['pid', 'train_no', 'day'].includes(k)) ? [] : ['a shard key is pid, train_no or day']),
+    controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'key', label: 'The machine is chosen by', options: d.keys.map((k): [string, string] => [k, k]), value: d.key ?? d.keys[0] }]),
+    goals: (d): Goal[] => (d.fixed ? [] : [
+      { ask: 'Find the column with which the list of one train on one day comes from one machine, and new bookings do not all go to the same one.', why: 'The train number is in the question, and each day many trains are booked. So the work is spread, and the list stands together.', solution: { key: 'train_no' }, met: (i) => i.key === 'train_no' },
+      { ask: 'Find the column that sends every ticket for 16 January to one machine.', why: 'All tickets for a day stand together. Before a holiday this machine has to do everything, and the others sleep.', solution: { key: 'day' }, met: (i) => i.key === 'day' },
+    ]),
+    make: (d, input) => {
+      const key = input.key ?? d.key ?? d.keys[0]
+      const B = rail('booking')
+      const col = (name: string) => B.cols.findIndex((c) => (typeof c === 'string' ? c : c.name) === name)
+      const value = (r: Row, name: string) => r.cells[col(name)] as Value
+      const at = (v: Value) => byMod(typeof v === 'number' ? v : parseInt(String(v), 10), d.machines)
+      const n = db(`Spread by ${key}`)
+      const say = (r: Row, name: string) => (name === 'day' ? String(value(r, 'day')).split(' ')[0] : value(r, name))
+      const show = (asked: number[], hit: (r: Row) => boolean): AnyPanel[] => [{ id: 'm', kind: 'relations', tables: Array.from({ length: d.machines }, (_, i) => ({
+        id: `m${i}`, name: `Machine ${i + 1}`, tone: asked.includes(i) ? 'seen' as const : undefined, cols: ['pnr', ...(key === 'day' ? ['day'] : [key])],
+        rows: B.rows.filter((r) => at(value(r, key)) === i).map((r) => ({ id: r.id, cells: [value(r, 'pnr'), key === 'day' ? value(r, 'day') : say(r, key)], tone: hit(r) ? 'now' as const : undefined })),
+      })) }]
+      const every = Array.from({ length: d.machines }, (_, i) => i)
+      const Q: { title: string; knows: Record<string, Value>; what: string }[] = [
+        { title: 'The bookings of Asha', knows: { pid: 1 }, what: 'pid = 1' },
+        { title: 'The list of train 29205 on 16 January', knows: { train_no: 29205, day: '16 Jan' }, what: 'train_no = 29205 and the day' },
+        { title: 'Booking 4107', knows: { pnr: 4107 }, what: 'pnr = 4107' },
+      ]
+      const size = every.map((i) => B.rows.filter((r) => at(value(r, key)) === i).length)
+      n.step(`${B.rows.length} bookings on ${d.machines} machines`, `${key === 'day' ? 'The day of the month' : key} divided by ${d.machines}: the rest names the machine.`, show([], () => false), { result: `${list(size)} rows` })
+      for (const q of d.only === undefined ? Q : [Q[d.only]]) {
+        const asked = key in q.knows ? [at(q.knows[key])] : every
+        const hit = (r: Row) => Object.entries(q.knows).every(([k, v]) => value(r, k) === v)
+        const have = every.filter((i) => B.rows.some((r) => at(value(r, key)) === i && hit(r)))
+        n.step(q.title, asked.length === 1 ? `The question says ${q.what}. So the machine is known before anybody is asked.` : `The question says ${q.what}, and nothing about ${key}. The rows could be anywhere, so all are asked, and the slowest one sets the pace.`, show(asked, hit), { result: `${count(asked.length, 'machine')} asked, ${have.length} ${have.length === 1 ? 'has' : 'have'} something` })
+      }
+      return n.done()
+    },
+  }),
+  /** One booking that needs two machines, without any protocol. */
+  half: view<{ first?: 'seats' | 'money' }>({
+    controls: (d) => [{ kind: 'choice', key: 'first', label: 'Commit first', options: [['seats', 'the seat'], ['money', 'the money']], value: d.first ?? 'seats' }],
+    make: (d, input) => {
+      const seat = (input.first ?? d.first ?? 'seats') === 'seats'
+      const n = db('One booking on two machines')
+      const booking: Relation = rail('booking', { cols: ['pnr', 'seat_no'], rows: (r) => Number(r.train_no) === 29417 })
+      const pay: Relation = rail('payment', { cols: ['pay_id', 'pnr', 'amount'], rows: (r) => [4103, 4110].includes(Number(r.pnr)) })
+      const show = (b: boolean, p: boolean, dead?: 'b' | 'p'): AnyPanel[] => [{ id: 't', kind: 'relations', tables: [
+        { ...booking, id: 'b', name: dead === 'b' ? 'Seats: no answer' : 'Seats: booking', tone: dead === 'b' ? 'gone' : undefined, rows: [...booking.rows, ...(b ? [{ id: 'new', cells: [4114, 'A1-5'], tone: 'now' as const }] : [])] },
+        { ...pay, id: 'p', name: dead === 'p' ? 'Money: no answer' : 'Money: payment', tone: dead === 'p' ? 'gone' : undefined, rows: [...pay.rows, ...(p ? [{ id: 'new', cells: [14, 4114, 2150], tone: 'now' as const }] : [])] },
+      ] }]
+      n.step('Two machines', 'One keeps the bookings, the other one the payments. Zoya wants seat A1-5 on 21 January and pays 2150.', show(false, false))
+      n.step(seat ? 'The seat first' : 'The money first', seat ? 'The first machine commits. Booking 4114 stands in its table, for good.' : 'The first machine commits. Payment 14 stands in its table, for good.', show(seat, !seat), { result: 'half of it is done' })
+      n.step('The other machine dies', seat ? 'Nobody took the money. And the first machine cannot take its commit back: the seat has been shown to others already.' : 'The money is gone, and there is no seat. The other order was not better.', show(seat, !seat, seat ? 'p' : 'b'), { result: seat ? 'a seat without a payment' : 'a payment without a seat' })
       return n.done()
     },
   }),
@@ -98,7 +239,7 @@ export const views: Views = {
       const show = (now: number): AnyPanel[] => [{ id: 't', kind: 'time', span: 17.5, now, clock: false, lanes: [{ id: 'a', name: 'A', x: 0 }, { id: 'c', name: 'C', x: 1 }, { id: 'b', name: 'B', x: 2 }], sends: all, moments: marks, braces: waits }]
       const step = (now: number, title: string, why: string, result?: string) => steps.push({ now, title, why, result })
       const steps: { now: number; title: string; why: string; result?: string }[] = []
-      step(2.9, 'The question', 'C is the coordinator. A shall take 500 from one account, and B shall add it to another. C asks both: could you commit, whatever happens now?')
+      step(2.9, 'The question', 'C is the coordinator. A has written the booking, and B the payment. Neither has committed. C asks both: could you commit, whatever happens now?')
       if (crash === 'before') {
         all.push(...both('yes', 3.4, 'yes', false, 'a'))
         mark('la', 'a', 3.1, 'ready')
@@ -137,7 +278,7 @@ export const views: Views = {
           } else {
             if (!no) mark('eb', 'b', 9.6, 'commit', 'done')
             all.push(...both('ack', 10.1, 'done', false, no ? 'a' : undefined))
-            step(12.8, no ? 'A undoes its part' : 'Both follow', no ? 'Nothing has changed on either side. The 500 are still where they were.' : `Both write “commit” and let go of their locks. C hears that both are done and may forget the transaction. That was ${messages2(2)} messages.`, end)
+            step(12.8, no ? 'A undoes its part' : 'Both follow', no ? 'No booking and no payment. It is as if nothing had happened.' : `Both write “commit” and let go of their locks. C hears that both are done and may forget the transaction. That was ${messages2(2)} messages.`, end)
           }
         }
       }
@@ -171,28 +312,28 @@ export const views: Views = {
   }),
   /** CAP: the cable between two copies is cut while one seat is left. */
   cut: view<{ way?: 'answer' | 'refuse' }>({
-    controls: (d) => [{ kind: 'choice', key: 'way', label: 'When the cable is cut', options: [['answer', 'answer all the same'], ['refuse', 'refuse']], value: d.way ?? 'answer' }],
-    make: (_, input) => {
-      const answer = input.way !== 'refuse'
+    controls: (d) => [{ kind: 'choice', key: 'way', label: 'While the cable is cut', options: [['answer', 'answer all the same'], ['refuse', 'refuse']], value: d.way ?? 'answer' }],
+    make: (d, input) => {
+      const answer = (input.way ?? d.way ?? 'answer') !== 'refuse'
       const n = db('One seat, two copies')
-      type Note = { d: string; m: string; a?: string; r?: string }
-      const show = (x: Note, cut: boolean, lit: string[], packets: MapPanel['packets'] = [], bad: string[] = []): AnyPanel[] => {
-        const tone = (id: string) => (bad.includes(id) ? 'bad' as const : lit[0] === id ? 'now' as const : lit.includes(id) ? 'seen' as const : undefined)
-        return [{ id: 'm', kind: 'map', nodes: [
-          { id: 'asha', part: 'person', name: 'Asha', note: x.a, at: [0, 0], tone: tone('asha') }, { id: 'delhi', part: 'database', name: 'Delhi', note: x.d, at: [1, 0], tone: tone('delhi') },
-          { id: 'mumbai', part: 'database', name: 'Mumbai', note: x.m, at: [2, 0], tone: tone('mumbai') }, { id: 'ravi', part: 'person', name: 'Ravi', note: x.r, at: [3, 0], tone: tone('ravi') },
-        ], links: [{ a: 'asha', b: 'delhi' }, { a: 'delhi', b: 'mumbai', state: cut ? 'cut' : undefined }, { a: 'mumbai', b: 'ravi' }], packets }]
-      }
-      n.step('Two copies', 'One seat is left on a train. Both cities know it, and each change is told to the other side at once.', show({ d: '1 seat', m: '1 seat' }, false, []))
-      n.step('The cable is cut', 'Both machines are alive, and each has its own customers. But neither can ask the other one. Nobody can prevent this for ever: cables break.', show({ d: '1 seat', m: '1 seat' }, true, []))
+      const run = rail('run', { rows: (r) => r.train_no === 29101 && r.day === '16 Jan' })
+      const LOG: [string, string, string][] = answer
+        ? [['Delhi', 'Meera books', '1 seat: booked'], ['Mumbai', 'Imran books', '1 seat: booked'], ['both', 'cable is back', '2 bookings, 1 seat']]
+        : [['Delhi', 'Meera books', 'refused'], ['Mumbai', 'Imran looks', 'refused'], ['both', 'cable is back', 'Meera has it']]
+      const show = (left: [number, number], k: number, o: { cut?: boolean; lit?: 0 | 1 | 2; bad?: boolean } = {}): AnyPanel[] => [
+        { id: 't', kind: 'relations', title: o.cut ? 'The cable between them is cut' : 'Each change goes to the other side', tables: (['Delhi', 'Mumbai'] as const).map((city, i) => ({ ...run, id: city, name: `${city}: run`, rows: run.rows.map((r) => ({ ...r, cells: [...r.cells.slice(0, -1), left[i]], tone: o.bad ? 'bad' as const : o.lit === i || o.lit === 2 ? 'now' as const : undefined })) })) },
+        { id: 'l', kind: 'table', cols: ['Machine', 'Asked', 'Answer'], rows: LOG.slice(0, k).map((c, i) => ({ id: `l${i}`, cells: c, tone: i === k - 1 ? (o.bad ? 'bad' as const : 'now' as const) : undefined })) },
+      ]
+      n.step('Two copies', 'One seat is left on train 29101. Both cities can sell it, and each change is told to the other side before the passenger hears “booked”.', show([1, 1], 0))
+      n.step('The cable is cut', 'Both machines are alive, and each has its own passengers. But neither can ask the other one. No design prevents this: cables break.', show([1, 1], 0, { cut: true }))
       if (answer) {
-        n.step('Asha books in Delhi', 'Delhi answers with what it has. The seat is sold, and Mumbai does not hear of it.', show({ d: '0 seats', m: '1 seat', a: 'booked' }, true, ['asha', 'delhi']), { result: 'Asha has the seat' })
-        n.step('Ravi books in Mumbai', 'Mumbai still shows one seat. It is an old value, but Mumbai cannot know that. Ravi gets an answer too, and at once.', show({ d: '0 seats', m: '0 seats', a: 'booked', r: 'booked' }, true, ['ravi', 'mumbai']), { result: 'both got an answer' })
-        n.step('The cable is whole again', 'Now the two copies compare notes: two bookings for one seat. Somebody has to write a kind letter. For a counter of likes this would not matter at all.', show({ d: '−1 seats', m: '−1 seats', a: 'booked', r: 'booked' }, false, [], [], ['delhi', 'mumbai']), { result: 'available, but not consistent' })
+        n.step('Meera books in Delhi', 'Delhi answers with what it has. The seat is sold, and Mumbai does not hear of it.', show([0, 1], 1, { cut: true, lit: 0 }), { result: 'Meera has the seat' })
+        n.step('Imran books in Mumbai', 'Mumbai still shows one seat. It is an old value, but Mumbai cannot know that.', show([0, 0], 2, { cut: true, lit: 1 }), { result: 'both got an answer' })
+        n.step('The cable is whole again', 'Now the copies compare their logs: two bookings for one seat. Somebody must decide who has to stand. For a counter of page views this would not matter.', show([0, 0], 3, { bad: true }), { result: 'available, but not consistent' })
       } else {
-        n.step('Asha wants to book', 'Delhi cannot tell Mumbai. So it refuses to sell: better no answer than a wrong one.', show({ d: '1 seat', m: '1 seat', a: 'try later' }, true, ['asha', 'delhi']), { result: 'no booking' })
-        n.step('Ravi hears the same', 'Mumbai refuses as well. The seat stands empty, although both machines work.', show({ d: '1 seat', m: '1 seat', a: 'try later', r: 'try later' }, true, ['ravi', 'mumbai']), { result: 'nobody got an answer' })
-        n.step('The cable is whole again', 'Asha tries once more, both copies change together, and Ravi sees 0 seats. Nobody ever saw something wrong.', show({ d: '0 seats', m: '0 seats', a: 'booked', r: 'sold out' }, false, ['delhi', 'mumbai']), { result: 'consistent, but not available' })
+        n.step('Meera wants to book in Delhi', 'Delhi cannot tell Mumbai. So it refuses to sell: better no answer than a wrong one.', show([1, 1], 1, { cut: true, lit: 0 }), { result: 'no booking' })
+        n.step('Imran asks in Mumbai', 'Mumbai refuses as well: perhaps its number is old. The seat stands empty, although both machines work.', show([1, 1], 2, { cut: true, lit: 1 }), { result: 'nobody got an answer' })
+        n.step('The cable is whole again', 'Meera tries once more, and both copies change together. Nobody ever saw something wrong.', show([0, 0], 3, { lit: 2 }), { result: 'consistent, but not available' })
       }
       return n.done()
     },

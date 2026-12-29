@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/log",
+  "title": "The log travels",
+  "hint": "The follower does what a database does after a crash.",
+  "wide": true,
+  "data": {}
+}

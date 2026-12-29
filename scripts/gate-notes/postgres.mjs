@@ -180,7 +180,35 @@ for (const [name, count, table, where] of [['one train, one day', ASKS[2][1], 'r
   big.copy.push(c)
 }
 
-const facts = { version: (await one('SHOW server_version')).server_version, life, broken, sizes, pages, memory, big }
+/* ------------------------------------------------ chapter 20: documents, paths and a time limit, in tables */
+const DOC = `SELECT b.pnr, jsonb_build_object('pnr', b.pnr, 'passenger', jsonb_build_object('name', p.name, 'phone', p.phone), 'train', t.name, 'day', b.day, 'seat', b.seat_no,
+  'paid', (SELECT jsonb_agg(amount ORDER BY pay_id) FROM payment WHERE pnr = b.pnr)) AS doc FROM booking b JOIN passenger p USING (pid) JOIN train t USING (train_no)`
+await pg.exec(`SET search_path = public; UPDATE booking SET status = 'CNF', seat_no = 'B2-17' WHERE pnr = 4102; CREATE SCHEMA more; CREATE TABLE more.ticket AS ${DOC}`)
+const stores = { docs: await all('SELECT pnr, doc FROM more.ticket WHERE pnr IN (4101, 4102, 4103, 4111) ORDER BY pnr') }
+/** Rows that a statement changed or gave, or the reason why it was refused. */
+const tried = async (sql) => { try { const r = await pg.query(sql); return { sql, rows: r.affectedRows || r.rows.length } } catch (e) { return { sql, error: e.message } } }
+await pg.exec('BEGIN')
+stores.phone = [
+  await tried(`UPDATE more.ticket SET doc = jsonb_set(doc, '{passenger,phone}', '"90000 11099"') WHERE doc->'passenger'->>'phone' = '90000 11001'`),
+  await tried(`UPDATE passenger SET phone = '90000 11099' WHERE pid = 1`),
+  await tried(`INSERT INTO more.ticket VALUES (4114, '{"pnr": 4114, "passenger": {"name": "Zoya Sheikh", "fone": "90000 11008"}}')`),
+  await tried(`SELECT pnr FROM more.ticket WHERE doc->'passenger'->>'phone' = '90000 11008'`),
+]
+await pg.exec('ROLLBACK')
+stores.phone.push(await tried(`INSERT INTO passenger (pid, name, fone, city) VALUES (9, 'Zoya Sheikh', '90000 11009', 'Bhopal')`))
+stores.routes = {}
+const TRIPS = `WITH RECURSIVE way(code, trains, path) AS (
+  SELECT code, 0, ARRAY[code] FROM station WHERE code = $1
+  UNION ALL
+  SELECT t.to_code, trains + 1, path || t.to_code FROM way JOIN train t ON t.from_code = way.code WHERE t.to_code <> ALL (path)
+) SELECT code, trains, path FROM way ORDER BY trains, path`
+for (const { code } of await all('SELECT code FROM station')) stores.routes[code] = (await pg.query(TRIPS, [code])).rows
+await pg.exec("CREATE TABLE more.hold (seat text PRIMARY KEY, pid int, until timestamptz)")
+const HOLD = (pid, min) => `INSERT INTO more.hold VALUES ('A1-5', ${pid}, '2027-01-10 10:00+00'::timestamptz + interval '${min + 10} min') ON CONFLICT (seat) DO UPDATE SET pid = excluded.pid, until = excluded.until WHERE more.hold.until <= '2027-01-10 10:00+00'::timestamptz + interval '${min} min'`
+stores.hold = []
+for (const [pid, min] of [[1, 0], [2, 9], [2, 10]]) stores.hold.push({ pid, min, rows: (await pg.query(HOLD(pid, min))).affectedRows })
+
+const facts = { version: (await one('SHOW server_version')).server_version, life, broken, sizes, pages, memory, big, stores }
 const files = {
   [OUT.ts]: `/* Written by scripts/gate-notes/postgres.mjs: what PostgreSQL ${facts.version} answered. Do not edit by hand. */\nexport const POSTGRES = ${JSON.stringify(facts, null, 1)}\n`,
   [OUT.json]: `${JSON.stringify(facts)}\n`,

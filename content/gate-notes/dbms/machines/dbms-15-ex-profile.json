@@ -1,9 +1,0 @@
-{
-  "kind": "database",
-  "view": "beyond/embed",
-  "title": "An address that changes",
-  "data": {
-    "orders": 3,
-    "way": "apart"
-  }
-}

@@ -1,0 +1,121 @@
+{
+  "kind": "database",
+  "view": "beyond/choose",
+  "title": "Your turn: six jobs",
+  "wide": true,
+  "data": {
+    "ask": "Six jobs of the booking system. Which shape fits each of them best?",
+    "yes": "Yes. Each time, the question that is asked most often chose the shape.",
+    "clue": "Finish the sentence “A thousand times a second, somebody asks for …”.",
+    "gaps": [
+      {
+        "key": "g0",
+        "label": "Book a seat and take the money, both or nothing",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "tables",
+        "no": {
+          "documents": "Seat and payment belong to different things. Two documents would have to change together.",
+          "keys and values": "The rule “no seat twice” would have to be kept by the program.",
+          "graph": "There is no path to follow.",
+          "vectors": "A seat is free or not. “Nearly free” does not help."
+        }
+      },
+      {
+        "key": "g1",
+        "label": "Who is logged in? A long code comes with every click",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "keys and values",
+        "no": {
+          "tables": "It works. But only one key is ever asked for, and the entry is thrown away after an hour.",
+          "documents": "Nobody asks for a part of it. The simpler store is enough.",
+          "graph": "There is no path to follow.",
+          "vectors": "The code must be exactly right, not similar."
+        }
+      },
+      {
+        "key": "g2",
+        "label": "Coach plans: each type of coach is described by other fields, and is always shown whole",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "documents",
+        "no": {
+          "tables": "Possible, but most columns would be empty for most coaches.",
+          "keys and values": "Good for showing it. But staff also search for coaches with a ramp.",
+          "graph": "A plan is one thing, not a net of things.",
+          "vectors": "The plan of one certain coach is wanted, not a similar one."
+        }
+      },
+      {
+        "key": "g3",
+        "label": "Which accounts are linked with this one over up to six shared cards or phones?",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "graph",
+        "no": {
+          "tables": "Six joins of a large table with itself. It works for two or three.",
+          "documents": "A chain does not end inside one document.",
+          "keys and values": "The program would have to fetch and follow every link itself.",
+          "vectors": "Linked is not the same as similar."
+        }
+      },
+      {
+        "key": "g4",
+        "label": "Find old answers for a complaint that uses other words",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "vectors",
+        "no": {
+          "tables": "LIKE finds the same letters, not the same meaning.",
+          "documents": "It would hold the texts well, but it cannot compare meanings.",
+          "keys and values": "There is no key that you could ask for.",
+          "graph": "Nobody has drawn lines between the texts."
+        }
+      },
+      {
+        "key": "g5",
+        "label": "Next year the ministry asks for reports that nobody knows today",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph",
+          "vectors"
+        ],
+        "answer": "tables",
+        "no": {
+          "documents": "Good for planned questions. The others you join by hand.",
+          "keys and values": "Then only questions by key are possible.",
+          "graph": "Sums over all rows are not its strength.",
+          "vectors": "Reports need exact sums."
+        }
+      }
+    ]
+  }
+}
