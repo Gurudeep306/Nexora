@@ -384,4 +384,4 @@ $365 \cdot 50{,}000 = 18{,}250{,}000$
 - Say what you give up, and begin with one database.
 :::
 
-Next: the revision chapter puts the whole course on a few sheets.
+That was the last lesson. The [formula sheet](lesson:formula-sheet) and the [trick sheet](lesson:trick-sheet) hold the whole GATE part on two pages.
