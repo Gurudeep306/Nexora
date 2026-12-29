@@ -1,5 +1,5 @@
 {
   "kind": "database",
-  "view": "example/disk",
+  "view": "example/hardware",
   "title": "One block of a disk"
 }

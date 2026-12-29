@@ -8,26 +8,23 @@
     "mark": 2,
     "cols": [
       {
-        "name": "roll",
+        "name": "pid",
         "max": 4
       },
       {
         "name": "name",
         "max": 40,
-        "used": 4
+        "used": 10
       },
       {
-        "name": "dept",
-        "max": 2
+        "name": "phone",
+        "max": 15,
+        "used": 11
       },
       {
-        "name": "year",
-        "max": 1
-      },
-      {
-        "name": "email",
-        "max": 33,
-        "used": 15
+        "name": "city",
+        "max": 30,
+        "used": 6
       }
     ]
   }

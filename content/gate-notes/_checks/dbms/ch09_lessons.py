@@ -1,7 +1,7 @@
 """Chapter 9: what the lessons and figures say, worked out again (_lib_storage.py lays records down byte by byte)."""
 import math
 
-from _figs09 import BLOCK, DISK, FIGS, FILE, RECORD, STUDENTS
+from _figs09 import BLOCK, DISK, FIGS, FILE, RECORD, BOOKINGS
 from _lib_storage import Page, clock, faults, lay, look, pool, worst_halvings
 
 FIGS.check()
@@ -15,8 +15,8 @@ def access(seek, rpm, rate, block):
 
 # ── disks-and-pages ─────────────────────────────────────────────────────────
 t = access(**DISK)[2]
-assert round(t) == 13 and 4 * 60 < STUDENTS * t / 1000 < 5 * 60  # "more than four minutes"
-assert STUDENTS * RECORD == 4_000_000 and BLOCK // RECORD == 20
+assert round(t) == 13 and 4 * 60 < 20_000 * t / 1000 < 5 * 60  # "more than four minutes"
+assert BLOCK // RECORD == 20 and round(FIGS["ladder"]["rows"][1]["ns"] / FIGS["ladder"]["rows"][0]["ns"]) == 1000
 assert math.isclose(13e6 / 100, 130_000)
 rows = {r["name"]: r["ns"] for r in FIGS["ladder"]["rows"]}
 assert rows["Disk"] / rows["Memory"] == 100_000
@@ -25,7 +25,7 @@ assert (10**4 - 1) > 255 and 10**4 - 1 <= 65535
 assert 1.2 < 100 * 13 / 1000 < 1.4 and (9 + 4.17 + 100 * 0.041) / 1000 < 0.02
 
 # ── records-in-blocks ───────────────────────────────────────────────────────
-assert lay(STUDENTS, RECORD, BLOCK) == 1000
+assert lay(BOOKINGS, RECORD, BLOCK) == 200_000 == FIGS["costs"]["blocks"]
 assert lay(15000, 90, 1024) == 1364 and 1364 * 11 == 15004 >= 15000
 f = FIGS["fill"]
 assert f["block"] // f["record"] == 4 and lay(f["n"], f["record"], f["block"]) == 250
@@ -42,10 +42,10 @@ for op in s["ops"]:
         p.drop(int(op[1:]))
     else:
         said.append(p.add(op[1:].split()[0], int(op.split()[1])))
-assert said == [0, 1, 2, None, 1]  # Omar does not fit at first, then gets slot 1
+assert said == [0, 1, 2, None, 1]  # Imran does not fit at first, then gets slot 1
 
 # ── file-organisations ──────────────────────────────────────────────────────
-assert 500 * t / 1000 > 6
+assert 20 < 100_000 * t / 60_000 < 23
 assert 400 * 2 + 10 * 500 == 5800 and 10 * 10 + 400 * (10 + 1000) == 404_100
 keys, per = FILE["keys"], FILE["per"]
 heap = [keys[i:i + per] for i in range(0, len(keys), per)]
@@ -57,7 +57,7 @@ assert next(i for i, b in enumerate(heap) if FILE["find"] in b) == 1
 new = sorted(keys + [FILE["add"]])
 assert [srt[i] != new[i * per:(i + 1) * per] for i in range(4)] == [False, True, True, True]
 assert str(2) in FIGS["ask-files"]["options"]
-assert worst_halvings(1000) == 10 and worst_halvings(3000) == 12
+assert worst_halvings(200_000) == 18 and worst_halvings(1000) == 10 and worst_halvings(3000) == 12
 b = FIGS["binary"]
 file = [[(i * b["per"] + k + 1) * b["step"] for k in range(b["per"])] for i in range(b["blocks"])]
 assert max(len(look(file, k)[0]) for k in range(file[-1][-1] + 2)) == worst_halvings(b["blocks"]) == 4

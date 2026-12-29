@@ -22,7 +22,12 @@ import './network.css'
 type Point = Extract<Item, { k: 'point' }>
 type Tex = Extract<Item, { k: 'tex' }>
 
-const at = (p: Pose, turn?: number) => `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
+const about = ({ spin }: Pose) => {
+  if (!spin) return ''
+  const [by, x, y, flat] = spin.map((v) => v?.toFixed(3))
+  return flat ? `translate(${x} ${y}) scale(1 ${flat}) rotate(${by}) scale(1 ${(1 / spin[3]!).toFixed(4)}) translate(${-spin[1]} ${-spin[2]}) ` : `rotate(${by} ${x} ${y}) `
+}
+const at = (p: Pose, turn?: number) => `${about(p)}translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
 
 export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureStage }) {
   const [box, width] = useBox<HTMLDivElement>()
@@ -165,6 +170,7 @@ function write(el: SVGElement | HTMLElement, it: Item, p: Pose) {
   el.style.opacity = p.o >= 1 ? '' : p.o.toFixed(3)
   if (it.k === 'path') {
     if (p.d) el.setAttribute('d', p.d)
+    if (p.spin) el.setAttribute('transform', about(p))
     // A curve on its way: a dash as long as the part that is drawn (pathLength is 1).
     if (p.drawn !== undefined && p.drawn < 1) {
       el.setAttribute('pathLength', '1')
@@ -188,6 +194,7 @@ function Shape({ it, keep }: { it: Exclude<Item, Point | Tex | { k: 'window' }>;
   const look = { 'data-tone': it.tone, 'data-layer': it.layer, ref: keep as (el: SVGElement | null) => void }
   if (it.k === 'path') return <path className={it.cls} {...look} d={it.d} />
   if (it.k === 'rect') return <rect className={it.cls} {...look} width={it.w} height={it.h} rx={it.r} />
+  if (it.k === 'img') return <image className={it.cls} {...look} href={it.href} width={it.w} height={it.h} preserveAspectRatio="none" />
   if (it.k === 'part')
     return (
       <g className="nt-part" {...look}>

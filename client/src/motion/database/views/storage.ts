@@ -1,7 +1,8 @@
 /* Chapter 9, storage: the disk, records in blocks, file organisations, the buffer. Worked out by ../rules/storage.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
-import { db, type AnyPanel, type Page, type Tone } from '../picture.ts'
+import { db, type AnyPanel, type HardwareMark, type Page, type Tone } from '../picture.ts'
 import { views as buffers } from '../storage/buffer.ts'
+import { angle, head, HUB, PIVOT, radius } from '../storage/hardware.ts'
 import { more, ms, num } from '../storage/say.ts'
 import { access, asks, binary, blocksOf, buffer, compact, freeIn, intBytes, organise, perBlock, slotIn, slotOut, slotted, touches, type FileOp, type Org, type Policy, type Slotted } from '../rules/storage.ts'
 
@@ -18,6 +19,48 @@ function felt(seconds: number): string {
 const ORG: Record<Org, string> = { heap: 'Heap', sorted: 'Sorted', hash: 'Hashed' }
 
 export const views: Views = {
+  /** A booking is wanted: what the parts of a hard disk do for it. */
+  disk: view<Disk & { row: number; neighbour: number }>({
+    make: (d) => {
+      const t = access(d)
+      const n = db('A hard disk reads one block')
+      const at = (track: number, away: number, marks: HardwareMark[] = [], lit = true): AnyPanel[] => [{ id: 'disk', kind: 'hardware', of: 'disk', head: track, away, marks: [...(lit ? [{ id: 's', track: 3, sector: true, tone: 'now' as const }] : []), ...marks] }]
+      /** A place on the wanted track, by its angle from the hub. */
+      const on = (deg: number): [number, number, number] => [HUB[0] + radius(3) * Math.cos((deg * Math.PI) / 180), HUB[1] + radius(3) * Math.sin((deg * Math.PI) / 180), 1.62]
+      n.step(`Booking ${d.row} is wanted`, 'The database looks into memory first, which takes 100 nanoseconds. The row is not there. So this machine must work: discs that turn, and an arm that moves.', at(0, 0, [
+        { id: 'p', name: 'platter', at: [2.4, 9.3, 1.62], to: [3, 7.6, 1.62] },
+        { id: 'a', name: 'arm', at: [12.9, 5.2, 1.78], to: [(head(0)[0] + PIVOT[0]) / 2, (head(0)[1] + PIVOT[1]) / 2, 1.9] },
+        { id: 'h', name: 'head', at: [7.6, 0.2, 1.62], to: [head(0)[0], head(0)[1], 1.8] },
+      ], false))
+      n.step('A track, and a sector on it', 'The data lies in circles on the platter: the tracks. Each track is cut into sectors. The bright piece holds our booking.', at(0, 235, [{ id: 't', name: 'track', at: [2.6, 9.2, 1.62], to: on(132) }]))
+      n.step('The arm swings to the track', `This is the seek. The arm is a piece of metal, and it must stop exactly over the track. About ${ms(d.seek)} milliseconds.`, at(3, 130), { result: `${ms(d.seek)} ms` })
+      n.step('The platter brings the sector', `The head cannot go to it. It waits until the sector comes round: half a turn on average, ${ms(t.wait)} ms at ${num(d.rpm)} turns a minute.`, at(3, 0), { result: `${ms(d.seek + t.wait)} ms` })
+      n.step('The block passes under the head', `Now ${num(d.block)} bytes are read, in only ${ms(t.transfer)} ms. It is always a whole block: booking ${d.row} and 19 others.`, at(3, -24, [{ id: 'b', name: '20 bookings', at: [HUB[0] - 2, 1.2, 1.62], to: on(angle(3) + 30), tone: 'now' }]), { result: `${ms(t.total)} ms` })
+      n.step(`Booking ${d.neighbour} is wanted next`, 'It came with the same block and still stands in memory. The disk has nothing to do.', at(3, -24), { result: '100 ns' })
+      return n.done()
+    },
+  }),
+  /** The same request to an SSD: no moving part, but its own rule for changes. */
+  flash: view({
+    make: () => {
+      const n = db('An SSD reads one page')
+      const board = (marks: HardwareMark[]): AnyPanel[] => [{ id: 'x', kind: 'hardware', of: 'ssd', marks }]
+      const chip = (marks: HardwareMark[]): AnyPanel[] => [{ id: 'x', kind: 'hardware', of: 'flash', marks }]
+      n.step('Nothing moves here', 'An SSD is a board with chips. The controller takes the request. The data lies in the flash chips.', board([
+        { id: 'c', chip: 'controller', quiet: true, name: 'controller', at: [2.35, -0.1, 0.4] }, { id: 'f', chip: 'flash1', quiet: true, name: 'flash chips', at: [9.2, -0.1, 0.4] }, { id: 'g', chip: 'flash2', quiet: true },
+      ]))
+      n.step('Inside a flash chip', 'Pages lie on top of each other in blocks. A page has 4 to 16 KB. A real block has hundreds of pages, here there are six.', chip([
+        { id: 'b', pages: [0, 0, 5], quiet: true, name: 'a block', at: [1.8, -0.2, -0.4] }, { id: 'p', pages: [3, 2, 2], name: 'a page', at: [11.2, -0.2, -0.4], tone: 'now' },
+      ]))
+      n.step('Read a page', 'The controller turns the address into a chip, a block and a page. There is no arm to move and nothing to wait for.', chip([{ id: 'p', pages: [1, 3, 3], tone: 'now' }]), { result: 'about 0.1 ms' })
+      n.step('Read one far away', 'Another block, the same time. So scattered pages cost far less here than on a hard disk.', chip([{ id: 'p', pages: [3, 5, 5], tone: 'now' }]), { result: 'about 0.1 ms' })
+      n.step('Change a page', 'A page cannot be written twice. The new version goes to a free page, and the old one only counts as deleted.', chip([
+        { id: 'old', pages: [1, 3, 3], tone: 'gone', name: 'old', at: [4.9, -0.2, -0.4] }, { id: 'new', pages: [2, 0, 0], tone: 'done', name: 'new', at: [8, -0.2, -0.4] },
+      ]))
+      n.step('Erase a block', 'Old pages are cleared later, and only a whole block at a time. The controller first copies away what is still needed.', chip([{ id: 'b', pages: [1, 0, 5], tone: 'bad', name: 'erased as a whole', at: [4.9, -0.2, -0.4] }]), { result: 'a few ms' })
+      return n.done()
+    },
+  }),
   /** One access of a disk: the arm, the turn, the block. */
   access: view<Disk>({
     controls: (d) => [
@@ -29,9 +72,9 @@ export const views: Views = {
       const t = access(o)
       const n = db('One access of a disk')
       const at = (head: number, away: number, now: number, tone: Tone | undefined, lines: [string, string][]): AnyPanel[] => [
-        { id: 'disk', kind: 'disk', tracks: 5, head, block: { track: 3, away, tone } },
+        { id: 'disk', kind: 'hardware', of: 'disk', head, away: away * 360, marks: [{ id: 's', track: 3, sector: true, tone }] },
         {
-          id: 'time', kind: 'lanes', beside: true, title: 'The clock, in ms', rows: [{ id: 'd', name: '' }], span: Math.ceil(t.total * 1.05), now,
+          id: 'time', kind: 'lanes', title: 'The clock, in ms', rows: [{ id: 'd', name: '' }], span: Math.ceil(t.total * 1.05), now,
           bars: [
             { id: 'seek', row: 'd', from: 0, to: o.seek, name: 'seek', tone: now > 0 && now <= o.seek ? 'now' : 'seen' },
             { id: 'wait', row: 'd', from: o.seek, to: o.seek + t.wait, name: 'wait', tone: now > o.seek && now < t.total ? 'now' : 'seen' },
@@ -43,7 +86,7 @@ export const views: Views = {
       const S: [string, string] = ['s', T`T_{seek} = ${ms(o.seek)}`]
       const W: [string, string] = ['w', T`T_{wait} = \tfrac12 \cdot \tfrac{60000}{${o.rpm}} = ${ms(t.wait)}`]
       const C: [string, string] = ['c', T`T_{copy} = \tfrac{${o.block}\,\text{B}}{${o.rate}\,\text{MB/s}} = ${ms(t.transfer)}`]
-      n.step('The block is elsewhere', 'The head stands over one track. The wanted block, the filled dot, lies on another one, somewhere on the turning platter.', at(1, 0.75, 0, undefined, []))
+      n.step('The block is elsewhere', 'The head stands over one track. The wanted block is the bright sector on another track, somewhere on the turning platter.', at(1, 0.75, 0, undefined, []))
       n.step('The arm moves: seek', `The arm swings to the right track. That is a mechanical movement: ${ms(o.seek)} ms on average.`, at(3, 0.5, o.seek, undefined, [S]))
       n.step('The platter turns: wait', `Now the head waits until the block comes round. With luck it is there at once, without luck a full turn is needed. On average it is half a turn: ${ms(t.wait)} ms.`, at(3, 0, o.seek + t.wait, 'now', [S, W]))
       n.step('The block passes: copy', `Only now data flows, and ${num(o.block)} bytes are through in ${ms(t.transfer)} ms. The bar is so thin that you hardly see it.`, at(3, -0.03, t.total, 'now', [S, W, C]), { result: `${ms(t.total)} ms in all` })
@@ -257,7 +300,7 @@ export const views: Views = {
   }),
   /** The same four operations as numbers, for a file of any size. */
   costs: view<{ blocks: number }>({
-    controls: (d) => [{ kind: 'number', key: 'b', label: 'Blocks in the file', min: 10, max: 2000, step: 10, value: d.blocks }],
+    controls: (d) => [{ kind: 'number', key: 'b', label: 'Blocks in the file', min: 10, max: 500000, step: 10, value: d.blocks }],
     make: (d, input) => {
       const b = Number(input.b ?? d.blocks)
       const g = Math.ceil(Math.log2(b))

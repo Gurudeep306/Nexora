@@ -17,13 +17,12 @@ updated: "2026-12-26"
 ---
 
 
-On result day 500 students open the college website in the same minute. The whole list of students is only 4 MB, less than one photo from your phone. Why does the page
-still hang? The answer is not how much is read, but **how often the disk is asked**.
+It is ten in the morning, and the seats for the festival trains are open. Thousands of people look up their bookings in the same minute. One booking is only 200 bytes, less than a short message. Why does the page still hang? The answer is not how much is read, but **how often the disk is asked**.
 
 :::why{#why}
 - **The problem:** The rows must survive when the power goes off, so they live on a disk. A program can compute only with what stands in memory.
 - **The obvious way:** Fetch each row from the disk at the moment it is needed, one row at a time.
-- **Where it hurts:** One trip to a disk takes about 13 milliseconds. For 20,000 rows, one trip each, that is more than four minutes.
+- **Where it hurts:** One trip to a disk takes about 13 milliseconds. For 20,000 bookings, one trip each, that is more than four minutes.
 - **The idea:** Make **few** trips and carry **much** each time. Rows travel in blocks, and a good database is one that needs few blocks.
 :::
 
@@ -36,16 +35,16 @@ still hang? The answer is not how much is read, but **how often the disk is aske
 - **Block access:** One read or one write of one block. Also called an I/O.
 :::
 
-## Asha wants to see her result
+## One booking comes from the disk
 
-The row of Asha lies on the disk. Watch where the time goes, and what else comes along with her row.
+Somebody opens booking 4107. The row lies on a hard disk. Here is one with its lid taken off. Follow the bright sector.
 
-:::machine{#fig-fetch spec="dbms-09-fetch" depth="quick"}
+:::machine{#fig-disk spec="dbms-09-disk" depth="quick"}
 :::
 
 - The look into memory is so short that it does not matter.
-- The trip to the disk is the whole waiting time.
-- A block brings neighbours with it. When Ravi asks next, his row is already there, for nothing.
+- The arm and the turning platter are the whole waiting time. The reading itself is over at once.
+- A block brings neighbours with it. When booking 4108 is wanted next, it is already there, for nothing.
 
 How large is the difference really? Nobody can feel a nanosecond, so let us stretch the clock.
 
@@ -56,6 +55,16 @@ While the disk brings one block, the processor could look into memory **a hundre
 
 This is why everything in this chapter and the next one is counted in **block accesses**.
 The comparisons and additions in between are left out, because they do not show.
+
+## An SSD has no arm
+
+Many computers have an SSD in place of a hard disk. It is about a hundred times faster, but it too hands out whole blocks.
+
+:::machine{#fig-flash spec="dbms-09-flash" depth="quick"}
+:::
+
+- Every page takes the same time, wherever it lies.
+- It is still a thousand times slower than memory. So block accesses are what counts here as well.
 
 ## Three ways to ask for less
 
@@ -239,7 +248,7 @@ About **12 times** faster in a row. On a hard disk with 9 ms for seek and wait, 
 
 ## How are values stored?
 
-**Picture it:** a form for the exam office has small boxes, one for each character. The number −4711 needs five boxes. But a computer can count in bits, and then the same number needs much less room.
+**Picture it:** a paper form has small boxes, one for each character. The number −4711 needs five boxes. But a computer can count in bits, and then the same number needs much less room.
 
 Shorter values mean more rows in a block, and so fewer trips to the disk.
 

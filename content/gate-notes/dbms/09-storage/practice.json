@@ -548,23 +548,23 @@
     "id": "nx-dbms-09-03-q03",
     "type": "MSQ",
     "marks": 1,
-    "text": "A heap file is sorted by `roll`, without leaving free places. Which operations on it need fewer block accesses afterwards?",
+    "text": "A heap file of bookings is sorted by `pnr`, without leaving free places. Which operations on it need fewer block accesses afterwards?",
     "options": [
       {
         "l": "A",
-        "t": "Find the student with a given roll"
+        "t": "Find the booking with a given PNR"
       },
       {
         "l": "B",
-        "t": "Read all students"
+        "t": "Read all bookings"
       },
       {
         "l": "C",
-        "t": "Insert a new student with any roll"
+        "t": "Insert a booking with any PNR"
       },
       {
         "l": "D",
-        "t": "List the students with rolls from 100 to 200"
+        "t": "List the bookings with PNRs from 4100 to 4200"
       }
     ],
     "answer": [

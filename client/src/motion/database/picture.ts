@@ -273,15 +273,33 @@ export interface BlocksPanel extends Base {
   arrows?: { from: string; to: string; tone?: Tone }[]
 }
 
-/* -------------------------------------------------------------- the disk */
+/* -------------------------------------------------------------- hardware */
 
-/** A platter from above. The arm stands over a track; the wanted block comes round to it. */
-export interface DiskPanel extends Base {
-  kind: 'disk'
-  tracks: number
-  /** The track under the head; 0 is the outermost. */
-  head: number
-  block: { track: number; /** Turns until its beginning is under the head: 0.4, then 0; a little below 0 when it has passed. */ away: number; name?: string; tone?: Tone }
+/** A mark on a picture of hardware: a sector on a track, some pages of a block, a chip. Its name stands at `at`, with a line to `to` (cm of the model). */
+export interface HardwareMark {
+  id: string
+  name?: string
+  tone?: Tone
+  at?: [x: number, y: number, z: number]
+  to?: [x: number, y: number, z: number]
+  /** 0 is the outermost of 5. Cut into sectors; with `sector` one of them is lit. */
+  track?: number
+  sector?: boolean
+  /** The block, its first and its last page (0 is the lowest). */
+  pages?: [block: number, from: number, to: number]
+  chip?: 'controller' | 'memory' | 'flash1' | 'flash2'
+  /** An outline only. */
+  quiet?: boolean
+}
+/** An open hard disk, an SSD or the inside of a flash chip, rendered from a 3D model (scripts/dbms/parts/storage.py). */
+export interface HardwarePanel extends Base {
+  kind: 'hardware'
+  of: 'disk' | 'ssd' | 'flash'
+  /** The track under the head. */
+  head?: number
+  /** Degrees until the lit sector is under the head: 200, then 0; below 0 when it has passed. */
+  away?: number
+  marks?: HardwareMark[]
 }
 
 /* ------------------------------------------------- fields of pairs */
@@ -331,7 +349,7 @@ export type DbPanel =
   | PagesPanel
   | FdsPanel
   | BlocksPanel
-  | DiskPanel
+  | HardwarePanel
   | GridPanel
   | RingPanel
   | CubePanel
