@@ -155,8 +155,8 @@ export const views: Views = {
   normalise: view<{ tries: { name: string; fds: string }[]; goals: { ask: string; why: string; want: Want; fds: string }[] }>({
     problems: (d) => d.goals.filter((g) => !WANT[g.want]).map((g) => `there is no wish “${g.want}”`),
     controls: (d) => [
-      { kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: MOST },
-      { kind: 'text', key: 'more', label: 'Columns that no line names', tries: [''], max: 24, empty: 'none' },
+      { kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 400 },
+      { kind: 'text', key: 'more', label: 'More columns', tries: [''], max: 24, empty: 'none' },
       { kind: 'choice', key: 'see', label: 'Look at', options: [['all', 'Everything'], ['closures', 'Closures'], ['keys', 'Keys'], ['form', 'Normal form'], ['3nf', '3NF tables'], ['bcnf', 'BCNF tables']] },
     ],
     goals: (d) => d.goals.map((g): Goal => ({ ask: g.ask, why: g.why, solution: { fds: g.fds.split(';').map((s) => s.trim()).join('\n'), more: '', see: 'all' }, met: (input) => { try { return WANT[g.want](...any(input)) } catch { return false } } })),

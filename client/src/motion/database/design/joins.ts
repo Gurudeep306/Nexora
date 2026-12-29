@@ -140,7 +140,7 @@ export const views: Views = {
   }),
   /** The reader's own split, under any of the three questions. */
   splitLab: view<{ tries: Schema[]; parts: string[] }>({
-    controls: (d) => [own(d.tries, 5), { kind: 'text', key: 'parts', label: 'Parts', tries: d.parts, max: 24 }, { kind: 'choice', key: 'ask', label: 'Look at', options: [['all', 'All three'], ['chase', 'The chase'], ['keep', 'Dependencies']] } as Control],
+    controls: (d) => [own(d.tries), { kind: 'text', key: 'parts', label: 'Parts', tries: d.parts, max: 24 }, { kind: 'choice', key: 'ask', label: 'Look at', options: [['all', 'All three'], ['chase', 'The chase'], ['keep', 'Dependencies']] } as Control],
     make: (_, input) => {
       const parts = (input.parts ?? '').split(/[;,/ ]+/).filter(Boolean).map((p) => attrs(p))
       if (parts.length < 2 || parts.length > 4) throw new Error('Write 2 to 4 parts with spaces between them, for example AB BC.')
