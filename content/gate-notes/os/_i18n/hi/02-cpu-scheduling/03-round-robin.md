@@ -1,6 +1,6 @@
 ---
 title: "Round robin और time quantum"
-source: "54a8de3715e140cfe26ddf275e727de88321391b"
+source: "b0025ef5a0958b454e8d45a5ad9e5d39536cb904"
 ---
 
 30 विद्यार्थी अपने-अपने संदेह लेकर शिक्षिका के दरवाज़े पर खड़े हैं। किसी को 20 मिनट चाहिए, किसी को सिर्फ 10 सेकंड। शिक्षिका पहले से नहीं जान सकतीं कि किसे कितना समय लगेगा, क्योंकि विद्यार्थी खुद भी नहीं बता सकते।
@@ -89,6 +89,15 @@ Queue FIFO है और preempt किए गए processes tail पर फि�
 :::
 
 पाठ 1 के FCFS से तुलना कीजिए: वहाँ average turnaround time 10, average waiting time 5.5 और average response time 5.5 थे। round robin में turnaround time और waiting time **खराब** हैं (11.5 और 7), लेकिन response time **बहुत बेहतर** है (1.75)। round robin का स्वभाव 1 पंक्ति में समझिए: सबको जल्दी पहला turn मिलता है, लेकिन jobs देर से पूरे होते हैं, क्योंकि हर job के बीच बाकी jobs के turns आते रहते हैं।
+
+**खुद करके देखिए: quantum को घटाइए-बढ़ाइए।** अब timer आपके हाथ में है। कार्ड पर बनी पट्टी बताती है कि उस process का कितना काम अभी बाकी है।
+
+:::machine{#fig-robin spec="os-02-robin" depth="quick"}
+:::
+
+- **Quantum 1:** औसत response time केवल 0.75 है, लेकिन बदलाव सबसे अधिक होते हैं।
+- **Quantum 8:** अब किसी को बीच में नहीं रोका जाता। यह फिर से FCFS है।
+- **A switch costs 1:** धारीदार हिस्से वह समय हैं जिसमें किसी का कोई काम नहीं होता।
 
 :::note{#rr-gate-note title="GATE में यह बात क्यों ज़रूरी है" depth="quick"}
 GATE 2012 और 2020 में round robin के लिए completion order और average turnaround time का अंतर पूछा गया है—दोनों सीधे chart से मिलते हैं। **आम गलती:** हर slice के बाद queue लिखना भूल जाना, या preempt किए गए process को उसी क्षण आए process से पहले queue में रख देना। queue का 1 update छूटने से पूरा उत्तर बदल जाता है।
@@ -392,6 +401,13 @@ Turnaround time बढ़ता है, घटता है, फिर बढ़
 
 - $q = 5$ पर P1 (burst 5) अपने पहले turn में ही पूरा हो जाता है; उसे आखिर में लौटना नहीं पड़ता।
 - $q = 6$ पर कोई नया process 1 turn में नहीं समाता, लेकिन अब P3, P4 से पहले 6 units चलता है, जिससे P4 और पीछे चला जाता है।
+
+अब बिंदु को खुद खींचिए। हर quantum के लिए चार्ट फिर से बनता है।
+
+:::machine{#fig-sweep spec="os-02-sweep" depth="quick"}
+:::
+
+**Two long, two short** भी आज़माइए, और वह जगह ढूँढिए जहाँ रेखा नीचे गिरती है: वहाँ एक और process एक ही बारी में पूरा हो जाता है।
 
 सामान्य सबक, जो Silberschatz में भी है: average turnaround time तब अच्छा होता है जब **ज़्यादातर processes अपना burst 1 quantum के भीतर पूरा कर लें**। इन बिंदुओं के बीच वह किसी भी दिशा में जा सकता है।
 

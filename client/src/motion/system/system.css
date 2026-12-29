@@ -1,0 +1,26 @@
+/* Nexora Motion, system: trays, cards and the chip of the Operating Systems figures (panels/places.ts), on the desk of computer.css. */
+.cu-desk text.nt-cell-v[data-tone='gone'] { fill: var(--text-2); }
+.nt text.sy-place-n { font-size: 12px; font-weight: 600; fill: var(--fig-line); }
+.nt text.sy-place-n[data-tone='now'] { fill: var(--fig-accent); }
+.sy-tray { fill: rgb(0 0 0 / 0.24); stroke: #35434b; stroke-width: 1px; }
+.sy-tray[data-tone='now'] { stroke: var(--fig-accent); }
+.sy-tray[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-chip { opacity: 0.85; }
+.sy-chip-edge { fill: none; stroke: #4d5d66; stroke-width: 1.5px; }
+.sy-chip-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-chip-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-way { fill: none; stroke: #64767f; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.sy-card { fill: var(--nt-key); stroke: #64767f; stroke-width: 1px; }
+.sy-card[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-card[data-tone='seen'] { stroke: #c9d2d6; stroke-width: 1.5px; }
+.sy-card[data-tone='done'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.sy-card[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt text.sy-card-n { font: 600 12.5px var(--fig-mono); }
+.nt text.sy-card-v { font: 600 11px var(--fig-mono); fill: var(--text-2); }
+.nt text.sy-card-s { font-size: 11px; fill: var(--text-2); }
+.nt text:is(.sy-card-n, .sy-card-v, .sy-card-s):is([data-tone='now'], [data-tone='done']) { fill: var(--fig-on-ink); }
+.sy-track { fill: rgb(255 255 255 / 0.14); }
+.sy-fill { fill: #7ef0c0; }
+.sy-track[data-tone='now'] { fill: rgb(0 0 0 / 0.2); }
+.sy-fill[data-tone='now'] { fill: #14181a; }
+.cu-desk .nt-hatch[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }

@@ -17,7 +17,7 @@ sources:
   - "Stallings, Operating Systems: Internals and Design Principles, 9th ed., Chapter 9 (9.2 scheduling algorithms: round robin and time slicing, the quantum against a typical interaction, the unfairness to I/O-bound processes, virtual round robin)."
   - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Chapter 7 (round robin, response time against turnaround time, amortising the cost of a context switch)."
   - "PYQs: src/gate/questions.json (cse-1993-ii-a-7-10, cse-1996-a-45, cse-1997-a-21, cse-1998-a-52, cse-2012-cs-31, cse-2014-2-cs-32, cse-2020-cs-50, cse-2022-cs-32, it-2008-it-55) with the verified solutions in src/gate/solutions; every key re-derived in ch2_l03_round_robin.py."
-updated: "2026-12-03"
+updated: "2026-12-29"
 ---
 
 Thirty students wait outside a teacher's door with doubts. One needs twenty minutes. Another needs ten seconds. The teacher cannot know in advance who is who, because the students cannot tell either.
@@ -119,6 +119,15 @@ Compare with FCFS from Lesson 1: there the averages were turnaround 10, waiting 
 robin is **worse** on turnaround and waiting (11.5 and 7) and **far better** on response (1.75). This is the
 character of round robin in one line: it gives everyone a quick first turn, at the price of finishing jobs
 later, because every job is interleaved with every other one.
+
+**Try it: pull the quantum up and down.** The timer is yours now. The bar on a card shows how much work that process still has.
+
+:::machine{#fig-robin spec="os-02-robin" depth="quick"}
+:::
+
+- **Quantum 1:** the mean response time is only 0.75, but there are the most changes.
+- **Quantum 8:** nobody is interrupted any more. It is FCFS again.
+- **A switch costs 1:** the hatched pieces are time in which nobody gets any work done.
 
 :::note{#rr-gate-note title="Why this matters in GATE" depth="quick"}
 GATE 2012 and 2020 ask for the completion order and for average-turnaround differences under round robin —
@@ -498,6 +507,13 @@ The turnaround goes up, down, up, down. What drives it is **whether processes fi
 
 - At $q = 5$, P1 (burst 5) finishes in its first turn instead of coming back at the end.
 - At $q = 6$ nothing new fits into one turn, but P3 now runs 6 units before P4, which pushes P4 later.
+
+Now pull the point yourself. The chart is drawn again for every quantum.
+
+:::machine{#fig-sweep spec="os-02-sweep" depth="quick"}
+:::
+
+Try **Two long, two short** as well, and look for the place where the curve falls: there, one more process finishes within a single turn.
 
 The general lesson, also in Silberschatz: average turnaround is good when **most processes finish their burst within one quantum**. Between those points it can move either way.
 
