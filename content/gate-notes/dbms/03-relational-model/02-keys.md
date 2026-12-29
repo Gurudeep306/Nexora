@@ -13,8 +13,9 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch03_lessons.py, ch03_tricks.py and ch03_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch03_tricks.py."
-  - "The definitions of superkey, candidate key, primary key and alternate key checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (relational model constraints)."
-updated: "2026-12-26"
+  - "Primary keys after E. F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970 (https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)."
+  - "And after the PostgreSQL documentation, Constraints (https://www.postgresql.org/docs/current/ddl-constraints.html)."
+updated: "2026-12-29"
 ---
 
 “Please send Ravi Kumar’s ticket again.” The clerk looks, and there are two passengers called Ravi Kumar. Which one?

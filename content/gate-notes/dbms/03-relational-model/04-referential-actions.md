@@ -13,8 +13,8 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch03_lessons.py, ch03_tricks.py and ch03_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch03_tricks.py."
-  - "The actions checked against the SQL standard as described in the PostgreSQL documentation (foreign keys, ON DELETE and ON UPDATE) and Silberschatz, Korth and Sudarshan, Database System Concepts (cascading actions in referential integrity)."
-updated: "2026-12-26"
+  - "The actions after the PostgreSQL documentation, Constraints (https://www.postgresql.org/docs/current/ddl-constraints.html)."
+updated: "2026-12-29"
 ---
 
 A passenger closes the account. The saved cards go too. The payments must stay: the tax office wants them for years. The reviews of old trips may stay, without a name. One delete, three foreign keys, three different wishes.

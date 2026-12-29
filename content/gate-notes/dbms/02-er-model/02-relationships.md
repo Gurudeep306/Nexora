@@ -13,8 +13,9 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "Cardinality, participation and the notations checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (relationship types, structural constraints, relationships of higher degree)."
-updated: "2026-12-26"
+  - "Cardinality, participation and the notations after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+  - "And after P. Chen, The Entity-Relationship Model: Toward a Unified View of Data, 1976 (https://www.comp.nus.edu.sg/~lingtw/papers/tods76.chen.pdf)."
+updated: "2026-12-29"
 ---
 
 A diamond joins Booking and Passenger. That is all it says. May one booking belong to two passengers? May a passenger have no booking at all?

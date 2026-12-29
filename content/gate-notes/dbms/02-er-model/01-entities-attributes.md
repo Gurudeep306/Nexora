@@ -13,8 +13,9 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "The symbols and the kinds of attributes checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (the entity-relationship model, Chen notation)."
-updated: "2026-12-26"
+  - "The symbols and the kinds of attributes after P. Chen, The Entity-Relationship Model: Toward a Unified View of Data, 1976 (https://www.comp.nus.edu.sg/~lingtw/papers/tods76.chen.pdf)."
+  - "And after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 The booking office of a railway calls you: “We want a database.” You ask what for, and you get two pages of text.

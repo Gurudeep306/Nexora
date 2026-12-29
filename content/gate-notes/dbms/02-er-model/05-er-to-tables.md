@@ -13,8 +13,8 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "The mapping rules checked against Silberschatz, Korth and Sudarshan, Database System Concepts (reduction to relational schemas), and Elmasri and Navathe, Fundamentals of Database Systems (ER-to-relational mapping algorithm)."
-updated: "2026-12-26"
+  - "The mapping rules after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 The drawing hangs on the wall and everybody agrees with it. But a database has no boxes and no diamonds. It has tables, and every cell holds one value. The boxes are easy. Where do you put a diamond?

@@ -13,11 +13,13 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch01_tricks.py."
-  - "The levels and both kinds of independence checked against Silberschatz, Korth and Sudarshan, Database System Concepts (view of data), and Elmasri and Navathe, Fundamentals of Database Systems (three-schema architecture)."
-updated: "2026-12-26"
+  - "The levels after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 1 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch1.pdf)."
+  - "The three schemas and both kinds of independence after R. McCloskey’s lecture notes on database concepts, University of Scranton (https://www.cs.scranton.edu/~mccloske/courses/cmps341/en_chap2_lec.html)."
+  - "Why programs should not depend on order, indexes or paths after E. F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970 (https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)."
+updated: "2026-12-29"
 ---
 
-Over the weekend the college moves its data to a faster disk, sorts the files anew and adds an index.
+Over the weekend the railway moves its bookings to a faster disk, sorts the files anew and adds an index.
 
 On Monday not one program has to be changed. In the last lesson one new
 field in a file was enough to break a program. What is different now?
@@ -38,17 +40,17 @@ field in a file was enough to break a program. What is different now?
 - **Data independence:** A level can change without a change in the level above it.
 :::
 
-## The guard at the gate
+## The conductor’s list
 
 You know that all programs ask the DBMS and never the files. Now look at how the DBMS answers.
 
-The guard at the gate has a small list: a name and a building. It is made for the guard. Behind
+The conductor of train 29101 has a small list on a tablet: seat, name, phone. It is made for the conductor. Behind
 it stand two tables, and behind the tables blocks on a disk.
 
 :::machine{#fig-sink spec="dbms-01-sink" depth="quick"}
 :::
 
-The question went down through two translations, and the answer came up through the same two. Nobody at the gate knows that there is a second table.
+The question went down through two translations, and the answer came up through the same two. The conductor does not know that there is a second table.
 
 ## How many levels do you need?
 
@@ -56,7 +58,7 @@ Try to do it with fewer.
 
 1. **One level: programs read files.** *Fails:* sort the file in a new way, and every program breaks.
 2. **Two levels: tables above files.** Programs name columns, and the DBMS finds the place. *Fails:* split a table in two, and each program that named it breaks. And
-   everybody sees everything, marks and salaries too.
+   everybody sees everything, phones and payments too.
 3. **Three levels: views above the tables.** Each group of users has its own picture. Split a table, and rewrite the views. The programs still see the old picture.
 
 Each level has its own description:
@@ -136,7 +138,7 @@ In a matching question first place the two ends. Files, blocks and indexes are i
 :::
 
 ::::example{#ex-two-views view="row" level="easy" title="Two views of one table" adds="there are many external schemas and one conceptual one" depth="quick"}
-The library sees roll, name and department of all students. The CS office sees roll, name and CGPA of its own students. How many external and how many conceptual schemas are there?
+The conductor sees number and name of the bookings for one train. The cashier sees number and money of all bookings. How many external and how many conceptual schemas are there?
 
 :::step{why="Each group of users has its own picture."}
 2 external schemas
@@ -155,7 +157,7 @@ The library sees roll, name and department of all students. The CS office sees r
 ::::
 
 ::::example{#ex-reorder view="row" level="medium" title="The rows are stored in another order" adds="order belongs to the file, not to the table" depth="quick"}
-The rows of `student` were sorted by roll number. Now they are grouped by department. Which schema changed?
+The rows of `booking` were sorted by number. Now they are grouped by train. Which schema changed?
 
 :::step{why="There are no new columns and no new facts."}
 The conceptual schema stays.
@@ -174,7 +176,7 @@ Only the **internal** schema.
 ::::
 
 ::::example{#ex-schema-or-state view="row" level="gate" title="Is it the schema or the state?" adds="a new row changes no schema at all" depth="quick"}
-On Monday three things happen. (P) 40 new students are entered. (Q) The table `student` gets a column `email`. (R) The file of `student` grows by 2 blocks because of P. Which of them changes a schema?
+On Monday three things happen. (P) 40 new bookings are entered. (Q) The table `passenger` gets a column `email`. (R) The file of `booking` grows by 2 blocks because of P. Which of them changes a schema?
 
 :::step{why="New rows come, but the description of the table is the same."}
 P changes only the **instance**.
@@ -189,7 +191,7 @@ R changes no schema.
 :::
 
 :::answer
-**Only Q.**
+**Only Q.** Orders that change a schema are called **DDL** (data definition). Orders that work with rows, such as P, are **DML** (data manipulation).
 :::
 ::::
 
@@ -206,9 +208,9 @@ R changes no schema.
 **Picture it:** you are the administrator and want to change something on a Friday evening.
 
 Before you do it, you want to know who must work on Monday: nobody, you alone, or every programmer
-of the college. The answer depends on the level that you touch.
+of the railway. The answer depends on the level that you touch.
 
-:::machine{#fig-shift spec="dbms-01-shift" depth="quick"}
+:::machine{#fig-change spec="dbms-01-change" depth="quick"}
 :::
 
 Look at what was rewritten each time. It is always the mapping **directly above** the change. If this mapping can rebuild the old picture, nothing higher up moves.
@@ -331,4 +333,4 @@ Only **R**.
 - Logical independence is the harder one.
 :::
 
-Next: the levels are descriptions. Which parts of the DBMS do the work, and in which order does a question pass through them?
+Next: the conceptual level needs tables. How does a described world become tables? The first step is a drawing: the ER model.

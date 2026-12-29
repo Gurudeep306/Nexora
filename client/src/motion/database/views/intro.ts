@@ -2,7 +2,8 @@
 import { view, type Views } from '../../compiler/view.ts'
 import type { MapLink, MapNode, MapPacket, TablePanel } from '../../network/picture.ts'
 import { COLLEGE, table } from '../college.ts'
-import { db, type AnyPanel, type GraphPanel, type PagesPanel, type Relation, type Tone, type Value } from '../picture.ts'
+import { rail, RAILWAY } from '../railway.ts'
+import { db, type AnyPanel, type GraphPanel, type Relation, type Tone, type Value } from '../picture.ts'
 
 const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : (a[0] ?? ''))
 
@@ -26,6 +27,48 @@ const marks = (t: Sheet): [string, Tone][] => (['now', 'bad', 'seen', 'gone', 'd
 
 const LEVELS = ['External', 'Conceptual', 'Internal'] as const
 interface Shift { name: string; /** 0 external, 1 conceptual, 2 internal: where the change is made. */ level: 0 | 1 | 2; before: string; after: string; map: string; still: string; breaks?: string }
+
+/** The conductor's list of train 29101 on 15 January: the same three rows of facts on every level. */
+const SEATED = RAILWAY.booking.rows.filter((r) => r[2] === 29101 && r[3] === '15 Jan' && r[4])
+const PNRS = SEATED.map((r) => String(r[0]))
+const RIDERS = SEATED.map((r) => RAILWAY.passenger.rows.find((p) => p[0] === r[1])!)
+interface Lit { view?: string; map1?: boolean; map2?: boolean; rows?: string; block?: string; cell?: string; /** The phone is gone. */ lost?: boolean }
+interface Stand { tables: (lit: Lit) => Relation[]; map1: string; map2: string; blocks: string[][]; index?: boolean; lit?: Lit; /** This mapping no longer fits what is below it. */ stale?: 1 | 2 }
+const riders = (cols: string[], name = 'passenger', id = name) => (lit: Lit): Relation => {
+  const now = lit.rows && String(RIDERS[PNRS.indexOf(lit.rows)][0])
+  return { ...rail('passenger', { cols, rows: RIDERS.map((r) => String(r[0])), tones: now ? { [now]: 'now' } : {} }), id, name }
+}
+const seats = (lit: Lit) => rail('booking', { cols: ['pnr', 'pid', 'seat_no'], rows: PNRS, tones: lit.rows ? { [lit.rows]: 'now' } : {} })
+const START: Stand = {
+  tables: (lit) => [seats(lit), riders(['pid', 'name', 'phone'])(lit)],
+  map1: 'booking, passenger by pid', map2: 'in block 1', blocks: [['4101', '4102'], ['4103', '4104']],
+}
+function levels(s: Stand): AnyPanel[] {
+  const lit = s.lit ?? {}
+  const list: Relation = {
+    id: 'list', name: 'External: list', cols: ['seat_no', 'name', 'phone'],
+    rows: SEATED.map((r, i) => ({ id: String(r[0]), cells: [r[4], RIDERS[i][1], lit.lost ? '?' : RIDERS[i][2]], tone: lit.view === '*' || lit.view === String(r[0]) ? 'now' as const : undefined, tones: lit.lost ? [undefined, undefined, 'bad' as const] : undefined })),
+  }
+  const map = (id: string, a: string, b: string, now?: boolean, bad?: boolean) => ({ id, cells: [a, b], tone: bad ? 'bad' as const : now ? 'now' as const : undefined })
+  const [first, ...rest] = s.tables(lit)
+  return [
+    { id: 'tables', kind: 'relations', tables: [list, { ...first, name: 'Conceptual: booking' }, ...rest] },
+    { id: 'maps', kind: 'table', cols: ['Mapping', 'Its rule'], rows: [
+      map('map1', '1: list', s.stale === 1 ? 'no longer fits' : lit.lost ? 'no phone to take' : s.map1, lit.map1, s.stale === 1 || lit.lost),
+      map('map2', '2: row 4104', s.stale === 2 ? 'no longer fits' : s.map2, lit.map2, s.stale === 2),
+    ] },
+    { id: 'pages', kind: 'pages', size: 2, places: [
+      { id: 'disk', name: 'Internal: the file of booking', pages: [...(s.index ? [{ id: 'ix', name: 'Index', tone: lit.block === 'ix' ? 'now' as const : undefined, cells: [{ id: 'a', v: '4101' }, { id: 'b', v: '4103' }] }] : []), ...s.blocks.map((b, i) => ({ id: `b${i}`, name: `Block ${i}`, tone: lit.block === `b${i}` || lit.block === '*' ? 'now' as const : undefined, cells: b.map((v, k) => ({ id: 'ab'[k], v, tone: lit.cell === v ? 'now' as const : undefined })) }))] },
+    ] },
+  ]
+}
+interface Change { id: string; name: string; title: string; did: string; map: string; still: string; inner?: boolean; lost?: boolean; after: Partial<Stand>; lit: Lit }
+const CHANGES: Change[] = [
+  { id: 'index', name: 'add an index', title: 'An index is built', did: 'A small extra structure says which block starts with which pnr. It is a change on the internal level.', inner: true, map: 'It now says: look into the index first, then read one block.', still: 'No table has changed, so nobody above notices. Only the speed is new.', after: { index: true, map2: 'ask the index, block 1' }, lit: { block: 'ix' } },
+  { id: 'order', name: 'reorder the file', title: 'The file is stored in a new order', did: 'The newest bookings now come first. Every row lies at another place: the internal level has changed.', inner: true, map: 'It is told the new place of each row.', still: 'A table has no order, so table, view and program are the same as before.', after: { blocks: [['4104', '4103'], ['4102', '4101']], map2: 'in block 0' }, lit: { block: '*' } },
+  { id: 'split', name: 'split a table', title: 'passenger is split in two', did: 'The phones move to a table of their own. This is a change on the conceptual level.', map: 'The rule now joins three tables. All facts are still there, so it can build the old rows.', still: 'The conductor’s program reads the view and notices nothing.', after: { tables: (l) => [seats(l), riders(['pid', 'name'])(l), riders(['pid', 'phone'], 'contact')(l)], map1: 'booking, passenger, contact' }, lit: { } },
+  { id: 'drop', name: 'delete a column', title: 'The column phone is deleted', did: 'The office wants no phone numbers any more. This is a change on the conceptual level, too.', map: 'The phones are stored nowhere, so no rewritten rule can show them. Each program that prints them has to change.', still: '', lost: true, after: { tables: (l) => [seats(l), riders(['pid', 'name'])(l)] }, lit: {} },
+]
 
 /* ------------------------------------------------------ inside a DBMS */
 
@@ -178,23 +221,33 @@ export const views: Views = {
   sink: view({
     make: () => {
       const n = db('One question on three levels')
-      const rows = ['1', '2', '3']
-      const bld = Object.fromEntries(COLLEGE.department.rows.map((r) => [String(r[0]), String(r[2])]))
-      const S = COLLEGE.student.rows.filter((r) => rows.includes(String(r[0])))
-      const V = (t?: Tone, now?: string): Relation => ({ id: 'view', name: 'External: a view for the gate', tone: t, cols: ['name', 'building'], rows: S.map((r) => ({ id: String(r[0]), cells: [r[1], bld[String(r[2])]], tone: now === String(r[0]) ? 'now' : undefined })) })
-      const C = (now?: string): Relation[] => [{ ...table('student', { cols: ['roll', 'name', 'dept_id', 'cgpa'], rows, tones: now ? { [now]: 'now' } : {} }), name: 'Conceptual: student' }, table('department', { cols: ['dept_id', 'building'], rows: ['CS', 'EE'], tones: now ? { EE: 'now' } : {} })]
-      const P = (now?: boolean): PagesPanel => ({ id: 'pages', kind: 'pages', size: 2, places: [{ id: 'disk', name: 'Internal: blocks on the disk', pages: [{ id: 'b0', name: 'Block 0', cells: [{ id: 'a', v: 1 }, { id: 'b', v: 2 }] }, { id: 'b1', name: 'Block 1', cells: [{ id: 'a', v: 3, tone: now ? 'now' : undefined }, { id: 'b', v: 4 }], tone: now ? 'now' : undefined }] }] })
-      const show = (v: Relation, c: Relation[], p: PagesPanel): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [v, ...c] }, p]
-      n.step('The guard sees two columns', 'Name and building, nothing about marks. This picture for one kind of user is the external level.', show(V('now'), C(), P()))
-      n.step('Where is Nisha’s building?', 'The guard asks the view. The view holds no rows of its own: it is only a rule how to make them.', show(V('now', '3'), C(), P()))
-      n.step('The view becomes tables', 'The first mapping turns the question into one about student and department. This is the conceptual level: all data, no storage.', show(V(), C('3'), P()))
-      n.step('The tables become blocks', 'The second mapping knows that row 3 lies in block 1. Files, blocks and indexes are the internal level.', show(V(), C(), P(true)))
-      n.step('And up again', 'The row goes up, becomes a row of the view, and the guard reads Block B. No table and no block was ever visible at the gate.', show(V('now', '3'), C(), P()), { result: 'Nisha, Block B' })
+      const show = (o: Lit = {}) => levels({ ...START, lit: o })
+      n.step('What the conductor sees', 'Seat, name and phone for train 29101 on 15 January. No payments, no other trains. This picture for one group of users is the external level.', show({ view: '*' }))
+      n.step('Who sits in C1-13?', 'The conductor asks the view. The view holds no rows of its own: it is a rule how to make them.', show({ view: '4104' }))
+      n.step('The view becomes tables', 'Mapping 1: take the seat from booking, then find name and phone by pid. This is the conceptual level: all data, no storage.', show({ map1: true, rows: '4104' }))
+      n.step('The tables become blocks', 'Mapping 2 knows that booking 4104 lies in block 1. Files, blocks and indexes are the internal level.', show({ map2: true, block: 'b1', cell: '4104' }))
+      n.step('And up again', 'The rows go up and become one row of the list. The conductor never saw a table or a block.', show({ view: '4104' }), { result: 'C1-13: Ravi Kumar' })
       return n.done()
     },
   }),
-
-  /** A change on one level: which mapping is rewritten, and what stays as it was. */
+  /** A change on one level, with the real rows on all three: what is rewritten, and does the list of the conductor stay the same? */
+  change: view<{ goals?: { ask: string; wants: 'both' | 'break'; why: string }[] }>({
+    controls: () => [{ kind: 'choice', key: 'what', label: 'Friday evening, you …', options: CHANGES.map((c): [string, string] => [c.id, c.name]) }],
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { what: g.wants === 'both' ? 'split' : 'drop' }, met: (input: Record<string, string>) => input.what === (g.wants === 'both' ? 'split' : 'drop') })),
+    make: (_, input) => {
+      const c = CHANGES.find((x) => x.id === input.what) ?? CHANGES[0]
+      const n = db(c.name)
+      const after: Stand = { ...START, ...c.after }
+      n.step('Friday evening', 'The list of the conductor, the tables behind it, and the blocks behind the tables.', levels(START))
+      n.step(c.title, c.did, levels({ ...START, tables: after.tables, blocks: after.blocks, index: after.index, lit: c.lit, stale: c.inner ? 2 : 1 }))
+      if (c.lost) n.step('No rule can bring it back', c.map, levels({ ...after, lit: { lost: true, map1: true } }), { result: 'the program must change' })
+      else {
+        n.step(`Mapping ${c.inner ? 2 : 1} is rewritten`, c.map, levels({ ...after, lit: { [c.inner ? 'map2' : 'map1']: true } }))
+        n.step('Monday: the same list', c.still, levels({ ...after, lit: { view: '*' } }), { result: c.inner ? 'physical data independence' : 'logical data independence' })
+      }
+      return n.done()
+    },
+  }),
   shift: view<{ shifts: Shift[] }>({
     controls: (d) => [{ kind: 'choice', key: 'what', label: 'Change', options: d.shifts.map((s): [string, string] => [s.name, s.name]) }],
     make: (d, input) => {

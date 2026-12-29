@@ -13,8 +13,9 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch03_lessons.py, ch03_tricks.py and ch03_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch03_tricks.py."
-  - "The definitions of relation, tuple, attribute, domain, degree and cardinality checked against Codd, A Relational Model of Data for Large Shared Data Banks (1970), and Silberschatz, Korth and Sudarshan, Database System Concepts (relational model; null values)."
-updated: "2026-12-26"
+  - "Relation, domain and degree after E. F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970 (https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)."
+  - "CHECK, UNIQUE and NULL after the PostgreSQL documentation, Constraints (https://www.postgresql.org/docs/current/ddl-constraints.html)."
+updated: "2026-12-29"
 ---
 
 Print the passenger list of a train. Now cut it into strips, one for each passenger, and drop them on the floor. You pick them up in any order and glue them again.

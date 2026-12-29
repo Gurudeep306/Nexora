@@ -13,8 +13,8 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "Weak entity sets, discriminators and identifying relationships checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (weak entity types)."
-updated: "2026-12-26"
+  - "Weak entity sets, discriminators and identifying relationships after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 A passenger looks for seat C1-12. The station is full, and three trains stand at the platforms. Two of them have a seat C1-12. The number on the ticket is right, and it still finds no seat.

@@ -13,8 +13,9 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch03_lessons.py, ch03_tricks.py and ch03_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch03_tricks.py."
-  - "The integrity rules checked against Codd, Extending the Database Relational Model to Capture More Meaning (1979), Silberschatz, Korth and Sudarshan, Database System Concepts (foreign keys, referential integrity), and the PostgreSQL documentation (constraints, foreign keys, MATCH SIMPLE)."
-updated: "2026-12-26"
+  - "Foreign keys after E. F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970 (https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)."
+  - "What an empty column does after the PostgreSQL documentation, Constraints (https://www.postgresql.org/docs/current/ddl-constraints.html)."
+updated: "2026-12-29"
 ---
 
 A booking says that its passenger has the number 9. You look for 9 in the table of passengers, and there is none. Is it a typing mistake?
