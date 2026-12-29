@@ -30,7 +30,10 @@
         "text": "Every piece becomes a row. The id of the post is repeated for each of them.",
         "show": [
           "post",
-          "out"
+          {
+            "of": "out",
+            "name": "the answer"
+          }
         ],
         "sql": "SELECT id, tag\nFROM post,\n  string_to_table(tags, ',') AS tag",
         "lit": [
@@ -69,6 +72,7 @@
         "show": [
           {
             "of": "out",
+            "name": "the answer",
             "lit": {
               "1/sql": "now",
               "3/sql": "now"

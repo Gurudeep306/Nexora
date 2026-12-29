@@ -311,5 +311,166 @@
         "sql": "INSERT INTO passenger VALUES (9, 'Bo Li', NULL, 'Delhi');"
       }
     ]
+  },
+  {
+    "id": "nx-sql-03-03-s01",
+    "title": "All sales of March",
+    "level": "easy",
+    "db": "empty",
+    "setup": "CREATE TABLE sale (id integer PRIMARY KEY, sold timestamp NOT NULL); INSERT INTO sale VALUES (1, '2027-03-28 10:00'), (2, '2027-03-29 14:20'), (3, '2027-03-31 00:00'), (4, '2027-03-31 18:30'), (5, '2027-04-01 00:00'); INSERT INTO sale VALUES (6, '2027-03-01 00:00'), (7, '2027-02-28 23:59'), (8, '2026-03-15 12:00');",
+    "tags": [
+      "Half-open range"
+    ],
+    "ask": "`sale(id, sold)`: `sold` is a timestamp. Print `id` and `sold` of all sales in **March 2027**, from the first moment to the last.",
+    "hints": [
+      "What time is `'2027-03-31'`?",
+      "`>=` the first day, `<` the first day of the next month."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, sold\nFROM sale\nWHERE sold >= '2027-03-01'\n  AND sold < '2027-04-01';"
+      },
+      {
+        "sql": "SELECT id, sold\nFROM sale\nWHERE date_trunc('month', sold) = '2027-03-01';",
+        "name": "date_trunc",
+        "note": "Correct, but an index on `sold` does not help."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, sold FROM sale WHERE sold BETWEEN '2027-03-01' AND '2027-03-31'",
+        "why": "The last day ends at 00:00 here. The sale at 18:30 is lost."
+      },
+      {
+        "sql": "SELECT id, sold FROM sale WHERE sold BETWEEN '2027-03-01' AND '2027-04-01'",
+        "why": "BETWEEN includes 1 April at 00:00."
+      },
+      {
+        "sql": "SELECT id, sold FROM sale WHERE extract(month FROM sold) = 3",
+        "why": "March of 2026 is in the answer too."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one second before",
+        "sql": "INSERT INTO sale VALUES (9, '2027-03-31 23:59:59');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-03-s02",
+    "title": "Orders per month",
+    "level": "easy",
+    "db": "shop",
+    "tags": [
+      "date_trunc"
+    ],
+    "ask": "Print the first day of each month (as a `date`) and the number of `orders` in that month, the earliest month first. Months without orders do not appear.",
+    "ordered": true,
+    "hints": [
+      "`date_trunc('month', ordered)::date`",
+      "Group by the same expression."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT date_trunc('month', ordered)::date AS month, count(*) AS n\nFROM orders\nGROUP BY date_trunc('month', ordered)::date\nORDER BY month;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT ordered, count(*) FROM orders GROUP BY ordered ORDER BY ordered",
+        "why": "This is one row for each day."
+      },
+      {
+        "sql": "SELECT date_trunc('month', ordered)::date AS month, count(*) FROM orders GROUP BY 1 ORDER BY month DESC",
+        "why": "The earliest month should come first."
+      }
+    ],
+    "cases": [
+      {
+        "name": "January again",
+        "sql": "INSERT INTO orders VALUES (9, 5, '2027-01-09', 'pending');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-03-s03",
+    "title": "Members for more than 60 days",
+    "level": "medium",
+    "db": "shop",
+    "tags": [
+      "date - date"
+    ],
+    "ask": "Today is `2026-04-01`. Print `name` and the number of days since `joined` for all customers who joined **more than 60 days ago**.",
+    "hints": [
+      "date − date gives days.",
+      "`DATE '2026-04-01' - joined`"
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT name, DATE '2026-04-01' - joined AS days\nFROM customer\nWHERE DATE '2026-04-01' - joined > 60;"
+      },
+      {
+        "sql": "SELECT name, DATE '2026-04-01' - joined AS days\nFROM customer\nWHERE joined < DATE '2026-04-01' - 60;",
+        "name": "Column alone",
+        "note": "An index on `joined` can help now."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT name, DATE '2026-04-01' - joined FROM customer WHERE DATE '2026-04-01' - joined >= 60",
+        "why": "Exactly 60 days is not more than 60."
+      },
+      {
+        "sql": "SELECT name, joined - DATE '2026-04-01' FROM customer WHERE DATE '2026-04-01' - joined > 60",
+        "why": "The days are negative: later minus earlier."
+      }
+    ],
+    "cases": [
+      {
+        "name": "exactly 60",
+        "sql": "INSERT INTO customer VALUES (6, 'Farid', 'Goa', DATE '2026-04-01' - 60), (7, 'Gita', 'Goa', DATE '2026-04-01' - 61);"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-03-s04",
+    "title": "How long is the trip?",
+    "level": "medium",
+    "db": "empty",
+    "setup": "CREATE TABLE trip (id integer PRIMARY KEY, starts timestamp, ends timestamp); INSERT INTO trip VALUES (1, '2027-01-16 06:10', '2027-01-16 10:55'), (2, '2027-01-16 19:55', '2027-01-17 08:40'); INSERT INTO trip VALUES (3, '2027-02-28 23:00', '2027-03-01 01:30');",
+    "tags": [
+      "epoch"
+    ],
+    "ask": "`trip(id, starts, ends)` holds timestamps. Print `id` and the length of each trip in **minutes**, as a number.",
+    "hints": [
+      "`ends - starts` is an interval.",
+      "`extract(epoch FROM interval)` gives its seconds."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, extract(epoch FROM ends - starts) / 60 AS minutes\nFROM trip;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, extract(minute FROM ends - starts) FROM trip",
+        "why": "`extract(minute …)` is only the minute part: 45 of 4 h 45 min."
+      },
+      {
+        "sql": "SELECT id, extract(epoch FROM ends - starts) FROM trip",
+        "why": "These are seconds."
+      },
+      {
+        "sql": "SELECT id, extract(epoch FROM ends::time - starts::time) / 60 FROM trip",
+        "why": "Without the day, a trip through the night is negative."
+      }
+    ],
+    "cases": [
+      {
+        "name": "two days",
+        "sql": "INSERT INTO trip VALUES (4, '2027-05-01 08:00', '2027-05-03 09:00');"
+      }
+    ]
   }
 ]

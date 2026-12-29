@@ -393,7 +393,8 @@ interface Move extends Answered {
   ticks: [at: number, label: string][]
   start: string
   label: string
-  variants: { name: string; sql: string; why: string; end: string }[]
+  /** `title` stands over the second step when “name moves them” does not fit. */
+  variants: { name: string; title?: string; sql: string; why: string; end: string }[]
 }
 
 const move = view<Move>({
@@ -426,7 +427,7 @@ const move = view<Move>({
     }
     const q = statement('q', tidy(v.sql))
     f.step('Each value has its place', d.start, [q, line(false), rel(list(false))])
-    f.step(`${v.name} moves them`.slice(0, 60), v.why, [q, line(true), rel(list(false))])
+    f.step((v.title ?? `${v.name} moves them`).slice(0, 60), v.why, [q, line(true), rel(list(false))])
     f.step('What is printed', v.end, [q, line(true), rel(list(true))], { result: count(rows.length) })
     return f.done()
   },

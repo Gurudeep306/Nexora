@@ -337,5 +337,179 @@
       "fig-agg"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`t` is a `timestamp`. Which condition keeps exactly February 2027?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`t BETWEEN '2027-02-01' AND '2027-02-28'`"
+      },
+      {
+        "l": "B",
+        "t": "`t >= '2027-02-01' AND t < '2027-03-01'`"
+      },
+      {
+        "l": "C",
+        "t": "`t BETWEEN '2027-02-01' AND '2027-03-01'`"
+      },
+      {
+        "l": "D",
+        "t": "`extract(month FROM t) = 2`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "(A) ends on 28 February at 00:00 and loses the last day. (C) also takes 1 March at 00:00.",
+      "(D) takes the Februaries of all years. (B) is right, also in a leap year."
+    ],
+    "concept": "Use a half-open range.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The text without a time means 00:00."
+      },
+      {
+        "answer": "D",
+        "why": "The year is missing."
+      }
+    ],
+    "blocks": [
+      "fig-month",
+      "trick-next"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many rows of a calendar with one row for each day does `day BETWEEN '2027-03-10' AND '2027-03-20'` keep?",
+    "answer": 11,
+    "solution": [
+      "Both ends belong to BETWEEN.",
+      "20 − 10 + 1 = 11."
+    ],
+    "concept": "Differences count nights, ranges with both ends count days.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That is the difference `'2027-03-20' - '2027-03-10'`."
+      }
+    ],
+    "blocks": [
+      "ex-week",
+      "fig-ages"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is `date '2027-01-31' + interval '1 month'` in PostgreSQL?",
+    "options": [
+      {
+        "l": "A",
+        "t": "28 February 2027"
+      },
+      {
+        "l": "B",
+        "t": "3 March 2027"
+      },
+      {
+        "l": "C",
+        "t": "an error"
+      },
+      {
+        "l": "D",
+        "t": "31 February 2027"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The same day of the next month, or its last day when there is no such day.",
+      "February 2027 has 28 days."
+    ],
+    "concept": "Months are cut to the last day that exists.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 31 days later, not one month later."
+      }
+    ],
+    "blocks": [
+      "ex-end"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Orders came on 2026-12-30, 2027-01-04, 2027-01-28, 2028-01-02. How many rows does grouping by `date_trunc('month', d)` have, minus the rows of grouping by `extract(month FROM d)`?",
+    "answer": 1,
+    "solution": [
+      "date_trunc: December 2026, January 2027, January 2028: 3 rows.",
+      "extract: 12 and 1: 2 rows. 3 − 2 = 1."
+    ],
+    "concept": "date_trunc keeps the year, extract does not.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The two Januaries are different values for date_trunc."
+      }
+    ],
+    "blocks": [
+      "ex-years",
+      "fig-trunc"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-03-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`d` is a `date`. Which of these are whole numbers?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`date '2027-05-01' - d`"
+      },
+      {
+        "l": "B",
+        "t": "`age(date '2027-05-01', d)`"
+      },
+      {
+        "l": "C",
+        "t": "`extract(year FROM d)::integer`"
+      },
+      {
+        "l": "D",
+        "t": "`d + 7`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "date − date is a number of days. The cast in (C) makes an integer.",
+      "(B) is an interval such as `2 mons 3 days`. (D) is a date again."
+    ],
+    "concept": "date − date = integer, date + integer = date.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Adding 7 days to a date gives a date."
+      }
+    ],
+    "blocks": [
+      "fig-ages"
+    ],
+    "source": "nexora"
   }
 ]

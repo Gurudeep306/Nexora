@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One month after 31 January",
+  "hint": "There is no 31 February.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "Once",
+      "Step by step"
+    ],
+    "asks": {
+      "a": "SELECT (date '2027-01-31'\n  + interval '2 months')::date AS day",
+      "b": "SELECT (date '2027-01-31'\n  + interval '1 month'\n  + interval '1 month')::date AS day"
+    },
+    "lit": [
+      [
+        "interval '2 months'"
+      ],
+      [
+        "interval '1 month'"
+      ]
+    ],
+    "say": [
+      "Two months at once: 31 March exists, so that is the answer.",
+      "First to 28 February, the last day there is. Then to 28 March: the 31 is forgotten.",
+      "Always add to the first date, not to the last result."
+    ]
+  }
+}
