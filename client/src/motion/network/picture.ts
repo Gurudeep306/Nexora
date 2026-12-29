@@ -236,7 +236,7 @@ export interface UnitPanel extends Base {
 export interface TablePanel extends Base {
   kind: 'table'
   cols: string[]
-  rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[] }[]
+  rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[]; /** The whole row is the reader's choice. */ tap?: { label: string; set: { key: string; value: string } } }[]
 }
 
 /** A stretch of numbers, `to` not included. `out`: outside the window, drawn dashed. */

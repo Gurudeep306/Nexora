@@ -269,3 +269,65 @@ test('an address through segments, through a page table, and how long it takes',
   const means = many(100, () => ({ kind: 'emat', tlb: 1 + rnd(40), memory: 50 + rnd(200), hit: rnd(101), levels: 1 + rnd(4) }));
   python(means).forEach((theirs, i) => assert.ok(Math.abs(emat(means[i], means[i].hit, means[i].levels) - theirs) < 1e-6, JSON.stringify(means[i])));
 });
+
+test('who holds and who waits, under four rules', async () => {
+  const g = await load('rules/grants.ts');
+  const rules = ['wait', 'claims', 'wait-die', 'wound-wait'];
+  const cases = many(1200, (i) => {
+    const rule = rules[i % 4];
+    const n = 3 + rnd(2);
+    const kinds = many(2 + rnd(2), () => (rule === 'wait' ? 1 + rnd(2) : 1));
+    const claims = many(n, () => { const some = many(kinds.length, (k) => k).filter(() => rule !== 'claims' || rnd(3)); return some.length ? some : [0]; });
+    return { kind: 'grants', n, kinds, claims, rule, moves: many(14, () => [rnd(n), rnd(8) ? rnd(kinds.length) : null]) };
+  });
+  const seen = new Set();
+  let harmless = 0;
+  python(cases).forEach((theirs, i) => {
+    const c = cases[i];
+    let s = g.start(c.n, c.kinds);
+    c.moves.forEach(([p, k], j) => {
+      if (theirs[j] === null) return;
+      const r = k === null ? g.end(s, p, c.rule, c.claims) : g.ask(s, p, k, c.rule, c.claims);
+      s = r.s;
+      const ring = !!g.circle(g.waits(s));
+      const { stuck } = g.reduce(s);
+      seen.add(r.told.what);
+      harmless += Number(ring && !stuck.length);
+      assert.deepEqual([r.told.what, { has: s.hold.map((h) => h.flatMap((m, x) => many(m, () => x))), stuck, ring }], theirs[j], `${JSON.stringify(c)} move ${j}`);
+      // What the three rules promise, and what one piece of each kind means.
+      if (c.rule !== 'wait') assert.ok(!stuck.length, `${c.rule}: ${JSON.stringify(c)}`);
+      if (c.kinds.every((m) => m === 1)) assert.equal(ring, stuck.length > 0);
+    });
+  });
+  assert.equal(seen.size, 6);
+  assert.ok(harmless > 5, 'a circle without a deadlock was hardly tried');
+});
+
+test('the banker on random tables, and how many pieces are always enough', async () => {
+  const { walk, verdict, readBank } = await load('rules/banker.ts');
+  const { deal } = await load('deadlock/enough.ts');
+  const cases = many(600, () => {
+    const kinds = 1 + rnd(3);
+    const has = many(2 + rnd(4), () => many(kinds, () => rnd(4)));
+    const most = has.map((h) => h.map((x) => x + rnd(5)));
+    return { kind: 'bank', free: many(kinds, () => rnd(5)), has, most, who: rnd(has.length), asks: many(kinds, () => rnd(3)) };
+  });
+  const stage = { 'more than it said': 'need', 'not there': 'available', unsafe: 'unsafe', granted: 'granted' };
+  const seen = new Set();
+  python(cases).forEach((theirs, i) => {
+    const c = cases[i];
+    const b = readBank([`free: ${c.free.join(' ')}`, ...c.has.map((h, p) => `P${p}: ${h.join(' ')} / ${c.most[p].join(' ')}`), `P${c.who} asks ${c.asks.join(' ')}`].join('\n'));
+    const w = walk({ free: b.free, who: b.who });
+    const says = verdict(b);
+    seen.add(says);
+    assert.deepEqual({ safe: !w.stuck.length, order: w.order.map((p) => `P${p}`), request: stage[says] }, theirs, JSON.stringify(c));
+  });
+  assert.equal(seen.size, 4);
+  const sizes = many(30, (i) => ({ kind: 'enough', n: 1 + (i % 6), k: 1 + Math.floor(i / 6) }));
+  python(sizes).forEach((least, i) => {
+    const { n, k } = sizes[i];
+    if (n < 2) return;
+    for (let m = 1; m <= 26; m++) assert.equal(deal(n, k, m).free > 0, m >= least, `${n} ${k} ${m}`);
+  });
+  for (const [t, say] of [['P0: 1 / 2\nP1: 1 / 2', /what is free/], ['free: 1\nP0: 1 / 2', /2 to 6/], ['free: 1\nP0: 3 / 2\nP1: 1 / 1', /more than it said/], ['free: 1 1\nP0: 1 / 2\nP1: 1 / 1', /2 numbers/], ['free: x\nP0: 1 / 2', /whole numbers/], ['free: 1\nP0: 1 / 2\nP1: 1 / 1\nP7 asks 1', /no line/]]) assert.throws(() => readBank(t), say, t);
+});

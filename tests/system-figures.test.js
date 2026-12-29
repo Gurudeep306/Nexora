@@ -306,3 +306,65 @@ test('memory management: what the lessons tell is what the figures show, and the
   assert.equal(bits.length, 16);
   for (const [i, b] of bits.entries()) assert.equal(Number(b.tap.set.value) ^ 5900, 1 << (15 - i));
 });
+
+test('deadlock: what the lessons tell is what the figures show, and the reader can be the banker', async () => {
+  const views = { deadlock: (await load('system/views/deadlock.ts')).views, sync: (await load('system/views/sync.ts')).views };
+  const { firstInput } = await load('compiler/view.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/04-deadlock');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const make = (name, input = {}) => {
+    const { view, data } = all.get(`os-04-${name}`);
+    const [m, v] = view.split('/');
+    return views[m][v].make(data, { ...firstInput(views[m][v].controls(data)), ...input });
+  };
+  const banks = all.get('os-04-bank').data.banks.map((b) => b.lines.join('\n'));
+  const programs = all.get('os-04-order').data.programs.map((p) => p.lines.join('\n'));
+  for (const [n, name, input, shown, told] of [
+    ['01', 'ask', {}, 'This is a deadlock of P1, P2 and P3', 'three requests in a ring, and nobody can move'],
+    ['01', 'ask', { way: 'two' }, 'a circle, but no deadlock', 'P1 and P2 form a circle, but P3 waits for nothing'],
+    ['01', 'ask', { way: 'two' }, 'P1 gets R2 now', 'P1 gets its piece and the circle is open'],
+    ['01', 'enough', {}, '3 can fail; 4 are always enough', 'With 4 pieces one is left over'],
+    ['01', 'enough', { n: '2', k: '3', m: '5' }, '5 are always enough, and 4 would not be', '5 pieces are always enough, and 4 would not be'],
+    ['01', 'enough', { k: '1', m: '1' }, 'One is always enough', 'a single piece is enough'],
+    ['02', 'bank', {}, 'P3 can end: 3\u00a01\u00a02 fits into 4\u00a01\u00a03","text":"Nobody else fits', 'at first only P3 fits'],
+    ['02', 'bank', { bank: banks[1] }, 'Safe, so P1 gets it', 'so P1 gets it'],
+    ['02', 'bank', { bank: banks[2] }, 'Free are 3\u00a01\u00a01, and nobody fits', 'nobody fits into (3, 1, 1)'],
+    ['02', 'bank', { bank: banks[3] }, 'Free are 3\u00a03, and nobody fits', 'need 4 of the first kind and only 3 are free'],
+    ['03', 'ages', {}, 'T3 gives everything back and keeps its age. T2 gets R3 now', 'gives back R3, which T2 was waiting for'],
+    ['03', 'ages', { way: 'wound' }, 'T1 takes R2 away from T2', 'It takes R2 away from T2'],
+    ['03', 'ages', { way: 'none' }, '"Deadlock"', 'end in a deadlock'],
+    ['03', 'order', {}, 'progress is broken', '"Progress" is broken'],
+    ['03', 'claims', {}, 'P2 asks for R2: free, but not yet', 'It is free, but P2 has to wait'],
+    ['03', 'claims', {}, 'P2 gets R2 now', 'When P1 has ended, P2 gets it'],
+    ['03', 'claims', { way: 'give' }, 'This is a deadlock of P1 and P2', 'P1 and P2 are stuck'],
+  ]) {
+    assert.ok(JSON.stringify(make(name, input)).includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  for (const program of programs.slice(1)) assert.ok(!JSON.stringify(make('order', { program })).includes('"broken"'), program);
+  // The banker: whichever row that fits is tapped, everybody ends, and the figure goes on with it.
+  for (const last of [false, true]) {
+    let run = make('bank');
+    let at = 0;
+    let order = '';
+    for (;;) {
+      const rows = run.panels[at].find((p) => p.id === 'table').rows.filter((r) => r.tap);
+      const go = at ? rows.at(last ? -1 : 0)?.tap.set.value : `${make('bank').panels[1].find((p) => p.id === 'table').rows.find((r) => r.tap).tap.set.value.split(':')[0]}:3`;
+      if (!go) break;
+      order = go;
+      run = make('bank', { order });
+      at = run.at;
+      assert.equal(at, order.split(':')[1].length);
+    }
+    assert.match(order, /:3\d{4}$/);
+    assert.match(run.frames[at].note.result, /^Safe/);
+  }
+  // Tapping a process, then a box, adds one move.
+  const who = make('ask').panels[0].find((p) => p.id === 'who').processes[1].tap.set.value;
+  const picked = make('ask', { go: who });
+  assert.match(picked.frames[picked.at].note.title, /^P2: what does it want/);
+  const box = picked.panels[picked.at].find((p) => p.id === 'who').kinds[2].tap.set.value;
+  const done = make('ask', { go: box });
+  assert.equal(done.frames[done.at].note.title, 'P2 asks for R3 and gets it');
+});
