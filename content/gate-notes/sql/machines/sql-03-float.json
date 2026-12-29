@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "rows/keep",
+  "title": "Ten coins of 0.1, added one by one",
+  "hint": "Which totals come out right?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "over": "after n coins",
+    "start": "Two computers add the same coins. One uses float8, the other numeric.",
+    "label": "Added with",
+    "asks": {
+      "all": "SELECT n, (sum(0.1::float8) OVER (ORDER BY n))::text AS float8, (sum(0.1::numeric) OVER (ORDER BY n))::text AS numeric FROM generate_series(1, 10) AS n ORDER BY n",
+      "0": "SELECT n FROM (SELECT n, sum(0.1::float8) OVER (ORDER BY n) AS t FROM generate_series(1, 10) AS n) x WHERE t::text = (n / 10.0)::numeric(3,1)::text OR t::text = (n / 10)::text ORDER BY n",
+      "1": "SELECT n FROM (SELECT n, sum(0.1::numeric) OVER (ORDER BY n) AS t FROM generate_series(1, 10) AS n) x WHERE t = n / 10.0 ORDER BY n"
+    },
+    "variants": [
+      {
+        "name": "float8",
+        "sql": "sum(0.1::float8) = n / 10.0",
+        "why": "float8 holds 0.1 only nearly: it counts in halves, quarters, eighths. The small errors add up, and sometimes they cancel."
+      },
+      {
+        "name": "numeric",
+        "sql": "sum(0.1::numeric) = n / 10.0",
+        "why": "numeric counts in tens, as you do on paper. Every total is exact."
+      }
+    ]
+  }
+}

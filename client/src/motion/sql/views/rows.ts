@@ -12,6 +12,8 @@
     like     a LIKE pattern laid over a text, piece by piece
     sort     the first key makes frames, the second key sorts inside them
     branches a row falls through the branches of a CASE to the first that is true
+    move     values on a line, and where a function puts each of them
+    letters  texts with a number over each letter, and the letters a function takes
 */
 import type { Answered } from '../../../sql/fill.ts'
 import type { Rows } from '../../../sql/lens/trace.ts'
@@ -382,6 +384,98 @@ const like = view<Like>({
   },
 })
 
+/* ----------------------------------------------------------------- move */
+
+/** asks.points: (name of a row, its place on the line as a number, more columns to show). asks "0", "1" …: (name, the place afterwards, what is printed). */
+interface Move extends Answered {
+  from: number
+  to: number
+  ticks: [at: number, label: string][]
+  start: string
+  label: string
+  variants: { name: string; sql: string; why: string; end: string }[]
+}
+
+const move = view<Move>({
+  problems: (d) => {
+    const names = d.got?.points?.rows.map((r) => r[0]).join('|')
+    if (names === undefined) return ['data needs asks.points']
+    return (d.variants ?? []).flatMap((_, i) => (!d.got![String(i)] ? [`asks has no "${i}"`] : d.got![String(i)].rows.map((r) => r[0]).join('|') !== names ? [`asks "${i}" must give the rows of asks.points in the same order`] : []))
+  },
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: d.label, options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const f = net('Values that move on a line', 'SQL')
+    const size = d.to - d.from
+    const { cols, rows } = d.got!.points
+    const goal = d.got![String(i)].rows
+    const put = (x: string | null) => Math.min(size, Math.max(0, Number(x) - d.from))
+    const dot = (id: string, at: number, tone?: Tone) => ({ id, from: Math.max(0, at - size * 0.007), to: Math.min(size, at + size * 0.007), label: '', tone })
+    const line = (moved: boolean): LinePanel => ({
+      id: 'l', kind: 'line', max: size, ticks: d.ticks.map(([x, label]) => ({ at: x - d.from, label })),
+      rows: rows.map((r, k) => {
+        const [a, b] = [put(r[1]), put(goal[k][1])]
+        return { id: `p${r[0]}`, name: r[0]!, bars: !moved ? [dot(`a${k}`, a)] : [...(Math.abs(a - b) > size * 0.02 ? [{ id: `w${k}`, from: Math.min(a, b), to: Math.max(a, b), label: '', tone: 'seen' as const }] : []), dot(`b${k}`, b, 'now')] }
+      }),
+    })
+    const shown = cols.map((_, c) => c).filter((c) => c !== 1)
+    const list = (done: boolean): RelTable => {
+      const t = table('r', { cols: [...shown.map((c) => cols[c]), d.got![String(i)].cols[2]], rows: rows.map((r, k) => [...shown.map((c) => r[c]), goal[k][2]]) })
+      return { ...t, rows: t.rows.map((r) => ({ ...r, cells: r.cells.map((c, j) => (j < shown.length ? c : done ? { v: c as string | null, tone: 'now' as const } : BLANK)) })) }
+    }
+    const q = statement('q', tidy(v.sql))
+    f.step('Each value has its place', d.start, [q, line(false), rel(list(false))])
+    f.step(`${v.name} moves them`.slice(0, 60), v.why, [q, line(true), rel(list(false))])
+    f.step('What is printed', v.end, [q, line(true), rel(list(true))], { result: count(rows.length) })
+    return f.done()
+  },
+})
+
+/* -------------------------------------------------------------- letters */
+
+/** asks "0", "1" …: (the text, the number of the first letter taken, how many, what is printed). */
+interface Letters extends Answered {
+  start: string
+  label: string
+  column: string
+  variants: { name: string; sql: string; why: string; end: string }[]
+}
+
+const letters = view<Letters>({
+  problems: (d) =>
+    (d.variants ?? []).flatMap((v, i) => {
+      const r = d.got?.[String(i)]
+      return !r ? [`asks has no "${i}"`] : r.rows.some((x) => x[0] === null || Number(x[1]) < 0) ? [`${v.name}: a text or a place is missing`] : []
+    }),
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: d.label, options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const f = net('Letters by their number', 'SQL')
+    const { cols, rows } = d.got![String(i)]
+    const wide = Math.max(...rows.map((r) => [...r[0]!].length))
+    const board = (lit: boolean): RelTable => ({
+      id: 'b', name: d.column,
+      cols: Array.from({ length: wide }, (_, k) => ({ id: String(k + 1), name: String(k + 1) })),
+      rows: rows.map((r): RelRow => ({
+        id: r[0]!,
+        cells: Array.from({ length: wide }, (_, k) => {
+          const c = [...r[0]!][k]
+          const inside = lit && k + 1 >= Number(r[1]) && k + 1 < Number(r[1]) + Number(r[2])
+          return c === undefined ? BLANK : inside ? { v: seen(c), tone: 'now' as const } : seen(c)
+        }),
+      })),
+    })
+    const out: RelTable = { id: 'o', name: 'the answer', cols: [{ id: 'x', name: cols[3] }], rows: rows.map((r) => ({ id: r[0]!, cells: [r[3]] })) }
+    const q = statement('q', tidy(v.sql))
+    f.step('Every letter has a number', d.start, [q, rel(board(false))])
+    f.step(`${v.name}`.slice(0, 60), v.why, [q, rel(board(true))])
+    f.step('What is printed', v.end, [q, rel(board(true), out)], { result: count(rows.length) })
+    return f.done()
+  },
+})
+
 /* ----------------------------------------------------------------- sort */
 
 /** asks: "start" the rows as stored; "0a", "1a" … sorted by the first key only; "0b" … by both. The first column names a row. */
@@ -463,4 +557,4 @@ const branches = view<Branches>({
   },
 })
 
-export const views: Views = { choices, names, errors, truth, keep, span, like, sort, branches }
+export const views: Views = { choices, names, errors, truth, keep, span, like, move, letters, sort, branches }

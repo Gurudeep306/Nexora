@@ -135,6 +135,8 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 | `rows/like` | types a LIKE pattern and sees which piece covers which letters | `asks.names`, `tries`, what each try finds in `asks` by its number |
 | `rows/sort` | picks two sort keys; frames for the first, the second sorts inside | `asks.start`, `"0a"` (first key), `"0b"` (both), `variants`: `[{ name, by, one, two }]` |
 | `rows/branches` | follows each row to the first true branch of a CASE | `asks` by number with the columns `hit` and `label`; `variants`: `[{ name, branches, end }]` |
+| `rows/move` | picks a function; each value goes to its new place on a line | `asks.points` (row, place as a number, more columns), in `asks` by number (row, new place, printed value), `from`, `to`, `ticks`, `variants`: `[{ name, sql, why, end }]` |
+| `rows/letters` | picks a function; the letters it takes are lit under their numbers | `asks` by number (text, first letter, how many, printed value), `column`, `start`, `label`, `variants`: `[{ name, sql, why, end }]` |
 
 **Views for joins** (`views/joins.ts`; copy the example file and change the queries):
 

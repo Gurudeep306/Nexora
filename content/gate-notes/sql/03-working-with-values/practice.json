@@ -1,0 +1,159 @@
+[
+  {
+    "id": "nx-sql-03-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`a` and `b` are integers with a = 17, b = 5. What does `SELECT a / b * b + a % b` give?",
+    "answer": 17,
+    "solution": [
+      "17 / 5 is 3, and 3 × 5 = 15.",
+      "17 % 5 is 2. 15 + 2 = 17: cut part and rest make the whole again."
+    ],
+    "concept": "a = (a / b) × b + a % b for integers.",
+    "common_wrong": [
+      {
+        "answer": 19,
+        "why": "That uses 3.4 × 5 = 17 and adds 2. Integer division gives 3."
+      }
+    ],
+    "blocks": [
+      "fig-divide"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three of 8 seats are taken; both numbers are integers. Which expression prints 37.5?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`3 / 8 * 100`"
+      },
+      {
+        "l": "B",
+        "t": "`100 * 3 / 8`"
+      },
+      {
+        "l": "C",
+        "t": "`100.0 * 3 / 8`"
+      },
+      {
+        "l": "D",
+        "t": "`(100 * 3 / 8)::numeric`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "(A): 3 / 8 is 0. (B): 300 / 8 is cut to 37. (D) converts after the cut: 37.",
+      "(C): 300.0 / 8 = 37.5."
+    ],
+    "concept": "One side must be a decimal before the division.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The cast comes after the division. The half has gone by then."
+      },
+      {
+        "answer": "B",
+        "why": "Better than 0, but still whole numbers."
+      }
+    ],
+    "blocks": [
+      "ex-percent",
+      "ex-who"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A bank keeps amounts to the paisa. Which column type fits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`float8`"
+      },
+      {
+        "l": "B",
+        "t": "`real`"
+      },
+      {
+        "l": "C",
+        "t": "`numeric(12, 2)`"
+      },
+      {
+        "l": "D",
+        "t": "`text`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Amounts must be exact to two digits, also after many additions.",
+      "`numeric` counts in tens and is exact. `float8` and `real` hold 0.1 only nearly."
+    ],
+    "concept": "Money is numeric.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The error is small, but sums do not end in the right paisa, and = fails."
+      }
+    ],
+    "blocks": [
+      "fig-float",
+      "ex-equal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is `floor(-3.2) + ceil(-3.2) + trunc(-3.7)`?",
+    "answer": -10,
+    "solution": [
+      "floor goes left: −4. ceil goes right: −3. trunc goes to zero: −3.",
+      "−4 − 3 − 3 = −10."
+    ],
+    "concept": "floor and trunc differ below zero.",
+    "common_wrong": [
+      {
+        "answer": -9,
+        "why": "That takes floor(−3.2) as −3. Down means to the left."
+      },
+      {
+        "answer": -11,
+        "why": "trunc(−3.7) is −3: it cuts and does not round."
+      }
+    ],
+    "blocks": [
+      "fig-round",
+      "trick-line"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "25 pictures, 4 on a page. What does `ceil(25 / 4)` give in PostgreSQL?",
+    "answer": 6,
+    "solution": [
+      "Both numbers are integers: 25 / 4 is 6 already.",
+      "ceil(6) is 6. The correct number of pages, 7, needs `ceil(25 / 4.0)`."
+    ],
+    "concept": "The division is cut before ceil sees it.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "That is what you want, but not what this text says."
+      }
+    ],
+    "blocks": [
+      "ex-boxes"
+    ],
+    "source": "nexora"
+  }
+]

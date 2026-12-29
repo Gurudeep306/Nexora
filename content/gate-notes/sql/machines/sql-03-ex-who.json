@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One decimal is enough",
+  "hint": "Which side has to be a decimal?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Too late",
+      "In time"
+    ],
+    "asks": {
+      "a": "SELECT amount,\n  (amount / 4)::numeric AS share\nFROM fare\nWHERE train_no >= 29311\nORDER BY amount",
+      "b": "SELECT amount,\n  amount::numeric / 4 AS share\nFROM fare\nWHERE train_no >= 29311\nORDER BY amount"
+    },
+    "lit": [
+      [
+        "(amount / 4)::numeric"
+      ],
+      [
+        "amount::numeric / 4"
+      ]
+    ],
+    "say": [
+      "The brackets are worked out first: a whole number by a whole number, already cut.",
+      "Now one side is a decimal before the division.",
+      "Convert before you divide. Afterwards the part is gone."
+    ]
+  }
+}
