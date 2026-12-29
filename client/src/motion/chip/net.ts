@@ -14,7 +14,7 @@ export type Kind = Op | (string & {})
 /** Goes in: an input of the circuit, another gate, or the constant "0" or "1". A gate's result has the gate's id; a block names each of its results in `out`. */
 export interface Gate { id: string; op: Kind; in: string[]; out?: string[] }
 /** `board`: where everything stands, when it is not worked out by place.ts. */
-export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board }
+export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board; /** The names that a formula gave to its gates. */ names?: Record<string, string> }
 export type Form = 'plain' | 'nand' | 'nor'
 
 export const NAME: Record<Op, string> = { not: 'NOT', buf: 'Buffer', and: 'AND', or: 'OR', nand: 'NAND', nor: 'NOR', xor: 'XOR', xnor: 'XNOR' }
@@ -151,7 +151,7 @@ export function read(text: string, form: Form = 'plain', apart = false, most = M
   if (!outs.length) throw new Error('Write a formula, such as AB + C’.')
   if (ins.size > most) throw new Error(`At most ${most} different letters, please.`)
   if (gates.length > MOST_GATES) throw new Error(`That needs ${gates.length} gates; at most ${MOST_GATES} fit here.`)
-  return { ins: [...ins].sort(), gates, outs: outs.filter((o) => !used.has(o.name)) }
+  return { ins: [...ins].sort(), gates, outs: outs.filter((o) => !used.has(o.name)), names: Object.fromEntries(outs.map((o) => [o.from, o.name])) }
 }
 
 /** A truth table to its formula: a product for every 1, or a sum for every 0. */

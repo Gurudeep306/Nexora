@@ -43,8 +43,23 @@
 .chip-tries button { min-height: 34px; padding: 0 12px; border-radius: 17px; color: #c3ced3; background: rgb(255 255 255 / 0.05); font: 500 13.5px var(--font-ui); }
 .chip-tries button:hover { color: #fff; }
 .chip-tries button[aria-pressed='true'] { color: #fff; box-shadow: inset 0 0 0 1px #ffc53d; }
+/* Every line with its two faults: dimmed and struck when nothing can show it, ticked when a kept test does. */
+.chip-lines { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px 12px; }
+.chip-lines > div { display: grid; grid-template-columns: 38px 38px; gap: 2px; padding: 4px; border-radius: 9px; background: rgb(255 255 255 / 0.035); text-align: center; }
+.chip-lines b { grid-column: 1 / -1; color: #dfe7ea; font: 600 12.5px/1.4 var(--font-code); }
+.chip-lines button { position: relative; min-height: 32px; border-radius: 6px; background: #2a353c; font: 600 13px var(--font-code); }
+.chip-lines button:hover { background: #3a4850; }
+.chip-lines button[data-now] { box-shadow: inset 0 0 0 1px #ffc53d; }
+.chip-lines button[data-state='caught'] { background: #1e4a3a; }
+.chip-lines button[data-state='caught']::after { content: '✓'; margin-left: 3px; color: #7fe0b4; font-size: 11px; }
+.chip-lines button[data-state='never'] { color: #a9b7bd; text-decoration: line-through; background: #1b2429; }
+.chip-lines button[aria-pressed='true'] { color: #2a0808; background: #ff6b6b; }
+.chip-kept { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px 14px; }
+.chip-kept button { min-height: 36px; padding: 0 12px; border-radius: 8px; color: #dfe7ea; background: rgb(255 255 255 / 0.07); font: 500 13.5px var(--font-ui); }
+.chip-kept button + button { font-family: var(--font-code); }
+.chip-kept button:disabled { color: #a9b7bd; background: none; cursor: default; }
 /* Written twice, to stand above the lesson's own look for tables. */
-.chip.chip .chip-table { max-height: 300px; overflow: auto; margin: 0 12px 14px; border-radius: 8px; background: #0e1519; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.chip.chip .chip-table { position: relative; max-height: 300px; overflow: auto; margin: 0 12px 14px; border-radius: 8px; background: #0e1519; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
 .chip.chip .chip-table table { width: 100%; margin: 0; border-collapse: collapse; font: 500 13.5px/1 var(--font-code); text-align: center; font-variant-numeric: tabular-nums; }
 .chip.chip .chip-table :is(th, td) { padding: 0 8px; height: 27px; border: 0; box-shadow: none; font: inherit; letter-spacing: normal; white-space: nowrap; color: #b9c5ca; background: none; text-align: center; }
 .chip.chip .chip-table th { position: sticky; top: 0; z-index: 1; height: 32px; text-transform: none; color: #eef3f5; background: #182228; font-weight: 600; }
@@ -60,7 +75,7 @@
 .chip.chip .chip-table .chip-cell:hover { background: #3a4850; }
 @container chip (min-width: 640px) {
   .chip-body[data-table] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .chip.chip .chip-table { max-height: 440px; min-width: 130px; margin: 0 14px 14px 0; }
+  .chip.chip .chip-table { max-height: 470px; min-width: 130px; margin: 0 14px 14px 0; }
 }
 .chip-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
 .chip-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
@@ -81,4 +96,41 @@
 .fig.chip:fullscreen .chip-stage { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; background: #131b20; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); height: calc(100vh - 330px); }
 @container chip (max-width: 420px) { .chip-loose { flex-basis: 100%; } }
 @container chip (min-width: 640px) { :root[data-ui='ink'] .chip .chip-say { min-height: 3em; } }
-@media (pointer: coarse) { .chip-tools button { width: 42px; height: 42px; } .chip-seg button, .chip-keys button, .chip-tries button { min-height: 42px; } .chip-bar nav button { padding-block: 11px; } }
+@media (pointer: coarse) { .chip-tools button { width: 42px; height: 42px; } .chip-seg button, .chip-keys button, .chip-tries button, .chip-lines button, .chip-kept button { min-height: 42px; } .chip-bar nav button { padding-block: 11px; } }
+/* ROM, PLA and PAL: lines on glass, and a mark where two of them are joined. */
+.arr .chip-stage { height: auto; }
+.arr .chip-stage svg { display: block; width: 100%; height: auto; max-height: 520px; padding: 10px; touch-action: pan-y; user-select: none; }
+.arr-plane { fill: #1a242a; stroke: #33434c; stroke-width: 0.8; }
+.arr-line { fill: none; stroke: #6b7e88; stroke-width: 1.3; }
+.arr-line[data-one] { stroke: #ffc53d; stroke-width: 1.9; }
+[data-near] .arr-line { stroke-width: 0.8; }
+[data-near] .arr-line[data-one] { stroke-width: 1; }
+.arr-gate { fill: #3b4a53; stroke: #dbe4e8; stroke-width: 0.9; stroke-linejoin: round; }
+.arr text { font: 600 9.5px var(--font-ui); fill: #eef3f5; }
+.arr .arr-name { fill: #a9b7bd; }
+.arr .arr-name[data-one] { fill: #ffc53d; }
+.arr-key { cursor: pointer; }
+.arr-key rect { fill: #2f3c44; stroke: #5a6b74; }
+.arr-key[data-one] rect { fill: #f7b733; stroke: #ffe7ae; }
+.arr .arr-key text { font-size: 11.5px; }
+.arr .arr-key[data-one] text, .arr .arr-bit[data-one] { fill: #1b1405; }
+.arr-lamp { fill: #27333a; stroke: #5a6b74; }
+.arr-lamp[data-one] { fill: #ffc53d; stroke: #ffe7ae; }
+.arr-hit { fill: transparent; }
+.arr-x[data-set] { cursor: pointer; }
+.arr-x:focus { outline: none; }
+.arr-x[data-set]:hover .arr-hit { fill: rgb(255 255 255 / 0.09); }
+.arr-x:focus-visible .arr-hit { stroke: #ffc53d; stroke-width: 1.4; }
+.arr-mark { fill: none; stroke: #eef3f5; stroke-width: 2.4; stroke-linecap: round; }
+.arr-dot { fill: #c98f5a; }
+.arr-hole { fill: #51626b; }
+.arr-lead { fill: none; stroke: #a9b7bd; stroke-width: 0.5; }
+.arr-diode { fill: #3b4a53; stroke: #dbe4e8; stroke-width: 0.45; stroke-linejoin: round; }
+.arr-fuse { fill: none; stroke: #c98f5a; stroke-width: 0.7; stroke-linecap: round; }
+.arr-pad { fill: #c98f5a; }
+.arr-x[data-works] .arr-diode { fill: #7a5a12; stroke: #ffc53d; }
+.arr-x[data-works] .arr-lead { stroke: #ffc53d; }
+.arr .arr-tiny { font-size: 2.3px; fill: #c3ced3; }
+.chip.chip .chip-table td[data-bad] { background: rgb(255 107 107 / 0.28); }
+.chip-tools button:disabled { opacity: 0.4; cursor: default; }
+.arr-here { fill: rgb(255 255 255 / 0.05); stroke: #a9b7bd; stroke-width: 0.25; }

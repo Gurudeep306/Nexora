@@ -1,4 +1,7 @@
-/* The dinner table: pictures rendered by scripts/coa/parts/table.py, put at their angles. A fork that is taken slides onto the plate. */
+/*
+  The dinner table, flat: pictures rendered by scripts/coa/parts/table.py, put at their angles. It stands there until the
+  live table (live/Table3D.tsx) draws, and stays where there is no 3D.
+*/
 import type { Item, Layout } from '../../network/panels/item.ts'
 import type { RoundPanel } from '../picture.ts'
 
@@ -51,6 +54,7 @@ export const layout: Layout<RoundPanel> = (steps, width) => {
         const w = p * 2.5
         out.push({ k: 'tap', id: `t.${q.id}`, x: mx - w / 2, y: my - w / 2, w, h: w, label: q.tap.label, set: q.tap.set })
       })
+      out.push({ k: 'live', id: 'live', x: 0, y: 0, w: width, h: size, show: 'table', data: s })
       return out
     }),
   }

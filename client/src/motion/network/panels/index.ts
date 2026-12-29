@@ -125,7 +125,7 @@ export function spread(lay: NetLayout): number {
     r = Math.max(r, b)
   }
   for (const it of lay.steps.flat()) {
-    if (it.k === 'tex' || it.k === 'tap') continue
+    if (it.k === 'tex' || it.k === 'tap' || it.k === 'live') continue
     if (it.k === 'text') {
       const w = textWidth(it.t, 13, false, 600)
       const x = it.x - (it.anchor === 'middle' ? w / 2 : it.anchor === 'end' ? w : 0)

@@ -1,0 +1,38 @@
+{
+  "kind": "chip",
+  "title": "One multiplexer, and any function you like.",
+  "hint": "The four data inputs are the column of a truth table. Set them, then choose a row with A and B.",
+  "circuits": [
+    {
+      "name": "Look it up",
+      "board": "mux-table",
+      "start": "011010"
+    }
+  ],
+  "tries": [
+    {
+      "name": "XOR",
+      "bits": "011010"
+    },
+    {
+      "name": "AND",
+      "bits": "000110"
+    },
+    {
+      "name": "OR",
+      "bits": "011110"
+    },
+    {
+      "name": "NAND",
+      "bits": "111010"
+    },
+    {
+      "name": "NOR",
+      "bits": "100010"
+    },
+    {
+      "name": "XNOR",
+      "bits": "100110"
+    }
+  ]
+}

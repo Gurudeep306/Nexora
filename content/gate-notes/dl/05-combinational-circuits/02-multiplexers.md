@@ -190,6 +190,14 @@ needed: 7 for a 4:1 MUX.
 With only 2-input gates the count is larger, because each wide AND and the wide OR must be split.
 :::
 
+**Try it: open one way.** Set $S$, then flip the data inputs one after another. Only one of them moves the lamp.
+
+:::machine{#fig-mux spec="dl-05-mux" depth="quick"}
+:::
+
+- **S = 2:** the AND gate of $I_2$ has both select inputs at 1. It now copies $I_2$.
+- **The other three** have at least one 0 from the selects, so they give 0 and do not disturb the OR.
+
 :::derivation{#select-lines of="the number of select lines" depth="standard"}
 A MUX with $k$ select lines can name $2^k$ different inputs, one per binary number of $k$ bits. To choose
 among $N$ sources we need $2^k \ge N$, so the fewest select lines is
@@ -642,6 +650,15 @@ output column on $I_0 \dots I_3$:
 A buffer or an inverter uses one select only: $S_0 = x$ with $I_0, I_1 = 0, 1$ (buffer) or $1, 0$ (NOT).
 :::
 
+**Try it: one box, any function.** The four data inputs are the column of the truth table, from row 00 to row 11. Choose a function,
+then walk through the rows with A and B.
+
+:::machine{#fig-mux-table spec="dl-05-mux-table" depth="quick"}
+:::
+
+- Going from **XOR** to **NAND** changes no gate and no wire, only the bits that wait at the data inputs.
+- **Set 0010 yourself.** The figure names it: $AB'$. All 16 functions of two variables fit in this one box.
+
 :::trap{#trap-xor-xnor title="XOR needs I₁ = I₂ = 1, not I₀ = I₃ = 1" depth="quick"}
 The pattern $(I_0, I_1, I_2, I_3) = (1, 0, 0, 1)$ is 1 when the selects are **equal**: that is XNOR,
 $AB + A'B'$. XOR is $(0, 1, 1, 0)$, 1 when the selects **differ**. Some notes label $(1, 0, 0, 1)$ as XOR; a
@@ -1015,6 +1032,15 @@ least two signals, so the ceilings are exact.
 
 :::viz{#mux-tree-viz spec="mux-tree" mode="animate" depth="standard"}
 :::
+
+**Try it: a multiplexer from multiplexers.** $S_1S_0$ goes to both boxes on the left, $S_2$ decides between their winners. Tap a box to go
+inside.
+
+:::machine{#fig-mux-tree spec="dl-05-mux-tree" depth="quick"}
+:::
+
+- **S = 5 is 101:** the last two bits, 01, let $I_1$ and $I_5$ through. The first bit, 1, keeps $I_5$.
+- **Full adder:** the second circuit is a use of the last section. B and C choose, and the data inputs hold only 0, 1, $A$ or $A'$.
 
 :::trap{#trap-tree-count title="Round up at every level" depth="standard"}
 Writing the count as $N/k + N/k^2 + \dots$ without ceilings is the classic slip: for 32:1 from

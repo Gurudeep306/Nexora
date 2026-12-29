@@ -1,0 +1,14 @@
+{
+  "kind": "chip",
+  "title": "Break a line, and look for an input that shows it.",
+  "hint": "Tap 0 or 1 under a line to hold it there. Red is where the circuit goes wrong.",
+  "faults": true,
+  "own": true,
+  "circuits": [
+    {
+      "name": "GATE 1994",
+      "made": "P = nand(A,B); F = nand(P,C)",
+      "start": "110"
+    }
+  ]
+}

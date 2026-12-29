@@ -41,6 +41,8 @@ export interface ChipSpec {
   tries?: { name: string; bits: string }[]
   /** The first two circuits get every change at the same moment, and the times of their lamps are compared. */
   race?: boolean
+  /** Every line can be broken, and inputs are collected until they show every fault. */
+  faults?: boolean
 }
 export type Pick = { which: number; own: string | null; form: string; ones: number[] }
 
@@ -68,7 +70,7 @@ export const sizeOf = (c: Circuit) => ({ gates: count(c), transistors: transisto
 /** Rows in which all lamps agree. */
 export const agree = (c: Circuit) => table(c).filter((r) => new Set(r).size === 1).length
 
-const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays', 'tries', 'race'])
+const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays', 'tries', 'race', 'faults'])
 export function chipProblems(v: unknown): string[] {
   const s = v as ChipSpec
   const out: string[] = []
@@ -88,7 +90,7 @@ export function chipProblems(v: unknown): string[] {
       if (start !== undefined && (start.length !== c.ins.length || /[^01]/.test(start))) out.push(`${x.name}: start needs ${c.ins.length} bits, for ${c.ins.join(' ')}`)
       if (s.plays && [...s.plays].some((n) => !c.ins.includes(n))) out.push(`${x.name}: plays names a switch that is not there`)
       for (const t of s.tries ?? []) if (t.bits.length !== c.ins.length || /[^01]/.test(t.bits)) out.push(`${x.name}: ${t.name} needs ${c.ins.length} bits, for ${c.ins.join(' ')}`)
-      if (c.board && (s.wave || s.own || s.same || s.plays || s.forms)) out.push(`${x.name}: a board has no wave, own, same, plays or forms`)
+      if (c.board && (s.wave || s.own || s.same || s.plays || s.forms || s.faults)) out.push(`${x.name}: a board has no wave, own, same, plays, forms or faults`)
       if (!c.board && c.ins.length > MOST_INS) out.push(`${x.name}: too many switches`)
     } catch (e) {
       out.push(`${x.name}: ${(e as Error).message}`)

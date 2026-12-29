@@ -411,6 +411,16 @@ $010000$, $011001$, $100100$, $110001$. The second-last digit is 0 in all eight.
 contrast, is 1 for $4$ and $36$, so it must be stored; it is bit **1** that is constant.
 :::
 
+**Try it: look up a square.** This ROM stores $x^2$ for the numbers 0 to 7. Set the number and read the word. Then change a crossing and
+see which square goes wrong.
+
+:::machine{#fig-square spec="dl-05-square" depth="quick"}
+:::
+
+- **5:** row 5 is on, and the word is 0110. With 0 and C wired behind it, it reads 011001, which is 25.
+- **Four columns are enough:** bit 1 of a square is always 0, and bit 0 is the input C itself.
+- **32 crossings:** 8 words of 4 bits, one crossing for each stored bit.
+
 ### Worked examples: ROM sizing
 
 ::::example{#ex-rom-easy level="easy" title="A 4-input, 3-output table" depth="quick"}
@@ -956,6 +966,17 @@ It is a ROM in the sense of this lesson, except that its contents sit in SRAM ce
 power-up, so in most FPGAs the configuration is lost at power-off and reloaded from a separate
 non-volatile memory. Sizing a LUT is the ROM rule: $k$ inputs → $2^k$ bits per output.
 :::
+
+**Try it: program all three.** The functions are $f_1 = AB + BC'$ and $f_2 = AB + A'C$. Press **Blank chip** and set the crossings
+yourself. The table shows in red what is not right yet.
+
+:::machine{#fig-planes spec="dl-05-planes" depth="quick"}
+:::
+
+- **ROM:** only the second plane is yours, 16 crossings. You copy the truth table and minimise nothing.
+- **PLA:** both planes are yours, 24 crossings. $AB$ is built once and serves both outputs, so 3 rows are enough.
+- **PAL:** only the first plane is yours. Each output owns two rows, so $AB$ is built twice and there are 4 rows.
+- **Look into a crossing:** a diode and a fuse, as in the early fuse-programmed chips. Newer ones use transistors, with the same result.
 
 ### Worked examples: PAL
 

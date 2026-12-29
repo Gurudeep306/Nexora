@@ -30,3 +30,22 @@ not win. Stops, names and sizes are in
 The models are made by `scripts/coa/parts/live.py` (Blender as a Python package: `pip install bpy pillow scipy`) and
 packed into `public/coa/live/` by `scripts/coa/live-pack.sh`. Look at the figure alone with
 `MODELS=<folder that holds coa/live> npx vite --config scripts/live-page/vite.config.ts` from `client/`.
+
+## Things on the bench
+
+A real object the reader turns, comes nearer to, pulls apart, and watches at work: relay, valve beside transistor and
+chip, graphics card, memory tower, flash cells, memory module, sand to chip, the light machine, chiplets, watch, phone,
+laptop, server, supercomputer. Everything about one is data in `computer/live/things.ts`: its parts, where the names
+stand (`pins`), how it comes apart, and its steps (what is lit, what moves, what runs from where to where, where the
+camera goes). `Bench.ts` draws it, `Thing.tsx` is the figure round it. The names and words of the parts come from the
+pictures with points (`beyond/photo/`, `fab/`, `today/`), which also stand in where there is no 3D.
+
+A new one: build the model in `scripts/coa/parts/models_*.py`, give it a rule in `things.py` that says which piece belongs
+to which part (`LIST=1` prints all pieces), then
+
+```bash
+python scripts/coa/parts/things.py /tmp/coa-things relay && sh scripts/coa/live-pack.sh /tmp/coa-things parts
+```
+
+and write its entry in `things.ts`. `tests/computer-things.test.js` checks every name against the file. Look at it alone
+with the page above and `?thing=relay`.
