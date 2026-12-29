@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "From text to number",
+  "hint": "USING says how an old value becomes a new one.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE fine (id integer, amount text); INSERT INTO fine VALUES (1, 'Rs 250'), (2, 'Rs 1000');",
+    "script": [
+      "ALTER TABLE fine ALTER COLUMN amount TYPE integer",
+      "ALTER TABLE fine ALTER COLUMN amount TYPE integer USING amount::integer",
+      "ALTER TABLE fine ALTER COLUMN amount TYPE integer USING replace(amount, 'Rs ', '')::integer"
+    ],
+    "watch": {
+      "fine": "SELECT * FROM fine ORDER BY id"
+    },
+    "start": "The amounts were typed as text.",
+    "say": [
+      [
+        "Text does not turn into a number by itself",
+        "PostgreSQL asks for the way."
+      ],
+      [
+        "The way fails on a row",
+        "“Rs 250” is not a number. One bad row stops the whole change."
+      ],
+      [
+        "First take the letters away",
+        "Now each row can be turned, and the column is a number."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "The live view and the stored one",
+  "hint": "A payment comes in. Which of the two notices?",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW live AS SELECT b.train_no, sum(y.amount) AS total FROM booking b JOIN payment y USING (pnr) WHERE b.train_no IN (29205, 29206) GROUP BY b.train_no;\nCREATE MATERIALIZED VIEW stored AS SELECT * FROM live;",
+    "script": [
+      "INSERT INTO payment\nVALUES (14, 4109, 1180, 'UPI')",
+      "REFRESH MATERIALIZED VIEW stored",
+      "DELETE FROM payment\nWHERE pay_id = 14"
+    ],
+    "watch": {
+      "live": "SELECT * FROM live ORDER BY train_no",
+      "stored": "SELECT * FROM stored ORDER BY train_no"
+    },
+    "start": "Both were made from the same query. live keeps the query, stored keeps the query and its rows.",
+    "say": [
+      {
+        "title": "Only live has changed",
+        "why": "live is worked out when we ask. stored still shows the rows from the day it was made.",
+        "lit": [
+          "1180"
+        ]
+      },
+      {
+        "title": "REFRESH works it out again",
+        "why": "The whole query runs once more, and its rows replace the old ones.",
+        "lit": [
+          "REFRESH"
+        ]
+      },
+      {
+        "title": "And it is old again",
+        "why": "After every change of the tables stored waits for the next REFRESH. It never says that it is old."
+      }
+    ]
+  }
+}

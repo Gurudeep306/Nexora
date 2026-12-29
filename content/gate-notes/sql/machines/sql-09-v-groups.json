@@ -1,0 +1,59 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "One row of the view, four of the table",
+  "hint": "Try to say what the table should look like afterwards.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW sold AS SELECT train_no, count(*) AS n FROM booking WHERE train_no IN (29101, 29205) GROUP BY train_no;",
+    "script": [
+      "UPDATE sold SET n = 3\nWHERE train_no = 29101"
+    ],
+    "watch": {
+      "sold": "SELECT * FROM sold ORDER BY train_no",
+      "booking": "SELECT pnr, train_no FROM booking WHERE train_no IN (29101, 29205) ORDER BY train_no, pnr"
+    },
+    "start": "The view counts the bookings of two trains.",
+    "say": [
+      {
+        "title": "Refused",
+        "why": "“Make the 4 a 3” does not say which booking should go. PostgreSQL does not guess.",
+        "lit": [
+          "n = 3"
+        ],
+        "read": {
+          "title": "Where does the 4 come from?",
+          "why": "From four rows of booking together. No single row holds this number.",
+          "lit": [
+            "n = 3"
+          ],
+          "cells": [
+            "sold:29101:n",
+            "booking:4101",
+            "booking:4104",
+            "booking:4108",
+            "booking:4111"
+          ],
+          "links": [
+            [
+              "sold:29101",
+              "booking:4101"
+            ],
+            [
+              "sold:29101",
+              "booking:4104"
+            ],
+            [
+              "sold:29101",
+              "booking:4108"
+            ],
+            [
+              "sold:29101",
+              "booking:4111"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

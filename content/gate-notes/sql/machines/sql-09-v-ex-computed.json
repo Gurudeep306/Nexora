@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "One column can, one cannot",
+  "hint": "both_ways is worked out, amount is stored.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW price AS SELECT train_no, class, amount, amount * 2 AS both_ways FROM fare WHERE train_no = 29417;",
+    "script": [
+      "UPDATE price SET amount = 1500 WHERE class = '3A'",
+      "UPDATE price SET both_ways = 3200 WHERE class = '3A'"
+    ],
+    "watch": {
+      "price": "SELECT class, amount, both_ways FROM price ORDER BY class"
+    },
+    "start": "Two fares of one train.",
+    "say": [
+      [
+        "A column of the table",
+        "The change goes to fare, and both_ways follows."
+      ],
+      [
+        "A column that is worked out",
+        "There is no place in the table where 3200 could be written."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A list where everything is text",
+  "hint": "Every value was taken without a question.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE list (what text, found text, worth text);\nINSERT INTO list VALUES ('Umbrella', '15 Jan', '350'), ('Phone', '16.1.2027', '9000'), ('Bag', '30 Feb', 'about 800'), ('Watch', '9 Jan', '1,200');",
+    "asks": {
+      "list": "SELECT what, found, worth FROM list ORDER BY found COLLATE \"C\"",
+      "top": "SELECT what, worth FROM list ORDER BY worth COLLATE \"C\" DESC"
+    },
+    "steps": [
+      {
+        "title": "Four reports in one long list",
+        "text": "Every column takes any text, so every clerk writes in a different way.",
+        "show": [
+          "list"
+        ]
+      },
+      {
+        "title": "Sorted by day, or not?",
+        "text": "9 January comes last. Text is compared letter by letter, and “9” is a later letter than “1” or “3”.",
+        "show": [
+          {
+            "of": "list",
+            "lit": {
+              "Watch": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "A day that does not exist",
+        "text": "30 February was taken without a word. Nobody can say any more when the bag was found.",
+        "show": [
+          {
+            "of": "list",
+            "lit": {
+              "Bag.found": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Which thing is worth most?",
+        "text": "Sorted by worth, the words “about 800” stand above 9000, and 1,200 is last. Adding them up is not possible at all.",
+        "show": [
+          {
+            "of": "top",
+            "lit": {
+              "Bag": "bad",
+              "Watch": "bad"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
