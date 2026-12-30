@@ -5,6 +5,7 @@ import json
 import sys
 
 import rellib as L
+from orderlib import Poset  # noqa: E402
 
 PROPS = {"reflexive": L.reflexive, "irreflexive": L.irreflexive, "symmetric": L.symmetric, "antisymmetric": L.antisymmetric, "asymmetric": L.asymmetric, "transitive": L.transitive}
 
@@ -68,5 +69,19 @@ def places(c):
     return sum(all((a >> i & 1) + 2 * (b >> i & 1) in c["allowed"] for i in range(n)) for a in range(2**n) for b in range(2**n))
 
 
+def order(c):
+    """Everything a figure of chapter 4 says about an order on 0 … n − 1, given by any pairs a < b."""
+    P = Poset(range(c["n"]), [tuple(p) for p in c["pairs"]])
+    t = c["pick"]
+    out = {"leq": sorted(P.pairs()), "covers": sorted(P.covers()), "minimal": sorted(P.minimal(t)), "maximal": sorted(P.maximal(t)), "least": P.least(t), "greatest": P.greatest(t),
+           "upper": P.upper(t), "lower": P.lower(t), "lub": P.lub(*t), "glb": P.glb(*t), "height": P.height(), "width": P.width(), "lattice": P.is_lattice()}
+    if len(P.e) <= 6:
+        out["lines"] = sorted(P.lines())
+    if out["lattice"]:
+        out["bad"] = P.bad_triples()
+        out["partners"] = [P.complements(x) for x in P.e]
+    return out
+
+
 if __name__ == "__main__":
-    json.dump([{"expr": expr, "box": box, "rel": rel, "countRel": count_rel, "countFun": count_fun, "fun": fun, "parts": parts, "join": join, "places": places}[c["kind"]](c) for c in json.load(sys.stdin)], sys.stdout)
+    json.dump([{"expr": expr, "box": box, "rel": rel, "countRel": count_rel, "countFun": count_fun, "fun": fun, "parts": parts, "join": join, "places": places, "order": order}[c["kind"]](c) for c in json.load(sys.stdin)], sys.stdout)

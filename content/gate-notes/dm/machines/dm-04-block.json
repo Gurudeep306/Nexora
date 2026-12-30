@@ -1,0 +1,86 @@
+{
+ "kind": "discrete",
+ "view": "block",
+ "title": "A lattice in space, and stood on its corner",
+ "hint": "Tap two beads. Join and meet are the greatest and the least corner of the box between them.",
+ "items": [
+  {
+   "name": "Divisors of 30",
+   "tops": [
+    1,
+    1,
+    1
+   ],
+   "as": "numbers",
+   "primes": [
+    2,
+    3,
+    5
+   ],
+   "pick": [
+    "6",
+    "10"
+   ]
+  },
+  {
+   "name": "Subsets of {a, b, c}",
+   "tops": [
+    1,
+    1,
+    1
+   ],
+   "as": "sets",
+   "pick": [
+    "{a,b}",
+    "{a,c}"
+   ]
+  },
+  {
+   "name": "2025: 0-1 functions",
+   "tops": [
+    1,
+    1,
+    1
+   ],
+   "as": "bits",
+   "pick": [
+    "110",
+    "101"
+   ]
+  },
+  {
+   "name": "Divisors of 12",
+   "tops": [
+    2,
+    1
+   ],
+   "as": "numbers",
+   "primes": [
+    2,
+    3
+   ],
+   "pick": [
+    "4",
+    "6"
+   ]
+  },
+  {
+   "name": "Divisors of 60",
+   "tops": [
+    2,
+    1,
+    1
+   ],
+   "as": "numbers",
+   "primes": [
+    2,
+    3,
+    5
+   ],
+   "pick": [
+    "12",
+    "10"
+   ]
+  }
+ ]
+}

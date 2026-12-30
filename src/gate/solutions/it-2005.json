@@ -1799,7 +1799,7 @@
       ]
     },
     "it-2005-cs-32": {
-      "approach": "C must be a chain under strict inclusion; along a chain the sizes strictly increase, so at most one subset of each size $0,1,\\dots,n$.",
+      "approach": "Concept tested: **the longest chain in a power set**. C must be a chain under strict inclusion; along a chain the sizes strictly increase, so at most one subset of each size $0,1,\\dots,n$.",
       "concepts": [
         "Chains in the subset lattice",
         "Power set"
@@ -1843,7 +1843,11 @@
           "reason": "Far exceeds the $n+1$ possible sizes."
         }
       ],
-      "verification": "$n=2$: $\\emptyset\\subset\\{1\\}\\subset\\{1,2\\}$ — 3 sets, and $\\{1\\},\\{2\\}$ cannot both be in C."
+      "verification": "$n=2$: $\\emptyset\\subset\\{1\\}\\subset\\{1,2\\}$ — 3 sets, and $\\{1\\},\\{2\\}$ cannot both be in C.",
+      "pitfalls": [
+        "Answering n: the empty set can be a member of the chain as well.",
+        "Thinking of the largest antichain. Here any two sets must be comparable, not incomparable."
+      ]
     },
     "it-2005-cs-33": {
       "approach": "After the first toss, each further toss independently matches the previous one with probability 1/2, so the extra tosses are geometric with mean 2.",

@@ -1775,7 +1775,7 @@
       "verification": "$11\\cdot16=176$, $176\\cdot15=1760+880=2640$."
     },
     "cse-1999-a-28": {
-      "approach": "Reflexive + antisymmetric + transitive is exactly a partial order; a poset in which every pair has a lub and a glb is by definition a lattice. Boolean algebra needs more.",
+      "approach": "Concept tested: **the definitions of poset and lattice**. Reflexive + antisymmetric + transitive is exactly a partial order; a poset in which every pair has a lub and a glb is by definition a lattice. Boolean algebra needs more.",
       "concepts": [
         "Partial order",
         "Lattice",
@@ -1829,7 +1829,11 @@
           "reason": "(A) and (C) hold."
         }
       ],
-      "verification": "Checked the 3-chain: lattice, but no element $x$ with $2\\wedge x=1$ and $2\\vee x=3$."
+      "verification": "Checked the 3-chain: lattice, but no element $x$ with $2\\wedge x=1$ and $2\\vee x=3$.",
+      "pitfalls": [
+        "Choosing (B) as well. A Boolean algebra must also be distributive and complemented, and nothing here says so.",
+        "Choosing only (C). A lattice is always a poset too, so (A) is true as well."
+      ]
     },
     "cse-1999-a-29": {
       "approach": "Use closure properties: CFLs are closed under intersection with regular sets but not under complement; regular languages are closed under complement.",

@@ -1,0 +1,66 @@
+{
+ "kind": "discrete",
+ "view": "line",
+ "title": "One line that keeps the order",
+ "hint": "Tap a yellow point to put it next in the line.",
+ "items": [
+  {
+   "name": "2024",
+   "points": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "up": [
+    "1<2",
+    "3<2",
+    "3<4"
+   ]
+  },
+  {
+   "name": "1997, n = 3",
+   "points": [
+    "x",
+    "a₁",
+    "a₂",
+    "a₃",
+    "y"
+   ],
+   "up": [
+    "x<a₁",
+    "x<a₂",
+    "x<a₃",
+    "a₁<y",
+    "a₂<y",
+    "a₃<y"
+   ]
+  },
+  {
+   "name": "Two chains",
+   "points": [
+    "a",
+    "b",
+    "c",
+    "p",
+    "q"
+   ],
+   "up": [
+    "a<b",
+    "b<c",
+    "p<q"
+   ]
+  },
+  {
+   "name": "Divisors of 12",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12
+   ]
+  }
+ ]
+}

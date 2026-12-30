@@ -949,7 +949,7 @@
       "verification": "Truth tables over $p, q$: only C is T on all four rows."
     },
     "cse-1997-a-18": {
-      "approach": "A complement $x$ of $e$ must satisfy $e\\wedge x=f$ (bottom) and $e\\vee x=a$ (top); check every element incomparable with $e$.",
+      "approach": "Concept tested: **a complement needs join 1 and meet 0**. A complement $x$ of $e$ must satisfy $e\\wedge x=f$ (bottom) and $e\\vee x=a$ (top); check every element incomparable with $e$.",
       "concepts": [
         "Lattice",
         "Complement",
@@ -2308,7 +2308,7 @@
       "verification": "$f_1 f_2 + f_3 = \\{8\\} \\cup \\{9\\} = \\{8, 9\\} = f$. (The paper scan misprints $f$ as $\\Sigma\\,7, 9$, which is inconsistent with $f_1 f_2 = \\Sigma\\,8$; the bank uses the corrected $\\Sigma\\,8, 9$.)"
     },
     "cse-1997-a-41": {
-      "approach": "A total (linear) order extending the partial order must put $x$ first and $y$ last; the $a_i$ are mutually incomparable, so they can be arranged in any order between them.",
+      "approach": "Concept tested: **counting the total orders that contain a partial order**. A total (linear) order extending the partial order must put $x$ first and $y$ last; the $a_i$ are mutually incomparable, so they can be arranged in any order between them.",
       "concepts": [
         "Partial order",
         "Linear extension",
@@ -3672,7 +3672,7 @@
       "verification": "Example: $R=\\le$ on integers gives $E$ = equality, an equivalence relation, as expected."
     },
     "cse-1997-b-58-b": {
-      "approach": "First show the relation does not depend on the chosen representatives (so $E_1\\le E_2$ iff $(a,b)\\in R$ for ALL $a\\in E_1,b\\in E_2$), then reflexivity and transitivity come from $R$ and antisymmetry from the definition of $E$.",
+      "approach": "Concept tested: **from a reflexive and transitive relation to a partial order on classes**. First show the relation does not depend on the chosen representatives (so $E_1\\le E_2$ iff $(a,b)\\in R$ for ALL $a\\in E_1,b\\in E_2$), then reflexivity and transitivity come from $R$ and antisymmetry from the definition of $E$.",
       "concepts": [
         "Partial order",
         "Quotient by an equivalence relation",

@@ -404,7 +404,7 @@
       "verification": "Inclusion–exclusion: $1.6 - (0.4+0.24+0.15) + 0.12 = 1.6 - 0.79 + 0.12 = 0.93$ ✔"
     },
     "cse-1994-a-2-9": {
-      "approach": "A lattice must have a least and a greatest element; enumerate posets of size 1–4 with that property and check that every pair has a join and meet.",
+      "approach": "Concept tested: **a finite lattice has a least and a greatest element**. A lattice must have a least and a greatest element; enumerate posets of size 1–4 with that property and check that every pair has a join and meet.",
       "concepts": [
         "Lattice",
         "Hasse diagram",

@@ -4118,7 +4118,7 @@
       }
     },
     "cse-2025-2-cs-32": {
-      "approach": "Identify each $f$ with the bit-vector $(f(1),\\dots,f(n))$, i.e. a subset of $\\{1,\\dots,n\\}$. Then $f \\preccurlyeq g$ is exactly subset inclusion, so $(\\mathcal F,\\preccurlyeq)$ is the Boolean lattice $2^n$.",
+      "approach": "Concept tested: **an order that compares functions place by place**. Identify each $f$ with the bit-vector $(f(1),\\dots,f(n))$, i.e. a subset of $\\{1,\\dots,n\\}$. Then $f \\preccurlyeq g$ is exactly subset inclusion, so $(\\mathcal F,\\preccurlyeq)$ is the Boolean lattice $2^n$.",
       "concepts": [
         "Partial order",
         "Lattice (meet/join)",

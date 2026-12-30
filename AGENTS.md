@@ -844,8 +844,8 @@ from a range, since test files run in parallel and a clash fails the run.
   and the closing scene, lesson `door-lock`, are done; 2026-12). Plan for all 41 lessons and the order of work: `docs/gate/dl/LIVE.md`. Figures are kind `"chip"` (`client/src/motion/chip/`, guide `docs/ui/chip-figures.md`): a file
   gives only a formula, a truth table or the name of a board of blocks (`parts.ts`), and the logic, the wires, the delays and the inside of every gate are worked out. ROM, PLA and PAL are kind `"planes"` in the same folder; pattern finders, equal states and the clock edge are `"detector"`, `"twins"` and `"edge"`, the tabular method is `"tabular"`, numbers in bits (wheels, readings, floats, codes, Booth) are `"number"`; memory chips, converters and voltages are `"bench"`. A Karnaugh map (`cells`) builds its circuit from the groups the reader draws. The recorded animations, questions and text stay.
 - **GATE Discrete Mathematics** (`content/gate-notes/dm/`) is getting figures in which the reader looks for the world that breaks a claim, and its missing lessons, chapter by chapter
-  (chapters 1 to 3, ten lessons, are done, 2026-12). Plan for all 33 and the order of work: `docs/gate/dm/LIVE.md`. Figures are kind `"logic"` and, for "for all" and
-  "there exists", a 3D board of pieces, kind `"world"` (`client/src/motion/logic/`, guide `docs/ui/logic-figures.md`); sets, relations, functions, lists and induction are kind
+  (chapters 1 to 4, twelve lessons, are done, 2026-12). Plan for all 33 and the order of work: `docs/gate/dm/LIVE.md`. Figures are kind `"logic"` and, for "for all" and
+  "there exists", a 3D board of pieces, kind `"world"` (`client/src/motion/logic/`, guide `docs/ui/logic-figures.md`); sets, relations, functions, induction, orders and lattices are kind
   `"discrete"` (`client/src/motion/sets/`, guide `docs/ui/sets-figures.md`). `"answer": "never"` is only for what is proved impossible.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 

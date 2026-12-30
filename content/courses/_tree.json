@@ -6868,9 +6868,9 @@
     188,
     267
    ],
-   "lessons": 27,
-   "pyqs": 159,
-   "written": 3,
+   "lessons": 24,
+   "pyqs": 182,
+   "written": 4,
    "size": {
     "w": 1348,
     "h": 295
@@ -6886,7 +6886,7 @@
     ],
     [
      "03-sets-relations-functions",
-     "z3"
+     "04-posets-lattices"
     ],
     [
      "03-sets-relations-functions",
@@ -7039,34 +7039,29 @@
      ]
     },
     {
-     "id": "z3",
-     "title": "Posets and groups",
-     "written": false,
+     "id": "04-posets-lattices",
+     "title": "Partial orders and lattices",
+     "written": true,
      "lessons": [
       {
-       "id": "posets-lattices",
-       "title": "Posets & lattices",
-       "href": "/courses/dm/skill/posets-lattices"
+       "id": "posets-hasse",
+       "title": "Partial orders and Hasse diagrams",
+       "href": "/courses/dm/posets-hasse",
+       "minutes": 65,
+       "pyq": [
+        "dm/posets"
+       ],
+       "pyqs": 12
       },
       {
-       "id": "boolean-algebra",
-       "title": "Boolean algebra",
-       "href": "/courses/dm/skill/boolean-algebra"
-      },
-      {
-       "id": "groups",
-       "title": "Groups",
-       "href": "/courses/dm/skill/groups"
-      },
-      {
-       "id": "semigroups-monoids",
-       "title": "Semigroups & monoids",
-       "href": "/courses/dm/skill/semigroups-monoids"
-      },
-      {
-       "id": "subgroups-lagrange",
-       "title": "Subgroups & Lagrange",
-       "href": "/courses/dm/skill/subgroups-lagrange"
+       "id": "lattices",
+       "title": "Lattices, complements and Boolean lattices",
+       "href": "/courses/dm/lattices",
+       "minutes": 65,
+       "pyq": [
+        "dm/posets"
+       ],
+       "pyqs": 11
       }
      ],
      "zone": 3,

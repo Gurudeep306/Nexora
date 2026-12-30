@@ -942,7 +942,7 @@
       "verification": "By cases: all same residue $3\\cdot10^6$ + all different $3!\\cdot10^6 = 6\\cdot10^6$ ⇒ $9\\cdot10^6$ ✓, which is $\\tfrac13$ of $300^3 = 2.7\\times10^7$."
     },
     "cse-1991-a-1-xiv": {
-      "approach": "Mirsky's theorem (dual of Dilworth): if the longest chain has $n$ elements, the poset can be partitioned into $n$ antichains, by grouping elements by the length of the longest chain ending at them.",
+      "approach": "Concept tested: **layers of a partial order (Mirsky's theorem)**. Mirsky's theorem (dual of Dilworth): if the longest chain has $n$ elements, the poset can be partitioned into $n$ antichains, by grouping elements by the length of the longest chain ending at them.",
       "concepts": [
         "chain",
         "antichain",

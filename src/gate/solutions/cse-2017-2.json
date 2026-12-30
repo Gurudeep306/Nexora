@@ -1729,7 +1729,7 @@
       "verification": "This is why traceroute-style RR (ping -R) shows at most 9 hops."
     },
     "cse-2017-2-cs-21": {
-      "approach": "Check whether every pair of elements already has a least upper bound and a greatest lower bound; if so, nothing needs to be added.",
+      "approach": "Concept tested: **only pairs that cannot be compared need a test**. Check whether every pair of elements already has a least upper bound and a greatest lower bound; if so, nothing needs to be added.",
       "concepts": [
         "Lattice",
         "Hasse diagram",

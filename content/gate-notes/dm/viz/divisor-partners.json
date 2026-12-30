@@ -1,0 +1,611 @@
+{
+ "version": 1,
+ "title": "Partners among the divisors of 30 and of 12",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 360,
+  "height": 268
+ },
+ "intro": "Two divisors are partners when their lcm is the whole number and their gcd is 1. Watch where it fails.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Who completes whom?",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Who completes whom?",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h30",
+   "type": "text",
+   "x": 40,
+   "y": 74,
+   "text": "divisors of 30",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 12,
+    "y": 68,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "d30x1",
+   "type": "box",
+   "x": 40,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "1"
+  },
+  {
+   "id": "d30x2",
+   "type": "box",
+   "x": 111,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 53,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "2"
+  },
+  {
+   "id": "d30x3",
+   "type": "box",
+   "x": 182,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 96,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "3"
+  },
+  {
+   "id": "d30x5",
+   "type": "box",
+   "x": 253,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 139,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "5"
+  },
+  {
+   "id": "d30x6",
+   "type": "box",
+   "x": 324,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 182,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "6"
+  },
+  {
+   "id": "d30x10",
+   "type": "box",
+   "x": 395,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 225,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "10"
+  },
+  {
+   "id": "d30x15",
+   "type": "box",
+   "x": 466,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 268,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "15"
+  },
+  {
+   "id": "d30x30",
+   "type": "box",
+   "x": 537,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 311,
+    "y": 78,
+    "w": 39,
+    "h": 36
+   },
+   "label": "30"
+  },
+  {
+   "id": "n30",
+   "type": "text",
+   "x": 40,
+   "y": 152,
+   "text": " ",
+   "anchor": "start",
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "y": 136,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "h12",
+   "type": "text",
+   "x": 40,
+   "y": 198,
+   "text": "divisors of 12",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 12,
+    "y": 186,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "d12x1",
+   "type": "box",
+   "x": 40,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "1"
+  },
+  {
+   "id": "d12x2",
+   "type": "box",
+   "x": 111,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 53,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "2"
+  },
+  {
+   "id": "d12x3",
+   "type": "box",
+   "x": 182,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 96,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "3"
+  },
+  {
+   "id": "d12x4",
+   "type": "box",
+   "x": 253,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 139,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "4"
+  },
+  {
+   "id": "d12x6",
+   "type": "box",
+   "x": 324,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 182,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "6"
+  },
+  {
+   "id": "d12x12",
+   "type": "box",
+   "x": 395,
+   "y": 210,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 225,
+    "y": 196,
+    "w": 39,
+    "h": 36
+   },
+   "label": "12"
+  },
+  {
+   "id": "n12",
+   "type": "text",
+   "x": 40,
+   "y": 276,
+   "text": " ",
+   "anchor": "start",
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "y": 254,
+    "size": 13.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "1 and 30: the lcm is 30 and the gcd is 1. They are partners.",
+   "patches": [
+    {
+     "id": "d30x1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x30",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "text": "lcm(1, 30) = 30,  gcd(1, 30) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2 and 15: the lcm is 30 and the gcd is 1. They are partners.",
+   "patches": [
+    {
+     "id": "d30x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x30",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x15",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "text": "lcm(2, 15) = 30,  gcd(2, 15) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3 and 10: the lcm is 30 and the gcd is 1. They are partners.",
+   "patches": [
+    {
+     "id": "d30x2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x15",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "text": "lcm(3, 10) = 30,  gcd(3, 10) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 and 6: the lcm is 30 and the gcd is 1. They are partners.",
+   "patches": [
+    {
+     "id": "d30x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d30x5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "text": "lcm(5, 6) = 30,  gcd(5, 6) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every divisor of 30 has a partner, because each prime of 30 belongs to exactly one of the two.",
+   "patches": [
+    {
+     "id": "d30x1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x15",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d30x30",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "text": "8 of 8 have a partner"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now 12 = 2 · 2 · 3. Here 1 and 12 are partners, and so are 3 and 4.",
+   "patches": [
+    {
+     "id": "d12x1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d12x12",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d12x3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d12x4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n12",
+     "set": {
+      "text": "lcm(3, 4) = 12,  gcd(3, 4) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Try 2 with 6, the other number that is left. The gcd is 2 and not 1, and the lcm is only 6.",
+   "patches": [
+    {
+     "id": "d12x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d12x12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d12x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d12x4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "d12x2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "d12x6",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "n12",
+     "set": {
+      "text": "lcm(2, 6) = 6,  gcd(2, 6) = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2 and 6 hold one of the two factors 2. A partner would have to hold the other one, but then both contain a 2 and the gcd is not 1.",
+   "patches": [
+    {
+     "id": "n12",
+     "set": {
+      "text": "2 and 6 have no partner"
+     }
+    }
+   ]
+  }
+ ]
+}

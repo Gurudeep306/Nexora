@@ -1,4 +1,4 @@
-// Sets, relations and functions, live figures (docs/ui/sets-figures.md): every file is sound, every task can be done or is
+// Sets, relations, functions, orders and lattices, live figures (docs/ui/sets-figures.md): every file is sound, every task can be done or is
 // proved impossible, and the rules agree with a second engine (content/gate-notes/_checks/dm/_sets_vectors.py).
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -27,9 +27,9 @@ const randomRel = (n, k = n) => { const dense = 1 + rnd(4); return many(n, () =>
 
 test('every figure file is sound, and every one stands in a lesson', async () => {
   const { figureProblems } = await load('figures.ts');
-  const lessons = path.join(dir, '../03-sets-relations-functions');
-  const text = fs.readdirSync(lessons).filter((f) => /^\d.*\.md$/.test(f)).map((f) => fs.readFileSync(path.join(lessons, f), 'utf8')).join('\n');
-  assert.ok(files.length >= 21);
+  const text = ['03-sets-relations-functions', '04-posets-lattices'].map((c) => path.join(dir, '..', c))
+    .flatMap((c) => fs.readdirSync(c).filter((f) => /^\d.*\.md$/.test(f)).map((f) => fs.readFileSync(path.join(c, f), 'utf8'))).join('\n');
+  assert.ok(files.length >= 29);
   for (const [name, v] of files) {
     assert.deepEqual(figureProblems(v), [], name);
     assert.ok(text.includes(`spec="${name}"`), `${name} is in no lesson`);
@@ -193,4 +193,52 @@ test('endless lists and dominoes', async () => {
   assert.deepEqual(fall(CLAIMS.power, [5]), [5, 6, 7, 8]);
   assert.deepEqual(fall(CLAIMS.stamps, [8, 9, 10]), [8, 9, 10, 11, 12, 13, 14]);
   assert.deepEqual(fall(CLAIMS.horses, [1]), [1]);
+});
+
+test('orders: diagrams, bounds, chains, lines and lattices agree with the second engine', async () => {
+  const o = await rules('order');
+  const { empty, close, pairsOf } = await rules('relation');
+  const own = ['comb', 'bounds', 'line', 'layers', 'join', 'partners', 'triple'].flatMap(itemsOf).map((i) => o.readOrder(i));
+  const random = many(120, () => {
+    const n = 2 + rnd(5);
+    const m = empty(n);
+    const dense = 1 + rnd(4);
+    for (let a = 0; a < n; a++) for (let b = a; b < n; b++) m[a][b] = a === b || rnd(5) < dense;
+    return { names: many(n, String), leq: close(m, 'transitive') };
+  });
+  const orders = [...own, ...random];
+  const picks = orders.map((x) => { const p = x.names.map((_, k) => k).filter(() => rnd(2)); return p.length ? p : [rnd(x.names.length)]; });
+  const said = python(orders.map((x, i) => ({ kind: 'order', n: x.names.length, pairs: o.strict(x), pick: picks[i] })));
+  let lattices = 0;
+  orders.forEach((x, i) => {
+    const [s, p, everyone] = [said[i], picks[i], x.names.map((_, k) => k)];
+    assert.deepEqual([byPlace(pairsOf(x.leq)), byPlace(o.covers(x))], [s.leq, s.covers]);
+    assert.deepEqual([o.minimal(x, p), o.maximal(x, p), o.least(x, p), o.greatest(x, p)], [s.minimal, s.maximal, s.least, s.greatest]);
+    assert.deepEqual([o.upper(x, p), o.lower(x, p), o.lub(x, p), o.glb(x, p)], [s.upper, s.lower, s.lub, s.glb]);
+    const isChain = (c) => c.every((a) => c.every((b) => x.leq[a][b] || x.leq[b][a]));
+    const [long, chains, wide] = [o.longestChain(x), o.fewestChains(x), o.largestAntichain(x)];
+    assert.ok(isChain(long) && long.length === s.height && Math.max(...o.heights(x)) + 1 === s.height);
+    assert.ok(chains.every(isChain) && chains.length === s.width && wide.length === s.width);
+    assert.deepEqual(chains.flat().sort((a, b) => a - b), everyone);
+    assert.ok(wide.every((a) => wide.every((b) => a === b || !x.leq[a][b])));
+    if (s.lines) {
+      assert.equal(o.waysFrom(x, []), s.lines.length);
+      assert.deepEqual(s.lines.map((_, k) => o.nthLine(x, k)), s.lines);
+    }
+    assert.equal(o.isLattice(x), s.lattice);
+    if (s.lattice) { lattices++; assert.deepEqual([o.spoilers(x), everyone.map((a) => o.complements(x, a))], [s.bad, s.partners]); }
+    // Greater stands higher, and no line of the diagram runs through a third point.
+    const at = o.places(x);
+    if (i < own.length) for (const [a, b] of o.covers(x)) { assert.ok(at[b][1] > at[a][1]); assert.ok(everyone.every((k) => k === a || k === b || !o.through(at[k], at[a], at[b])), x.names.join()); }
+  });
+  assert.ok(lattices >= 20);
+});
+
+test('a block of steps is the lattice of divisors', async () => {
+  const { inBlock, over, under } = await rules('order');
+  const value = (p) => 2 ** p[0] * 3 ** p[1] * 5 ** p[2];
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const block = inBlock([2, 1, 1]);
+  assert.deepEqual(block.map(value).sort((a, b) => a - b), many(60, (k) => k + 1).filter((d) => 60 % d === 0));
+  for (const p of block) for (const q of block) assert.deepEqual([value(under(p, q)), value(over(p, q))], [gcd(value(p), value(q)), value(p) * value(q) / gcd(value(p), value(q))]);
 });

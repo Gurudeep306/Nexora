@@ -6,6 +6,7 @@ import { depth, isSet, readBox, readThing } from './rules/boxes.ts'
 import { lettersOf, readSet } from './rules/expr.ts'
 import { CLAIMS, type Walk } from './rules/infinite.ts'
 import type { Kind } from './rules/map.ts'
+import { covers, heights, inBlock, isLattice, places, readOrder, through, type OrderOf } from './rules/order.ts'
 import { close, propsOf, PROPS, readPairs, type Prop } from './rules/relation.ts'
 
 interface Item { name: string }
@@ -27,7 +28,13 @@ export interface FuncsItem extends Item { of: Kind; m: number; n: number }
 export interface DiagonalItem extends Item { rows: string[]; subsets?: boolean }
 export interface WalkItem extends Item { by: Walk }
 export interface DominoItem extends Item { claim: string; about: string; push: number[]; gap?: string }
+export type CombItem = Item & OrderOf
+/** `pick`: the points that are chosen at the start, by name. */
+export type BoundsItem = Item & OrderOf & { pick: string[] }
+export type PartnersItem = Item & OrderOf & { pick: string }
+export interface BlockItem extends Item { tops: number[]; as: 'numbers' | 'sets' | 'bits'; primes?: number[]; pick: string[] }
 type Views = {
+  comb: CombItem; bounds: BoundsItem; line: CombItem; layers: CombItem; join: BoundsItem; partners: PartnersItem; triple: BoundsItem; block: BlockItem
   regions: RegionItem; boxes: BoxItem; choices: ChoiceItem; twin: TwinItem; warshall: WarshallItem; chain: ChainItem; cells: CellItem; classes: ClassItem; cross: CrossItem
   map: MapItem; image: ImageItem; funcs: FuncsItem; diagonal: DiagonalItem; walk: WalkItem; domino: DominoItem
 }
@@ -98,10 +105,36 @@ export function setsProblems(v: unknown): string[] {
     case 'diagonal': return eachItem(spec.items, (i) => { if (i.rows.length !== 7 || i.rows.some((r) => !/^[01]{7}$/.test(r))) throw new Error('7 rows of 7 digits, 0 or 1') })
     case 'walk': return eachItem(spec.items, (i) => { if (!['pairs', 'fractions', 'power'].includes(i.by)) throw new Error('by: pairs | fractions | power') })
     case 'domino': return eachItem(spec.items, (i) => { const c = CLAIMS[i.claim]; if (!c) throw new Error('an unknown claim'); if (i.push.some((n) => n < c.first || n >= c.first + c.count)) throw new Error('push: numbers that are shown') })
+    case 'comb': case 'line': case 'layers': return eachItem(spec.items, (i) => { drawn(i) })
+    case 'bounds': return eachItem(spec.items, (i) => chosen(drawn(i), i.pick))
+    case 'join': return eachItem(spec.items, (i) => chosen(drawn(i), i.pick, 2))
+    case 'triple': return eachItem(spec.items, (i) => { const n = drawn(i); chosen(n, i.pick, 3); if (!isLattice(readOrder(i))) throw new Error('it is no lattice') })
+    case 'partners': return eachItem(spec.items, (i) => { const n = drawn(i); chosen(n, [i.pick]); if (!isLattice(readOrder(i))) throw new Error('it is no lattice') })
+    case 'block': return eachItem(spec.items, (i) => {
+      if (!i.tops?.length || i.tops.length > 3 || i.tops.some((t) => !(t >= 1 && t <= 3)) || inBlock(i.tops).length > 18) throw new Error('tops: 1 to 3 numbers from 1 to 3, at most 18 points')
+      if (!['numbers', 'sets', 'bits'].includes(i.as) || (i.as === 'numbers' && i.primes?.length !== i.tops.length) || (i.as !== 'numbers' && i.tops.some((t) => t > 1))) throw new Error('as: numbers with primes, or sets or bits with all tops 1')
+      if (i.pick?.length !== 2) throw new Error('pick: two names')
+    })
     default: return ['view must be one of those in docs/ui/sets-figures.md']
   }
 }
 
+/** Reads an order and sees that it can be drawn: greater above smaller, no line through a point. Gives the names. */
+function drawn(i: OrderOf): string[] {
+  const o = readOrder(i)
+  const n = o.names.length
+  if (n < 2 || n > 12) throw new Error('2 to 12 points')
+  if (i.at && i.at.length !== n) throw new Error('at: a place for each point')
+  const [p, h] = [places(o, i.at), heights(o)]
+  if (Math.max(...h) > 5) throw new Error('at most 6 levels')
+  for (const [a, b] of covers(o)) {
+    if (p[b][1] <= p[a][1]) throw new Error(`${o.names[b]} must stand above ${o.names[a]}`)
+    if (p.some((q, k) => k !== a && k !== b && through(q, p[a], p[b]))) throw new Error(`the line from ${o.names[a]} to ${o.names[b]} runs through a point; give the places with at`)
+  }
+  if (p.some((q, k) => p.some((r, j) => j < k && Math.hypot(q[0] - r[0], q[1] - r[1]) < 0.7))) throw new Error('two points stand on each other')
+  return o.names
+}
+function chosen(names: string[], pick: string[] | undefined, n?: number) { if (!pick || (n && pick.length !== n) || pick.some((x) => !names.includes(x))) throw new Error(`pick: ${n ?? 'some'} of ${names.join(' ')}`) }
 function arrows(f: number[], n: number) { if (!f.length || f.length > 5 || n > 5 || f.some((y) => !(y >= 0 && y < n))) throw new Error('f: 1 to 5 arrows to 0 … n − 1, n at most 5') }
 function task(i: Task & { answer?: unknown }, already: boolean, solved: (() => boolean) | null) {
   if (!i.task || !i.answer) throw new Error('want needs a task and an answer')
