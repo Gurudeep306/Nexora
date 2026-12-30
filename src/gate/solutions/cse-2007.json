@@ -1564,7 +1564,7 @@
       "verification": "$\\det(M-\\mu I)=\\det((A-\\mu I)^2-I)=\\det(A-(\\mu+1)I)\\det(A-(\\mu-1)I)$, confirming $\\mu=\\lambda\\pm1$."
     },
     "cse-2007-cs-26": {
-      "approach": "Determine refinement between each pair of partitions, then draw the Hasse diagram with finer partitions below coarser ones.",
+      "approach": "Concept tested: **the Hasse diagram of partitions under ‘refines’**. Determine refinement between each pair of partitions, then draw the Hasse diagram with finer partitions below coarser ones.",
       "concepts": [
         "Partition refinement",
         "Hasse diagram",
@@ -1617,7 +1617,11 @@
           "reason": "It misses that $\\pi_2$ and $\\pi_3$ both refine $\\pi_1$."
         }
       ],
-      "verification": "Checked all 6 pairs: 5 comparable, only $(\\pi_2,\\pi_3)$ incomparable."
+      "verification": "Checked all 6 pairs: 5 comparable, only $(\\pi_2,\\pi_3)$ incomparable.",
+      "pitfalls": [
+        "Turning the diagram upside down. ‘Refines’ puts the finest partition, π₄, at the bottom.",
+        "Placing π₂ and π₃ on one line. Neither of them refines the other."
+      ]
     },
     "cse-2007-cs-27": {
       "approach": "X is the null space of $[1\\ 1\\ 1]$, a 2-dimensional subspace; two independent vectors in X form a basis.",

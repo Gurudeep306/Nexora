@@ -1,0 +1,116 @@
+{
+ "kind": "discrete",
+ "view": "partners",
+ "title": "Who is the complement of whom?",
+ "hint": "Tap a point of the diagram.",
+ "items": [
+  {
+   "name": "1997",
+   "points": [
+    "f",
+    "e",
+    "b",
+    "g",
+    "c",
+    "d",
+    "a"
+   ],
+   "up": [
+    "f<e",
+    "e<b",
+    "b<a",
+    "f<g",
+    "g<a",
+    "f<d",
+    "d<c",
+    "c<a"
+   ],
+   "at": [
+    [
+     0,
+     0
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     1.5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pick": "e"
+  },
+  {
+   "name": "Divisors of 12",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12
+   ],
+   "pick": "2"
+  },
+  {
+   "name": "Divisors of 30",
+   "numbers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    10,
+    15,
+    30
+   ],
+   "pick": "6"
+  },
+  {
+   "name": "Diamond",
+   "points": [
+    "0",
+    "a",
+    "b",
+    "c",
+    "1"
+   ],
+   "up": [
+    "0<a",
+    "0<b",
+    "0<c",
+    "a<1",
+    "b<1",
+    "c<1"
+   ],
+   "pick": "a"
+  },
+  {
+   "name": "A chain",
+   "numbers": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "pick": "2"
+  }
+ ]
+}

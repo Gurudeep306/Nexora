@@ -170,7 +170,7 @@
       "verification": "Units mod 10 are exactly $\\{1,3,7,9\\}$; 3 is a unit."
     },
     "cse-2006-cs-4": {
-      "approach": "Test reflexivity first: both partial orders and equivalence relations must be reflexive, and $x<x$ is never true.",
+      "approach": "Concept tested: **test the loop first: strict signs are not reflexive**. Test reflexivity first: both partial orders and equivalence relations must be reflexive, and $x<x$ is never true.",
       "concepts": [
         "Partial order",
         "Equivalence relation",

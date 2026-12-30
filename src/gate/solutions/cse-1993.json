@@ -2336,7 +2336,7 @@
       ]
     },
     "cse-1993-ii-a-8-5": {
-      "approach": "A partial order must be reflexive, antisymmetric and transitive; < is irreflexive, so it fails — then check each option's stated reason.",
+      "approach": "Concept tested: **a strict order has no loops, so it is no partial order**. A partial order must be reflexive, antisymmetric and transitive; < is irreflexive, so it fails — then check each option's stated reason.",
       "concepts": [
         "Partial order",
         "Relation properties"

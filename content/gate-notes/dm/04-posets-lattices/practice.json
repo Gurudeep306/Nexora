@@ -1,0 +1,775 @@
+[
+ {
+  "id": "nx-dm-04-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many lines does the Hasse diagram of the divisors of 24 under ‘divides’ have?",
+  "answer": 10,
+  "solution": [
+   "The divisors are $2^i 3^j$ with $i \\le 3$ and $j \\le 1$: a grid of 4 by 2 points.",
+   "Lines that add a 2: $3 \\cdot 2 = 6$. Lines that add a 3: $4 \\cdot 1 = 4$.",
+   "$6 + 4 = 10$."
+  ],
+  "concept": "A line multiplies by one prime.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "All pairs of the order, loops included: $10 \\cdot 3$."
+   },
+   {
+    "answer": 7,
+    "why": "One path through the eight divisors. The order is no chain."
+   }
+  ],
+  "blocks": [
+   "covers-def",
+   "trick-count-lines"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these relations on the integers is a partial order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a\\,R\\,b$ if $a \\cdot b > 0$"
+   },
+   {
+    "l": "B",
+    "t": "$a\\,R\\,b$ if $a = b$ or $a + 1 < b$"
+   },
+   {
+    "l": "C",
+    "t": "$a\\,R\\,b$ if $a^2 \\le b^2$"
+   },
+   {
+    "l": "D",
+    "t": "$a\\,R\\,b$ if $a < b$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: $0 \\cdot 0 = 0$, so 0 has no loop.",
+   "B: $a = b$, or $a + 1 < b$. Loops are there, and never both directions. Two steps: $a + 1 < b$ and $b + 1 < c$ give $a + 1 < c$. A partial order.",
+   "C: $1$ and $-1$ stand before each other.",
+   "D: $a < b$ has no loops."
+  ],
+  "concept": "Test the loop first, then look for two different elements that stand before each other.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The loop at 0 is missing."
+   },
+   {
+    "answer": "C",
+    "why": "$1^2 \\le (-1)^2$ and back: not antisymmetric."
+   },
+   {
+    "answer": "D",
+    "why": "Not reflexive."
+   }
+  ],
+  "blocks": [
+   "poset-def",
+   "trap-strict"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many total orders on $\\{a, b, c, d, e\\}$ contain the partial order given by $a < b$, $a < c$, $a < d$, $a < e$?",
+  "answer": 24,
+  "solution": [
+   "$a$ must come first.",
+   "The other four are free: $4! = 24$."
+  ],
+  "concept": "A bottom element takes the first place, the rest is free.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "All $5!$ lines. $a$ is not free."
+   },
+   {
+    "answer": 5,
+    "why": "The number of elements, not of lines."
+   }
+  ],
+  "blocks": [
+   "count-lines",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a finite poset with at least two elements, which statements are always true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "There is a minimal element."
+   },
+   {
+    "l": "B",
+    "t": "There is a least element."
+   },
+   {
+    "l": "C",
+    "t": "No element is minimal and maximal at the same time."
+   },
+   {
+    "l": "D",
+    "t": "If there is only one minimal element, it is the least one."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: walk down from any element; the walk ends at a minimal one.",
+   "B: two elements that cannot be compared are both minimal, and none is least.",
+   "C: such a pair shows this too: both are minimal and maximal, and nothing is comparable.",
+   "D: a walk down from any element ends at the only minimal one, so it lies below all."
+  ],
+  "concept": "Minimal elements always exist. A least one exists exactly when there is only one minimal element.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Minimal does not mean least."
+   },
+   {
+    "answer": "C",
+    "why": "In an antichain each element is both."
+   }
+  ],
+  "blocks": [
+   "extreme-facts",
+   "trap-minimal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many elements does the longest chain in $(P(S), \\subseteq)$ have for $|S| = 9$?",
+  "answer": 10,
+  "solution": [
+   "In a chain all sets have different sizes.",
+   "The sizes are $0, 1, \\dots, 9$: at most 10 sets, and adding one element at a time reaches 10."
+  ],
+  "concept": "A chain climbs one level at a time.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The empty set was forgotten."
+   },
+   {
+    "answer": 512,
+    "why": "The number of all subsets."
+   }
+  ],
+  "blocks": [
+   "trick-chain-size",
+   "ex-chain-family"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Pairs of integers are ordered like words in a dictionary: $(a, b) \\le (c, d)$ if $a < c$, or if $a = c$ and $b \\le d$. This relation is",
+  "options": [
+   {
+    "l": "A",
+    "t": "not reflexive"
+   },
+   {
+    "l": "B",
+    "t": "a partial order that is not total"
+   },
+   {
+    "l": "C",
+    "t": "an equivalence relation"
+   },
+   {
+    "l": "D",
+    "t": "a total order"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Loop: $a = a$ and $b \\le b$.",
+   "Two different pairs differ in the first place, or have the same first and differ in the second. In both cases exactly one of them is smaller.",
+   "So any two can be compared, and only one way round: a total order."
+  ],
+  "concept": "The first difference decides.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The second part of the rule gives the loops."
+   },
+   {
+    "answer": "B",
+    "why": "Every two pairs can be compared."
+   },
+   {
+    "answer": "C",
+    "why": "Two different pairs never stand before each other."
+   }
+  ],
+  "blocks": [
+   "famous-orders",
+   "poset-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many total orders contain $a < b < c$ and $x < y$ on $\\{a, b, c, x, y\\}$?",
+  "answer": 10,
+  "solution": [
+   "Two separate chains with 3 and 2 elements.",
+   "Choose the places of $x$ and $y$: $\\binom{5}{2} = 10$."
+  ],
+  "concept": "A line is fixed when the places of one chain are known.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "$3! \\cdot 2!$ orders the elements inside the chains, but their order is given."
+   },
+   {
+    "answer": 120,
+    "why": "All lines, with no rule."
+   }
+  ],
+  "blocks": [
+   "count-lines",
+   "proof-count-lines"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Tasks 1 to 20 are given. Task $a$ must be finished before task $b$ when $a$ divides $b$ and $a \\ne b$. Each task takes one hour and there are enough workers. How many hours are needed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "10"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "20"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Tasks of the same hour form an antichain, so we need the fewest antichains.",
+   "That is the longest chain: $1, 2, 4, 8, 16$ has 5 elements, and 6 would need at least $2^5 = 32$."
+  ],
+  "concept": "The number of layers is the length of the longest chain.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "4 is right only up to 15."
+   },
+   {
+    "answer": "B",
+    "why": "That is the largest antichain, the number of workers."
+   },
+   {
+    "answer": "D",
+    "why": "One worker would need 20 hours."
+   }
+  ],
+  "blocks": [
+   "mirsky",
+   "ex-chain-layers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q09",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Consider $T = \\{4, 6, 10\\}$ in $\\{1, 2, \\dots, 100\\}$ under ‘divides’. Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$T$ has the least element 2."
+   },
+   {
+    "l": "B",
+    "t": "$T$ has exactly one upper bound."
+   },
+   {
+    "l": "C",
+    "t": "The greatest lower bound of $T$ is 2."
+   },
+   {
+    "l": "D",
+    "t": "$T$ has exactly one minimal element."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "$\\operatorname{lcm}(4, 6, 10) = 60$, and 120 is too large: 60 is the only upper bound, so it is the least one.",
+   "$\\gcd(4, 6, 10) = 2$: the lower bounds are 1 and 2, and the greatest is 2.",
+   "A: 2 is a lower bound, but not an element of $T$.",
+   "D: 4, 6 and 10 do not divide each other, so $T$ has three minimal elements."
+  ],
+  "concept": "Bounds may lie outside the part.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The least element must belong to $T$."
+   },
+   {
+    "answer": "D",
+    "why": "None of the three divides another."
+   }
+  ],
+  "blocks": [
+   "extreme-def",
+   "ex-ext-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A Hasse diagram consists of a bottom $0$, above it $a$ and $b$, above both of these $c$ and $d$ (each of $c, d$ covers both $a$ and $b$), and a top $1$. How many pairs $(x, y)$ with $x \\le y$ does the order have, loops included?",
+  "answer": 19,
+  "solution": [
+   "Loops: 6.",
+   "0 stands below the other five: 5. All others except 0 stand below 1: $a, b, c, d$ give 4.",
+   "$a$ and $b$ each stand below $c$ and $d$: 4. And $6 + 5 + 4 + 4 = 19$."
+  ],
+  "concept": "Put back the loops and the short cuts.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "The lines alone."
+   },
+   {
+    "answer": 14,
+    "why": "Lines and loops, without the short cuts."
+   }
+  ],
+  "blocks": [
+   "covers-def",
+   "ex-hasse-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the lattice of the divisors of 180 under ‘divides’, what is $(12 \\vee 18) \\wedge 60$?",
+  "answer": 12,
+  "solution": [
+   "Join is lcm: $\\operatorname{lcm}(12, 18) = 36$.",
+   "Meet is gcd: $\\gcd(36, 60) = 12$."
+  ],
+  "concept": "Join is lcm, meet is gcd.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "$\\operatorname{lcm}(36, 60)$: join instead of meet."
+   },
+   {
+    "answer": 6,
+    "why": "$\\gcd(12, 18)$ first: meet instead of join."
+   }
+  ],
+  "blocks": [
+   "famous-lattices",
+   "divisor-lattice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these sets is a lattice under ‘divides’?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{1, 2, 4, 6\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{1, 2, 3, 12, 18, 36\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{1, 2, 3, 6, 12\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{2, 3, 6, 12\\}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: 4 and 6 have no common multiple in the set.",
+   "B: 2 and 3 have the upper bounds 12 and 18, and neither divides the other.",
+   "C: only 2 and 3 cannot be compared: join 6, meet 1. A lattice.",
+   "D: 2 and 3 have no common divisor in the set."
+  ],
+  "concept": "Test only the pairs that cannot be compared.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No upper bound of 4 and 6."
+   },
+   {
+    "answer": "B",
+    "why": "Two nearest upper bounds."
+   },
+   {
+    "answer": "D",
+    "why": "No lower bound of 2 and 3."
+   }
+  ],
+  "blocks": [
+   "lattice-def",
+   "trap-crossing",
+   "ex-lat-gcd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many elements of the lattice of the divisors of 36 have a complement?",
+  "answer": 4,
+  "solution": [
+   "$36 = 2^2 \\cdot 3^2$. Each exponent must be 0 or 2, never 1.",
+   "$2 \\cdot 2 = 4$: the divisors 1, 4, 9, 36."
+  ],
+  "concept": "An exponent strictly between 0 and its greatest value leaves no partner.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "All divisors. But 2, for example, has none."
+   },
+   {
+    "answer": 2,
+    "why": "Only 0 and 1 of the lattice. 4 and 9 are partners too."
+   }
+  ],
+  "blocks": [
+   "boolean-lattices",
+   "ex-comp-some"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these lattices of divisors are Boolean? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$D_{105}$"
+   },
+   {
+    "l": "B",
+    "t": "$D_{24}$"
+   },
+   {
+    "l": "C",
+    "t": "$D_{27}$"
+   },
+   {
+    "l": "D",
+    "t": "$D_{26}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: $105 = 3 \\cdot 5 \\cdot 7$ is square-free.",
+   "B: $24 = 2^3 \\cdot 3$ is not, although it has 8 divisors.",
+   "C: $27 = 3^3$ gives a chain of 4.",
+   "D: $26 = 2 \\cdot 13$ is square-free."
+  ],
+  "concept": "$D_n$ is Boolean exactly when $n$ is square-free.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "8 divisors, but 2 has no complement."
+   },
+   {
+    "answer": "C",
+    "why": "4 divisors, but 3 has no complement."
+   }
+  ],
+  "blocks": [
+   "boolean-lattices",
+   "trap-power-of-two"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a bounded lattice, the element $a$ has the two different complements $b$ and $c$. Then the lattice",
+  "options": [
+   {
+    "l": "A",
+    "t": "is Boolean"
+   },
+   {
+    "l": "B",
+    "t": "is not distributive"
+   },
+   {
+    "l": "C",
+    "t": "is a chain"
+   },
+   {
+    "l": "D",
+    "t": "cannot exist"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In a distributive lattice complements are unique.",
+   "Here there are two, so the lattice is not distributive, and a Boolean lattice would be distributive."
+  ],
+  "concept": "Two complements of one element rule out the distributive law.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In a Boolean lattice each element has exactly one."
+   },
+   {
+    "answer": "C",
+    "why": "A chain has complements only for 0 and 1."
+   },
+   {
+    "answer": "D",
+    "why": "The diamond is an example."
+   }
+  ],
+  "blocks": [
+   "trick-two-complements"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A lattice consists of 0, 1 and four points in the middle, no two of which can be compared. For how many ordered triples $(x, y, z)$ does $x \\vee (y \\wedge z) = (x \\vee y) \\wedge (x \\vee z)$ fail?",
+  "answer": 24,
+  "solution": [
+   "As in the diamond, only three different middle points can fail.",
+   "They do fail: left $x$, right 1.",
+   "$4 \\cdot 3 \\cdot 2 = 24$."
+  ],
+  "concept": "Count the ordered triples of different middle points.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The count for three middle points."
+   },
+   {
+    "answer": 4,
+    "why": "Unordered choices of three points. The triples are ordered."
+   }
+  ],
+  "blocks": [
+   "ex-dist-count",
+   "forbidden-shapes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold in every lattice? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a \\wedge (a \\vee b) = a$"
+   },
+   {
+    "l": "B",
+    "t": "$a \\wedge b \\le a \\vee b$"
+   },
+   {
+    "l": "C",
+    "t": "$a \\wedge (b \\vee c) = (a \\wedge b) \\vee (a \\wedge c)$"
+   },
+   {
+    "l": "D",
+    "t": "If $a \\vee b = b$, then $a \\wedge b = a$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: absorption.",
+   "B: $a \\wedge b \\le a \\le a \\vee b$.",
+   "C: the distributive law. It fails in the diamond.",
+   "D: $a \\vee b = b$ says that $b$ is an upper bound of $a$, so $a \\le b$ and the meet is $a$."
+  ],
+  "concept": "Idempotent, commutative, associative and absorption are free; distributive is not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Not in the diamond or the pentagon."
+   }
+  ],
+  "blocks": [
+   "lattice-laws",
+   "distributive-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$S = \\{\\{1\\}, \\{2\\}, \\{3\\}, \\{1, 2, 3\\}\\}$ is ordered by $\\subseteq$. What is the smallest number of subsets of $\\{1, 2, 3\\}$ that must be added to $S$ to make it a lattice?",
+  "answer": 1,
+  "solution": [
+   "Joins: any two of the small sets have only $\\{1, 2, 3\\}$ above them. That is fine.",
+   "Meets: they have nothing below them. Add $\\varnothing$.",
+   "Now it is the diamond, a lattice."
+  ],
+  "concept": "The join need not be the union. It is the least bound that is in the set.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$\\varnothing$ and the three pairs give $P(\\{1, 2, 3\\})$, but the pairs are not needed."
+   },
+   {
+    "answer": 0,
+    "why": "$\\{1\\}$ and $\\{2\\}$ have no lower bound."
+   }
+  ],
+  "blocks": [
+   "ex-lat-repair",
+   "lattice-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$F$ is the set of all functions from $\\{1, 2, 3\\}$ to $\\{0, 1, 2\\}$ with $f \\le g$ if $f(x) \\le g(x)$ for every $x$. How many elements of this lattice have a complement?",
+  "answer": 8,
+  "solution": [
+   "At each place join is the maximum and meet the minimum.",
+   "A partner needs maximum 2 and minimum 0 at each place, so $f(x)$ is 0 or 2.",
+   "$2^3 = 8$."
+  ],
+  "concept": "Work place by place: the value 1 has no partner in the chain $0, 1, 2$.",
+  "common_wrong": [
+   {
+    "answer": 27,
+    "why": "All functions. Those with a value 1 have no partner."
+   },
+   {
+    "answer": 2,
+    "why": "Only the least and the greatest function."
+   }
+  ],
+  "blocks": [
+   "ex-lat-functions",
+   "ex-comp-some"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-04-02-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A finite lattice $L$ has 0, 1 and exactly the middle points $a, b, c$, with $a < b$, and $c$ comparable to neither. $L$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "Boolean"
+   },
+   {
+    "l": "B",
+    "t": "distributive, but not complemented"
+   },
+   {
+    "l": "C",
+    "t": "neither distributive nor complemented"
+   },
+   {
+    "l": "D",
+    "t": "complemented, but not distributive"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Draw it: $0 < a < b < 1$ on one side, $0 < c < 1$ on the other. That is the pentagon.",
+   "Complements: $a$ and $b$ have $c$, and $c$ has both. So it is complemented.",
+   "$c$ has two complements, so it is not distributive."
+  ],
+  "concept": "The pentagon: complemented, not distributive.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Boolean needs $2^k$ elements, and 5 is not."
+   },
+   {
+    "answer": "B",
+    "why": "$c$ has two complements."
+   },
+   {
+    "answer": "C",
+    "why": "Each element has a complement."
+   }
+  ],
+  "blocks": [
+   "forbidden-shapes",
+   "complement-def",
+   "ex-comp-classify"
+  ],
+  "source": "nexora"
+ }
+]

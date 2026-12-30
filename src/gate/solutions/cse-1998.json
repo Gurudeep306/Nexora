@@ -4090,7 +4090,7 @@
       ]
     },
     "cse-1998-b-63-c": {
-      "approach": "Partition $P$ refines $Q$ when every block of $P$ lies inside a block of $Q$. Check each pair; the finest partition is the bottom and the one-block partition is the top.",
+      "approach": "Concept tested: **the Hasse diagram of partitions under ‘refines’**. Partition $P$ refines $Q$ when every block of $P$ lies inside a block of $Q$. Check each pair; the finest partition is the bottom and the one-block partition is the top.",
       "concepts": [
         "Partition refinement",
         "Hasse diagram"
@@ -4164,7 +4164,11 @@
         ],
         "caption": "Hasse diagram of the refinement order"
       },
-      "verification": "No transitive edge $\\Pi_2 - \\Pi_3$ is drawn, as a Hasse diagram requires."
+      "verification": "No transitive edge $\\Pi_2 - \\Pi_3$ is drawn, as a Hasse diagram requires.",
+      "pitfalls": [
+        "Joining Π₁ and Π₄ by a line. The block {a, b, c} of Π₁ lies in no block of Π₄, and {c, d} lies in no block of Π₁.",
+        "Putting the one-block partition at the bottom. The finer partition is the smaller one, so Π₂ stands lowest."
+      ]
     },
     "cse-1998-b-64-a": {
       "approach": "Use the contrapositive of the hypothesis — two elements that commute must be equal — and find two expressions that commute by associativity alone.",

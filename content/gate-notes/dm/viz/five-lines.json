@@ -1,0 +1,833 @@
+{
+ "version": 1,
+ "title": "All lines of one partial order",
+ "width": 640,
+ "height": 322,
+ "narrow": {
+  "width": 360,
+  "height": 292
+ },
+ "intro": "1 must come before 2, and 3 before both 2 and 4. Watch the lines sorted by who comes first.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Lines that keep 1 < 2, 3 < 2 and 3 < 4",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "1 < 2, 3 < 2, 3 < 4",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "c00",
+   "type": "box",
+   "x": 150,
+   "y": 52,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "y": 46,
+    "w": 60,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c01",
+   "type": "box",
+   "x": 238,
+   "y": 52,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 116,
+    "y": 46,
+    "w": 60,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c02",
+   "type": "box",
+   "x": 326,
+   "y": 52,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 186,
+    "y": 46,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "c03",
+   "type": "box",
+   "x": 414,
+   "y": 52,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 256,
+    "y": 46,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "c10",
+   "type": "box",
+   "x": 150,
+   "y": 98,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "y": 88,
+    "w": 60,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c11",
+   "type": "box",
+   "x": 238,
+   "y": 98,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 116,
+    "y": 88,
+    "w": 60,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c12",
+   "type": "box",
+   "x": 326,
+   "y": 98,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 186,
+    "y": 88,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "c13",
+   "type": "box",
+   "x": 414,
+   "y": 98,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 256,
+    "y": 88,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "c20",
+   "type": "box",
+   "x": 150,
+   "y": 144,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "y": 130,
+    "w": 60,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c21",
+   "type": "box",
+   "x": 238,
+   "y": 144,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 116,
+    "y": 130,
+    "w": 60,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c22",
+   "type": "box",
+   "x": 326,
+   "y": 144,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 186,
+    "y": 130,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "c23",
+   "type": "box",
+   "x": 414,
+   "y": 144,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 256,
+    "y": 130,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "c30",
+   "type": "box",
+   "x": 150,
+   "y": 190,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "y": 172,
+    "w": 60,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c31",
+   "type": "box",
+   "x": 238,
+   "y": 190,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 116,
+    "y": 172,
+    "w": 60,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c32",
+   "type": "box",
+   "x": 326,
+   "y": 190,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 186,
+    "y": 172,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "c33",
+   "type": "box",
+   "x": 414,
+   "y": 190,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 256,
+    "y": 172,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "c40",
+   "type": "box",
+   "x": 150,
+   "y": 236,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "y": 214,
+    "w": 60,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c41",
+   "type": "box",
+   "x": 238,
+   "y": 236,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 116,
+    "y": 214,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "c42",
+   "type": "box",
+   "x": 326,
+   "y": 236,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 186,
+    "y": 214,
+    "w": 60,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c43",
+   "type": "box",
+   "x": 414,
+   "y": 236,
+   "w": 76,
+   "h": 36,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 256,
+    "y": 214,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 304,
+   "text": "0 lines",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 278,
+    "size": 14.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Begin with 1. Now only 3 is free, because 2 and 4 both wait for 3. After 3 take 2, then 4.",
+   "patches": [
+    {
+     "id": "c00",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c01",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c02",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c03",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "1 line"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same beginning, but 4 before 2.",
+   "patches": [
+    {
+     "id": "c00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c03",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c10",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c13",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2 lines"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Begin with 3. Now 1 and 4 are free. Take 1, then 2, then 4.",
+   "patches": [
+    {
+     "id": "c10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c20",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c23",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "3 lines"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take 1, then 4 before 2.",
+   "patches": [
+    {
+     "id": "c20",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c23",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c30",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "4 lines"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take 4 first. Then 1 must come before 2.",
+   "patches": [
+    {
+     "id": "c30",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c40",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c41",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "5 lines"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2 lines begin with 1 and 3 begin with 3. No other element can come first.",
+   "patches": [
+    {
+     "id": "c00",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c03",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c20",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c23",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c30",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c40",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c41",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2 + 3 = 5"
+     }
+    }
+   ]
+  }
+ ]
+}

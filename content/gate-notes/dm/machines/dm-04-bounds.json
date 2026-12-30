@@ -1,0 +1,83 @@
+{
+ "kind": "discrete",
+ "view": "bounds",
+ "title": "Minimal, least, bound, nearest bound",
+ "hint": "Tap points in and out of the chosen part.",
+ "items": [
+  {
+   "name": "1996",
+   "numbers": [
+    2,
+    3,
+    6,
+    12,
+    24
+   ],
+   "pick": [
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "name": "Two tops",
+   "points": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "up": [
+    "a<c",
+    "a<d",
+    "b<c",
+    "b<d",
+    "c<e",
+    "d<e"
+   ],
+   "pick": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "name": "1 to 8",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pick": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "name": "1998: partitions",
+   "points": [
+    "π₂",
+    "π₁",
+    "π₄",
+    "π₃"
+   ],
+   "up": [
+    "π₂<π₁",
+    "π₂<π₄",
+    "π₁<π₃",
+    "π₄<π₃"
+   ],
+   "pick": [
+    "π₁",
+    "π₄"
+   ]
+  }
+ ]
+}

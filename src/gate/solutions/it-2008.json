@@ -1593,7 +1593,7 @@
       "verification": "Path $a-b-c$: odd vertices $a,c$; add $v$ adjacent to both → cycle $a b c v$, all degrees 2, Eulerian. ✓"
     },
     "it-2008-it-28": {
-      "approach": "A poset is a lattice iff every pair has a least upper bound and a greatest lower bound. Look for a pair with two incomparable minimal upper (or maximal lower) bounds.",
+      "approach": "Concept tested: **look for two nearest bounds that cannot be compared**. A poset is a lattice iff every pair has a least upper bound and a greatest lower bound. Look for a pair with two incomparable minimal upper (or maximal lower) bounds.",
       "concepts": [
         "Lattice",
         "Hasse diagram",

@@ -3107,7 +3107,7 @@
       "verification": "The result is the partition $\\{\\{1,2\\},\\{3\\}\\}$, which needs exactly $2^2+1^2 = 5$ pairs; $S$ had 2, so 3 is the minimum to add."
     },
     "cse-2002-b-52-b": {
-      "approach": "List the four subsets, keep only the covering relations of $\\subseteq$ (no reflexive or transitive edges), and draw larger sets higher.",
+      "approach": "Concept tested: **the Hasse diagram of a power set**. List the four subsets, keep only the covering relations of $\\subseteq$ (no reflexive or transitive edges), and draw larger sets higher.",
       "concepts": [
         "Hasse diagram",
         "Power set lattice",
@@ -3198,7 +3198,8 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Drawing the edge $\\emptyset$–$\\{a,b\\}$ (implied by transitivity) or self-loops."
+        "Drawing a line from $\\emptyset$ to $\\{a, b\\}$. It is a short cut through $\\{a\\}$.",
+        "Joining $\\{a\\}$ and $\\{b\\}$. Neither is contained in the other."
       ],
       "verification": "4 elements and 4 cover edges; it is the Boolean lattice $B_2$, isomorphic to $\\{0,1\\}^2$."
     },

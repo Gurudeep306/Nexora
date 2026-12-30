@@ -5081,7 +5081,7 @@
       "verification": "Row c is a permutation of {e,a,b,c} and agrees with column c of row a (c·a = a·c = e in an abelian group)."
     },
     "cse-2004-cs-73": {
-      "approach": "A finite poset is a complete lattice iff it has a bottom and a top and every pair has a meet and join. Find what is missing.",
+      "approach": "Concept tested: **the meet is the greatest lower bound inside the set, not the intersection**. A finite poset is a complete lattice iff it has a bottom and a top and every pair has a meet and join. Find what is missing.",
       "concepts": [
         "complete lattice",
         "meet and join",

@@ -103,7 +103,7 @@ def assert_key(qid, letters_or_value):
         assert key_letters(q["answer"]) == got, f"{qid}: bank key {q['answer']} but computed {got}"
     elif q["type"] == "NAT":
         a = q["answer"]
-        lo, hi = (a if isinstance(a, list) else (re.split(r"\s*(?:to|-|–)\s*", str(a)) + [None])[:2]) if not isinstance(a, (int, float)) else (a, a)
+        lo, hi = (a if isinstance(a, list) else (re.split(r"(?<=\d)\s*(?:to|-|–)\s*", str(a)) + [None])[:2]) if not isinstance(a, (int, float)) else (a, a)
         lo = float(lo)
         hi = float(hi) if hi not in (None, "") else lo
         v = float(letters_or_value)

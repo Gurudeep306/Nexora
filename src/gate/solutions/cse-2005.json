@@ -468,7 +468,7 @@
       "verification": "Venn check: an element of $A$ only (not in $B$, not in $C$) is in both; an element of $A\\cap B$ not in $C$ is removed from both; anything in $C$ is removed from both."
     },
     "cse-2005-cs-9": {
-      "approach": "Every pair has a join and meet ($a$ is top, $e$ is bottom), so it is a lattice; but it is the diamond $M_3$, the standard non-distributive lattice.",
+      "approach": "Concept tested: **the diamond is a lattice that is not distributive**. Every pair has a join and meet ($a$ is top, $e$ is bottom), so it is a lattice; but it is the diamond $M_3$, the standard non-distributive lattice.",
       "concepts": [
         "Lattice",
         "Distributive lattice",

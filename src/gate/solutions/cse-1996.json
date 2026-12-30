@@ -63,7 +63,7 @@
       ]
     },
     "cse-1996-a-2": {
-      "approach": "Hasse diagram edges are the covering pairs: $x\\mid y$ with no third element strictly between them. List the covers for each element.",
+      "approach": "Concept tested: **the lines of a Hasse diagram are the covers**. Hasse diagram edges are the covering pairs: $x\\mid y$ with no third element strictly between them. List the covers for each element.",
       "concepts": [
         "Partial order",
         "Hasse diagram",

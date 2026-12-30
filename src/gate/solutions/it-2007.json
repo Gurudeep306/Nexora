@@ -1415,7 +1415,7 @@
       "verification": "Actual error for h = 10⁻³ is ≈ (e−1)h²/12 ≈ 1.4×10⁻⁷, still > 0.5×10⁻⁷, confirming (ii) fails."
     },
     "it-2007-cs-23": {
-      "approach": "Unroll the recursive definition: (a, b) ∈ P exactly when every decimal digit of a is ≤ the digit of b in the same position (missing leading digits count as 0). Check each pair digit by digit from the right.",
+      "approach": "Concept tested: **an order that compares digit by digit**. Unroll the recursive definition: (a, b) ∈ P exactly when every decimal digit of a is ≤ the digit of b in the same position (missing leading digits count as 0). Check each pair digit by digit from the right.",
       "concepts": [
         "Partial order",
         "Recursive definition",

@@ -1909,7 +1909,7 @@
       "shortcut": "Translate from the inside: FROM with commas is $\\times$, WHERE is $\\sigma_P$, SELECT DISTINCT is $\\Pi$. Only A has $\\times$.\n\n- **Works when:** nothing is said about common column names.\n- **Fails when:** you take $\\bowtie$ because it looks like a join. It adds conditions that are not in $P$."
     },
     "cse-2003-cs-31": {
-      "approach": "P is upward closed (true at x ⇒ true at every y ≥ x). Since a ≤ c (c is the maximum), P(c) must be True — test which option forces P(c) false.",
+      "approach": "Concept tested: **a truth that climbs along the order**. P is upward closed (true at x ⇒ true at every y ≥ x). Since a ≤ c (c is the maximum), P(c) must be True — test which option forces P(c) false.",
       "concepts": [
         "Partial orders",
         "Maximum element",
@@ -1958,7 +1958,11 @@
           "reason": "Impossible: c satisfies a ≤ c and b ≤ c yet P(c) must be True."
         }
       ],
-      "verification": "The 3-element model satisfies all hypotheses and A, B, C simultaneously; D fails in every model because P(c) is forced True."
+      "verification": "The 3-element model satisfies all hypotheses and A, B, C simultaneously; D fails in every model because P(c) is forced True.",
+      "pitfalls": [
+        "Letting falsehood climb as well. From P(b) = False nothing follows for elements above b.",
+        "Overlooking that c is above both a and b, so option D speaks about c in every such poset."
+      ]
     },
     "cse-2003-cs-32": {
       "approach": "Concept tested: **∀x(α ⇒ β) ⇒ (∀x α ⇒ ∀x β) is valid, its converse is not**; α, β behave like predicates of x.",

@@ -2964,7 +2964,7 @@
       "verification": "$\\mathbb{Z}_4 = \\{0,1,2,3\\}$: $1 \\leftrightarrow 3$ pair up, self-inverse elements are $0$ and $2$; $2 + 2 = 0$ ✓."
     },
     "cse-1992-b-14-b": {
-      "approach": "The set is the divisor set of 24, closed under LCM and GCD, and these act as join and meet — the defining operations of a lattice. Group/ring/field fail because LCM has no inverses.",
+      "approach": "Concept tested: **lcm and gcd are the join and the meet of the divisors**. The set is the divisor set of 24, closed under LCM and GCD, and these act as join and meet — the defining operations of a lattice. Group/ring/field fail because LCM has no inverses.",
       "concepts": [
         "Lattice",
         "Divisor lattice",

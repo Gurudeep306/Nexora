@@ -1,0 +1,52 @@
+{
+ "kind": "discrete",
+ "view": "comb",
+ "title": "From all arrows to the Hasse diagram",
+ "hint": "Tap an arrow to ask whether it is needed. Or write your own numbers.",
+ "items": [
+  {
+   "name": "1996",
+   "numbers": [
+    2,
+    3,
+    6,
+    12,
+    24
+   ]
+  },
+  {
+   "name": "Divisors of 12",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12
+   ]
+  },
+  {
+   "name": "Subsets of {a, b, c}",
+   "sets": [
+    "",
+    "a",
+    "b",
+    "c",
+    "ab",
+    "ac",
+    "bc",
+    "abc"
+   ]
+  },
+  {
+   "name": "A chain",
+   "numbers": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ]
+  }
+ ]
+}

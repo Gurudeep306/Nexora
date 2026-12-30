@@ -30,8 +30,8 @@ graph on the desk.
 | equivalence-relations ✓ | elements moved between classes | the square falling into blocks; ∩ and ∪ as rows and columns; every partition in turn |
 | functions ✓ | arrows between two sets | one-one, onto, composed, turned round; images against preimages; all functions counted |
 | countability-proofs ✓ | the list and the digits, dominoes | the diagonal that is on no list; an endless square numbered; the step that does not reach |
-| posets-hasse | a relation, or a set of divisors | the order combed into its Hasse diagram |
-| lattices | two elements | the ways up and down meeting in join and meet; the two shapes that spoil it |
+| posets-hasse ✓ | a relation, or a set of divisors | the order combed into its Hasse diagram; bounds; layers and chains; every line that keeps the order |
+| lattices ✓ | two elements | the bounds and the nearest one; partners; how often the distributive law fails; divisors as a block in 3D |
 | binary-operations | the operation's table | the triple that breaks associativity |
 | groups | turns of a solid in 3D | the table writing itself; inverses |
 | subgroups-lagrange | a subgroup | cosets tiling the group |
@@ -57,10 +57,10 @@ graph on the desk.
 ## Order of work
 
 1. ✓ The five lessons that are there.
-2. ✓ Chapter 3, sets, relations and functions; then 4 and 5, which stand on relations.
+2. ✓ Chapter 3, sets, relations and functions, and ✓ chapter 4, orders and lattices; then 5, which stands on relations.
 3. Chapter 8, graph theory, the chapter with the most past questions.
 4. Chapters 6 and 7, counting and recurrences.
 
 Each chapter is one pull request, and goes live after the owner's yes. Text of a new chapter follows [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) and the pipeline in
 [`notes-pipeline/dm.md`](../notes-pipeline/dm.md). How the logic figures are made: [`docs/ui/logic-figures.md`](../../ui/logic-figures.md); those of
-chapter 3: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md).
+chapters 3 and 4: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md).

@@ -3284,7 +3284,7 @@
       }
     },
     "cse-2024-2-cs-24": {
-      "approach": "A total order containing $P$ is a linear extension: a listing of $1,2,3,4$ with $1$ before $2$, $3$ before $2$ and $3$ before $4$. Count them by casing on the first (minimal) element.",
+      "approach": "Concept tested: **counting linear extensions by the minimal element that comes first**. A total order containing $P$ is a linear extension: a listing of $1,2,3,4$ with $1$ before $2$, $3$ before $2$ and $3$ before $4$. Count them by casing on the first (minimal) element.",
       "concepts": [
         "Partial order",
         "Linear extension (topological order)",

@@ -1,0 +1,105 @@
+{
+ "kind": "discrete",
+ "view": "triple",
+ "title": "The distributive law, three points at a time",
+ "hint": "Tap points to set x, y and z in turn.",
+ "items": [
+  {
+   "name": "Diamond (2015)",
+   "points": [
+    "p",
+    "q",
+    "r",
+    "s",
+    "t"
+   ],
+   "up": [
+    "p<q",
+    "p<r",
+    "p<s",
+    "q<t",
+    "r<t",
+    "s<t"
+   ],
+   "pick": [
+    "q",
+    "r",
+    "s"
+   ]
+  },
+  {
+   "name": "Pentagon",
+   "points": [
+    "0",
+    "a",
+    "b",
+    "c",
+    "1"
+   ],
+   "up": [
+    "0<a",
+    "a<c",
+    "c<1",
+    "0<b",
+    "b<1"
+   ],
+   "at": [
+    [
+     0,
+     0
+    ],
+    [
+     -0.8,
+     1
+    ],
+    [
+     0.8,
+     1.5
+    ],
+    [
+     -0.8,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pick": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "name": "Divisors of 12",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12
+   ],
+   "pick": [
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "name": "A chain",
+   "numbers": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "pick": [
+    "2",
+    "4",
+    "8"
+   ]
+  }
+ ]
+}
