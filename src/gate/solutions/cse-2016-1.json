@@ -1851,7 +1851,7 @@
       "verification": "Check n = 2: formula 2·2·9 = 36; recurrence 6·4 + 4 + 8 = 36. ✓"
     },
     "cse-2016-1-cs-28": {
-      "approach": "Follow the rules to see which inputs are forced to share a value: every input not divisible by 5 collapses to f(1), every multiple of 5 collapses to f(5), and the two classes never mix.",
+      "approach": "Concept tested: **‘same value’ classes that a rule forces**. Follow the rules to see which inputs are forced to share a value: every input not divisible by 5 collapses to f(1), every multiple of 5 collapses to f(5), and the two classes never mix.",
       "concepts": [
         "Functions",
         "Equivalence classes",
@@ -1876,7 +1876,11 @@
         "number": 2,
         "matchesKey": true
       },
-      "verification": "The example f(n) = 1 if 5 ∤ n else 2 satisfies both rules, so 2 is attainable."
+      "verification": "The example f(n) = 1 if 5 ∤ n else 2 satisfies both rules, so 2 is attainable.",
+      "pitfalls": [
+        "Stopping at one class, because $1, 2, 3, 4, 6, \\dots$ all meet. Multiples of 5 never leave their group.",
+        "Showing only that 2 values are possible at most. The function with $f(5k) = 2$ and 1 elsewhere shows that 2 is reached."
+      ]
     },
     "cse-2016-1-cs-29": {
       "approach": "Each round ends with Y, ends with N, or restarts; condition on the round being final: P(Y) = P(TH) / P(not TT).",

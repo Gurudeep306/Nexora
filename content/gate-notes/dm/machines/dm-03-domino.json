@@ -1,0 +1,46 @@
+{
+ "kind": "discrete",
+ "view": "domino",
+ "title": "Induction: one push and a step that reaches",
+ "hint": "Tap a domino to push it.",
+ "items": [
+  {
+   "name": "Sum of odd numbers",
+   "claim": "odd",
+   "about": "Domino n says: the first n odd numbers add up to n².",
+   "push": [
+    1
+   ]
+  },
+  {
+   "name": "1995: 2ⁿ > n²",
+   "claim": "power",
+   "about": "Domino n says: 2ⁿ is greater than n².",
+   "push": [
+    1,
+    4,
+    5
+   ],
+   "gap": "Try to push one that stands behind the gap."
+  },
+  {
+   "name": "Stamps",
+   "claim": "stamps",
+   "about": "Domino n says: n rupees can be made from stamps of 3 and 5. Three more is one more stamp.",
+   "push": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "All horses are white",
+   "claim": "horses",
+   "about": "Domino n says: any n horses have the same colour.",
+   "push": [
+    1
+   ],
+   "gap": "With two horses there is no third one that both could be compared with, so the first step fails."
+  }
+ ]
+}

@@ -2209,7 +2209,7 @@
       }
     },
     "cse-1993-ii-a-8-3": {
-      "approach": "A finite union of finite sets is finite, so an infinite set split into finitely many pieces must have an infinite piece.",
+      "approach": "Concept tested: **an infinite set in finitely many pieces**. A finite union of finite sets is finite, so an infinite set split into finitely many pieces must have an infinite piece.",
       "concepts": [
         "Finite and infinite sets"
       ],
@@ -2269,10 +2269,14 @@
           "reason": "(c) is correct."
         }
       ],
-      "verification": "Counter-examples given for every other option."
+      "verification": "Counter-examples given for every other option.",
+      "pitfalls": [
+        "Choosing A or B from one example. $\\mathbb{N}$ = evens and odds has no finite piece at all.",
+        "Using the result for infinitely many pieces: $\\mathbb{N}$ is a union of sets with one element each."
+      ]
     },
     "cse-1993-ii-a-8-4": {
-      "approach": "|A × A| = n², and a set of size k has 2^k subsets.",
+      "approach": "Concept tested: **size of a product and of a power set**. |A × A| = n², and a set of size k has 2^k subsets.",
       "concepts": [
         "Cartesian product",
         "Power set"
@@ -2325,7 +2329,11 @@
           "reason": "(b) is correct."
         }
       ],
-      "verification": "n = 3: $2^9 = 512$, while (c), (d) give $2^6 = 64$ and (a) gives $2^8 = 256$."
+      "verification": "n = 3: $2^9 = 512$, while (c), (d) give $2^6 = 64$ and (a) gives $2^8 = 256$.",
+      "pitfalls": [
+        "Reading $2^{n^2}$ as $(2^n)^2 = 2^{2n}$: the exponent is $n \\cdot n$, not $2n$.",
+        "Counting the subsets of $A$ and squaring, which counts pairs of subsets."
+      ]
     },
     "cse-1993-ii-a-8-5": {
       "approach": "A partial order must be reflexive, antisymmetric and transitive; < is irreflexive, so it fails — then check each option's stated reason.",
@@ -2387,7 +2395,7 @@
       "verification": "1 < 1 is false, so reflexivity fails; the other two properties hold."
     },
     "cse-1993-ii-a-8-6": {
-      "approach": "Map the m elements of A one by one to distinct elements of B.",
+      "approach": "Concept tested: **counting one-to-one functions**. Map the m elements of A one by one to distinct elements of B.",
       "concepts": [
         "Injections",
         "Permutations"
@@ -2440,7 +2448,11 @@
           "reason": "${}^mP_n = 0$ when m < n."
         }
       ],
-      "verification": "m = 2, n = 3: 3·2 = 6 injections = ${}^3P_2$."
+      "verification": "m = 2, n = 3: 3·2 = 6 injections = ${}^3P_2$.",
+      "pitfalls": [
+        "Choosing $^nC_m$: it picks the values, but does not say which input gets which.",
+        "Choosing $m^n$, which is the number of all functions from $B$ to $A$."
+      ]
     },
     "cse-1993-ii-a-8-7": {
       "approach": "n terms, each at most c·n, sum to at most c·n²; constant factors inside O do not matter.",

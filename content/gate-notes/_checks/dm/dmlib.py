@@ -303,6 +303,16 @@ def opt(letter, correct, reason):
     return {"option": letter, "correct": correct, "reason": reason}
 
 
+def revise(qid, concept, **more):
+    """The solution that the bank already has, opened with the concept it tests; `more` replaces or adds fields.
+    Running it again changes nothing."""
+    sol = json.loads(json.dumps(solution(qid)))
+    was = re.sub(r"^Concept tested: \*\*.*?\*\*\. ", "", sol["approach"])
+    sol["approach"] = f"Concept tested: **{concept}**. {was}"
+    sol.update(more)
+    return sol
+
+
 def write_solutions(sols):
     """Write {qid: v2 solution} into src/gate/solutions/<paper>.json (locked, so lessons can run in parallel)."""
     by_paper = collections.defaultdict(dict)
@@ -318,6 +328,18 @@ def write_solutions(sols):
             p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
     (SOL_DIR / ".dm.lock").unlink(missing_ok=True)
     return sorted(by_paper)
+
+
+def asker(lesson):
+    """A short way to write the practice questions of lesson "CC-LL"."""
+    def q(i, typ, marks, text_, answer, solution_, concept, wrong, blocks, options=None):
+        d = {"id": f"nx-dm-{lesson}-q{i:02d}", "type": typ, "marks": marks, "text": text_}
+        if options:
+            d["options"] = [{"l": l, "t": t} for l, t in zip("ABCD", options)]
+        d.update({"answer": answer, "solution": solution_, "concept": concept,
+                  "common_wrong": [{"answer": a, "why": w} for a, w in wrong], "blocks": blocks, "source": "nexora"})
+        return d
+    return q
 
 
 def put_practice(ch, new):

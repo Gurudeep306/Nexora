@@ -1,0 +1,20 @@
+{
+ "kind": "discrete",
+ "view": "walk",
+ "title": "An endless square on one list",
+ "hint": "Tap any cell to see its number.",
+ "items": [
+  {
+   "name": "All pairs",
+   "by": "pairs"
+  },
+  {
+   "name": "Fractions",
+   "by": "fractions"
+  },
+  {
+   "name": "2001: (2a + 1)·2ᵇ − 1",
+   "by": "power"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "kind": "discrete",
+ "view": "cells",
+ "title": "How many relations keep these rules?",
+ "hint": "Blue frames are loops. Mirrored cells light together.",
+ "items": [
+  {
+   "name": "Any",
+   "n": 3,
+   "rules": []
+  },
+  {
+   "name": "Reflexive",
+   "n": 3,
+   "rules": [
+    "reflexive"
+   ]
+  },
+  {
+   "name": "Symmetric",
+   "n": 3,
+   "rules": [
+    "symmetric"
+   ]
+  },
+  {
+   "name": "Antisymmetric",
+   "n": 3,
+   "rules": [
+    "antisymmetric"
+   ]
+  },
+  {
+   "name": "Asymmetric",
+   "n": 3,
+   "rules": [
+    "asymmetric"
+   ]
+  }
+ ]
+}

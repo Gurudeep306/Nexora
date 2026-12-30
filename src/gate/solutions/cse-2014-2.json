@@ -4133,7 +4133,7 @@
       "verification": "Listed all eight divisors explicitly."
     },
     "cse-2014-2-cs-50": {
-      "approach": "The relation is a lexicographic-type order. Compare the extreme sets $S$ and $\\varnothing$ with any other subset directly from the definition.",
+      "approach": "Concept tested: **reading a relation from its definition, at the extreme sets**. The relation is a lexicographic-type order. Compare the extreme sets $S$ and $\\varnothing$ with any other subset directly from the definition.",
       "concepts": [
         "Symmetric difference",
         "Total orders",

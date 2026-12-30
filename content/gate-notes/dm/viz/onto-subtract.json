@@ -1,0 +1,1020 @@
+{
+ "version": 1,
+ "title": "Counting onto functions by taking away",
+ "width": 640,
+ "height": 244,
+ "narrow": {
+  "width": 360,
+  "height": 294
+ },
+ "intro": "Each box is one function, written as the word of its values. Watch which words are struck out twice.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "All functions from {1, 2, 3} to {a, b, c}",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "3 inputs, 3 values: 27",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "w0",
+   "type": "box",
+   "x": 26,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "aaa"
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 92,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 65,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "aab"
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 158,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 124,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "aac"
+  },
+  {
+   "id": "w3",
+   "type": "box",
+   "x": 224,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 183,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "aba"
+  },
+  {
+   "id": "w4",
+   "type": "box",
+   "x": 290,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 242,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "abb"
+  },
+  {
+   "id": "w5",
+   "type": "box",
+   "x": 356,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 301,
+    "y": 46,
+    "w": 53,
+    "h": 34
+   },
+   "label": "abc"
+  },
+  {
+   "id": "w6",
+   "type": "box",
+   "x": 422,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "aca"
+  },
+  {
+   "id": "w7",
+   "type": "box",
+   "x": 488,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 65,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "acb"
+  },
+  {
+   "id": "w8",
+   "type": "box",
+   "x": 554,
+   "y": 52,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 124,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "acc"
+  },
+  {
+   "id": "w9",
+   "type": "box",
+   "x": 26,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 183,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "baa"
+  },
+  {
+   "id": "w10",
+   "type": "box",
+   "x": 92,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 242,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bab"
+  },
+  {
+   "id": "w11",
+   "type": "box",
+   "x": 158,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 301,
+    "y": 88,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bac"
+  },
+  {
+   "id": "w12",
+   "type": "box",
+   "x": 224,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bba"
+  },
+  {
+   "id": "w13",
+   "type": "box",
+   "x": 290,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 65,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bbb"
+  },
+  {
+   "id": "w14",
+   "type": "box",
+   "x": 356,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 124,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bbc"
+  },
+  {
+   "id": "w15",
+   "type": "box",
+   "x": 422,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 183,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bca"
+  },
+  {
+   "id": "w16",
+   "type": "box",
+   "x": 488,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 242,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bcb"
+  },
+  {
+   "id": "w17",
+   "type": "box",
+   "x": 554,
+   "y": 102,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 301,
+    "y": 130,
+    "w": 53,
+    "h": 34
+   },
+   "label": "bcc"
+  },
+  {
+   "id": "w18",
+   "type": "box",
+   "x": 26,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "caa"
+  },
+  {
+   "id": "w19",
+   "type": "box",
+   "x": 92,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 65,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cab"
+  },
+  {
+   "id": "w20",
+   "type": "box",
+   "x": 158,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 124,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cac"
+  },
+  {
+   "id": "w21",
+   "type": "box",
+   "x": 224,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 183,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cba"
+  },
+  {
+   "id": "w22",
+   "type": "box",
+   "x": 290,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 242,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cbb"
+  },
+  {
+   "id": "w23",
+   "type": "box",
+   "x": 356,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 301,
+    "y": 172,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cbc"
+  },
+  {
+   "id": "w24",
+   "type": "box",
+   "x": 422,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "y": 214,
+    "w": 53,
+    "h": 34
+   },
+   "label": "cca"
+  },
+  {
+   "id": "w25",
+   "type": "box",
+   "x": 488,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 65,
+    "y": 214,
+    "w": 53,
+    "h": 34
+   },
+   "label": "ccb"
+  },
+  {
+   "id": "w26",
+   "type": "box",
+   "x": 554,
+   "y": 152,
+   "w": 58,
+   "h": 38,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 124,
+    "y": 214,
+    "w": 53,
+    "h": 34
+   },
+   "label": "ccc"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 226,
+   "text": "27",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 280,
+    "size": 14.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Write a function as the word of its values. The word aba sends 1 to a, 2 to b and 3 to a. There are 3 × 3 × 3 = 27 words.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "text": "all: 27"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8 words do without a. They are not onto.",
+   "patches": [
+    {
+     "id": "w13",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w14",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w16",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w17",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w22",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w23",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w25",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w26",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "27 − 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8 words do without b. They are not onto. ccc is struck out for the second time.",
+   "patches": [
+    {
+     "id": "w13",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w14",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w16",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w17",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w22",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w23",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w25",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w6",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w8",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w18",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w20",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w24",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w26",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "27 − 8 − 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8 words do without c. They are not onto. aaa and bbb are struck out for the second time.",
+   "patches": [
+    {
+     "id": "w2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w14",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w16",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w17",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w18",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w20",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w22",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w23",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w24",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w25",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w26",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w9",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w10",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w12",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w13",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "27 − 8 − 8 − 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "aaa, bbb and ccc miss two values each, so they were taken away twice. Add each of them back once.",
+   "patches": [
+    {
+     "id": "w1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w9",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w10",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w12",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w14",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w16",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w17",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w18",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w20",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w22",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w23",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w24",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w25",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w13",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w26",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "27 − 3 · 8 + 3 = 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Six words use all three letters. These are the onto functions, and here also the 3! bijections.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w13",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w26",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w11",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w15",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w19",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w21",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "onto: 6"
+     }
+    }
+   ]
+  }
+ ]
+}

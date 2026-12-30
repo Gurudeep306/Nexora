@@ -167,7 +167,7 @@
       "verification": "Checked on the path $P_3$ (degrees 1,2,1): B holds, C and D fail."
     },
     "cse-2009-cs-4": {
-      "approach": "Test each property with one witness pair: a pair (a,b) without (b,a) breaks symmetry; a pair with both (a,b),(b,a), a ≠ b, breaks antisymmetry.",
+      "approach": "Concept tested: **symmetric and antisymmetric are not opposites**. Test each property with one witness pair: a pair (a,b) without (b,a) breaks symmetry; a pair with both (a,b),(b,a), a ≠ b, breaks antisymmetry.",
       "concepts": [
         "Symmetric relation",
         "Antisymmetric relation"
@@ -215,7 +215,11 @@
           "reason": "Correct — $(x,y)$ breaks symmetry and $\\{(x,z),(z,x)\\}$ breaks antisymmetry."
         }
       ],
-      "verification": "Both witnesses read directly from $R$."
+      "verification": "Both witnesses read directly from $R$.",
+      "pitfalls": [
+        "Concluding antisymmetric from ‘not symmetric’. The two pairs $(x,z)$ and $(z,x)$ break antisymmetry.",
+        "Looking only at the mutual pair and calling the relation symmetric, although $(x,y)$ has no $(y,x)$."
+      ]
     },
     "cse-2009-cs-5": {
       "approach": "Concept tested: octal → hex through binary, and recognising a value written in another base. Expand $(1217)_8$ to bits and regroup in fours from the right; compare each option by value.",

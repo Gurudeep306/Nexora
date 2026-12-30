@@ -1,0 +1,1981 @@
+[
+ {
+  "id": "nx-dm-03-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let $A = \\{0, \\{0\\}, \\{1\\}\\}$. Which statement is **false**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{0\\} \\in A$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{0\\} \\subseteq A$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{1\\} \\subseteq A$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{\\{1\\}\\} \\subseteq A$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "List the three elements of $A$: $0$, $\\{0\\}$, $\\{1\\}$.",
+   "A: $\\{0\\}$ is on the list, so it is an element. B: the only content of $\\{0\\}$ is 0, which is on the list, so it is a subset.",
+   "C: $\\{1\\} \\subseteq A$ needs $1 \\in A$, but only the box $\\{1\\}$ is there. False.",
+   "D: the content of $\\{\\{1\\}\\}$ is $\\{1\\}$, which is on the list. True."
+  ],
+  "concept": "⊆ opens the left side; ∈ does not.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$\\{0\\}$ is one of the three elements."
+   },
+   {
+    "answer": "B",
+    "why": "0 lies directly in $A$."
+   },
+   {
+    "answer": "D",
+    "why": "$\\{1\\}$ lies directly in $A$."
+   }
+  ],
+  "blocks": [
+   "member-subset",
+   "box-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many elements does $P(\\{\\varnothing, \\{\\varnothing\\}, \\{\\varnothing, \\{\\varnothing\\}\\}\\})$ have?",
+  "answer": 8,
+  "solution": [
+   "Count what lies directly in the set: $\\varnothing$, $\\{\\varnothing\\}$ and $\\{\\varnothing, \\{\\varnothing\\}\\}$.",
+   "These are 3 different elements.",
+   "So the power set has $2^3 = 8$ elements."
+  ],
+  "concept": "Only the outermost elements count.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "Counting the inner sets as well."
+   },
+   {
+    "answer": 4,
+    "why": "Leaving out $\\varnothing$ as an element."
+   }
+  ],
+  "blocks": [
+   "power-size",
+   "trap-power-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "For all sets $A$, $B$, $C$, the set $A - (A - B)$ equals",
+  "options": [
+   {
+    "l": "A",
+    "t": "$B$"
+   },
+   {
+    "l": "B",
+    "t": "$A - B$"
+   },
+   {
+    "l": "C",
+    "t": "$A$"
+   },
+   {
+    "l": "D",
+    "t": "$A \\cap B$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Turn the differences into intersections: $A \\cap (A \\cap B')'$.",
+   "De Morgan: $A \\cap (A' \\cup B)$.",
+   "Distribute: $(A \\cap A') \\cup (A \\cap B) = A \\cap B$."
+  ],
+  "concept": "Taking away what is not in $B$ leaves what is in $B$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would need $B \\subseteq A$."
+   },
+   {
+    "answer": "B",
+    "why": "$A - B$ is exactly what was taken away."
+   },
+   {
+    "answer": "C",
+    "why": "Only if $A \\subseteq B$."
+   }
+  ],
+  "blocks": [
+   "laws",
+   "ex-id-minus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are equivalent to $A \\subseteq B$, for subsets of a universe $U$? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A \\cap B = A$"
+   },
+   {
+    "l": "B",
+    "t": "$B' \\subseteq A'$"
+   },
+   {
+    "l": "C",
+    "t": "$B - A = \\varnothing$"
+   },
+   {
+    "l": "D",
+    "t": "$A' \\cup B = U$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: $A \\cap B = A$ says that cutting with $B$ removes nothing from $A$. Equivalent.",
+   "B: $B' \\subseteq A'$ is the contrapositive. Equivalent.",
+   "C: $B - A = \\varnothing$ says $B \\subseteq A$, the other direction.",
+   "D: $A' \\cup B = U$ says that nothing lies in $A$ but outside $B$. Equivalent."
+  ],
+  "concept": "Each true form says that the region ‘only $A$’ is empty.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It empties the region ‘only $B$’ instead."
+   }
+  ],
+  "blocks": [
+   "ways-to-say"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$|S| = 6$. How many pairs $(A, B)$ of subsets of $S$ satisfy $A \\subseteq B$ and $A \\ne B$?",
+  "answer": 665,
+  "solution": [
+   "Pairs with $A \\subseteq B$: each element has 3 places, so $3^6 = 729$.",
+   "Pairs with $A = B$: $2^6 = 64$.",
+   "$729 - 64 = 665$."
+  ],
+  "concept": "Proper means: take the equal pairs away.",
+  "common_wrong": [
+   {
+    "answer": 729,
+    "why": "The equal pairs are still in it."
+   },
+   {
+    "answer": 4032,
+    "why": "$4^6 - 2^6$ counts all unequal pairs."
+   }
+  ],
+  "blocks": [
+   "pairs-count",
+   "proof-pairs-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a class of 60, 35 know C, 30 know Python and 10 know neither. How many know **exactly one** of the two languages?",
+  "answer": 35,
+  "solution": [
+   "At least one: $60 - 10 = 50$.",
+   "Both: $35 + 30 - 50 = 15$.",
+   "Exactly one: $50 - 15 = 35$."
+  ],
+  "concept": "|A Δ B| = |A ∪ B| − |A ∩ B|.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "That is at least one."
+   },
+   {
+    "answer": 65,
+    "why": "Adding 35 and 30 without looking at the middle."
+   }
+  ],
+  "blocks": [
+   "size-union",
+   "ex-op-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which equation holds for **all** sets $A$, $B$, $C$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A \\cup (B \\mathbin{\\Delta} C) = (A \\cup B) \\mathbin{\\Delta} (A \\cup C)$"
+   },
+   {
+    "l": "B",
+    "t": "$A \\cap (B \\mathbin{\\Delta} C) = (A \\cap B) \\mathbin{\\Delta} (A \\cap C)$"
+   },
+   {
+    "l": "C",
+    "t": "$(A - B) - C = A - (B - C)$"
+   },
+   {
+    "l": "D",
+    "t": "$A - (B \\cap C) = (A - B) \\cap (A - C)$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "B: for one element, both sides are $a \\wedge (b \\oplus c)$. It always holds.",
+   "A: put one element into all three sets. Left: $1 \\vee (1 \\oplus 1) = 1$. Right: $1 \\oplus 1 = 0$.",
+   "C: an element in $A$ and $C$ only is in the right side, not in the left.",
+   "D: an element in $A$ and $B$ only is in the left side: $a \\wedge \\neg(b \\wedge c) = 1$. The right side is $(A - B) \\cap (A - C)$, where it is missing."
+  ],
+  "concept": "∩ distributes over Δ, ∪ does not.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$\\cup$ does not distribute over $\\Delta$."
+   },
+   {
+    "answer": "C",
+    "why": "Taking away twice is $A - (B \\cup C)$."
+   },
+   {
+    "answer": "D",
+    "why": "De Morgan turns $\\cap$ into $\\cup$."
+   }
+  ],
+  "blocks": [
+   "delta-laws",
+   "trick-three-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$A = \\{1, 2, \\dots, 10\\}$. How many subsets of $A$ contain **at least one** even number?",
+  "answer": 992,
+  "solution": [
+   "The opposite is easier: no even number at all.",
+   "Then only the 5 odd numbers are free: $2^5 = 32$ subsets.",
+   "$2^{10} - 32 = 992$."
+  ],
+  "concept": "At least one = all − none.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "That is the number without an even number."
+   },
+   {
+    "answer": 31,
+    "why": "The non-empty subsets of the even numbers."
+   }
+  ],
+  "blocks": [
+   "power-size",
+   "ex-pow-fixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$A \\mathbin{\\Delta} B = A \\mathbin{\\Delta} C$. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$B = C$"
+   },
+   {
+    "l": "B",
+    "t": "Nothing about $B$ and $C$"
+   },
+   {
+    "l": "C",
+    "t": "$A = \\varnothing$"
+   },
+   {
+    "l": "D",
+    "t": "$B \\subseteq A$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Apply $A \\mathbin{\\Delta}$ on both sides.",
+   "$A \\mathbin{\\Delta} (A \\mathbin{\\Delta} B) = B$ and $A \\mathbin{\\Delta} (A \\mathbin{\\Delta} C) = C$.",
+   "So $B = C$, whatever $A$ is."
+  ],
+  "concept": "Δ can be undone, ∪ and ∩ cannot.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "True for $\\cup$ and $\\cap$, but Δ can be cancelled."
+   },
+   {
+    "answer": "C",
+    "why": "Nothing forces $A$ to be empty."
+   },
+   {
+    "answer": "D",
+    "why": "$B$ may be any set."
+   }
+  ],
+  "blocks": [
+   "delta-laws",
+   "trap-cancel"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true for **every** set $S$? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\varnothing \\in P(S)$"
+   },
+   {
+    "l": "B",
+    "t": "$S \\subseteq P(S)$"
+   },
+   {
+    "l": "C",
+    "t": "$S \\in P(S)$"
+   },
+   {
+    "l": "D",
+    "t": "If $S = \\varnothing$ then $P(S) = \\varnothing$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: $\\varnothing \\subseteq S$, so $\\varnothing \\in P(S)$. True.",
+   "B: for $S = \\{1\\}$, the element 1 is not in $P(S) = \\{\\varnothing, \\{1\\}\\}$. False.",
+   "C: $S \\subseteq S$, so $S \\in P(S)$. True.",
+   "D: for $S = \\varnothing$, $P(S) = \\{\\varnothing\\}$ has one element, not none. False."
+  ],
+  "concept": "$X \\in P(S)$ is the same as $X \\subseteq S$.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The elements of $S$ need not be subsets of $S$."
+   },
+   {
+    "answer": "D",
+    "why": "$P(\\varnothing) = \\{\\varnothing\\}$ is not empty."
+   }
+  ],
+  "blocks": [
+   "power-def",
+   "empty-subset"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "On $\\{1, 2, 3\\}$ let $R = \\{(1, 1), (2, 2), (1, 2)\\}$. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R$ is reflexive"
+   },
+   {
+    "l": "B",
+    "t": "$R$ is irreflexive"
+   },
+   {
+    "l": "C",
+    "t": "$R$ is antisymmetric and transitive"
+   },
+   {
+    "l": "D",
+    "t": "$R$ is symmetric"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Loops: 1 and 2 have one, 3 has none. So $R$ is neither reflexive nor irreflexive.",
+   "Mirror: $(1, 2)$ is there without $(2, 1)$. Not symmetric, but antisymmetric.",
+   "Two steps: $1 \\to 1 \\to 2$ and $1 \\to 2 \\to 2$ need $(1, 2)$, which is there. Transitive."
+  ],
+  "concept": "Some loops but not all: neither word applies.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The loop at 3 is missing."
+   },
+   {
+    "answer": "B",
+    "why": "There are two loops."
+   },
+   {
+    "answer": "D",
+    "why": "$(2, 1)$ is missing."
+   }
+  ],
+  "blocks": [
+   "properties-def",
+   "trap-neither"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many relations on a set of 3 elements are both symmetric and antisymmetric?",
+  "answer": 8,
+  "solution": [
+   "Two mirrored cells must be equal and not both 1, so both are 0.",
+   "Only the three loops are free: $2^3 = 8$."
+  ],
+  "concept": "Nothing but loops is left.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Only the empty relation: the loops were forgotten."
+   },
+   {
+    "answer": 64,
+    "why": "That is symmetric alone, $2^6$."
+   }
+  ],
+  "blocks": [
+   "count-relations",
+   "trap-neither"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$R = \\{(1, 2), (2, 3), (3, 4), (4, 2)\\}$ on $\\{1, 2, 3, 4\\}$. How many pairs does the transitive closure of $R$ have?",
+  "answer": 12,
+  "solution": [
+   "2, 3 and 4 form a ring, so each reaches all three, itself included: 9 pairs.",
+   "1 reaches 2, 3 and 4, but nothing leads back to 1: 3 pairs.",
+   "$9 + 3 = 12$."
+  ],
+  "concept": "Transitive closure is ‘reachable by one or more arrows’.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The pairs that start at 1 are missing."
+   },
+   {
+    "answer": 13,
+    "why": "A loop at 1 was added. No way leads back to 1."
+   }
+  ],
+  "blocks": [
+   "closure-paths",
+   "ex-clo-ring"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$R$ and $S$ are transitive relations on $A$. Which of these are **always** transitive? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R \\cap S$"
+   },
+   {
+    "l": "B",
+    "t": "$R \\cup S$"
+   },
+   {
+    "l": "C",
+    "t": "$R^{-1}$"
+   },
+   {
+    "l": "D",
+    "t": "$R$ followed by $S$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: both relations keep the promise for a pair of steps in both. Transitive.",
+   "B: $\\{(1, 2)\\} \\cup \\{(2, 3)\\}$ has no $(1, 3)$.",
+   "C: turning all arrows round turns the short cut round as well. Transitive.",
+   "D: $\\{(1, 2), (3, 4)\\}$ then $\\{(2, 3), (4, 5)\\}$ gives $(1, 3)$ and $(3, 5)$ without $(1, 5)$."
+  ],
+  "concept": "Intersection and inverse keep every one of the properties.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The two steps can come from different relations."
+   },
+   {
+    "answer": "D",
+    "why": "A step of the result hides a point in the middle."
+   }
+  ],
+  "blocks": [
+   "operations-keep",
+   "proof-operations"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On the integers let $a\\,R\\,b$ when $a + b$ is odd. Then $R$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "symmetric and transitive"
+   },
+   {
+    "l": "B",
+    "t": "symmetric and irreflexive, not transitive"
+   },
+   {
+    "l": "C",
+    "t": "reflexive and symmetric"
+   },
+   {
+    "l": "D",
+    "t": "irreflexive and antisymmetric"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$a + a$ is even, so there is no loop: irreflexive.",
+   "$a + b = b + a$: symmetric.",
+   "$1\\,R\\,2$ and $2\\,R\\,1$ would need $1\\,R\\,1$, but there is no loop: not transitive."
+  ],
+  "concept": "A symmetric relation with an arrow and without loops is never transitive.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Two odd sums add up to an even one."
+   },
+   {
+    "answer": "C",
+    "why": "$a + a$ is always even."
+   },
+   {
+    "answer": "D",
+    "why": "$1 + 2$ and $2 + 1$ are both odd, although $1 \\ne 2$."
+   }
+  ],
+  "blocks": [
+   "properties-def",
+   "sym-trans"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many relations on a set of 4 elements are antisymmetric but not reflexive?",
+  "answer": 10935,
+  "solution": [
+   "Antisymmetric: $2^4 \\cdot 3^6 = 16 \\cdot 729 = 11664$.",
+   "Antisymmetric and reflexive: the loops are fixed, $3^6 = 729$.",
+   "$11664 - 729 = 10935$."
+  ],
+  "concept": "Count with the loops free, then take away the case with all loops.",
+  "common_wrong": [
+   {
+    "answer": 11664,
+    "why": "The reflexive ones are still in it."
+   },
+   {
+    "answer": 729,
+    "why": "That is reflexive and antisymmetric."
+   }
+  ],
+  "blocks": [
+   "count-relations",
+   "ex-cnt-symnot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A relation $R$ on 9 points consists of three separate rings with 2, 3 and 4 arrows. What is the smallest $n > 1$ with $R^n = R$?",
+  "answer": 13,
+  "solution": [
+   "$R^n = R$ needs $n - 1$ to be a multiple of each ring's length.",
+   "$\\operatorname{lcm}(2, 3, 4) = 12$.",
+   "$n = 13$."
+  ],
+  "concept": "Powers walk round every ring at the same time.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "$R^{12}$ is the identity, not $R$."
+   },
+   {
+    "answer": 25,
+    "why": "$2 \\cdot 3 \\cdot 4 + 1$: the product is not the smallest common multiple."
+   }
+  ],
+  "blocks": [
+   "ex-comp-cycles",
+   "compose-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$R$ is a relation on a finite set $A$. The smallest relation that contains $R$ and is reflexive, symmetric **and** transitive is always",
+  "options": [
+   {
+    "l": "A",
+    "t": "the symmetric closure of the transitive closure of the reflexive closure"
+   },
+   {
+    "l": "B",
+    "t": "the transitive closure of $R \\cup R^{-1}$"
+   },
+   {
+    "l": "C",
+    "t": "$R^*$, the reflexive transitive closure"
+   },
+   {
+    "l": "D",
+    "t": "the transitive closure of the symmetric closure of the reflexive closure"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Loops and mirrored pairs first: $R \\cup R^{-1} \\cup I$ is reflexive and symmetric.",
+   "Its transitive closure stays reflexive, and stays symmetric, because a way can be walked backwards.",
+   "So $t(s(r(R)))$ has all three properties, and each pair in it was forced.",
+   "A fails for $\\{(1, 2), (1, 3)\\}$: after the symmetric step $(2, 3)$ is missing."
+  ],
+  "concept": "The transitive closure comes last.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The symmetric step can create new two-step ways."
+   },
+   {
+    "answer": "B",
+    "why": "It has no loops at points without arrows."
+   },
+   {
+    "answer": "C",
+    "why": "It need not be symmetric."
+   }
+  ],
+  "blocks": [
+   "trap-order",
+   "closure-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$R = \\{(a, b) : b = a + 2\\}$ and $S = \\{(a, b) : b = 2a\\}$ on $\\{1, 2, \\dots, 10\\}$. How many pairs are in the composition ‘first $R$, then $S$’?",
+  "answer": 3,
+  "solution": [
+   "First $R$: $a \\to a + 2$. Then $S$: $a + 2 \\to 2(a + 2)$.",
+   "The result must stay in the set: $2(a + 2) \\le 10$, so $a \\le 3$.",
+   "$a = 1, 2, 3$ give $(1, 6), (2, 8), (3, 10)$: 3 pairs."
+  ],
+  "concept": "Check that the middle and the end both lie in the set.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$S$ then $R$ gives $2a + 2 \\le 10$, so 4 pairs. The order matters."
+   },
+   {
+    "answer": 8,
+    "why": "That is the size of $R$."
+   }
+  ],
+  "blocks": [
+   "compose-def",
+   "ex-comp-easy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$R$ is a non-empty relation on $A$ that is symmetric and transitive. Which statements **must** be true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R$ is reflexive on $A$"
+   },
+   {
+    "l": "B",
+    "t": "$R$ contains at least one pair $(a, a)$"
+   },
+   {
+    "l": "C",
+    "t": "$R$ is an equivalence relation on the set of elements that occur in its pairs"
+   },
+   {
+    "l": "D",
+    "t": "$R$ is antisymmetric"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Take a pair $(a, b)$. Symmetry gives $(b, a)$, and transitivity gives $(a, a)$ and $(b, b)$. So B holds.",
+   "C: restricted to the points that have arrows, all loops are there. Together with the other two properties it is an equivalence relation there.",
+   "A fails when a point has no arrow: $\\{(1, 1)\\}$ on $\\{1, 2\\}$.",
+   "D fails for $\\{(1, 1), (1, 2), (2, 1), (2, 2)\\}$."
+  ],
+  "concept": "Loops only where there are arrows.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A point without arrows gets no loop."
+   },
+   {
+    "answer": "D",
+    "why": "Two different points may be related both ways."
+   }
+  ],
+  "blocks": [
+   "sym-trans",
+   "proof-sym-trans"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which rule defines an equivalence relation on the set of **all** integers?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a \\le b$"
+   },
+   {
+    "l": "B",
+    "t": "$a^2 = b^2$"
+   },
+   {
+    "l": "C",
+    "t": "$|a - b| \\le 1$"
+   },
+   {
+    "l": "D",
+    "t": "$ab > 0$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "B: ‘same square’ is ‘same value of a function’, so it is an equivalence relation. The classes are $\\{x, -x\\}$.",
+   "A: $1 \\le 2$ but not $2 \\le 1$: not symmetric.",
+   "C: $0, 1, 2$: two small steps make a large one. Not transitive.",
+   "D: $0 \\cdot 0 > 0$ is false, so 0 is not related to itself."
+  ],
+  "concept": "Look for a hidden value.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "≤ is an order, not symmetric."
+   },
+   {
+    "answer": "C",
+    "why": "Near is not transitive."
+   },
+   {
+    "answer": "D",
+    "why": "It works only without 0."
+   }
+  ],
+  "blocks": [
+   "trick-hidden",
+   "trap-near"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An equivalence relation on 7 elements has classes of sizes 3, 2 and 2. How many ordered pairs does it contain?",
+  "answer": 17,
+  "solution": [
+   "Each class of size $k$ is a full block of $k^2$ pairs.",
+   "$9 + 4 + 4 = 17$."
+  ],
+  "concept": "Add the squares of the sizes.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "7 loops and 5 couples: each couple gives two ordered pairs."
+   },
+   {
+    "answer": 49,
+    "why": "That is the largest relation, with one class."
+   }
+  ],
+  "blocks": [
+   "pair-count",
+   "ex-cl-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "On $\\{1, 2, \\dots, 30\\}$ let $a \\sim b$ when $a \\equiv b \\pmod 4$. How many elements does $[10]$ have?",
+  "answer": 8,
+  "solution": [
+   "10 has remainder 2.",
+   "The numbers with remainder 2 are 2, 6, 10, …, 30.",
+   "$(30 - 2) / 4 + 1 = 8$."
+  ],
+  "concept": "A class is one remainder.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Dividing 30 by 4 and rounding down misses one."
+   },
+   {
+    "answer": 5,
+    "why": "Only the numbers above 10 and 10 were counted."
+   }
+  ],
+  "blocks": [
+   "ex-cl-mod",
+   "equivalence-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$R$ and $S$ are equivalence relations on $A$. Which are **always** equivalence relations? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R \\cap S$"
+   },
+   {
+    "l": "B",
+    "t": "$R \\cup S$"
+   },
+   {
+    "l": "C",
+    "t": "the transitive closure of $R \\cup S$"
+   },
+   {
+    "l": "D",
+    "t": "$R \\cup S$, if $R \\subseteq S$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: all three properties survive an intersection.",
+   "B: with classes $\\{1, 2\\}, \\{3\\}$ and $\\{1\\}, \\{2, 3\\}$ the union is not transitive.",
+   "C: the closure of a reflexive and symmetric relation keeps both properties and becomes transitive.",
+   "D: if $R \\subseteq S$, then $R \\cup S = S$."
+  ],
+  "concept": "Only transitivity can be lost in a union.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two steps can come from different relations."
+   }
+  ],
+  "blocks": [
+   "combine",
+   "proof-combine"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On pairs of natural numbers let $(a, b) \\sim (c, d)$ when $a + d = b + c$. Which pair lies in the class of $(5, 2)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(2, 5)$"
+   },
+   {
+    "l": "B",
+    "t": "$(7, 3)$"
+   },
+   {
+    "l": "C",
+    "t": "$(10, 4)$"
+   },
+   {
+    "l": "D",
+    "t": "$(9, 6)$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Rewrite the rule with each pair on its own side: $a - b = c - d$.",
+   "The hidden value of $(5, 2)$ is $5 - 2 = 3$.",
+   "$(2, 5)$ has $-3$, $(7, 3)$ has 4, $(10, 4)$ has 6 and $(9, 6)$ has 3."
+  ],
+  "concept": "Same difference.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Its difference is $-3$."
+   },
+   {
+    "answer": "B",
+    "why": "Its difference is 4."
+   },
+   {
+    "answer": "C",
+    "why": "That is $(5,2)$ doubled: same quotient, not same difference."
+   }
+  ],
+  "blocks": [
+   "same-value",
+   "trick-hidden"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many equivalence relations on a set of 5 elements have exactly 3 classes?",
+  "answer": 25,
+  "solution": [
+   "$S(5, 3) = S(4, 2) + 3 \\cdot S(4, 3)$.",
+   "$S(4, 2) = 7$ and $S(4, 3) = 6$.",
+   "$7 + 18 = 25$. Check by sizes: $3+1+1$ gives 10, $2+2+1$ gives 15."
+  ],
+  "concept": "The newcomer sits alone or joins one of three.",
+  "common_wrong": [
+   {
+    "answer": 150,
+    "why": "That is $25 \\cdot 3!$, with named classes."
+   },
+   {
+    "answer": 52,
+    "why": "All equivalence relations."
+   }
+  ],
+  "blocks": [
+   "stirling-rule",
+   "ex-ct-five"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many equivalence relations on $\\{1, 2, 3, 4, 5\\}$ relate 1 and 2, but not 1 and 3?",
+  "answer": 10,
+  "solution": [
+   "Glue 1 and 2: four elements $x, 3, 4, 5$ are left.",
+   "All partitions of them: $B_4 = 15$.",
+   "Those in which $x$ and 3 are together: glue again, $B_3 = 5$.",
+   "$15 - 5 = 10$."
+  ],
+  "concept": "Together means glue; apart means subtract.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "The condition about 3 was not used."
+   },
+   {
+    "answer": 37,
+    "why": "That counts 1 and 2 apart."
+   }
+  ],
+  "blocks": [
+   "ex-ct-apart",
+   "stirling-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "For an equivalence relation on a set of 4 elements, which number of ordered pairs is **impossible**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6"
+   },
+   {
+    "l": "B",
+    "t": "8"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "10"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Class sizes add up to 4: $4$; $3 + 1$; $2 + 2$; $2 + 1 + 1$; $1 + 1 + 1 + 1$.",
+   "Sums of squares: 16, 10, 8, 6, 4.",
+   "12 does not occur."
+  ],
+  "concept": "The number of pairs is a sum of squares of the sizes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Sizes 2, 1, 1."
+   },
+   {
+    "answer": "B",
+    "why": "Sizes 2, 2."
+   },
+   {
+    "answer": "D",
+    "why": "Sizes 3, 1."
+   }
+  ],
+  "blocks": [
+   "trap-size",
+   "pair-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For functions from $\\{1, 2, 3, 4\\}$ to $\\{1, 2, 3\\}$ let $f \\sim g$ when $f$ and $g$ have the same **set of values**. How many classes are there?",
+  "answer": 7,
+  "solution": [
+   "The hidden value is the image, a non-empty subset of $\\{1, 2, 3\\}$.",
+   "Every non-empty subset occurs, because four elements can reach up to 3 values.",
+   "$2^3 - 1 = 7$."
+  ],
+  "concept": "Count the possible values, not the functions.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "The empty set is no image."
+   },
+   {
+    "answer": 81,
+    "why": "That is the number of functions."
+   }
+  ],
+  "blocks": [
+   "same-value",
+   "ex-cl-functions"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$R$ is reflexive, and $a\\,R\\,b$ and $a\\,R\\,c$ together always give $b\\,R\\,c$. What follows? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R$ is symmetric"
+   },
+   {
+    "l": "B",
+    "t": "$R$ is transitive"
+   },
+   {
+    "l": "C",
+    "t": "$R$ is antisymmetric"
+   },
+   {
+    "l": "D",
+    "t": "$R$ has only one class"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Symmetric: from $a\\,R\\,b$ and $a\\,R\\,a$ the rule gives $b\\,R\\,a$.",
+   "Transitive: let $a\\,R\\,b$ and $b\\,R\\,c$. Symmetry gives $b\\,R\\,a$. Now $b\\,R\\,a$ and $b\\,R\\,c$ give $a\\,R\\,c$.",
+   "So $R$ is an equivalence relation. It need not be antisymmetric: take $A \\times A$ on two elements.",
+   "The number of classes is not determined."
+  ],
+  "concept": "Feed a loop into the rule to get symmetry.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "$A \\times A$ is a counterexample."
+   },
+   {
+    "answer": "D",
+    "why": "Equality on two elements has two classes."
+   }
+  ],
+  "blocks": [
+   "ex-eq-circular",
+   "equivalence-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which function from the integers to the integers is one-to-one but **not** onto?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f(x) = x + 3$"
+   },
+   {
+    "l": "B",
+    "t": "$f(x) = 2x$"
+   },
+   {
+    "l": "C",
+    "t": "$f(x) = \\lfloor x/2 \\rfloor$"
+   },
+   {
+    "l": "D",
+    "t": "$f(x) = x^2$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "B: $2a = 2b$ gives $a = b$, and no odd number is a value.",
+   "A: every $y$ is the value of $y - 3$, so it is a bijection.",
+   "C: $f(0) = f(1) = 0$.",
+   "D: $f(1) = f(-1)$."
+  ],
+  "concept": "Solve $f(x) = y$ and look whether $x$ is an integer.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is onto as well."
+   },
+   {
+    "answer": "C",
+    "why": "It is onto and not one-to-one."
+   },
+   {
+    "answer": "D",
+    "why": "It is neither."
+   }
+  ],
+  "blocks": [
+   "trick-tests",
+   "ex-ty-numbers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many one-to-one functions are there from a set of 3 elements to a set of 5 elements?",
+  "answer": 60,
+  "solution": [
+   "The first input has 5 values to choose from, the second 4, the third 3.",
+   "$5 \\cdot 4 \\cdot 3 = 60$."
+  ],
+  "concept": "Each value can be used once.",
+  "common_wrong": [
+   {
+    "answer": 125,
+    "why": "That is $5^3$, all functions."
+   },
+   {
+    "answer": 10,
+    "why": "$\\binom{5}{3}$ chooses the values but does not hand them out."
+   }
+  ],
+  "blocks": [
+   "count-functions"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions from a set of 6 elements to a set of 3 elements are onto?",
+  "answer": 540,
+  "solution": [
+   "All: $3^6 = 729$.",
+   "Miss a given value: $2^6 = 64$, three times: 192.",
+   "Miss two given values: 1, three times: 3.",
+   "$729 - 192 + 3 = 540$."
+  ],
+  "concept": "Take away, then add back.",
+  "common_wrong": [
+   {
+    "answer": 537,
+    "why": "The three constant functions were taken away twice and not added back."
+   },
+   {
+    "answer": 90,
+    "why": "$S(6, 3)$, without handing out the values."
+   }
+  ],
+  "blocks": [
+   "count-functions",
+   "ex-cn-onto"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$f : A \\to B$ is any function, $E, F \\subseteq A$ and $S, T \\subseteq B$. Which are **always** true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f(E \\cup F) = f(E) \\cup f(F)$"
+   },
+   {
+    "l": "B",
+    "t": "$f(E - F) = f(E) - f(F)$"
+   },
+   {
+    "l": "C",
+    "t": "$f^{-1}(S - T) = f^{-1}(S) - f^{-1}(T)$"
+   },
+   {
+    "l": "D",
+    "t": "$E \\subseteq f^{-1}(f(E))$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: an image keeps unions.",
+   "B: with $f(1) = f(2)$, $E = \\{1\\}$, $F = \\{2\\}$ the left side is $\\{f(1)\\}$ and the right side is empty.",
+   "C: $x$ is in the left side when $f(x) \\in S$ and $f(x) \\notin T$. The same on the right.",
+   "D: every $x \\in E$ has its value in $f(E)$."
+  ],
+  "concept": "Preimages keep everything, images only unions.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two arrows can meet."
+   }
+  ],
+  "blocks": [
+   "image-laws",
+   "ex-im-cap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$f : A \\to B$ is onto and $g \\circ f$ is one-to-one, with $g : B \\to C$. Which must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$g$ is onto"
+   },
+   {
+    "l": "B",
+    "t": "$f$ is not one-to-one"
+   },
+   {
+    "l": "C",
+    "t": "$g$ is a bijection"
+   },
+   {
+    "l": "D",
+    "t": "$g$ is one-to-one"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$g \\circ f$ one-to-one gives $f$ one-to-one. So $f$ is a bijection.",
+   "Let $g(b) = g(b')$. Because $f$ is onto, $b = f(a)$ and $b' = f(a')$.",
+   "Then $g(f(a)) = g(f(a'))$, so $a = a'$ and $b = b'$: $g$ is one-to-one.",
+   "$C$ may have more points, so $g$ need not be onto."
+  ],
+  "concept": "Onto lets you name every point of $B$ as a value of $f$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$C$ may be larger than the range."
+   },
+   {
+    "answer": "B",
+    "why": "$f$ must be one-to-one."
+   },
+   {
+    "answer": "C",
+    "why": "Onto is missing."
+   }
+  ],
+  "blocks": [
+   "after-laws",
+   "proof-after"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions $f : \\{1, 2, 3, 4, 5\\} \\to \\{1, 2, 3, 4\\}$ satisfy $f(1) \\le f(2) \\le f(3) \\le f(4) \\le f(5)$?",
+  "answer": 56,
+  "solution": [
+   "Such a function is fixed by how often each value occurs.",
+   "Non-decreasing functions: $\\binom{n + m - 1}{m}$ with $m = 5$, $n = 4$.",
+   "$\\binom{8}{5} = 56$."
+  ],
+  "concept": "Add $i - 1$ to $f(i)$ and it becomes strictly increasing.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Strictly increasing is impossible; here equal values are allowed."
+   },
+   {
+    "answer": 1024,
+    "why": "All functions, $4^5$."
+   }
+  ],
+  "blocks": [
+   "count-functions",
+   "proof-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions $f : \\{1, 2, 3, 4\\} \\to \\{1, 2, 3, 4\\}$ satisfy $f(f(x)) = x$ for all $x$?",
+  "answer": 10,
+  "solution": [
+   "Such an $f$ consists of fixed points and swapped pairs.",
+   "No pair: 1. One pair: $\\binom{4}{2} = 6$. Two pairs: 3.",
+   "$1 + 6 + 3 = 10$."
+  ],
+  "concept": "Count the ways to pair up some of the points.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "All bijections."
+   },
+   {
+    "answer": 7,
+    "why": "The three functions with two swapped pairs are missing."
+   }
+  ],
+  "blocks": [
+   "ex-co-invol"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$f(x, y) = (2x + y,\\ x + y)$ on pairs of integers. Then $f^{-1}(x, y)$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(x - y,\\ 2y - x)$"
+   },
+   {
+    "l": "B",
+    "t": "$(2y - x,\\ x - y)$"
+   },
+   {
+    "l": "C",
+    "t": "$(x + y,\\ x + 2y)$"
+   },
+   {
+    "l": "D",
+    "t": "$\\left(\\frac{x - y}{2},\\ \\frac{2y - x}{2}\\right)$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$u = 2x + y$, $v = x + y$.",
+   "Subtract: $u - v = x$.",
+   "Then $y = v - x = 2v - u$.",
+   "With the names changed back: $(x - y,\\ 2y - x)$."
+  ],
+  "concept": "Solve two equations, then rename.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The order of the two places is swapped."
+   },
+   {
+    "answer": "C",
+    "why": "It gives $(3x + 4y, \\dots)$ when put into $f$, not $(x, y)$."
+   },
+   {
+    "answer": "D",
+    "why": "There is no factor 2: the determinant is 1."
+   }
+  ],
+  "blocks": [
+   "trick-inverse",
+   "ex-co-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$|A| = 5$ and $|B| = 4$. How many functions from $A$ to $B$ are **not** onto?",
+  "answer": 784,
+  "solution": [
+   "All: $4^5 = 1024$.",
+   "Onto: $1024 - 4 \\cdot 243 + 6 \\cdot 32 - 4 \\cdot 1 = 240$.",
+   "$1024 - 240 = 784$. Check: $S(5, 4) \\cdot 4! = 10 \\cdot 24 = 240$."
+  ],
+  "concept": "Count the onto functions and subtract.",
+  "common_wrong": [
+   {
+    "answer": 972,
+    "why": "$4 \\cdot 3^5$ counts functions that miss two values twice."
+   },
+   {
+    "answer": 240,
+    "why": "These are the onto functions."
+   }
+  ],
+  "blocks": [
+   "count-functions",
+   "ex-cn-onto"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$A$ is **finite** and $f : A \\to A$. Which conditions make sure that $f$ is a bijection? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f$ is one-to-one"
+   },
+   {
+    "l": "B",
+    "t": "$f$ is onto"
+   },
+   {
+    "l": "C",
+    "t": "$f \\circ f$ is onto"
+   },
+   {
+    "l": "D",
+    "t": "$f \\circ f = f$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A and B: for finite sets of equal size, one-to-one and onto come together.",
+   "C: $f \\circ f$ is onto, so the last function, $f$, is onto, and A or B finishes.",
+   "D: a constant function satisfies $f(f(x)) = f(x)$."
+  ],
+  "concept": "Finite and equal size: one property gives the other.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Take a constant function on two elements."
+   }
+  ],
+  "blocks": [
+   "finite-types",
+   "after-laws"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which set is **uncountable**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All finite strings over $\\{0, 1\\}$"
+   },
+   {
+    "l": "B",
+    "t": "All functions from $\\mathbb{N}$ to $\\{0, 1\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\mathbb{Z} \\times \\mathbb{Z}$"
+   },
+   {
+    "l": "D",
+    "t": "All polynomials with integer coefficients"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: list the strings by length. Countable.",
+   "B: such a function is an endless row of 0 and 1. The diagonal argument shows that no list holds them all.",
+   "C: a product of two countable sets. Countable.",
+   "D: a polynomial is a finite list of integers. Countable."
+  ],
+  "concept": "One endless free choice makes a set uncountable.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Finite strings are countable."
+   },
+   {
+    "answer": "C",
+    "why": "Pairs can be numbered along diagonals."
+   },
+   {
+    "answer": "D",
+    "why": "Each one can be written down completely."
+   }
+  ],
+  "blocks": [
+   "diagonal-theorem",
+   "trick-finite"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The pairs of natural numbers are numbered by $(a, b) \\mapsto \\frac{(a+b)(a+b+1)}{2} + b$, starting from 0. Which number does $(3, 4)$ get?",
+  "answer": 32,
+  "solution": [
+   "$a + b = 7$, so $\\frac{7 \\cdot 8}{2} = 28$ pairs stand on earlier diagonals.",
+   "Go $b = 4$ further: $28 + 4 = 32$."
+  ],
+  "concept": "Earlier diagonals first, then along the last one.",
+  "common_wrong": [
+   {
+    "answer": 31,
+    "why": "That is $(4, 3)$: the order of the pair matters."
+   },
+   {
+    "answer": 28,
+    "why": "That is $(7, 0)$, the start of the diagonal."
+   }
+  ],
+  "blocks": [
+   "ex-ca-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$h(a, b) = (2a + 1) \\cdot 2^b - 1$ is a bijection from $\\mathbb{N} \\times \\mathbb{N}$ to $\\mathbb{N}$. Which pair has $h(a, b) = 39$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(3, 2)$"
+   },
+   {
+    "l": "B",
+    "t": "$(5, 3)$"
+   },
+   {
+    "l": "C",
+    "t": "$(2, 3)$"
+   },
+   {
+    "l": "D",
+    "t": "$(19, 0)$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$39 + 1 = 40 = 5 \\cdot 2^3$.",
+   "The odd part is $2a + 1 = 5$, so $a = 2$. The power is $b = 3$.",
+   "Check: $5 \\cdot 8 - 1 = 39$."
+  ],
+  "concept": "Add 1, then split into an odd part and a power of 2.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It gives $7 \\cdot 4 - 1 = 27$."
+   },
+   {
+    "answer": "B",
+    "why": "The odd part is 5, and that is $2a + 1$, not $a$."
+   },
+   {
+    "answer": "D",
+    "why": "It gives $39 \\cdot 1 - 1 = 38$."
+   }
+  ],
+  "blocks": [
+   "fig-walk",
+   "ex-ca-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "A union of countably many countable sets is countable"
+   },
+   {
+    "l": "B",
+    "t": "$\\mathbb{N} \\times \\mathbb{Q}$ is countable"
+   },
+   {
+    "l": "C",
+    "t": "The set of all endless sequences of natural numbers is countable"
+   },
+   {
+    "l": "D",
+    "t": "Every infinite subset of $\\mathbb{N}$ has the same size as $\\mathbb{N}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: put the sets into rows and walk along the diagonals.",
+   "B: a product of two countable sets is numbered by the same walk.",
+   "C: endless sequences of natural numbers contain the endless rows of 0 and 1, which are uncountable.",
+   "D: write its elements in the order of the big list. That is a bijection with $\\mathbb{N}$."
+  ],
+  "concept": "Finitely many places are fine, endlessly many are not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Each sequence has endlessly many free choices."
+   }
+  ],
+  "blocks": [
+   "countable-rules",
+   "diagonal-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "With stamps of 4 and 7 rupees, what is the smallest amount from which on **every** amount can be paid?",
+  "answer": 18,
+  "solution": [
+   "The last gap for two values without a common factor is $ab - a - b = 28 - 11 = 17$.",
+   "Check four in a row: $18 = 4 + 7 + 7$, $19 = 4 \\cdot 3 + 7$, $20 = 4 \\cdot 5$, $21 = 7 \\cdot 3$.",
+   "Adding stamps of 4 gives everything after that."
+  ],
+  "concept": "Four base cases in a row, because the step adds 4.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "17 itself cannot be paid."
+   },
+   {
+    "answer": 11,
+    "why": "$4 + 7$; but 13 and 17 are still missing."
+   }
+  ],
+  "blocks": [
+   "ex-in-stamps",
+   "induction"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A proof shows $P(k) \\Rightarrow P(k + 5)$ for all $k \\ge 1$. How many base cases must be checked, at least, to have $P(n)$ for all $n \\ge 1$?",
+  "answer": 5,
+  "solution": [
+   "The step keeps the remainder modulo 5.",
+   "Each of the five remainders needs its own start: $P(1), \\dots, P(5)$."
+  ],
+  "concept": "A step of width $s$ needs $s$ base cases.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "One base case reaches only every fifth number."
+   },
+   {
+    "answer": 6,
+    "why": "$P(6)$ follows from $P(1)$."
+   }
+  ],
+  "blocks": [
+   "induction",
+   "domino-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$P(1)$ is true, and $P(k) \\Rightarrow P(k + 2)$ is proved for all $k \\ge 1$. What is proved?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$P(n)$ for all $n \\ge 1$"
+   },
+   {
+    "l": "B",
+    "t": "$P(n)$ for all even $n$"
+   },
+   {
+    "l": "C",
+    "t": "$P(n)$ for odd $n$, and that $P(n)$ is false for even $n$"
+   },
+   {
+    "l": "D",
+    "t": "$P(n)$ for all odd $n$, and nothing about even $n$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "From 1 the step reaches 3, 5, 7, …",
+   "Nothing pushes 2, so nothing is known about even numbers.",
+   "$P(n)$ is proved for all odd $n$, and even $n$ remain open."
+  ],
+  "concept": "Follow the dominoes from the ones that were pushed.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "2 is never reached."
+   },
+   {
+    "answer": "B",
+    "why": "No even number was pushed."
+   },
+   {
+    "answer": "C",
+    "why": "Not proved is not the same as false."
+   }
+  ],
+  "blocks": [
+   "domino-intuition",
+   "induction"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest $n_0$ such that $2^n > n^3$ for **all** integers $n \\ge n_0$?",
+  "answer": 10,
+  "solution": [
+   "$2^9 = 512 < 729 = 9^3$, so $n_0 \\ge 10$.",
+   "$2^{10} = 1024 > 1000$.",
+   "Step: $2^{k+1} > 2k^3$, and $2k^3 \\ge (k+1)^3$ once $\\left(1 + \\frac1k\\right)^3 \\le 2$, which holds for $k \\ge 4$."
+  ],
+  "concept": "The base must be a true case from which the step carries.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "$2 > 1$ is true, but the inequality fails for 2 to 9."
+   },
+   {
+    "answer": 4,
+    "why": "The step works from 4 on, but the statement is false there."
+   }
+  ],
+  "blocks": [
+   "ex-in-power",
+   "trick-induction"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q09",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$S$ is uncountable and $C \\subseteq S$ is countable. Which must be true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$S - C$ is uncountable"
+   },
+   {
+    "l": "B",
+    "t": "$S - C$ is countable"
+   },
+   {
+    "l": "C",
+    "t": "$S \\cup C$ is uncountable"
+   },
+   {
+    "l": "D",
+    "t": "Every infinite subset of $S$ is uncountable"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: if $S - C$ were countable, then $S = (S - C) \\cup C$ would be countable.",
+   "B is the opposite of A.",
+   "C: $C \\subseteq S$, so $S \\cup C = S$, which is uncountable.",
+   "D: $C$ itself is a countable subset."
+  ],
+  "concept": "Taking away something countable changes nothing.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Then $S$ would be countable."
+   },
+   {
+    "answer": "D",
+    "why": "Every set has countable subsets, such as $\\varnothing$."
+   }
+  ],
+  "blocks": [
+   "ex-un-irrational",
+   "countable-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-05-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "You want to prove by **contradiction**: ‘if $n^2$ is a multiple of 3, then $n$ is a multiple of 3’. What do you assume?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$n^2$ is a multiple of 3 and $n$ is not"
+   },
+   {
+    "l": "B",
+    "t": "if $n$ is a multiple of 3, then $n^2$ is"
+   },
+   {
+    "l": "C",
+    "t": "$n$ is a multiple of 3"
+   },
+   {
+    "l": "D",
+    "t": "$n^2$ is not a multiple of 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The opposite of ‘if $P$ then $Q$’ is ‘$P$ and not $Q$’.",
+   "So assume that $n^2$ is a multiple of 3 and $n$ is not, and look for a clash.",
+   "With $n = 3k \\pm 1$, $n^2 = 9k^2 \\pm 6k + 1$ leaves remainder 1."
+  ],
+  "concept": "Not (P → Q) is P and not Q.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is the converse, another statement."
+   },
+   {
+    "answer": "C",
+    "why": "That assumes what is to be proved."
+   },
+   {
+    "answer": "D",
+    "why": "That is the start of a proof of the other direction."
+   }
+  ],
+  "blocks": [
+   "methods",
+   "ex-pr-root"
+  ],
+  "source": "nexora"
+ }
+]

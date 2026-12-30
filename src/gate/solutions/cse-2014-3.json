@@ -606,7 +606,7 @@
       "verification": "$g \\to \\neg c$ and $c \\to \\neg g$ are both $\\neg g \\vee \\neg c$; their truth tables agree on all four rows."
     },
     "cse-2014-3-cs-2": {
-      "approach": "Pre-images respect all set operations ($x \\in f^{-1}(S\\cap T) \\iff f(x)\\in S$ and $f(x) \\in T$), while images respect unions but not intersections or sizes. Kill A–C with a constant function.",
+      "approach": "Concept tested: **preimages keep everything, images only unions**. Pre-images respect all set operations ($x \\in f^{-1}(S\\cap T) \\iff f(x)\\in S$ and $f(x) \\in T$), while images respect unions but not intersections or sizes. Kill A–C with a constant function.",
       "concepts": [
         "Image and preimage",
         "Functions"
@@ -666,7 +666,11 @@
           "reason": "Pre-image distributes over intersection for every function."
         }
       ],
-      "verification": "The single constant-function example refutes A, B and C at once."
+      "verification": "The single constant-function example refutes A, B and C at once.",
+      "pitfalls": [
+        "Taking B for true. Two inputs with one value, one in $A$ and one in $B$, break it.",
+        "Forgetting that images can shrink, so that sizes in A and C need not match."
+      ]
     },
     "cse-2014-3-cs-3": {
       "approach": "By Lagrange's theorem the order of a subgroup divides the order of the group. The divisors of 15 are 1, 3, 5, 15.",
@@ -4048,7 +4052,7 @@
       "verification": "Try $p=0.4$: $0.24<0.25$; $p=0.6$: $0.24<0.25$."
     },
     "cse-2014-3-cs-49": {
-      "approach": "$f\\circ f=\\text{id}$ makes $f$ an involution: a bijection whose cycles have length 1 or 2. The domain has 2015 (odd) elements, so pairs cannot cover everything — some point is fixed.",
+      "approach": "Concept tested: **a function that undoes itself, on an odd number of points**. $f\\circ f=\\text{id}$ makes $f$ an involution: a bijection whose cycles have length 1 or 2. The domain has 2015 (odd) elements, so pairs cannot cover everything — some point is fixed.",
       "concepts": [
         "Involution",
         "Bijection",

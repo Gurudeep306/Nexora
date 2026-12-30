@@ -1326,7 +1326,7 @@
       "verification": "Flat index 14 → row $\\lfloor14/5\\rfloor = 2$, column $14 \\bmod 5 = 4$ → $10\\cdot2+4 = 24$."
     },
     "cse-2021-2-cs-11": {
-      "approach": "Count both sets: each is the set of all assignments of 3 symbols to $n^2$ positions, so $|S_1| = |S_2| = 3^{n^2}$. Equal finite sizes give a bijection, hence also an injection and a surjection.",
+      "approach": "Concept tested: **finite sets of equal size have a bijection**. Count both sets: each is the set of all assignments of 3 symbols to $n^2$ positions, so $|S_1| = |S_2| = 3^{n^2}$. Equal finite sizes give a bijection, hence also an injection and a surjection.",
       "concepts": [
         "counting functions",
         "bijection",
@@ -1380,7 +1380,11 @@
           "reason": "False: the bijection is an injection."
         }
       ],
-      "verification": "For $n=2$: both sets have $3^4 = 81$ elements."
+      "verification": "For $n=2$: both sets have $3^4 = 81$ elements.",
+      "pitfalls": [
+        "Comparing matrices and functions by what they look like. Only the number of elements counts.",
+        "Leaving out B: every bijection is a surjection as well."
+      ]
     },
     "cse-2021-2-cs-12": {
       "approach": "Simplify each expression with set laws and use the closure facts: CFLs are closed under union and intersection with a regular set, but not under complement.",
@@ -4236,7 +4240,7 @@
       }
     },
     "cse-2021-2-cs-50": {
-      "approach": "Decide independently for each of the 10 elements where it goes: in both A and B, in B only, or in neither. ($A \\subseteq B$ forbids \"in A only\".)",
+      "approach": "Concept tested: **each element chooses its region: $3^n$ pairs**. Decide independently for each of the 10 elements where it goes: in both A and B, in B only, or in neither. ($A \\subseteq B$ forbids \"in A only\".)",
       "concepts": [
         "Multiplication principle",
         "Subsets"

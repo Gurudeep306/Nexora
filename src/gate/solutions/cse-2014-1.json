@@ -3681,7 +3681,7 @@
       "verification": "Direct count: $\\sum_{k=0}^{5} \\binom{10-k}{k} = 1 + 9 + 28 + 35 + 15 + 1 = 89$ ($k$ = number of 2s)."
     },
     "cse-2014-1-cs-50": {
-      "approach": "Count functions as |codomain|^|domain| twice: first |S|, then N.",
+      "approach": "Concept tested: **functions on functions**. Count functions as |codomain|^|domain| twice: first |S|, then N.",
       "concepts": [
         "Counting functions"
       ],

@@ -3,7 +3,7 @@
   "version": 2,
   "solutions": {
     "cse-1996-a-1": {
-      "approach": "Split $A\\cup B$ into three disjoint regions: only-A, only-B and both. The given union lists exactly these three regions.",
+      "approach": "Concept tested: **a union split into its regions**. Split $A\\cup B$ into three disjoint regions: only-A, only-B and both. The given union lists exactly these three regions.",
       "concepts": [
         "Set difference",
         "Venn diagram regions"
@@ -56,7 +56,11 @@
           "A"
         ],
         "matchesKey": true
-      }
+      },
+      "pitfalls": [
+        "Taking $(A-B)\\cup(B-A)$ alone: that is $A \\mathbin{\\Delta} B$, and the middle region is missing.",
+        "Choosing $A^c \\cup B^c$, which also holds what lies outside both sets."
+      ]
     },
     "cse-1996-a-2": {
       "approach": "Hasse diagram edges are the covering pairs: $x\\mid y$ with no third element strictly between them. List the covers for each element.",
@@ -114,7 +118,7 @@
       }
     },
     "cse-1996-a-3": {
-      "approach": "The number of functions from X to Y is $|Y|^{|X|}$. Since 97 is prime, the only way to write it as a power is $97^1$.",
+      "approach": "Concept tested: **$|Y|^{|X|}$ functions**. The number of functions from X to Y is $|Y|^{|X|}$. Since 97 is prime, the only way to write it as a power is $97^1$.",
       "concepts": [
         "Counting functions",
         "Prime numbers"
@@ -1777,7 +1781,7 @@
       "verification": "With 3 magnitude bits the normalised fractions are $0.100, 0.101, 0.110, 0.111 = 0.5, 0.625, 0.75, 0.875 = 1 - 2^{-3}$, the same pattern."
     },
     "cse-1996-a-26": {
-      "approach": "Solve $u=x+y,\\ v=x-y$ for $x,y$: add and subtract the two equations.",
+      "approach": "Concept tested: **the inverse of a function on pairs**. Solve $u=x+y,\\ v=x-y$ for $x,y$: add and subtract the two equations.",
       "concepts": [
         "Inverse function",
         "Bijection"
@@ -1829,10 +1833,14 @@
           "reason": "$f(2(x-y),3(x+y))=(5x+y,\\,-x-5y)\\neq(x,y)$."
         }
       ],
-      "verification": "$f\\left(\\frac{x+y}{2},\\frac{x-y}{2}\\right)=\\left(\\frac{x+y+x-y}{2},\\frac{x+y-x+y}{2}\\right)=(x,y)$."
+      "verification": "$f\\left(\\frac{x+y}{2},\\frac{x-y}{2}\\right)=\\left(\\frac{x+y+x-y}{2},\\frac{x+y-x+y}{2}\\right)=(x,y)$.",
+      "pitfalls": [
+        "Taking $(x-y, x+y)$ because it looks like the reverse. Put it into $f$: the result is $(2x, -2y)$.",
+        "Mixing up inverse function and reciprocal, as in option A."
+      ]
     },
     "cse-1996-a-27": {
-      "approach": "Test each property directly on the rule \"A R B iff A and B are disjoint\"; one counterexample kills reflexivity and transitivity.",
+      "approach": "Concept tested: **the properties of ‘has nothing in common’**. Test each property directly on the rule \"A R B iff A and B are disjoint\"; one counterexample kills reflexivity and transitivity.",
       "concepts": [
         "Relation properties",
         "Disjoint sets"
@@ -4021,7 +4029,7 @@
       "verification": "The animation preloads 17, 1, 63 (3 faults) and then shows exactly 3 more faults for the four given addresses: 6 in total."
     },
     "cse-1996-b-56": {
-      "approach": "Two functions are equivalent exactly when they agree at 3, so a class is fixed by the value $f(3)$; the values at 1 and 2 are free.",
+      "approach": "Concept tested: **‘same value’ and the size of its classes**. Two functions are equivalent exactly when they agree at 3, so a class is fixed by the value $f(3)$; the values at 1 and 2 are free.",
       "concepts": [
         "Equivalence classes",
         "Counting functions"
@@ -4044,7 +4052,11 @@
         "value": "(a) 3 equivalence classes; (b) 9 functions in each class.",
         "matchesKey": true
       },
-      "verification": "Classes partition the 27 functions: $3\\times9=27$."
+      "verification": "Classes partition the 27 functions: $3\\times9=27$.",
+      "pitfalls": [
+        "Answering 27 classes: that is the number of functions.",
+        "Forgetting to check that classes times size gives all functions: $3 \\cdot 9 = 27$."
+      ]
     },
     "cse-1996-b-57": {
       "approach": "Prove $P(k)$: \"$f_{3k}$ is even\" by induction on $k$, using the recurrence twice to write $f_{3k+3}$ in terms of $f_{3k}$ and an even term.",

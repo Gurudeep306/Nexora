@@ -1,0 +1,33 @@
+{
+ "kind": "discrete",
+ "view": "diagonal",
+ "title": "A row that no list can hold",
+ "hint": "Turn any digit over. The new row always answers.",
+ "items": [
+  {
+   "name": "A list",
+   "rows": [
+    "0000000",
+    "1111111",
+    "0101010",
+    "1100110",
+    "0011100",
+    "1010011",
+    "0110001"
+   ]
+  },
+  {
+   "name": "Subsets of ℕ",
+   "rows": [
+    "1000000",
+    "0101010",
+    "1010101",
+    "0000000",
+    "1111111",
+    "0100100",
+    "0011011"
+   ],
+   "subsets": true
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "discrete",
+ "view": "warshall",
+ "title": "Warshall: allow one more point in the middle",
+ "hint": "Go round by round. Green arrows are new.",
+ "items": [
+  {
+   "name": "A ring",
+   "n": 4,
+   "pairs": [
+    "1>2",
+    "2>3",
+    "3>4",
+    "4>1"
+   ]
+  },
+  {
+   "name": "A long way",
+   "n": 5,
+   "pairs": [
+    "1>3",
+    "3>2",
+    "2>5",
+    "5>4"
+   ]
+  },
+  {
+   "name": "Two parts",
+   "n": 5,
+   "pairs": [
+    "1>2",
+    "2>1",
+    "3>4",
+    "4>5"
+   ]
+  }
+ ]
+}

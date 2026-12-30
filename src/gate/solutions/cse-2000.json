@@ -2779,7 +2779,7 @@
       "verification": "$p(x)=1+\\tfrac23(x-1)(x-3)^2(x-5)$: $p(2)=1+\\tfrac23(1)(1)(-3)=-1$, $p(4)=1+\\tfrac23(3)(1)(-1)=-1$, and $p(1)=p(3)=p(5)=1$."
     },
     "cse-2000-a-2-5": {
-      "approach": "$x+y$ is even exactly when $x$ and $y$ have the same parity, so $R$ is “same parity” — an equivalence relation whose classes are the evens and the odds.",
+      "approach": "Concept tested: **a hidden value: the parity**. $x+y$ is even exactly when $x$ and $y$ have the same parity, so $R$ is “same parity” — an equivalence relation whose classes are the evens and the odds.",
       "concepts": [
         "Equivalence relation",
         "Equivalence classes",
@@ -2832,10 +2832,14 @@
           "reason": "Every integer is even or odd, so there is no third class."
         }
       ],
-      "verification": "$1R3$ (sum 4), $2R4$ (sum 6), not $1R2$ (sum 3): two classes, matching the residues mod 2."
+      "verification": "$1R3$ (sum 4), $2R4$ (sum 6), not $1R2$ (sum 3): two classes, matching the residues mod 2.",
+      "pitfalls": [
+        "Stopping at ‘it is an equivalence relation’. The options differ in the number of classes.",
+        "Counting the numbers instead of the classes. All even numbers are one class."
+      ]
     },
     "cse-2000-a-2-6": {
-      "approach": "Test each option against the definitions; the empty set is a subset of everything, so $\\phi$ belongs to both $P(S)$ and $P(P(S))$, which makes (B) the intended answer — (A), (C), (D) fail for every or almost every $S$.",
+      "approach": "Concept tested: **membership and inclusion in power sets**. Test each option against the definitions; the empty set is a subset of everything, so $\\phi$ belongs to both $P(S)$ and $P(P(S))$, which makes (B) the intended answer — (A), (C), (D) fail for every or almost every $S$.",
       "concepts": [
         "Power set",
         "Element vs subset"

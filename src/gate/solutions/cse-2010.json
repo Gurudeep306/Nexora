@@ -635,7 +635,7 @@
       "verification": "$\\sqrt{13}=3.6056$; one step from 3.5 overshoots slightly to 3.6071, as Newton does for a convex $f$."
     },
     "cse-2010-cs-3": {
-      "approach": "A relation on an $n$-element set is a subset of the $n^2$ ordered pairs. Reflexivity forces the $n$ diagonal pairs in; each of the other $n^2-n$ pairs is free.",
+      "approach": "Concept tested: **counting relations with the loops fixed**. A relation on an $n$-element set is a subset of the $n^2$ ordered pairs. Reflexivity forces the $n$ diagonal pairs in; each of the other $n^2-n$ pairs is free.",
       "concepts": [
         "Reflexive relation",
         "Counting subsets"
@@ -683,7 +683,11 @@
           "reason": "$2^{25}$ counts all relations, reflexive or not."
         }
       ],
-      "verification": "Small case $n=2$: formula gives $2^2=4$ — the diagonal plus any subset of $\\{(a,b),(b,a)\\}$. Correct."
+      "verification": "Small case $n=2$: formula gives $2^2=4$ — the diagonal plus any subset of $\\{(a,b),(b,a)\\}$. Correct.",
+      "pitfalls": [
+        "Answering $2^{25}$: that is the number of all relations.",
+        "Answering $2^{10}$, which counts the relations that are reflexive **and** symmetric."
+      ]
     },
     "cse-2010-cs-4": {
       "approach": "Check closure, identity and inverses under multiplication. For a ring/field you also need closure under **addition**, which fails ($1+\\omega=-\\omega^2\\notin S$).",

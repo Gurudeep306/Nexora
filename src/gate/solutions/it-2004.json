@@ -164,7 +164,7 @@
       "verification": "predlib: C is equivalent to the target on every interpretation over domains up to size 2 (a, b, c binary); A, B, D each have a counter-world."
     },
     "it-2004-it-4": {
-      "approach": "List R₁ and R₂ explicitly. (x, z) is in R₁R₂ when some y has x R₁ y and y R₂ z.",
+      "approach": "Concept tested: **composition: some element in the middle**. List R₁ and R₂ explicitly. (x, z) is in R₁R₂ when some y has x R₁ y and y R₂ z.",
       "concepts": [
         "Relations",
         "Composition of relations"

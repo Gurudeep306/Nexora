@@ -1296,7 +1296,7 @@
       "verification": "The XML 1.0 well-formedness rules require matching end tags and case-sensitive names. HTML parsers accept unclosed tags and `<P>` is the same as `<p>`."
     },
     "cse-2015-1-cs-16": {
-      "approach": "$2^A$ is a set of sets. Something is an **element** of $2^A$ if it is a subset of $A$. Something is a **subset** of $2^A$ if every element of it is a subset of $A$.",
+      "approach": "Concept tested: **element or subset of a power set**. $2^A$ is a set of sets. Something is an **element** of $2^A$ if it is a subset of $A$. Something is a **subset** of $2^A$ if every element of it is a subset of $A$.",
       "concepts": [
         "Power set",
         "Membership vs subset"

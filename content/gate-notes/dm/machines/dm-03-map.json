@@ -1,0 +1,90 @@
+{
+ "kind": "discrete",
+ "view": "map",
+ "title": "One-to-one, onto, or both?",
+ "hint": "Tap a point on the left, then its new place.",
+ "items": [
+  {
+   "name": "Make it onto",
+   "f": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "n": 3,
+   "want": [
+    false,
+    true
+   ],
+   "sizes": "fixed",
+   "task": "Make it onto.",
+   "answer": {
+    "f": [
+     0,
+     1,
+     2,
+     2
+    ],
+    "n": 3
+   }
+  },
+  {
+   "name": "One-to-one, not onto",
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "n": 3,
+   "want": [
+    true,
+    false
+   ],
+   "task": "Make it one-to-one but not onto. You may change the sizes.",
+   "answer": {
+    "f": [
+     0,
+     1,
+     2
+    ],
+    "n": 4
+   }
+  },
+  {
+   "name": "Equal sizes",
+   "f": [
+    0,
+    1,
+    2
+   ],
+   "n": 3,
+   "want": [
+    true,
+    false
+   ],
+   "sizes": "fixed",
+   "task": "Three points, three places: make it one-to-one but not onto.",
+   "answer": "never",
+   "why": "Three different places are used, and there are only three. Between finite sets of the same size, one-to-one and onto always come together."
+  },
+  {
+   "name": "Four into three",
+   "f": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "n": 3,
+   "want": [
+    true,
+    false
+   ],
+   "sizes": "fixed",
+   "task": "Make it one-to-one.",
+   "answer": "never",
+   "why": "Four arrows end in three places, so two of them share one. That is the pigeonhole principle."
+  }
+ ]
+}

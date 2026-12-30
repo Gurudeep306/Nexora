@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "title": "The product as a grid",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 360,
+  "height": 270
+ },
+ "intro": "The rows are the elements of A, the columns those of B. Every cell is one pair.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "A × B for A = {a, b, c} and B = {1, 2}",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "A × B as a grid",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "box",
+   "x": 250,
+   "y": 46,
+   "w": 108,
+   "h": 34,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 100,
+    "y": 44,
+    "w": 116,
+    "h": 32
+   },
+   "label": "1"
+  },
+  {
+   "id": "h1",
+   "type": "box",
+   "x": 370,
+   "y": 46,
+   "w": 108,
+   "h": 34,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 226,
+    "y": 44,
+    "w": 116,
+    "h": 32
+   },
+   "label": "2"
+  },
+  {
+   "id": "r0",
+   "type": "box",
+   "x": 150,
+   "y": 88,
+   "w": 88,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 16,
+    "y": 84,
+    "w": 74,
+    "h": 40
+   },
+   "label": "a"
+  },
+  {
+   "id": "p00",
+   "type": "box",
+   "x": 250,
+   "y": 88,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 84,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(a, 1)"
+  },
+  {
+   "id": "p01",
+   "type": "box",
+   "x": 370,
+   "y": 88,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 226,
+    "y": 84,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(a, 2)"
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 150,
+   "y": 136,
+   "w": 88,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 16,
+    "y": 132,
+    "w": 74,
+    "h": 40
+   },
+   "label": "b"
+  },
+  {
+   "id": "p10",
+   "type": "box",
+   "x": 250,
+   "y": 136,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 132,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(b, 1)"
+  },
+  {
+   "id": "p11",
+   "type": "box",
+   "x": 370,
+   "y": 136,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 226,
+    "y": 132,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(b, 2)"
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 150,
+   "y": 184,
+   "w": 88,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 16,
+    "y": 180,
+    "w": 74,
+    "h": 40
+   },
+   "label": "c"
+  },
+  {
+   "id": "p20",
+   "type": "box",
+   "x": 250,
+   "y": 184,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 100,
+    "y": 180,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(c, 1)"
+  },
+  {
+   "id": "p21",
+   "type": "box",
+   "x": 370,
+   "y": 184,
+   "w": 108,
+   "h": 40,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 226,
+    "y": 180,
+    "w": 116,
+    "h": 40
+   },
+   "label": "(c, 2)"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 256,
+   "text": "0 pairs",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 254,
+    "size": 15
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First place a: it meets every element of B, which gives 2 pairs.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p00",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2 pairs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First place b: it meets every element of B, which gives 2 pairs.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p00",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "4 pairs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First place c: it meets every element of B, which gives 2 pairs.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p00",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p20",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p21",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "6 pairs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three rows of two: |A × B| = 3 × 2 = 6. In B × A the pairs are turned round, so it is another set of the same size.",
+   "patches": [
+    {
+     "id": "p00",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p20",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p21",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "3 × 2 = 6 pairs"
+     }
+    }
+   ]
+  }
+ ]
+}

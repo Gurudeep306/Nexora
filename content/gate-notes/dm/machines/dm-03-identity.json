@@ -1,0 +1,53 @@
+{
+ "kind": "discrete",
+ "view": "regions",
+ "title": "Are the two sides the same set?",
+ "hint": "Red is where they differ. Drag a number there and look at the two sets.",
+ "items": [
+  {
+   "name": "De Morgan",
+   "left": "(A ∩ B)′",
+   "right": "A′ ∪ B′",
+   "put": [
+    "",
+    "A",
+    "AB",
+    "B"
+   ]
+  },
+  {
+   "name": "Taking away twice",
+   "left": "(A − B) − C",
+   "right": "A − (B − C)",
+   "put": [
+    "A",
+    "AB",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "name": "Distributing ∩",
+   "left": "A ∩ (B ∪ C)",
+   "right": "(A ∩ B) ∪ (A ∩ C)",
+   "put": [
+    "A",
+    "AB",
+    "AC",
+    "BC",
+    "ABC"
+   ]
+  },
+  {
+   "name": "Distributing Δ",
+   "left": "A Δ (B ∪ C)",
+   "right": "(A Δ B) ∩ (A Δ C)",
+   "put": [
+    "A",
+    "AB",
+    "BC",
+    "C"
+   ]
+  }
+ ]
+}

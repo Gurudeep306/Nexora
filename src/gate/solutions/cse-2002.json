@@ -2465,7 +2465,7 @@
       "verification": "Direct count: outcomes with 1, 2 or 3 heads = $4 + 6 + 4 = 14$ of 16 ✓."
     },
     "cse-2002-a-42": {
-      "approach": "Check each property on the empty relation: universal conditions with no pairs are vacuously true, but reflexivity requires pairs.",
+      "approach": "Concept tested: **the empty relation: promises that nothing can break**. Check each property on the empty relation: universal conditions with no pairs are vacuously true, but reflexivity requires pairs.",
       "concepts": [
         "Reflexive",
         "Symmetric",
@@ -2519,7 +2519,11 @@
           "reason": "Both hold vacuously."
         }
       ],
-      "verification": "Empty relation on a non-empty set: irreflexive, symmetric, antisymmetric, transitive."
+      "verification": "Empty relation on a non-empty set: irreflexive, symmetric, antisymmetric, transitive.",
+      "pitfalls": [
+        "Saying that the empty relation has no property at all. Symmetry and transitivity only speak about pairs that are there.",
+        "Calling it reflexive: the loops $(1,1), (2,2), (3,3)$ are demanded and missing."
+      ]
     },
     "cse-2002-a-43": {
       "approach": "C's syntax is given by a CFG, but full validity (declare-before-use, type matching) needs context, so C as a language of valid programs is context-sensitive.",
@@ -2971,7 +2975,7 @@
       "shortcut": "“We can conclude” lets you say only what is broken. $B = 1$ stands with $C = 1$ and $C = 0$, so $B \\to C$ is false. Every option that claims more than that is out: C.\n\n- **Works when:** the options mix “determines” and “does not determine”.\n- **Fails when:** the question asks what the rows **satisfy**. Then $A \\to B$ would count, because no pair breaks it."
     },
     "cse-2002-b-51-a": {
-      "approach": "A binary relation on $A$ is any subset of $A\\times A$, so count the subsets of a set of $n^2$ ordered pairs.",
+      "approach": "Concept tested: **a relation is a subset of $A \\times A$**. A binary relation on $A$ is any subset of $A\\times A$, so count the subsets of a set of $n^2$ ordered pairs.",
       "concepts": [
         "Binary relation",
         "Cartesian product",
@@ -3005,7 +3009,7 @@
       "verification": "$n=1$: $A\\times A$ has one pair, relations are $\\emptyset$ and $\\{(1,1)\\}$, i.e. $2 = 2^{1}$. $n=2$: $2^4 = 16$ subsets of the 4 pairs."
     },
     "cse-2002-b-51-b": {
-      "approach": "A function $A\\to A$ picks exactly one image for each of the $n$ elements; apply the product rule.",
+      "approach": "Concept tested: **values to the power of inputs**. A function $A\\to A$ picks exactly one image for each of the $n$ elements; apply the product rule.",
       "concepts": [
         "Function",
         "Product rule"
@@ -3038,7 +3042,7 @@
       "verification": "$n=2$, $A=\\{1,2\\}$: the maps $(1\\mapsto1,2\\mapsto1),(1\\mapsto1,2\\mapsto2),(1\\mapsto2,2\\mapsto1),(1\\mapsto2,2\\mapsto2)$ are $4 = 2^2$."
     },
     "cse-2002-b-51-c": {
-      "approach": "Every function is itself a relation (its graph), and for $n\\ge1$ there are relations that are not functions, so $N_r > N_f$; algebraically $2^{n^2} = (2^n)^n > n^n$.",
+      "approach": "Concept tested: **every function is a relation**. Every function is itself a relation (its graph), and for $n\\ge1$ there are relations that are not functions, so $N_r > N_f$; algebraically $2^{n^2} = (2^n)^n > n^n$.",
       "concepts": [
         "Relations vs functions",
         "Exponential growth"
@@ -3065,10 +3069,14 @@
         "value": "$N_r$ is larger for every $n \\ge 1$",
         "matchesKey": true
       },
-      "verification": "$n=1$: $2 > 1$; $n=2$: $16 > 4$; $n=3$: $512 > 27$."
+      "verification": "$n=1$: $2 > 1$; $n=2$: $16 > 4$; $n=3$: $512 > 27$.",
+      "pitfalls": [
+        "Testing $n = 1$ alone and stopping there: $2 > 1$ is true, but the question is about all $n$.",
+        "Reading $2^{n^2}$ as $(2^n)^2$. It is $(2^n)^n$, and $2^n > n$."
+      ]
     },
     "cse-2002-b-52-a": {
-      "approach": "Check the diagonal for irreflexivity, then add the fewest pairs needed for reflexivity, symmetry and transitivity.",
+      "approach": "Concept tested: **irreflexive, and the smallest repair to an equivalence relation**. Check the diagonal for irreflexivity, then add the fewest pairs needed for reflexivity, symmetry and transitivity.",
       "concepts": [
         "Irreflexive relation",
         "Equivalence relation",

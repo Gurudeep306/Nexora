@@ -1500,7 +1500,7 @@
       }
     },
     "cse-2004-cs-24": {
-      "approach": "$S$ links each number to its successor. Transitive closure chains successors to give all pairs with $y > x$; the reflexive part adds $y = x$.",
+      "approach": "Concept tested: **reflexive transitive closure means reachable in zero or more steps**. $S$ links each number to its successor. Transitive closure chains successors to give all pairs with $y > x$; the reflexive part adds $y = x$.",
       "concepts": [
         "Reflexive closure",
         "Transitive closure"
