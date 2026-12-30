@@ -2747,7 +2747,7 @@
       }
     },
     "cse-2026-2-cs-16": {
-      "approach": "Write each $x$ as $x = s \\cdot k^2$ with $s$ square-free. Then $xy$ is a perfect square iff $x$ and $y$ have the **same square-free part**, so $R$ is \"same square-free part\" — an equivalence relation. Antisymmetry fails on any class with two elements.",
+      "approach": "Concept tested: **a hidden value: the square-free part**. Write each $x$ as $x = s \\cdot k^2$ with $s$ square-free. Then $xy$ is a perfect square iff $x$ and $y$ have the **same square-free part**, so $R$ is \"same square-free part\" — an equivalence relation. Antisymmetry fails on any class with two elements.",
       "concepts": [
         "Reflexive, symmetric, transitive, antisymmetric",
         "Equivalence relation",

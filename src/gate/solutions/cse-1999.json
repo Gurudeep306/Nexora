@@ -61,7 +61,7 @@
       "verification": "Checked both counterexamples: (0+10)/2 = 5 and the constant 5."
     },
     "cse-1999-a-2": {
-      "approach": "A binary relation on $A$ is any subset of $A\\times A$, so count subsets of an $n^2$-element set.",
+      "approach": "Concept tested: **a relation is a subset of $A \\times A$**. A binary relation on $A$ is any subset of $A\\times A$, so count subsets of an $n^2$-element set.",
       "concepts": [
         "Binary relation",
         "Power set"
@@ -109,7 +109,11 @@
           "reason": "Wrong because C is correct."
         }
       ],
-      "verification": "n = 2: 2^4 = 16 relations on {a, b}."
+      "verification": "n = 2: 2^4 = 16 relations on {a, b}.",
+      "pitfalls": [
+        "Stopping at $n^2$: that is the number of pairs, not the number of sets of pairs.",
+        "Writing $2^n$, which counts the subsets of $A$."
+      ]
     },
     "cse-1999-a-3": {
       "approach": "Place the $n$ zeroes first; they create $n+1$ gaps, and choose $k$ distinct gaps for the ones.",
@@ -3338,7 +3342,7 @@
       "shortcut": "Look for one case that breaks each claim. `SELECT dept` over two people of one department prints it twice, so (A) is false. A new table has no index and can be read, so (B) is false. `CREATE TABLE t (x int, x int)` is refused, so (C) is false.\n\n- **Works when:** a claim says “always”, “never” or “not without”.\n- **Fails when:** (C) speaks of the **answer** of a query. There two columns may share a name."
     },
     "cse-1999-b-51-1": {
-      "approach": "Look for a hidden assumption. To get $xRx$ the proof needs some $y$ with $xRy$, and nothing guarantees that such a $y$ exists.",
+      "approach": "Concept tested: **symmetric and transitive does not give reflexive**. Look for a hidden assumption. To get $xRx$ the proof needs some $y$ with $xRy$, and nothing guarantees that such a $y$ exists.",
       "concepts": [
         "Reflexive relation",
         "Symmetric relation",
@@ -3373,7 +3377,7 @@
       "verification": "Counterexample from part 2: on $\\{1,2\\}$, $R=\\{(1,1)\\}$ is symmetric and transitive, but $(2,2)\\notin R$ because 2 is related to nothing."
     },
     "cse-1999-b-51-2": {
-      "approach": "Use the flaw from part 1: leave one element unrelated to anything. Then build a relation that is still symmetric and transitive.",
+      "approach": "Concept tested: **symmetric and transitive does not give reflexive**. Use the flaw from part 1: leave one element unrelated to anything. Then build a relation that is still symmetric and transitive.",
       "concepts": [
         "Relations",
         "Counterexample"
@@ -3400,7 +3404,11 @@
         "value": "E.g. on A = {1, 2}, R = {(1,1)} (or the empty relation on a non-empty set).",
         "matchesKey": true
       },
-      "verification": "Checked all pair combinations by hand. There is only one pair, so both properties hold trivially."
+      "verification": "Checked all pair combinations by hand. There is only one pair, so both properties hold trivially.",
+      "pitfalls": [
+        "Giving $\\{(1,2),(2,1)\\}$: it is symmetric, but transitivity then asks for $(1,1)$ and $(2,2)$.",
+        "Giving a relation without naming the set. $\\{(1,1)\\}$ is reflexive on $\\{1\\}$ and not reflexive on $\\{1,2\\}$."
+      ]
     },
     "cse-1999-b-52-a": {
       "approach": "Show that left multiplication by $a$ is a bijection from $H$ onto $aH$.",

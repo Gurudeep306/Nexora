@@ -1,0 +1,28 @@
+{
+ "kind": "discrete",
+ "view": "regions",
+ "title": "Four past questions, region by region",
+ "hint": "Step through both sides, then compare them.",
+ "items": [
+  {
+   "name": "2005",
+   "left": "(A − B) − C",
+   "right": "(A − C) − (B − C)"
+  },
+  {
+   "name": "2006",
+   "left": "(A ∩ B) − (B ∩ C)",
+   "right": "(A − (A ∩ C)) − (A − B)"
+  },
+  {
+   "name": "IT 2006",
+   "left": "A ∩ (B Δ C)",
+   "right": "(A ∩ B) Δ (A ∩ C)"
+  },
+  {
+   "name": "1996",
+   "left": "((A − B) ∪ (B − A)) ∪ (A ∩ B)",
+   "right": "A ∪ B"
+  }
+ ]
+}

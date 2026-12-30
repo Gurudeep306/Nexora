@@ -293,7 +293,7 @@
       "verification": "$s \\to g$ and $g \\to s$ differ on the row $s$ = F, $g$ = T, so A is not the original; B and C are equivalent to the original."
     },
     "cse-1998-a-6": {
-      "approach": "The largest equivalence relation relates every element to every element, i.e. it is $A\\times A$.",
+      "approach": "Concept tested: **the largest equivalence relation**. The largest equivalence relation relates every element to every element, i.e. it is $A\\times A$.",
       "concepts": [
         "Equivalence relation",
         "Cartesian product"
@@ -347,7 +347,7 @@
       "verification": "For $A=\\{1,2\\}$: $A\\times A=\\{(1,1),(1,2),(2,1),(2,2)\\}$ has $4=2^2$ pairs and is an equivalence relation."
     },
     "cse-1998-a-7": {
-      "approach": "Intersection preserves reflexivity, symmetry and transitivity; union can break transitivity, as a small counterexample shows.",
+      "approach": "Concept tested: **intersection and union of equivalence relations**. Intersection preserves reflexivity, symmetry and transitivity; union can break transitivity, as a small counterexample shows.",
       "concepts": [
         "Equivalence relation",
         "Transitivity"
@@ -401,7 +401,7 @@
       "verification": "The counterexample explicitly violates transitivity of $R_1\\cup R_2$."
     },
     "cse-1998-a-8": {
-      "approach": "Each of the $m$ domain elements independently picks one of $n$ images.",
+      "approach": "Concept tested: **values to the power of inputs**. Each of the $m$ domain elements independently picks one of $n$ images.",
       "concepts": [
         "Counting functions",
         "Product rule"
@@ -2128,7 +2128,7 @@
       "verification": "$a=1,b=2,c=3$: direct expansion $1(2\\cdot2-3\\cdot3)-1(1\\cdot2-3\\cdot6)+1(1\\cdot3-2\\cdot6)=-5+16-9=2$ and $(1)(2)(1)=2$ ✓."
     },
     "cse-1998-a-38": {
-      "approach": "Check the three properties directly on the 9 pairs: (4,4) is missing, (1,1) is present, (2,1) has no (1,2); then verify transitivity by composing pairs.",
+      "approach": "Concept tested: **reflexive and irreflexive can both fail**. Check the three properties directly on the 9 pairs: (4,4) is missing, (1,1) is present, (2,1) has no (1,2); then verify transitivity by composing pairs.",
       "concepts": [
         "Reflexive",
         "Irreflexive",
@@ -3878,7 +3878,7 @@
       "verification": "$n = 2$: elimination 2 multiply-adds + 1 division, back substitution 1 multiply-add + 2 divisions = 6; formula $8/3 + 4 - 2/3 = 6$ ✓."
     },
     "cse-1998-b-62-a": {
-      "approach": "Induct on $n \\ge 3$; build an $(n+1)$-gon from an $n$-gon by inserting one new vertex on a side and count exactly which diagonals appear.",
+      "approach": "Concept tested: **induction on a drawing: count what is new**. Induct on $n \\ge 3$; build an $(n+1)$-gon from an $n$-gon by inserting one new vertex on a side and count exactly which diagonals appear.",
       "concepts": [
         "Mathematical induction",
         "Counting diagonals"
@@ -3907,7 +3907,7 @@
       "verification": "Square: $4\\cdot1/2 = 2$; pentagon: $5\\cdot 2/2 = 5$; hexagon: $6\\cdot 3/2 = 9$ — all correct."
     },
     "cse-1998-b-62-b": {
-      "approach": "In a functional digraph made of disjoint cycles, $R^k$ moves each element $k$ steps along its cycle, so the powers repeat with period $\\operatorname{lcm}$ of the cycle lengths.",
+      "approach": "Concept tested: **powers of a relation made of rings**. In a functional digraph made of disjoint cycles, $R^k$ moves each element $k$ steps along its cycle, so the powers repeat with period $\\operatorname{lcm}$ of the cycle lengths.",
       "concepts": [
         "Composition of relations",
         "Cycles",
@@ -3937,7 +3937,7 @@
       "verification": "$R^{15}$ fixes every vertex (15 is a multiple of 3 and 5), so $R^{16} = R^{15}\\circ R = R$; no smaller gap works since 15 is the least common multiple."
     },
     "cse-1998-b-63-a": {
-      "approach": "An equivalence relation induced by a partition relates two elements exactly when they lie in the same block: take $B \\times B$ for each block and union them.",
+      "approach": "Concept tested: **from a partition to its relation**. An equivalence relation induced by a partition relates two elements exactly when they lie in the same block: take $B \\times B$ for each block and union them.",
       "concepts": [
         "Partition",
         "Equivalence relation"
@@ -3964,10 +3964,14 @@
         "value": "$\\{(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c),(d,d)\\}$",
         "matchesKey": true
       },
-      "verification": "Count $= \\sum |B|^2 = 9 + 1 = 10$."
+      "verification": "Count $= \\sum |B|^2 = 9 + 1 = 10$.",
+      "pitfalls": [
+        "Leaving out the loops, above all $(d,d)$ for the block with one element.",
+        "Listing each pair in one direction only. A block of 3 has $3^2 = 9$ pairs, not 3."
+      ]
     },
     "cse-1998-b-63-b": {
-      "approach": "Draw one vertex per element and one arc per ordered pair from part (a): loops for $(x,x)$, two opposite arcs for each symmetric pair.",
+      "approach": "Concept tested: **the digraph of an equivalence relation**. Draw one vertex per element and one arc per ordered pair from part (a): loops for $(x,x)$, two opposite arcs for each symmetric pair.",
       "concepts": [
         "Digraph of a relation",
         "Equivalence classes"
@@ -4079,7 +4083,11 @@
         ],
         "caption": "Digraph of the equivalence relation induced by Π₁"
       },
-      "verification": "Arc count 10 matches the 10 ordered pairs of part (a)."
+      "verification": "Arc count 10 matches the 10 ordered pairs of part (a).",
+      "pitfalls": [
+        "Forgetting the loop at $d$, because nothing else happens there.",
+        "Drawing lines without arrows, or one arrow for two pairs."
+      ]
     },
     "cse-1998-b-63-c": {
       "approach": "Partition $P$ refines $Q$ when every block of $P$ lies inside a block of $Q$. Check each pair; the finest partition is the bottom and the one-block partition is the top.",

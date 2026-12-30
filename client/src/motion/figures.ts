@@ -31,6 +31,7 @@ import { edgeProblems, type EdgeSpec } from './chip/edge.ts'
 import { tabularProblems, type TabularSpec } from './chip/tabular.ts'
 import { numberProblems, type NumberSpec } from './chip/numbers.ts'
 import { benchProblems, type BenchSpec } from './chip/bench.ts'
+import { setsProblems, type SetsSpec } from './sets/spec.ts'
 import { logicProblems, worldProblems, type LogicSpec, type WorldSpec } from './logic/spec.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
@@ -68,11 +69,13 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   // Discrete Mathematics: logic that is switched, and a small world for "for all" and "there exists" (docs/ui/logic-figures.md).
   logic: logicProblems,
   world: worldProblems,
+  // Discrete Mathematics, chapter 3: circles, boxes, choices (docs/ui/sets-figures.md).
+  discrete: setsProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec | ChipSpec | ArraySpec | DetectorSpec | MergeSpec | EdgeSpec | TabularSpec | NumberSpec | BenchSpec | LogicSpec | WorldSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec | ChipSpec | ArraySpec | DetectorSpec | MergeSpec | EdgeSpec | TabularSpec | NumberSpec | BenchSpec | LogicSpec | WorldSpec | SetsSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

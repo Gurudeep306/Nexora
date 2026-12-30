@@ -6868,9 +6868,9 @@
     188,
     267
    ],
-   "lessons": 26,
-   "pyqs": 78,
-   "written": 2,
+   "lessons": 27,
+   "pyqs": 159,
+   "written": 3,
    "size": {
     "w": 1348,
     "h": 295
@@ -6882,14 +6882,14 @@
     ],
     [
      "02-predicate-logic",
-     "z2"
+     "03-sets-relations-functions"
     ],
     [
-     "z2",
+     "03-sets-relations-functions",
      "z3"
     ],
     [
-     "z2",
+     "03-sets-relations-functions",
      "z4"
     ],
     [
@@ -6977,29 +6977,59 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Sets, relations, functions",
-     "written": false,
+     "id": "03-sets-relations-functions",
+     "title": "Sets, relations and functions",
+     "written": true,
      "lessons": [
       {
-       "id": "sets-relations",
-       "title": "Sets & relations",
-       "href": "/courses/dm/skill/sets-relations"
+       "id": "sets",
+       "title": "Sets, set operations and identities",
+       "href": "/courses/dm/sets",
+       "minutes": 60,
+       "pyq": [
+        "dm/sets"
+       ],
+       "pyqs": 14
+      },
+      {
+       "id": "relations",
+       "title": "Relations and their properties",
+       "href": "/courses/dm/relations",
+       "minutes": 70,
+       "pyq": [
+        "dm/sets"
+       ],
+       "pyqs": 20
       },
       {
        "id": "equivalence-relations",
-       "title": "Equivalence relations",
-       "href": "/courses/dm/skill/equivalence-relations"
+       "title": "Equivalence relations and partitions",
+       "href": "/courses/dm/equivalence-relations",
+       "minutes": 60,
+       "pyq": [
+        "dm/sets"
+       ],
+       "pyqs": 15
       },
       {
        "id": "functions",
-       "title": "Functions",
-       "href": "/courses/dm/skill/functions"
+       "title": "Functions, composition and counting them",
+       "href": "/courses/dm/functions",
+       "minutes": 75,
+       "pyq": [
+        "dm/sets"
+       ],
+       "pyqs": 24
       },
       {
-       "id": "countability",
-       "title": "Countability",
-       "href": "/courses/dm/skill/countability"
+       "id": "countability-proofs",
+       "title": "Countable sets, the diagonal and proofs by induction",
+       "href": "/courses/dm/countability-proofs",
+       "minutes": 65,
+       "pyq": [
+        "dm/sets"
+       ],
+       "pyqs": 8
       }
      ],
      "zone": 2,

@@ -57,7 +57,7 @@
       "verification": "Degree $n$ Horner uses $n$ multiplications; $n=3$."
     },
     "cse-2006-cs-2": {
-      "approach": "Count $|E|$ first ($E$ is the power set of $X\\times Y$), then the number of functions from a $z$-set to an $|E|$-set is $|E|^{z}$.",
+      "approach": "Concept tested: **functions into a power set**. Count $|E|$ first ($E$ is the power set of $X\\times Y$), then the number of functions from a $z$-set to an $|E|$-set is $|E|^{z}$.",
       "concepts": [
         "Power set",
         "Cartesian product",
@@ -1237,7 +1237,7 @@
       "verification": "$n=1$: P(exactly one head in 2 tosses) $=2/4=\\binom21/4$ ✓."
     },
     "cse-2006-cs-22": {
-      "approach": "Write both sets with complements: $A-B=A\\cap\\overline B$, then simplify with distributive laws.",
+      "approach": "Concept tested: **difference as an intersection with a complement**. Write both sets with complements: $A-B=A\\cap\\overline B$, then simplify with distributive laws.",
       "concepts": [
         "Set algebra",
         "De Morgan"
@@ -1285,7 +1285,11 @@
           "reason": "$Y-X=\\emptyset$ because the sets are equal."
         }
       ],
-      "verification": "Venn region check: both sets are the region inside $E$ and $F$ but outside $G$."
+      "verification": "Venn region check: both sets are the region inside $E$ and $F$ but outside $G$.",
+      "pitfalls": [
+        "Dropping a bracket: $E - (E \\cap G)$ is $E - G$, not $E \\cap G$.",
+        "Testing one choice of sets, finding them equal, and calling that a proof. All 8 regions have to agree."
+      ]
     },
     "cse-2006-cs-23": {
       "approach": "Two different solutions $u \\ne v$ of $Fx=b$ force a non-trivial null space: $F(u-v)=0$. Check each statement against that single fact.",
@@ -3593,7 +3597,7 @@
       "verification": "n = 3, m = 1: insert ×3, delete → t = 3: x = 6, y = 4 = n + m. Interleaved insert/delete/insert/delete… with m = n gives t = m: x = n + m, y = 2m."
     },
     "cse-2006-cs-50": {
-      "approach": "Read the pseudo-code operators as logic: `^` is AND, `~` is NOT, `V` is OR. Then $z_i = (x_i \\wedge \\lnot y_i) \\vee (\\lnot x_i \\wedge y_i) = x_i \\oplus y_i$.",
+      "approach": "Concept tested: **sets as rows of bits: XOR is the symmetric difference**. Read the pseudo-code operators as logic: `^` is AND, `~` is NOT, `V` is OR. Then $z_i = (x_i \\wedge \\lnot y_i) \\vee (\\lnot x_i \\wedge y_i) = x_i \\oplus y_i$.",
       "concepts": [
         "Bit-vector sets",
         "XOR",
@@ -3642,7 +3646,11 @@
           "reason": "Exactly the XOR of the two bit vectors."
         }
       ],
-      "verification": "X = {1,2}, Y = {2,3}: z = 1 for 1 and 3 only → {1,3} = symmetric difference."
+      "verification": "X = {1,2}, Y = {2,3}: z = 1 for 1 and 3 only → {1,3} = symmetric difference.",
+      "pitfalls": [
+        "Reading `^` as XOR, as in C. Here it stands for AND.",
+        "Choosing $(X-Y) \\cap (Y-X)$: the two parts are joined by OR, and their intersection is always empty."
+      ]
     },
     "cse-2006-cs-51": {
       "approach": "Substitute $n = 2^m$ so that $\\sqrt{n}$ becomes halving of $m$, then use the master theorem on the new recurrence.",

@@ -1,0 +1,36 @@
+{
+ "kind": "discrete",
+ "view": "classes",
+ "title": "All ways to cut a set into classes",
+ "hint": "Tap ‘Next partition’, or move elements yourself.",
+ "items": [
+  {
+   "name": "Four elements",
+   "labels": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "part": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Three elements",
+   "labels": [
+    "a",
+    "b",
+    "c"
+   ],
+   "part": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

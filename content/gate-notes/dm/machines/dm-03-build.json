@@ -1,0 +1,77 @@
+{
+ "kind": "discrete",
+ "view": "twin",
+ "title": "Build a relation that does this",
+ "hint": "The line above the square says what to reach.",
+ "items": [
+  {
+   "name": "Mr X",
+   "n": 3,
+   "pairs": [
+    "1>1",
+    "2>2",
+    "3>3"
+   ],
+   "want": {
+    "symmetric": true,
+    "transitive": true,
+    "reflexive": false
+   },
+   "task": "Make it symmetric and transitive, but not reflexive.",
+   "answer": [
+    "1>1"
+   ]
+  },
+  {
+   "name": "Both and neither",
+   "n": 3,
+   "pairs": [
+    "1>2"
+   ],
+   "want": {
+    "symmetric": true,
+    "antisymmetric": true
+   },
+   "task": "Make it symmetric and antisymmetric at once.",
+   "answer": [
+    "1>1",
+    "2>2"
+   ]
+  },
+  {
+   "name": "No loops, both ways",
+   "n": 3,
+   "pairs": [
+    "1>2",
+    "2>1"
+   ],
+   "want": {
+    "symmetric": true,
+    "transitive": true,
+    "irreflexive": true,
+    "asymmetric": false
+   },
+   "task": "Keep an arrow and make it symmetric and transitive, without a loop.",
+   "answer": "never",
+   "why": "An arrow (a, b) needs its way back (b, a). Both together lead from a to a, so transitivity asks for the loop. Without a loop the only symmetric and transitive relation is the empty one."
+  },
+  {
+   "name": "Neither",
+   "n": 3,
+   "pairs": [
+    "1>2",
+    "2>1"
+   ],
+   "want": {
+    "symmetric": false,
+    "antisymmetric": false
+   },
+   "task": "Make it neither symmetric nor antisymmetric.",
+   "answer": [
+    "1>2",
+    "2>1",
+    "1>3"
+   ]
+  }
+ ]
+}

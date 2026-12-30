@@ -1793,7 +1793,7 @@
       }
     },
     "cse-2015-2-cs-16": {
-      "approach": "Test the three properties directly; distinctness kills reflexivity and a chain through a number sharing different factors kills transitivity.",
+      "approach": "Concept tested: **the properties of ‘share a factor’**. Test the three properties directly; distinctness kills reflexivity and a chain through a number sharing different factors kills transitivity.",
       "concepts": [
         "Reflexive",
         "Symmetric",
@@ -1907,7 +1907,7 @@
       "verification": "Smallest key at the root of a 7-node heap needs 2 = log₂ 7 rounded down swaps."
     },
     "cse-2015-2-cs-18": {
-      "approach": "A set with $k$ elements has $2^k$ subsets; count the elements carefully (0 is included).",
+      "approach": "Concept tested: **$|P(A)| = 2^{|A|}$**. A set with $k$ elements has $2^k$ subsets; count the elements carefully (0 is included).",
       "concepts": [
         "Power set"
       ],

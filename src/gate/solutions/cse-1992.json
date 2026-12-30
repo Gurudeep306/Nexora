@@ -3079,7 +3079,7 @@
       }
     },
     "cse-1992-b-15-b": {
-      "approach": "Check reflexive, symmetric and transitive directly from \"$n$ divides $a-b$\"; the classes are the residues mod 5.",
+      "approach": "Concept tested: **congruence modulo $n$ and its classes**. Check reflexive, symmetric and transitive directly from \"$n$ divides $a-b$\"; the classes are the residues mod 5.",
       "concepts": [
         "Equivalence relation",
         "Congruence modulo n",
@@ -3107,7 +3107,11 @@
         "value": "Five classes: [0], [1], [2], [3], [4] where [r] = {5k + r : k ∈ ℤ}",
         "matchesKey": true
       },
-      "verification": "The five classes are disjoint and cover ℤ (division algorithm), as an equivalence relation's classes must."
+      "verification": "The five classes are disjoint and cover ℤ (division algorithm), as an equivalence relation's classes must.",
+      "pitfalls": [
+        "Proving only reflexive and symmetric. Transitivity needs its own line: add the two multiples of $n$.",
+        "Listing the classes as $\\{0\\}, \\{1\\}, \\dots$. Each class is infinite, in both directions."
+      ]
     },
     "cse-1992-b-16": {
       "approach": "(i) Run the two deciders one after the other. (ii) Pump a prime-length string to a composite length. (iii) Any language is an infinite union of singleton (regular) languages, so closure would make every language regular.",

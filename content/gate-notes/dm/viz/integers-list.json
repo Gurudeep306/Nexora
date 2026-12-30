@@ -1,0 +1,826 @@
+{
+ "version": 1,
+ "title": "The integers on one list",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 360,
+  "height": 284
+ },
+ "intro": "The upper row is the integers, the lower row their places. Watch both directions fill up.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "The integers get the places 0, 1, 2, …",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "A place for every integer",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "a",
+   "type": "text",
+   "x": 20,
+   "y": 74,
+   "text": "integers",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "y": 58,
+    "size": 13
+   }
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "x": 20,
+   "y": 154,
+   "text": "the list",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "y": 158,
+    "size": 13
+   }
+  },
+  {
+   "id": "z0",
+   "type": "box",
+   "x": 20,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 66,
+    "w": 62,
+    "h": 34
+   },
+   "label": "−4"
+  },
+  {
+   "id": "z1",
+   "type": "box",
+   "x": 87,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 79,
+    "y": 66,
+    "w": 62,
+    "h": 34
+   },
+   "label": "−3"
+  },
+  {
+   "id": "z2",
+   "type": "box",
+   "x": 154,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 148,
+    "y": 66,
+    "w": 62,
+    "h": 34
+   },
+   "label": "−2"
+  },
+  {
+   "id": "z3",
+   "type": "box",
+   "x": 221,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 217,
+    "y": 66,
+    "w": 62,
+    "h": 34
+   },
+   "label": "−1"
+  },
+  {
+   "id": "z4",
+   "type": "box",
+   "x": 288,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 66,
+    "w": 62,
+    "h": 34
+   },
+   "label": "0"
+  },
+  {
+   "id": "z5",
+   "type": "box",
+   "x": 355,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 106,
+    "w": 62,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "z6",
+   "type": "box",
+   "x": 422,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 79,
+    "y": 106,
+    "w": 62,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "z7",
+   "type": "box",
+   "x": 489,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 148,
+    "y": 106,
+    "w": 62,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "z8",
+   "type": "box",
+   "x": 556,
+   "y": 86,
+   "w": 60,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 217,
+    "y": 106,
+    "w": 62,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 20,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 10,
+    "y": 166,
+    "w": 62,
+    "h": 34
+   },
+   "label": "0: 0"
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 87,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 79,
+    "y": 166,
+    "w": 62,
+    "h": 34
+   },
+   "label": "1: 1"
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 154,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 148,
+    "y": 166,
+    "w": 62,
+    "h": 34
+   },
+   "label": "2: −1"
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 221,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 217,
+    "y": 166,
+    "w": 62,
+    "h": 34
+   },
+   "label": "3: 2"
+  },
+  {
+   "id": "p4",
+   "type": "box",
+   "x": 288,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 286,
+    "y": 166,
+    "w": 62,
+    "h": 34
+   },
+   "label": "4: −2"
+  },
+  {
+   "id": "p5",
+   "type": "box",
+   "x": 355,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 10,
+    "y": 206,
+    "w": 62,
+    "h": 34
+   },
+   "label": "5: 3"
+  },
+  {
+   "id": "p6",
+   "type": "box",
+   "x": 422,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 79,
+    "y": 206,
+    "w": 62,
+    "h": 34
+   },
+   "label": "6: −3"
+  },
+  {
+   "id": "p7",
+   "type": "box",
+   "x": 489,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 148,
+    "y": 206,
+    "w": 62,
+    "h": 34
+   },
+   "label": "7: 4"
+  },
+  {
+   "id": "p8",
+   "type": "box",
+   "x": 556,
+   "y": 166,
+   "w": 60,
+   "h": 40,
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 217,
+    "y": 206,
+    "w": 62,
+    "h": 34
+   },
+   "label": "8: −4"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 240,
+   "text": "Start in the middle",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 270,
+    "size": 14.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The integers go on in both directions. If the list ran to the right first, the negative numbers would never get a place.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "text": "Start in the middle"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Place 0 goes to 0.",
+   "patches": [
+    {
+     "id": "z4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "place 0: 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One step to the right: place 1 goes to 1.",
+   "patches": [
+    {
+     "id": "z4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "z5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "place 1: 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then one to the left: place 2 goes to −1.",
+   "patches": [
+    {
+     "id": "z4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "z3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "place 2: −1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To and fro: 2 and then −2.",
+   "patches": [
+    {
+     "id": "z4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "z6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "z2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "places 3 and 4: 2 and −2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So it goes on, and nobody waits for ever.",
+   "patches": [
+    {
+     "id": "z4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "z2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "z7",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "z1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "z8",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "z0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p8",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "k at place 2k − 1, −k at place 2k"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every integer has one place, and every place has one integer. That is a bijection, so the integers are countable.",
+   "patches": [
+    {
+     "id": "z0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "z8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "a bijection from ℕ to ℤ"
+     }
+    }
+   ]
+  }
+ ]
+}

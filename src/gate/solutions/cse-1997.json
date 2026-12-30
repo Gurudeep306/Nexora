@@ -2417,7 +2417,7 @@
       "verification": "From $v\\le88$ use $v\\to v+12\\to v+4$; from $v>88$ (so $v+4\\le100$, $v\\ge9$) use $v\\to v-8\\to v+4$ — every class is a path-connected chain of 25 vertices."
     },
     "cse-1997-a-43": {
-      "approach": "Equivalence relations on a set correspond one-to-one with its partitions, so count the partitions of a 4-element set (the Bell number $B_4$).",
+      "approach": "Concept tested: **equivalence relations are partitions: the Bell number**. Equivalence relations on a set correspond one-to-one with its partitions, so count the partitions of a 4-element set (the Bell number $B_4$).",
       "concepts": [
         "Equivalence relation",
         "Set partition",
@@ -3543,7 +3543,7 @@
       "verification": "Equals $P_{\\text{none}}(K-1)-P_{\\text{none}}(K)$; for $n=2,K=2$: $1-\\frac12=\\frac12$, and the formula gives $\\frac{2}{2}\\cdot\\frac12=\\frac12$ ✓. $K=1$ gives 0 ✓."
     },
     "cse-1997-b-57-a": {
-      "approach": "A one-to-one function picks a distinct image for each of the n domain elements in order, so count ordered selections of n out of m values: the falling factorial $m^{\\underline n}$.",
+      "approach": "Concept tested: **counting one-to-one functions**. A one-to-one function picks a distinct image for each of the n domain elements in order, so count ordered selections of n out of m values: the falling factorial $m^{\\underline n}$.",
       "concepts": [
         "Injective functions",
         "Permutations $P(m,n)$"
@@ -3577,7 +3577,7 @@
       "verification": "Check $m=3,n=2$: injective maps $\\{1,2\\}\\to\\{1,2,3\\}$ are the 6 ordered pairs of distinct values, and $3!/1!=6$."
     },
     "cse-1997-b-57-b": {
-      "approach": "Since $f$ is one-to-one, at most one $i$ maps to 1. Choose that $i$, then map the remaining $n-1$ elements injectively into the remaining $m-1$ values.",
+      "approach": "Concept tested: **one-to-one functions that take a given value**. Since $f$ is one-to-one, at most one $i$ maps to 1. Choose that $i$, then map the remaining $n-1$ elements injectively into the remaining $m-1$ values.",
       "concepts": [
         "Injective functions",
         "Product rule"
@@ -3606,7 +3606,7 @@
       "verification": "$m=3,n=2$: maps hitting 1 are (1,2),(1,3),(2,1),(3,1) = 4, and $2\\cdot 2!/1! = 4$."
     },
     "cse-1997-b-57-c": {
-      "approach": "A strictly increasing function is determined completely by its image set: any $n$-element subset of $\\{1..m\\}$, listed in increasing order, gives exactly one such $f$.",
+      "approach": "Concept tested: **strictly increasing functions are chosen sets**. A strictly increasing function is determined completely by its image set: any $n$-element subset of $\\{1..m\\}$, listed in increasing order, gives exactly one such $f$.",
       "concepts": [
         "Strictly increasing functions",
         "Combinations"
@@ -3639,7 +3639,7 @@
       "verification": "$m=3,n=2$: increasing maps are (1,2),(1,3),(2,3) = 3 = $\\binom32$."
     },
     "cse-1997-b-58-a": {
-      "approach": "Check reflexivity, symmetry and transitivity of $E$ directly, each one inherited from a property of $R$ (reflexive, the symmetric definition of $E$, transitive).",
+      "approach": "Concept tested: **a proof from the three definitions**. Check reflexivity, symmetry and transitivity of $E$ directly, each one inherited from a property of $R$ (reflexive, the symmetric definition of $E$, transitive).",
       "concepts": [
         "Equivalence relation",
         "Reflexive and transitive relations"

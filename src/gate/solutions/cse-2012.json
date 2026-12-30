@@ -3081,7 +3081,7 @@
       "verification": "Nesting depth: Main 1, A1 2, A2 2, A21 3; each access link goes from depth k to the nearest record at depth k − 1 of the enclosing procedure ✓."
     },
     "cse-2012-cs-37": {
-      "approach": "Every function to {a, b} is onto unless it is constant; subtract the 2 constant functions from all $2^n$ functions.",
+      "approach": "Concept tested: **onto functions to two values**. Every function to {a, b} is onto unless it is constant; subtract the 2 constant functions from all $2^n$ functions.",
       "concepts": [
         "Onto functions",
         "Complement counting"

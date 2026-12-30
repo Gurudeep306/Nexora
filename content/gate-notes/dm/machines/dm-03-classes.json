@@ -1,0 +1,74 @@
+{
+ "kind": "discrete",
+ "view": "classes",
+ "title": "Classes, and the blocks they make",
+ "hint": "Tap an element, then the class it shall move to.",
+ "items": [
+  {
+   "name": "Five elements",
+   "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "part": [
+    0,
+    1,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "1998",
+   "labels": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "part": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Remainder by 3",
+   "labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "rule": {
+    "mod": 3
+   },
+   "about": "Related when the difference is a multiple of 3"
+  },
+  {
+   "name": "2026",
+   "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9"
+   ],
+   "rule": {
+    "square": true
+   },
+   "about": "Related when the product is a square, as in the 2026 question"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "kind": "discrete",
+ "view": "twin",
+ "title": "One relation, two drawings, six questions",
+ "hint": "Tap two points for an arrow, or a cell. Tap a property to see why.",
+ "items": [
+  {
+   "name": "1998",
+   "n": 4,
+   "pairs": [
+    "1>1",
+    "2>1",
+    "2>2",
+    "2>3",
+    "2>4",
+    "3>1",
+    "3>2",
+    "3>3",
+    "3>4"
+   ]
+  },
+  {
+   "name": "At most",
+   "n": 4,
+   "pairs": [
+    "1>1",
+    "2>2",
+    "3>3",
+    "4>4",
+    "1>2",
+    "1>3",
+    "1>4",
+    "2>3",
+    "2>4",
+    "3>4"
+   ]
+  },
+  {
+   "name": "Empty",
+   "n": 3,
+   "pairs": []
+  },
+  {
+   "name": "2009",
+   "n": 3,
+   "labels": [
+    "x",
+    "y",
+    "z"
+   ],
+   "pairs": [
+    "1>2",
+    "1>3",
+    "3>1",
+    "3>2"
+   ]
+  }
+ ]
+}

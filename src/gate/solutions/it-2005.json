@@ -1748,7 +1748,7 @@
       "verification": "Both methods are valid values of the form `method` attribute and transfer the same name=value pairs."
     },
     "it-2005-cs-31": {
-      "approach": "Since $h = g\\circ f$, every value of $h$ is a value of $g$; so if $h$ covers $C$, $g$ must too. Small counterexamples kill the other options.",
+      "approach": "Concept tested: **a composition that is onto: only the last function must be**. Since $h = g\\circ f$, every value of $h$ is a value of $g$; so if $h$ covers $C$, $g$ must too. Small counterexamples kill the other options.",
       "concepts": [
         "Function composition",
         "Onto functions"
@@ -1792,7 +1792,11 @@
           "reason": "Fails because $f$ need not be onto."
         }
       ],
-      "verification": "Proof for C plus explicit counterexamples for the rest."
+      "verification": "Proof for C plus explicit counterexamples for the rest.",
+      "pitfalls": [
+        "Swapping the roles: here $f$ goes first and $g$ last, the other way round than in the CSE paper of the same year.",
+        "Choosing A: if $f$ is constant, $h$ has one value, however onto $g$ is."
+      ]
     },
     "it-2005-cs-32": {
       "approach": "C must be a chain under strict inclusion; along a chain the sizes strictly increase, so at most one subset of each size $0,1,\\dots,n$.",

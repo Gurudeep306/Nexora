@@ -1,0 +1,1073 @@
+{
+ "version": 1,
+ "title": "Counting partitions row by row",
+ "width": 640,
+ "height": 332,
+ "narrow": {
+  "width": 360,
+  "height": 316
+ },
+ "intro": "Each number grows out of two numbers in the row above it. The last column is the sum of its row.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "S(n, k): n elements in exactly k classes",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "S(n, k), row by row",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h1",
+   "type": "box",
+   "x": 118,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 54,
+    "y": 44,
+    "w": 46,
+    "h": 28
+   },
+   "label": "k=1"
+  },
+  {
+   "id": "h2",
+   "type": "box",
+   "x": 202,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 103,
+    "y": 44,
+    "w": 46,
+    "h": 28
+   },
+   "label": "k=2"
+  },
+  {
+   "id": "h3",
+   "type": "box",
+   "x": 286,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 152,
+    "y": 44,
+    "w": 46,
+    "h": 28
+   },
+   "label": "k=3"
+  },
+  {
+   "id": "h4",
+   "type": "box",
+   "x": 370,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 201,
+    "y": 44,
+    "w": 46,
+    "h": 28
+   },
+   "label": "k=4"
+  },
+  {
+   "id": "h5",
+   "type": "box",
+   "x": 454,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 250,
+    "y": 44,
+    "w": 46,
+    "h": 28
+   },
+   "label": "k=5"
+  },
+  {
+   "id": "hb",
+   "type": "box",
+   "x": 548,
+   "y": 44,
+   "w": 76,
+   "h": 30,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 302,
+    "y": 44,
+    "w": 50,
+    "h": 28
+   },
+   "label": "all"
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 20,
+   "y": 80,
+   "w": 90,
+   "h": 36,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 78,
+    "w": 46,
+    "h": 34
+   },
+   "label": "n=1"
+  },
+  {
+   "id": "c11",
+   "type": "box",
+   "x": 118,
+   "y": 80,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 54,
+    "y": 78,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 548,
+   "y": 80,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 302,
+    "y": 78,
+    "w": 50,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 20,
+   "y": 122,
+   "w": 90,
+   "h": 36,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 118,
+    "w": 46,
+    "h": 34
+   },
+   "label": "n=2"
+  },
+  {
+   "id": "c21",
+   "type": "box",
+   "x": 118,
+   "y": 122,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 118,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c22",
+   "type": "box",
+   "x": 202,
+   "y": 122,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 103,
+    "y": 118,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 548,
+   "y": 122,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 302,
+    "y": 118,
+    "w": 50,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "r3",
+   "type": "box",
+   "x": 20,
+   "y": 164,
+   "w": 90,
+   "h": 36,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 158,
+    "w": 46,
+    "h": 34
+   },
+   "label": "n=3"
+  },
+  {
+   "id": "c31",
+   "type": "box",
+   "x": 118,
+   "y": 164,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 158,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c32",
+   "type": "box",
+   "x": 202,
+   "y": 164,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 103,
+    "y": 158,
+    "w": 46,
+    "h": 34
+   },
+   "label": "3"
+  },
+  {
+   "id": "c33",
+   "type": "box",
+   "x": 286,
+   "y": 164,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 152,
+    "y": 158,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 548,
+   "y": 164,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 302,
+    "y": 158,
+    "w": 50,
+    "h": 34
+   },
+   "label": "5"
+  },
+  {
+   "id": "r4",
+   "type": "box",
+   "x": 20,
+   "y": 206,
+   "w": 90,
+   "h": 36,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 198,
+    "w": 46,
+    "h": 34
+   },
+   "label": "n=4"
+  },
+  {
+   "id": "c41",
+   "type": "box",
+   "x": 118,
+   "y": 206,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 198,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c42",
+   "type": "box",
+   "x": 202,
+   "y": 206,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 103,
+    "y": 198,
+    "w": 46,
+    "h": 34
+   },
+   "label": "7"
+  },
+  {
+   "id": "c43",
+   "type": "box",
+   "x": 286,
+   "y": 206,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 152,
+    "y": 198,
+    "w": 46,
+    "h": 34
+   },
+   "label": "6"
+  },
+  {
+   "id": "c44",
+   "type": "box",
+   "x": 370,
+   "y": 206,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 201,
+    "y": 198,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 548,
+   "y": 206,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 302,
+    "y": 198,
+    "w": 50,
+    "h": 34
+   },
+   "label": "15"
+  },
+  {
+   "id": "r5",
+   "type": "box",
+   "x": 20,
+   "y": 248,
+   "w": 90,
+   "h": 36,
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "n=5"
+  },
+  {
+   "id": "c51",
+   "type": "box",
+   "x": 118,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 54,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "c52",
+   "type": "box",
+   "x": 202,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 103,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "15"
+  },
+  {
+   "id": "c53",
+   "type": "box",
+   "x": 286,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 152,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "25"
+  },
+  {
+   "id": "c54",
+   "type": "box",
+   "x": 370,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 201,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "10"
+  },
+  {
+   "id": "c55",
+   "type": "box",
+   "x": 454,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 250,
+    "y": 238,
+    "w": 46,
+    "h": 34
+   },
+   "label": "1"
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 548,
+   "y": 248,
+   "w": 76,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 302,
+    "y": 238,
+    "w": 50,
+    "h": 34
+   },
+   "label": "52"
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320,
+   "y": 314,
+   "text": "One element: one way",
+   "anchor": "middle",
+   "size": 16,
+   "narrow": {
+    "x": 180,
+    "y": 300,
+    "size": 13.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One element forms one class. That is the first row.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Element 2 arrives. For 2 classes: it sits alone next to 1 old class, 1 way. Together 1.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "S(2, 2) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Element 3 arrives. For 2 classes: it sits alone next to 1 old class, 1 way. Or it joins one of 2 classes: 2 times 1. Together 3.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "S(3, 2) = 1 + 2 · 1 = 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Element 4 arrives. For 2 classes: it sits alone next to 1 old class, 1 way. Or it joins one of 2 classes: 2 times 3. Together 7.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c41",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c44",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "S(4, 2) = 1 + 2 · 3 = 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Element 5 arrives. For 3 classes: it sits alone next to 2 old classes, 7 ways. Or it joins one of 3 classes: 3 times 6. Together 25.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c41",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c44",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c51",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c52",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c53",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c54",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c55",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "S(5, 3) = 7 + 3 · 6 = 25"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The sum of a row counts all equivalence relations: 1, 2, 5, 15, 52.",
+   "patches": [
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c31",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c41",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c42",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c43",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c44",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c51",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c52",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c53",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c54",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c55",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Row sums: 1, 2, 5, 15, 52"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "funcs",
+ "title": "How many functions are there?",
+ "hint": "Change the sizes and walk through all of them.",
+ "items": [
+  {
+   "name": "Functions",
+   "of": "all",
+   "m": 3,
+   "n": 4
+  }
+ ]
+}

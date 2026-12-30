@@ -213,7 +213,7 @@
       "verification": "Checked both properties on a numeric example: $(5\\circ 3)\\circ 7 = 5 = 5\\circ(3\\circ 7)$; $5\\circ 3=5\\neq 3=3\\circ 5$."
     },
     "cse-1994-a-2-3": {
-      "approach": "Test each property against the definition $x\\,R\\,y \\iff x \\ne y$; a single counterexample kills a property.",
+      "approach": "Concept tested: **the four properties, tested one by one**. Test each property against the definition $x\\,R\\,y \\iff x \\ne y$; a single counterexample kills a property.",
       "concepts": [
         "Reflexive",
         "Symmetric",
@@ -986,7 +986,7 @@
       "shortcut": "In both means: in $R$, and not only in $R$. Only in $R$ is $R - S$, so $R \\cap S = R - (R - S)$, two operators. One operator gives $R \\cup S$, $R - S$ or $S - R$, and none of them is $\\cap$.\n\n- **Works when:** $R$ and $S$ have the same shape.\n- **Fails when:** you start with $R \\cup S$ and take $R - S$ away. That leaves all of $S$."
     },
     "cse-1994-a-3-9": {
-      "approach": "Restrict the injection that witnesses countability of the set to the subset.",
+      "approach": "Concept tested: **a subset of a countable set**. Restrict the injection that witnesses countability of the set to the subset.",
       "concepts": [
         "Countable sets",
         "Injection"

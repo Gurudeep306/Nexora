@@ -1,0 +1,53 @@
+{
+ "kind": "discrete",
+ "view": "choices",
+ "title": "How many pairs (A, B) fit the rule?",
+ "hint": "Forbid a region, and every element has one place less.",
+ "items": [
+  {
+   "name": "A ⊆ B",
+   "n": 4,
+   "allowed": [
+    3,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "Nothing in common",
+   "n": 4,
+   "allowed": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "Any pair",
+   "n": 3,
+   "allowed": [
+    3,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "Together all of S",
+   "n": 4,
+   "allowed": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "A = B",
+   "n": 4,
+   "allowed": [
+    3,
+    0
+   ]
+  }
+ ]
+}

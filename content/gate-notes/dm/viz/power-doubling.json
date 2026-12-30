@@ -1,0 +1,388 @@
+{
+ "version": 1,
+ "title": "The power set by doubling",
+ "width": 640,
+ "height": 244,
+ "narrow": {
+  "width": 360,
+  "height": 296
+ },
+ "intro": "One subset to begin with. Watch the list grow each time an element is added.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "P({a, b, c}): every new element doubles the list",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Each element doubles the list",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 40,
+   "y": 56,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 46,
+    "w": 160,
+    "h": 42
+   },
+   "label": "∅"
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 184,
+   "y": 56,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 184,
+    "y": 46,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{a}"
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 328,
+   "y": 56,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 98,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{b}"
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 472,
+   "y": 56,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 184,
+    "y": 98,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{a, b}"
+  },
+  {
+   "id": "s4",
+   "type": "box",
+   "x": 40,
+   "y": 128,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 150,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{c}"
+  },
+  {
+   "id": "s5",
+   "type": "box",
+   "x": 184,
+   "y": 128,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 184,
+    "y": 150,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{a, c}"
+  },
+  {
+   "id": "s6",
+   "type": "box",
+   "x": 328,
+   "y": 128,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 202,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{b, c}"
+  },
+  {
+   "id": "s7",
+   "type": "box",
+   "x": 472,
+   "y": 128,
+   "w": 128,
+   "h": 48,
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 184,
+    "y": 202,
+    "w": 160,
+    "h": 42
+   },
+   "label": "{a, b, c}"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 226,
+   "text": "1 subset",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 278,
+    "size": 15
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "With no element at all there is one subset, the empty set.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a arrives. Keep every old subset, and make a copy of each with a in it. 1 become 2.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "1 × 2 = 2 subsets"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now b arrives. Keep every old subset, and make a copy of each with b in it. 2 become 4.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2 × 2 = 4 subsets"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now c arrives. Keep every old subset, and make a copy of each with c in it. 4 become 8.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "4 × 2 = 8 subsets"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three elements, three doublings: 2 × 2 × 2 = 8. With n elements it is 2 to the power n.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2³ = 8 subsets"
+     }
+    }
+   ]
+  }
+ ]
+}

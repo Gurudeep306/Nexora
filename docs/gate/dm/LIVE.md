@@ -25,11 +25,11 @@ graph on the desk.
 | inference-resolution ✓ | premises, cards, statements | worlds falling away; the counterexample; the way to □; who is lying |
 | predicates-quantifiers ✓ | a 3D board of pieces and arrows | ∀ and ∃ checked piece by piece; the order of quantifiers; “exactly one” |
 | quantifier-laws-validity ✓ | the same board | counter-worlds for the wrong laws; worlds that cannot exist |
-| sets | elements dragged between regions | identities region by region |
-| relations | arrows and the matrix at once | which property the last arrow broke, and the smallest repair |
-| equivalence-relations | arrows | the set falling into classes |
-| functions | arrows between two sets | one-one, onto, composed, turned round |
-| countability-proofs | the list and the digits | the diagonal that is on no list |
+| sets ✓ | elements in circles and boxes, own expressions | identities region by region; element or subset in 3D; counts as free choices |
+| relations ✓ | arrows and the matrix at once | which property the last arrow broke, and the smallest repair; Warshall round by round; counts cell by cell |
+| equivalence-relations ✓ | elements moved between classes | the square falling into blocks; ∩ and ∪ as rows and columns; every partition in turn |
+| functions ✓ | arrows between two sets | one-one, onto, composed, turned round; images against preimages; all functions counted |
+| countability-proofs ✓ | the list and the digits, dominoes | the diagonal that is on no list; an endless square numbered; the step that does not reach |
 | posets-hasse | a relation, or a set of divisors | the order combed into its Hasse diagram |
 | lattices | two elements | the ways up and down meeting in join and meet; the two shapes that spoil it |
 | binary-operations | the operation's table | the triple that breaks associativity |
@@ -57,9 +57,10 @@ graph on the desk.
 ## Order of work
 
 1. ✓ The five lessons that are there.
-2. Chapter 3, sets, relations and functions; then 4 and 5, which stand on relations.
+2. ✓ Chapter 3, sets, relations and functions; then 4 and 5, which stand on relations.
 3. Chapter 8, graph theory, the chapter with the most past questions.
 4. Chapters 6 and 7, counting and recurrences.
 
 Each chapter is one pull request, and goes live after the owner's yes. Text of a new chapter follows [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) and the pipeline in
-[`notes-pipeline/dm.md`](../notes-pipeline/dm.md). How the logic figures are made: [`docs/ui/logic-figures.md`](../../ui/logic-figures.md).
+[`notes-pipeline/dm.md`](../notes-pipeline/dm.md). How the logic figures are made: [`docs/ui/logic-figures.md`](../../ui/logic-figures.md); those of
+chapter 3: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md).

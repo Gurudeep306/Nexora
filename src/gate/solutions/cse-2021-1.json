@@ -3336,7 +3336,7 @@
       "verification": "Row 010: $F$'s third factor $\\overline{Y} + Z = 0$, so $\\overline{F} = 1$; (B) $\\overline{Z} = 1$ ✓, (C) $(0 + 1)(0 + 1) = 1$ ✓, (D) $Y\\overline{Z} = 1$ ✓, (A) $= 1 \\cdot 0 \\ldots = 0$ ✗."
     },
     "cse-2021-1-cs-43": {
-      "approach": "Derive symmetry and transitivity from circularity plus the given property, and use the empty relation as the counterexample for non-reflexive cases.",
+      "approach": "Concept tested: **a new property, put together with the known ones**. Derive symmetry and transitivity from circularity plus the given property, and use the empty relation as the counterexample for non-reflexive cases.",
       "concepts": [
         "Equivalence relations",
         "Reflexive, symmetric, transitive",

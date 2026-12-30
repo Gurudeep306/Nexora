@@ -1,0 +1,52 @@
+{
+ "kind": "discrete",
+ "view": "boxes",
+ "title": "A set is a box. What lies in it?",
+ "hint": "Tap a thing to test it. Look into an inner box, or turn the figure.",
+ "items": [
+  {
+   "name": "Numbers and boxes",
+   "set": "{5,{6},{7}}",
+   "try": [
+    "5",
+    "{6}",
+    "6",
+    "{5,{6}}",
+    "{{7}}",
+    "∅"
+   ]
+  },
+  {
+   "name": "The empty box",
+   "set": "{∅}",
+   "try": [
+    "∅",
+    "{∅}",
+    "{{∅}}"
+   ]
+  },
+  {
+   "name": "Deep inside",
+   "set": "{1,{1},{1,{2}}}",
+   "try": [
+    "1",
+    "{1}",
+    "{{1}}",
+    "{2}",
+    "{1,{1}}"
+   ]
+  },
+  {
+   "name": "1995",
+   "set": "{{∅},1,{2,3}}",
+   "try": [
+    "∅",
+    "{∅}",
+    "{{∅}}",
+    "{2,3}",
+    "2",
+    "{1}"
+   ]
+  }
+ ]
+}

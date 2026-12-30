@@ -6931,7 +6931,7 @@
       }
     },
     "cse-2023-cs-39": {
-      "approach": "Check each property straight from the definition of $\\sim$: equal classes force equal $f$-values (well-defined), $f$ onto gives $F$ onto, and equal $F$-values force equal classes (one-to-one).",
+      "approach": "Concept tested: **functions on classes: well-defined, one-to-one, onto**. Check each property straight from the definition of $\\sim$: equal classes force equal $f$-values (well-defined), $f$ onto gives $F$ onto, and equal $F$-values force equal classes (one-to-one).",
       "concepts": [
         "Equivalence classes",
         "Well-defined function",

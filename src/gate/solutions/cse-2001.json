@@ -58,7 +58,7 @@
       "verification": "Checked both witnesses for $n=2$; they generalise to any $n$ by padding with diagonal entries."
     },
     "cse-2001-a-2": {
-      "approach": "Test reflexivity, symmetry and transitivity for each relation; one failing property rules a relation out.",
+      "approach": "Concept tested: **same value against near each other**. Test reflexivity, symmetry and transitivity for each relation; one failing property rules a relation out.",
       "concepts": [
         "Equivalence relation",
         "Parity",
@@ -1481,7 +1481,7 @@
       "verification": "Complement count: $4536 - 2240 = 2296$ agrees."
     },
     "cse-2001-a-27": {
-      "approach": "Each statement is existential, so one concrete example proves it.",
+      "approach": "Concept tested: **‘there is’ needs one example**. Each statement is existential, so one concrete example proves it.",
       "concepts": [
         "Set intersection",
         "Irrational numbers"
@@ -1539,7 +1539,7 @@
       "verification": "Another S2 witness: $2-\\sqrt2$ and $\\sqrt2$ sum to 2."
     },
     "cse-2001-a-28": {
-      "approach": "Images preserve unions exactly, but for intersections only $f(E\\cap F) \\subseteq f(E)\\cap f(F)$ holds; a non-injective $f$ breaks equality.",
+      "approach": "Concept tested: **images of unions and intersections**. Images preserve unions exactly, but for intersections only $f(E\\cap F) \\subseteq f(E)\\cap f(F)$ holds; a non-injective $f$ breaks equality.",
       "concepts": [
         "Image of a set",
         "Injective functions"
@@ -3026,7 +3026,7 @@
       "shortcut": "Deleted rows have ub = x, so lb ≤ x. The next ones have ub = that lb. So numbers only go **down**: w < x is possible, z > x is not.\n\n- **Works when:** every row has lb ≤ ub.\n- **Fails when:** the foreign key were lb and the key ub. Then the wave would go up."
     },
     "cse-2001-b-51-a": {
-      "approach": "Prove set equality by a chain of equivalences on an arbitrary set $X$: membership in a powerset is just the subset relation, and \"subset of an intersection\" splits into two subset conditions.",
+      "approach": "Concept tested: **$X \\in P(A)$ means $X \\subseteq A$**. Prove set equality by a chain of equivalences on an arbitrary set $X$: membership in a powerset is just the subset relation, and \"subset of an intersection\" splits into two subset conditions.",
       "concepts": [
         "Powerset",
         "Subset",
@@ -3056,7 +3056,7 @@
       "verification": "Example $A=\\{1,2\\}, B=\\{2,3\\}$: $\\mathcal{P}(A\\cap B)=\\{\\emptyset,\\{2\\}\\}$ and $\\mathcal{P}(A)\\cap\\mathcal{P}(B)=\\{\\emptyset,\\{2\\}\\}$."
     },
     "cse-2001-b-51-b": {
-      "approach": "Fix $m$ and induct on $n$. The only fact needed is the recursive definition $\\text{sum}(k+1) = \\text{sum}(k) + (k+1)$.",
+      "approach": "Concept tested: **induction with two variables: keep one fixed**. Fix $m$ and induct on $n$. The only fact needed is the recursive definition $\\text{sum}(k+1) = \\text{sum}(k) + (k+1)$.",
       "concepts": [
         "Mathematical induction",
         "Arithmetic series"
@@ -3085,7 +3085,7 @@
       "verification": "Closed form check: $\\frac{(m+n)(m+n+1)}{2} - \\frac{m(m+1)}{2} - \\frac{n(n+1)}{2} = \\frac{2mn}{2} = mn$. Numerically $m=2,n=3$: $\\text{sum}(5)=15 = 3+6+6$."
     },
     "cse-2001-b-52-a": {
-      "approach": "Use unique factorisation of a positive integer into (power of 2) × (odd number): equal outputs force equal powers of 2 and then equal odd parts.",
+      "approach": "Concept tested: **proving one-to-one: equal values force equal inputs**. Use unique factorisation of a positive integer into (power of 2) × (odd number): equal outputs force equal powers of 2 and then equal odd parts.",
       "concepts": [
         "Injective function",
         "Highest power of 2 dividing an integer"
@@ -3114,7 +3114,7 @@
       "verification": "Small values are all distinct: $h(0,0)=0, h(1,0)=2, h(0,1)=1, h(1,1)=5, h(0,2)=3, h(2,0)=4$."
     },
     "cse-2001-b-52-b": {
-      "approach": "Given any $n$, factor $n+1 \\ge 1$ as $2^b \\times$ odd; the odd part is $2a+1$ for a unique $a \\ge 0$, which gives the preimage.",
+      "approach": "Concept tested: **proving onto: solve for an input**. Given any $n$, factor $n+1 \\ge 1$ as $2^b \\times$ odd; the odd part is $2a+1$ for a unique $a \\ge 0$, which gives the preimage.",
       "concepts": [
         "Surjective function",
         "Factorisation into power of 2 and odd part"

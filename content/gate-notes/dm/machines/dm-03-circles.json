@@ -1,0 +1,28 @@
+{
+ "kind": "discrete",
+ "view": "regions",
+ "title": "Two sets as circles",
+ "hint": "Tap a line to light its region. Drag the numbers in and out of the circles.",
+ "items": [
+  {
+   "name": "Union",
+   "left": "A ∪ B"
+  },
+  {
+   "name": "Intersection",
+   "left": "A ∩ B"
+  },
+  {
+   "name": "Difference",
+   "left": "A − B"
+  },
+  {
+   "name": "Exactly one",
+   "left": "A Δ B"
+  },
+  {
+   "name": "Outside",
+   "left": "(A ∪ B)′"
+  }
+ ]
+}

@@ -3453,7 +3453,7 @@
       }
     },
     "cse-2024-1-cs-22": {
-      "approach": "Bijections give equal cardinalities: $|A| = |B| = n$ and $|A \\cup B| = |A \\times A| = n^2$. Since $n \\le |A \\cup B| \\le 2n$, solve $n \\le n^2 \\le 2n$ and check each solution is realisable.",
+      "approach": "Concept tested: **bijections mean equal sizes**. Bijections give equal cardinalities: $|A| = |B| = n$ and $|A \\cup B| = |A \\times A| = n^2$. Since $n \\le |A \\cup B| \\le 2n$, solve $n \\le n^2 \\le 2n$ and check each solution is realisable.",
       "concepts": [
         "Bijection preserves cardinality",
         "Inclusion–exclusion for two sets",

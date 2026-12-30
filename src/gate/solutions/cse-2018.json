@@ -2068,7 +2068,7 @@
       "verification": "The singular case also fits: $\\begin{pmatrix}-4 & 1\\\\ -16 & 4\\end{pmatrix}$ (nilpotent, eigenvector $(1,4)^T$). So I can be true or false, while II and III hold in both examples."
     },
     "cse-2018-cs-27": {
-      "approach": "Check each set: rationals are countable, a function from {0,1} to N is just an ordered pair in N×N, finite subsets of N are a countable union of countable sets, and functions N → {0,1} are infinite binary sequences, which are uncountable (Cantor diagonal).",
+      "approach": "Concept tested: **countable or not: how many free choices has one element?**. Check each set: rationals are countable, a function from {0,1} to N is just an ordered pair in N×N, finite subsets of N are a countable union of countable sets, and functions N → {0,1} are infinite binary sequences, which are uncountable (Cantor diagonal).",
       "concepts": [
         "Countable sets",
         "Cantor diagonalisation",

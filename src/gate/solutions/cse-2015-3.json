@@ -2314,7 +2314,7 @@
       "shortcut": "Three key words: full duplex is true, SACK exists as an option, and TCP is a **byte** stream, not a message stream. Only I.\n\n- **Works when:** the statements are about TCP.\n- **Fails when:** they are about SCTP or UDP: those do keep message borders."
     },
     "cse-2015-3-cs-23": {
-      "approach": "Rewrite set difference as intersection with complement: $X \\setminus Y = X \\cap Y'$ and $Y' \\setminus X' = Y' \\cap X$ — identical. Refute the rest with counterexamples.",
+      "approach": "Concept tested: **set identities with quantifiers**. Rewrite set difference as intersection with complement: $X \\setminus Y = X \\cap Y'$ and $Y' \\setminus X' = Y' \\cap X$ — identical. Refute the rest with counterexamples.",
       "concepts": [
         "Set difference",
         "Complement",
@@ -3581,7 +3581,7 @@
       "verification": "Kruskal's order is unchanged when all weights shift by a constant, so the same 99 edges are chosen."
     },
     "cse-2015-3-cs-41": {
-      "approach": "Test the two properties directly from $p-s=q-r$.",
+      "approach": "Concept tested: **a relation on pairs: put the letters in carefully**. Test the two properties directly from $p-s=q-r$.",
       "concepts": [
         "Relations",
         "Reflexive",
@@ -3634,7 +3634,11 @@
           "reason": "Symmetry holds, as shown."
         }
       ],
-      "verification": "Example: $((3,1),(2,4))$: $3-4=-1=1-2$ ✓; reverse $((2,4),(3,1))$: $2-1=1=4-3$ ✓."
+      "verification": "Example: $((3,1),(2,4))$: $3-4=-1=1-2$ ✓; reverse $((2,4),(3,1))$: $2-1=1=4-3$ ✓.",
+      "pitfalls": [
+        "Taking the rule for $p - r = q - s$. The letters are crossed: $p - s = q - r$.",
+        "Testing reflexivity with one pair such as $(1,1)$, where $p - q = q - p$ happens to hold. It must hold for every pair."
+      ]
     },
     "cse-2015-3-cs-42": {
       "approach": "$1+\\sin n$ oscillates between 0 and 2 for integer $n$ (since integers come arbitrarily close to points where $\\sin$ is $\\pm1$), so $g$ swings between about $n^0$ and $n^2$ and is incomparable with $n$.",

@@ -1,0 +1,600 @@
+{
+ "version": 1,
+ "title": "Powers of two rings",
+ "width": 640,
+ "height": 264,
+ "narrow": {
+  "width": 360,
+  "height": 228
+ },
+ "intro": "One arrow of the k-th power is k steps round a ring. Watch when both rings agree with the start again.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "R has a ring of 3 arrows and a ring of 5 arrows",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "A ring of 3 and a ring of 5",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "r00",
+   "type": "box",
+   "x": 40,
+   "y": 60,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 50,
+    "w": 62,
+    "h": 44
+   },
+   "label": "a"
+  },
+  {
+   "id": "r01",
+   "type": "box",
+   "x": 154,
+   "y": 60,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 79,
+    "y": 50,
+    "w": 62,
+    "h": 44
+   },
+   "label": "b"
+  },
+  {
+   "id": "r02",
+   "type": "box",
+   "x": 268,
+   "y": 60,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 148,
+    "y": 50,
+    "w": 62,
+    "h": 44
+   },
+   "label": "c"
+  },
+  {
+   "id": "r10",
+   "type": "box",
+   "x": 40,
+   "y": 144,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 122,
+    "w": 62,
+    "h": 44
+   },
+   "label": "p"
+  },
+  {
+   "id": "r11",
+   "type": "box",
+   "x": 154,
+   "y": 144,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 79,
+    "y": 122,
+    "w": 62,
+    "h": 44
+   },
+   "label": "q"
+  },
+  {
+   "id": "r12",
+   "type": "box",
+   "x": 268,
+   "y": 144,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 148,
+    "y": 122,
+    "w": 62,
+    "h": 44
+   },
+   "label": "r"
+  },
+  {
+   "id": "r13",
+   "type": "box",
+   "x": 382,
+   "y": 144,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 217,
+    "y": 122,
+    "w": 62,
+    "h": 44
+   },
+   "label": "s"
+  },
+  {
+   "id": "r14",
+   "type": "box",
+   "x": 496,
+   "y": 144,
+   "w": 92,
+   "h": 48,
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 122,
+    "w": 62,
+    "h": 44
+   },
+   "label": "t"
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320,
+   "y": 246,
+   "text": "Power 1",
+   "anchor": "middle",
+   "size": 17,
+   "narrow": {
+    "x": 180,
+    "y": 214,
+    "size": 15
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "R itself is one step round each ring. From a you come to b, from p to q.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R¹: a goes to b, p goes to q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R² is two steps: a to c, and p to r.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R²: a goes to c, p goes to r"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After 3 steps the short ring is back at a, but the long ring is not back at p.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R³: a goes to a, p goes to s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R⁴ moves a to b, just as R does. But p goes to t, so R⁴ is not R.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R⁴: a goes to b, p goes to t"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After 5 steps the long ring is back, and now the short one is not.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R⁵: a goes to c, p goes to p"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both are back at the start for the first time after 15 steps, the smallest common multiple of 3 and 5.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R¹⁵: everybody is back home"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One more step is the same as the first step. So R to the power 16 equals R, and no smaller power above 1 does.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r14",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "R¹⁶ = R: a goes to b, p goes to q"
+     }
+    }
+   ]
+  }
+ ]
+}

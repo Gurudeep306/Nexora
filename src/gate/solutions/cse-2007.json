@@ -58,7 +58,7 @@
       "verification": "The graph of $|x|$ is a V with a sharp corner at the origin: unbroken (continuous) but with no unique tangent there."
     },
     "cse-2007-cs-2": {
-      "approach": "An equivalence relation must contain every pair $(a,a)$; the largest one contains all pairs.",
+      "approach": "Concept tested: **the largest and the smallest equivalence relation**. An equivalence relation must contain every pair $(a,a)$; the largest one contains all pairs.",
       "concepts": [
         "Equivalence relation",
         "Reflexivity"

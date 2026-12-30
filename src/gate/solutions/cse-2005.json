@@ -413,7 +413,7 @@
       "verification": "Equivalently, run DFS/BFS from each vertex: $n cdot O(n+m) = O(n^3)$ for dense relations."
     },
     "cse-2005-cs-8": {
-      "approach": "Rewrite each difference as an intersection with a complement and simplify; both reduce to $A\\cap B'\\cap C'$.",
+      "approach": "Concept tested: **difference as an intersection with a complement**. Rewrite each difference as an intersection with a complement and simplify; both reduce to $A\\cap B'\\cap C'$.",
       "concepts": [
         "Set difference",
         "De Morgan laws",
@@ -2684,7 +2684,7 @@
       "verification": "Model search: B differs from A, C and D on worlds of size ≤ 3 (e.g. two teachers each liked by a different student: B true, C false)."
     },
     "cse-2005-cs-42": {
-      "approach": "Reflexivity, symmetry and transitivity are each preserved by intersection. Union preserves reflexivity and symmetry but can break transitivity.",
+      "approach": "Concept tested: **intersection and union of equivalence relations**. Reflexivity, symmetry and transitivity are each preserved by intersection. Union preserves reflexivity and symmetry but can break transitivity.",
       "concepts": [
         "Equivalence relations",
         "Transitivity"
@@ -2732,10 +2732,14 @@
           "reason": "$R\\cap S$ always is one."
         }
       ],
-      "verification": "Counter-example checked explicitly on {1,2,3}."
+      "verification": "Counter-example checked explicitly on {1,2,3}.",
+      "pitfalls": [
+        "Testing the union with two relations of which one contains the other: then it works by luck.",
+        "Forgetting that ‘any two’ in the question means that one counterexample is enough."
+      ]
     },
     "cse-2005-cs-43": {
-      "approach": "Every value of $h = f\\circ g$ is a value of $f$, so if $h$ covers all of $C$, $f$ must too. Nothing forces $g$ to cover all of $B$.",
+      "approach": "Concept tested: **a composition that is onto: only the last function must be**. Every value of $h = f\\circ g$ is a value of $f$, so if $h$ covers all of $C$, $f$ must too. Nothing forces $g$ to cover all of $B$.",
       "concepts": [
         "Onto functions",
         "Function composition"
@@ -2787,7 +2791,11 @@
           "reason": "f must be onto, as shown."
         }
       ],
-      "verification": "Proof for f plus explicit counter-example for g."
+      "verification": "Proof for f plus explicit counter-example for g.",
+      "pitfalls": [
+        "Reading $f \\circ g$ from left to right. $g$ goes first, $f$ last.",
+        "Taking ‘need not be’ for ‘is not’. $g$ may be onto as well."
+      ]
     },
     "cse-2005-cs-44": {
       "approach": "Classify a pair $(a,b)$ by $(a \\bmod 3,\\; b \\bmod 5)$ — there are $3\\times5 = 15$ classes (pigeonholes). Two pairs satisfy the condition iff they share a class.",

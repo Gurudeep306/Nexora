@@ -1009,7 +1009,7 @@
       "verification": "Complement: numbers with at least one 7 = 900 − 648 = 252; 252/900 = 7/25, and 7/25 + 18/25 = 1."
     },
     "cse-1995-a-19": {
-      "approach": "A symmetric and transitive relation is reflexive only on elements that are related to something; an isolated element breaks reflexivity, while the full relation is reflexive — so neither A, B nor C always holds.",
+      "approach": "Concept tested: **symmetric and transitive does not decide reflexive**. A symmetric and transitive relation is reflexive only on elements that are related to something; an isolated element breaks reflexivity, while the full relation is reflexive — so neither A, B nor C always holds.",
       "concepts": [
         "Equivalence relations",
         "Reflexive, symmetric, transitive"
@@ -1063,7 +1063,7 @@
       "verification": "Both counter-examples checked against the definitions."
     },
     "cse-1995-a-20": {
-      "approach": "Count the elements of S (treating each set element as one element), then $|P(S)| = 2^{|S|}$.",
+      "approach": "Concept tested: **elements of a set of sets, and $|P(S)| = 2^{|S|}$**. Count the elements of S (treating each set element as one element), then $|P(S)| = 2^{|S|}$.",
       "concepts": [
         "Power set",
         "Cardinality"
@@ -4865,7 +4865,7 @@
       }
     },
     "cse-1995-b-71": {
-      "approach": "Standard induction: check $n = 5$, then show $2^{k+1} = 2\\cdot 2^k > 2k^2$ and that $2k^2 \\ge (k+1)^2$ once $k \\ge 3$.",
+      "approach": "Concept tested: **induction with a base case that is not 1**. Standard induction: check $n = 5$, then show $2^{k+1} = 2\\cdot 2^k > 2k^2$ and that $2k^2 \\ge (k+1)^2$ once $k \\ge 3$.",
       "concepts": [
         "Mathematical induction",
         "Polynomial vs exponential growth"

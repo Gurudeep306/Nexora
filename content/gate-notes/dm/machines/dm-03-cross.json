@@ -1,0 +1,59 @@
+{
+ "kind": "discrete",
+ "view": "cross",
+ "title": "Two equivalence relations at once",
+ "hint": "Same row is R, same column is S. Tap a number, then a cell.",
+ "items": [
+  {
+   "name": "A corner",
+   "rows": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "cols": [
+    0,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "A snake",
+   "rows": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "cols": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Cells",
+   "rows": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "cols": [
+    0,
+    0,
+    1,
+    2,
+    2
+   ]
+  }
+ ]
+}

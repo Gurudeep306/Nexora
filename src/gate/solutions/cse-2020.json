@@ -1827,7 +1827,7 @@
       "verification": "Increasing-order input forces a full traversal each time: n(n−1)/2 comparisons."
     },
     "cse-2020-cs-17": {
-      "approach": "Count relations as subsets of A×A; a reflexive relation must contain the 3 diagonal pairs and is free on the other 6.",
+      "approach": "Concept tested: **counting relations with the loops fixed**. Count relations as subsets of A×A; a reflexive relation must contain the 3 diagonal pairs and is free on the other 6.",
       "concepts": [
         "Binary relation",
         "Reflexive relation",

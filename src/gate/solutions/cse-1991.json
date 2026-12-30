@@ -3448,7 +3448,7 @@
       "verification": "Part (b) is the sift-down case: 2 swaps on a tree of height 3."
     },
     "cse-1991-b-15-a": {
-      "approach": "Compare prime exponents: gcd takes the minimum, lcm the maximum, and $\\min(x,y)+\\max(x,y) = x+y$.",
+      "approach": "Concept tested: **gcd and lcm, prime by prime**. Compare prime exponents: gcd takes the minimum, lcm the maximum, and $\\min(x,y)+\\max(x,y) = x+y$.",
       "concepts": [
         "fundamental theorem of arithmetic",
         "gcd",

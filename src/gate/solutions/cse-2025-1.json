@@ -1639,7 +1639,7 @@
       "shortcut": "**Framing** can only be the data link layer, so (c) is (II). Only (B) has that pair. One look is enough.\n\n- **Works when:** one function in the list belongs to a single layer. Framing, routing and ports are such words.\n- **Fails when:** the list has only error control or flow control. The data link and transport layers both do these."
     },
     "cse-2025-1-cs-7": {
-      "approach": "Ontoness of $f \\circ g$ only says every $c \\in C$ is hit through *some* element of $B$; $g$ may miss elements of $B$ or merge elements of $A$. One tiny counterexample that is neither one-to-one nor onto settles it.",
+      "approach": "Concept tested: **a composition that is onto says nothing about the first function**. Ontoness of $f \\circ g$ only says every $c \\in C$ is hit through *some* element of $B$; $g$ may miss elements of $B$ or merge elements of $A$. One tiny counterexample that is neither one-to-one nor onto settles it.",
       "concepts": [
         "Function composition",
         "Surjective / injective functions",

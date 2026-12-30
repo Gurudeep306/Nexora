@@ -1208,7 +1208,7 @@
       "verification": "$p=\\tfrac12$ gives $E=2$, the familiar answer for a fair coin."
     },
     "it-2006-cs-23": {
-      "approach": "Test each identity region by region (the 8 Venn regions of $P,Q,R$): an identity holds iff both sides contain exactly the same regions. One counter-region kills statement 1; statement 2 is the distributive law of $\\cap$ over $\\Delta$.",
+      "approach": "Concept tested: **which laws hold for the symmetric difference**. Test each identity region by region (the 8 Venn regions of $P,Q,R$): an identity holds iff both sides contain exactly the same regions. One counter-region kills statement 1; statement 2 is the distributive law of $\\cap$ over $\\Delta$.",
       "concepts": [
         "Symmetric difference",
         "Venn-region membership",
