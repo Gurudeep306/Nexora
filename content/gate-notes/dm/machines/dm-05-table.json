@@ -1,0 +1,71 @@
+{
+ "kind": "group",
+ "view": "table",
+ "title": "A table and its laws",
+ "hint": "Tap a result to change it. Tap a law to see the evidence.",
+ "items": [
+  {
+   "name": "1993",
+   "names": "p q",
+   "table": [
+    "q q",
+    "q q"
+   ],
+   "sign": "∗",
+   "about": "p ∗ p = q leaves no other choice"
+  },
+  {
+   "name": "2003: +",
+   "names": "a b c",
+   "table": [
+    "b a c",
+    "a b c",
+    "a c b"
+   ],
+   "sign": "+"
+  },
+  {
+   "name": "Left one wins",
+   "names": "a b c",
+   "table": [
+    "a a a",
+    "b b b",
+    "c c c"
+   ],
+   "sign": "∗",
+   "about": "x ∗ y = x"
+  },
+  {
+   "name": "× modulo 6",
+   "times": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "mod": 6,
+   "sign": "×"
+  },
+  {
+   "name": "+ modulo 5",
+   "add": 5,
+   "sign": "+"
+  },
+  {
+   "name": "2006: × modulo 10",
+   "times": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9
+   ],
+   "mod": 10,
+   "sign": "×"
+  }
+ ]
+}

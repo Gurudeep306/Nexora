@@ -172,7 +172,7 @@
       }
     },
     "cse-1996-a-4": {
-      "approach": "Check the group axioms for each structure; the weak point is always the identity/inverse. Under multiplication, 0 has no inverse.",
+      "approach": "Concept tested: **zero has no inverse under multiplication**. Check the group axioms for each structure; the weak point is always the identity/inverse. Under multiplication, 0 has no inverse.",
       "concepts": [
         "Abelian group",
         "Inverse element"
@@ -228,7 +228,11 @@
           "C"
         ],
         "matchesKey": true
-      }
+      },
+      "pitfalls": [
+        "Overlooking the words ‘excluding zero’ in D and their absence in C.",
+        "Rejecting A because fractions look complicated: under $+$ the inverse of $q$ is simply $-q$."
+      ]
     },
     "cse-1996-a-5": {
       "approach": "Use the complement: P(at least one 6) = 1 − P(no 6 on either die).",
@@ -1955,7 +1959,7 @@
       "verification": "Truth tables over $x, y$: A, B, C are T on all four rows; D is F on FT and FF."
     },
     "cse-1996-a-29": {
-      "approach": "Check the four group axioms; strings under concatenation have an identity (the empty string) but no inverses.",
+      "approach": "Concept tested: **strings form a monoid, not a group**. Check the four group axioms; strings under concatenation have an identity (the empty string) but no inverses.",
       "concepts": [
         "Group axioms",
         "Monoid",
@@ -2012,7 +2016,11 @@
           "reason": "True: the one-step subgroup criterion."
         }
       ],
-      "verification": "Identity of $\\Sigma^*$ is $\\varepsilon$ and length only grows under concatenation, so no inverses exist."
+      "verification": "Identity of $\\Sigma^*$ is $\\varepsilon$ and length only grows under concatenation, so no inverses exist.",
+      "pitfalls": [
+        "Taking the reversed string for an inverse. It makes the string longer, not empty.",
+        "Doubting B because of 0. The set starts at 1, and for a prime no product reaches 0."
+      ]
     },
     "cse-1996-a-30": {
       "approach": "Apply Newton–Raphson $x_{n+1}=x_n-f(x_n)/f'(x_n)$ to $f(x)=x^3-c$, whose root is $\\sqrt[3]{c}$.",

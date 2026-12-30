@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "title": "Every element looks for its inverse",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 360,
+  "height": 220
+ },
+ "intro": "Pairs take away an even number. What is left in a group with an even number of elements?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Everyone looks for a partner: × modulo 15",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Partners: × modulo 15",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "hp",
+   "type": "text",
+   "x": 170,
+   "y": 66,
+   "text": "pairs",
+   "anchor": "middle",
+   "size": 16,
+   "narrow": {
+    "x": 90,
+    "y": 60,
+    "size": 14
+   }
+  },
+  {
+   "id": "ha",
+   "type": "text",
+   "x": 470,
+   "y": 66,
+   "text": "their own inverse",
+   "anchor": "middle",
+   "size": 16,
+   "narrow": {
+    "x": 262,
+    "y": 60,
+    "size": 14
+   }
+  },
+  {
+   "id": "n2",
+   "type": "box",
+   "x": 90,
+   "y": 90,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 24,
+    "y": 80,
+    "w": 56,
+    "h": 48
+   },
+   "label": "2"
+  },
+  {
+   "id": "n8",
+   "type": "box",
+   "x": 180,
+   "y": 90,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 94,
+    "y": 80,
+    "w": 56,
+    "h": 48
+   },
+   "label": "8"
+  },
+  {
+   "id": "n7",
+   "type": "box",
+   "x": 90,
+   "y": 164,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 24,
+    "y": 144,
+    "w": 56,
+    "h": 48
+   },
+   "label": "7"
+  },
+  {
+   "id": "n13",
+   "type": "box",
+   "x": 180,
+   "y": 164,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 94,
+    "y": 144,
+    "w": 56,
+    "h": 48
+   },
+   "label": "13"
+  },
+  {
+   "id": "n1",
+   "type": "box",
+   "x": 390,
+   "y": 90,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 196,
+    "y": 80,
+    "w": 56,
+    "h": 48
+   },
+   "label": "1"
+  },
+  {
+   "id": "n4",
+   "type": "box",
+   "x": 480,
+   "y": 90,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 266,
+    "y": 80,
+    "w": 56,
+    "h": 48
+   },
+   "label": "4"
+  },
+  {
+   "id": "n11",
+   "type": "box",
+   "x": 390,
+   "y": 164,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 196,
+    "y": 144,
+    "w": 56,
+    "h": 48
+   },
+   "label": "11"
+  },
+  {
+   "id": "n14",
+   "type": "box",
+   "x": 480,
+   "y": 164,
+   "w": 66,
+   "h": 54,
+   "size": 21,
+   "mono": true,
+   "narrow": {
+    "x": 266,
+    "y": 144,
+    "w": 56,
+    "h": 48
+   },
+   "label": "14"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Eight numbers have an inverse modulo 15. Each one looks for the number that brings the product back to 1.",
+   "patches": []
+  },
+  {
+   "caption": "2 · 8 = 16, and 16 leaves 1. So 2 and 8 are partners. Two numbers are taken.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7 · 13 = 91, and 91 leaves 1. So 7 and 13 are partners. Two numbers are taken.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n13",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pairs always take an even number: 4 are gone. The group has 8 elements, so an even number must be left, too.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "n13",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "1 is left: 1 · 1 = 1. But one alone would be odd. So there must be at least one more.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Here there are three more: 4 · 4 = 16, 11 · 11 = 121 and 14 · 14 = 196 all leave 1.",
+   "patches": [
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n11",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n14",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

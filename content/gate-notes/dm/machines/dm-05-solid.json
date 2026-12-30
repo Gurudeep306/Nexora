@@ -1,0 +1,26 @@
+{
+ "kind": "group",
+ "view": "solid",
+ "title": "Two turns make one turn",
+ "hint": "Drag to look around. Tap a cell of the table to make its two turns.",
+ "items": [
+  {
+   "name": "Triangle",
+   "body": "triangle",
+   "first": "r",
+   "then": "a"
+  },
+  {
+   "name": "Brick",
+   "body": "brick",
+   "first": "a",
+   "then": "b"
+  },
+  {
+   "name": "Square",
+   "body": "square",
+   "first": "r",
+   "then": "c"
+  }
+ ]
+}

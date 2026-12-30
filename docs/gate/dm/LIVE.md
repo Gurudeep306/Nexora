@@ -32,10 +32,10 @@ graph on the desk.
 | countability-proofs ✓ | the list and the digits, dominoes | the diagonal that is on no list; an endless square numbered; the step that does not reach |
 | posets-hasse ✓ | a relation, or a set of divisors | the order combed into its Hasse diagram; bounds; layers and chains; every line that keeps the order |
 | lattices ✓ | two elements | the bounds and the nearest one; partners; how often the distributive law fails; divisors as a block in 3D |
-| binary-operations | the operation's table | the triple that breaks associativity |
-| groups | turns of a solid in 3D | the table writing itself; inverses |
-| subgroups-lagrange | a subgroup | cosets tiling the group |
-| modular-rings-fields | the modulus | the wheel of remainders; who has an inverse |
+| binary-operations ✓ | the operation's table, an own rule | the evidence for each law, and the triple that breaks associativity |
+| groups ✓ | turns of a solid in 3D, cells of a table | two turns making one; a table that fills itself; the walk of one element |
+| subgroups-lagrange ✓ | an element, a subgroup | who visits everyone; cosets tiling the group, left and right |
+| modular-rings-fields ✓ | the modulus, a large power | powers in a circle; three lines instead of 111 digits; who has an inverse |
 | counting-basics | the choices | the tree of cases, and when it is a product |
 | combinations-binomial | a path on a grid | every path is a choice |
 | distributions | balls and bars | one row of signs for each way to share |
@@ -57,10 +57,10 @@ graph on the desk.
 ## Order of work
 
 1. ✓ The five lessons that are there.
-2. ✓ Chapter 3, sets, relations and functions, and ✓ chapter 4, orders and lattices; then 5, which stands on relations.
+2. ✓ Chapter 3, sets, relations and functions, ✓ chapter 4, orders and lattices, and ✓ chapter 5, operations, groups and rings.
 3. Chapter 8, graph theory, the chapter with the most past questions.
 4. Chapters 6 and 7, counting and recurrences.
 
 Each chapter is one pull request, and goes live after the owner's yes. Text of a new chapter follows [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) and the pipeline in
 [`notes-pipeline/dm.md`](../notes-pipeline/dm.md). How the logic figures are made: [`docs/ui/logic-figures.md`](../../ui/logic-figures.md); those of
-chapters 3 and 4: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md).
+chapters 3 and 4: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md); those of chapter 5: [`docs/ui/group-figures.md`](../../ui/group-figures.md).

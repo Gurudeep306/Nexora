@@ -695,7 +695,7 @@
       "verification": "Taking $a\\to-\\infty, b\\to\\infty$ gives $\\int f = 1$, as a total probability must."
     },
     "cse-2005-cs-13": {
-      "approach": "Find $y$ with $xy\\equiv 1 \\pmod{15}$ by checking products against multiples of 15 plus 1 (16, 31, 46, 61, 76, 91, …).",
+      "approach": "Concept tested: **inverses modulo n**. Find $y$ with $xy\\equiv 1 \\pmod{15}$ by checking products against multiples of 15 plus 1 (16, 31, 46, 61, 76, 91, …).",
       "concepts": [
         "Group inverse",
         "Modular arithmetic"
@@ -2909,7 +2909,7 @@
       "shortcut": "Keep only options where the arrow carries something: the hard problem on the **left**, or the easy one on the **right**. A has the easy one on the left. B and D have a hard one on the right. C has $P_2$ on the left: true.\n\n- **Works when:** each option is one arrow and one conclusion.\n- **Fails when:** you look only for the hard one on the left. “$P_3$ is decidable if $P_3$ is reducible to $P_1$” is also true: the easy one is on the right."
     },
     "cse-2005-cs-46": {
-      "approach": "These are upper-triangular $3\\times3$ real matrices with nonzero diagonal. Check closure, associativity, identity and inverses.",
+      "approach": "Concept tested: **triangular matrices with a diagonal without zeros form a group**. These are upper-triangular $3\\times3$ real matrices with nonzero diagonal. Check closure, associativity, identity and inverses.",
       "concepts": [
         "Group axioms",
         "Upper-triangular matrices",
@@ -2962,7 +2962,11 @@
           "reason": "H is closed and associative, so it is at least a semigroup."
         }
       ],
-      "verification": "Example: $a=b=c=1, f=1, d=e=0$ has inverse with $f=-1$ — still in $H$."
+      "verification": "Example: $a=b=c=1, f=1, d=e=0$ has inverse with $f=-1$ — still in $H$.",
+      "pitfalls": [
+        "Fearing that the inverse has entries below the diagonal. The inverse of an upper triangular matrix is upper triangular.",
+        "Forgetting what $abc \\ne 0$ is for: the determinant is $abc$."
+      ]
     },
     "cse-2005-cs-47": {
       "approach": "Use Kuratowski's theorem: a graph is non-planar iff it contains a subdivision of $K_5$ or $K_{3,3}$. $G_1$ is 3-regular on 6 vertices with each vertex joined to its two hexagon neighbours and to its opposite vertex — that is exactly $K_{3,3}$.",

@@ -2402,7 +2402,7 @@
       "verification": "Typical: 32-bit (4 GB) address space, 1 GB RAM, 100 GB disk."
     },
     "cse-1995-a-42": {
-      "approach": "Check group axioms for invertible $n\\times n$ real matrices under multiplication, then commutativity.",
+      "approach": "Concept tested: **non-singular matrices form a group that is not abelian**. Check group axioms for invertible $n\\times n$ real matrices under multiplication, then commutativity.",
       "concepts": [
         "Groups",
         "General linear group"
@@ -2458,7 +2458,11 @@
           "reason": "Correct."
         }
       ],
-      "verification": "This is $GL_n(\\mathbb R)$, the standard non-abelian group for $n \\ge 2$."
+      "verification": "This is $GL_n(\\mathbb R)$, the standard non-abelian group for $n \\ge 2$.",
+      "pitfalls": [
+        "Forgetting that ‘non-singular’ is exactly the condition for an inverse.",
+        "Testing commutativity with diagonal matrices only. Those do commute; most others do not."
+      ]
     },
     "cse-1995-a-43": {
       "approach": "Solve the characteristic equation $r^2 + 3r + 2 = 0$.",
@@ -4682,7 +4686,7 @@
       }
     },
     "cse-1995-b-69-a": {
-      "approach": "Use the one-step subgroup test: a non-empty subset H is a subgroup if a, b ∈ H implies ab⁻¹ ∈ H. Both G₁ and G₂ pass it, so their intersection does too.",
+      "approach": "Concept tested: **the common part of two subgroups**. Use the one-step subgroup test: a non-empty subset H is a subgroup if a, b ∈ H implies ab⁻¹ ∈ H. Both G₁ and G₂ pass it, so their intersection does too.",
       "concepts": [
         "Subgroup test",
         "Intersection of subgroups"
@@ -4711,7 +4715,7 @@
       "verification": "Example: in ℤ, 4ℤ ∩ 6ℤ = 12ℤ, a subgroup."
     },
     "cse-1995-b-69-b": {
-      "approach": "Give a counterexample. G₁ ∪ G₂ is a subgroup only when one subgroup contains the other; two subgroups of ℤ like 2ℤ and 3ℤ break closure.",
+      "approach": "Concept tested: **the union of two subgroups is not closed**. Give a counterexample. G₁ ∪ G₂ is a subgroup only when one subgroup contains the other; two subgroups of ℤ like 2ℤ and 3ℤ break closure.",
       "concepts": [
         "Union of subgroups",
         "Counterexample"

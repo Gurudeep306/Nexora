@@ -1924,7 +1924,7 @@
       "verification": "Number of odd-degree vertices overall is even: 9 in $S$ ⇒ an odd number in $U\\setminus S$, hence ≥ 1."
     },
     "cse-2016-2-cs-29": {
-      "approach": "Use $13\\equiv -4\\pmod{17}$; its powers cycle quickly ($(-4)^2=16\\equiv-1$), so reduce the exponent mod 4.",
+      "approach": "Concept tested: **a large power modulo a prime**. Use $13\\equiv -4\\pmod{17}$; its powers cycle quickly ($(-4)^2=16\\equiv-1$), so reduce the exponent mod 4.",
       "concepts": [
         "Modular exponentiation",
         "Order of an element"
@@ -1953,7 +1953,11 @@
         "matchesKey": true
       },
       "shortcut": "Fermat gives exponent mod 16 ($99\\equiv3$): $13^3=2197=17\\cdot129+4$.",
-      "verification": "Fermat route: $13^{99}\\equiv13^{3}\\pmod{17}$ and $2197-2193=4$."
+      "verification": "Fermat route: $13^{99}\\equiv13^{3}\\pmod{17}$ and $2197-2193=4$.",
+      "pitfalls": [
+        "Reducing the exponent modulo 17: $99 \\equiv 14$ leads to a wrong value. The exponent runs modulo 16, or modulo the order 4.",
+        "Leaving the answer as $-64$ or $-13$. The question wants a number from 0 to 16."
+      ]
     },
     "cse-2016-2-cs-30": {
       "approach": "Feed the $F$ units as early as possible: the two $U_G$ units produce two results every 3 ns, faster than the two $U_F$ units consume them (two every 5 ns), so $F$ is the bottleneck and only the first $G$ delay is exposed.",

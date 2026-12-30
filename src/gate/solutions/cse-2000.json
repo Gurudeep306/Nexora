@@ -3100,7 +3100,7 @@
       "verification": "Direct values: s = 1, 1, 2, 2, 3, 3, 4 for n = 1..7, equal to ⌈n/2⌉."
     },
     "cse-2000-b-4-a": {
-      "approach": "Check the group axioms on $\\{0,1\\}$ under multiplication mod 8: closure, associativity and identity hold, but the element 0 has no inverse.",
+      "approach": "Concept tested: **zero has no inverse under multiplication**. Check the group axioms on $\\{0,1\\}$ under multiplication mod 8: closure, associativity and identity hold, but the element 0 has no inverse.",
       "concepts": [
         "Group axioms",
         "Inverse element",
@@ -3134,7 +3134,7 @@
       "verification": "The row of 0 in the Cayley table contains no 1 (the identity)."
     },
     "cse-2000-b-4-b": {
-      "approach": "A 2-element group is $\\{e, a\\}$ with identity $e$ and $a \\otimes a = e$. Find the idempotents of $\\mathbb{Z}_8$ (candidates for $e$), then the elements whose square is $e$.",
+      "approach": "Concept tested: **elements that are their own inverse**. A 2-element group is $\\{e, a\\}$ with identity $e$ and $a \\otimes a = e$. Find the idempotents of $\\mathbb{Z}_8$ (candidates for $e$), then the elements whose square is $e$.",
       "concepts": [
         "Groups of order 2",
         "Identity and inverse",

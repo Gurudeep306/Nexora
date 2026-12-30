@@ -3746,7 +3746,7 @@
       "verification": "Minimal: q0, q1, q2 differ by how many more b's are allowed (bb, b, none), and q3 is the only non-accepting state."
     },
     "cse-1993-ii-c-28": {
-      "approach": "Only associativity is available. Write $q=p*p$ and move brackets for (a); for (b) split on the two possible values of $p*q$.",
+      "approach": "Concept tested: **a proof with nothing but associativity**. Only associativity is available. Write $q=p*p$ and move brackets for (a); for (b) split on the two possible values of $p*q$.",
       "concepts": [
         "Semigroup",
         "Associativity",

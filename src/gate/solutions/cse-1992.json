@@ -2930,7 +2930,7 @@
       "shortcut": "Shown: $HOTEL$ in $SERVES$. Known: Rama in $LIKES$. They touch at $SNACKS$: $\\pi_{HOTEL}(SERVES \\bowtie \\sigma_{CUSTOMER = Rama}(LIKES))$. $FREQUENTS$ is a trap.\n\n- **Works when:** you ask which tables lie **between** the two ends.\n- **Fails when:** you join $FREQUENTS$ too. Then only hotels that Rama visits would be left."
     },
     "cse-1992-b-14-a": {
-      "approach": "Pair every element with its inverse. Elements that are not self-inverse come in pairs, so the number of self-inverse elements has the same parity as $|G|$, i.e. even; since $e$ is one of them, there is another.",
+      "approach": "Concept tested: **pair every element with its inverse**. Pair every element with its inverse. Elements that are not self-inverse come in pairs, so the number of self-inverse elements has the same parity as $|G|$, i.e. even; since $e$ is one of them, there is another.",
       "concepts": [
         "Group",
         "Inverse pairing",

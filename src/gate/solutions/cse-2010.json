@@ -690,7 +690,7 @@
       ]
     },
     "cse-2010-cs-4": {
-      "approach": "Check closure, identity and inverses under multiplication. For a ring/field you also need closure under **addition**, which fails ($1+\\omega=-\\omega^2\\notin S$).",
+      "approach": "Concept tested: **the cube roots of 1 under multiplication**. Check closure, identity and inverses under multiplication. For a ring/field you also need closure under **addition**, which fails ($1+\\omega=-\\omega^2\\notin S$).",
       "concepts": [
         "Group axioms",
         "Cube roots of unity",
@@ -743,7 +743,11 @@
           "reason": "A field is a ring too — fails."
         }
       ],
-      "verification": "The Cayley table is a Latin square, isomorphic to $(\\mathbb{Z}_3,+)$."
+      "verification": "The Cayley table is a Latin square, isomorphic to $(\\mathbb{Z}_3,+)$.",
+      "pitfalls": [
+        "Choosing a ring or a field: those need two operations, and only one is given.",
+        "Checking $\\omega \\cdot \\omega^2 = \\omega^3$ and stopping there. $\\omega^3 = 1$ is in the set."
+      ]
     },
     "cse-2010-cs-5": {
       "approach": "Use $\\lim_{n\\to\\infty}(1+a/n)^n=e^a$ and pull the exponent 2 out.",

@@ -1493,7 +1493,7 @@
       "verification": "$n=2,b=1,r=1$: each ball picks a box → $2\\cdot2=4$. (A): $\\frac{2!\\,2!}{1!\\,1!\\,1!\\,1!}=4$. ✓"
     },
     "it-2008-it-26": {
-      "approach": "A subfield must contain 0 and 1 and be closed under $+,-,\\times$ and division by non-zero elements. Check each set.",
+      "approach": "Concept tested: **the test for a subfield**. A subfield must contain 0 and 1 and be closed under $+,-,\\times$ and division by non-zero elements. Check each set.",
       "concepts": [
         "Field",
         "Subfield test"

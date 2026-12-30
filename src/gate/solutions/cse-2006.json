@@ -112,7 +112,7 @@
       "verification": "Tiny case $x=y=z=1$: $E=\\{\\emptyset,W\\}$, two functions from a singleton; $2^{1}=2$ ✓."
     },
     "cse-2006-cs-3": {
-      "approach": "Check each claim directly in $\\mathbb Z_{10}$ under multiplication: an inverse of $a$ is some $b$ in the set with $ab\\equiv1\\pmod{10}$.",
+      "approach": "Concept tested: **closed and inverse are separate questions**. Check each claim directly in $\\mathbb Z_{10}$ under multiplication: an inverse of $a$ is some $b$ in the set with $ab\\equiv1\\pmod{10}$.",
       "concepts": [
         "Group axioms",
         "Modular inverse"

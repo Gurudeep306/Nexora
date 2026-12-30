@@ -1,0 +1,28 @@
+{
+ "kind": "group",
+ "view": "wheel",
+ "title": "Walk with one element",
+ "hint": "Tap an element. Its walk goes on until it is back at the identity.",
+ "items": [
+  {
+   "name": "+ modulo 12",
+   "add": 12,
+   "pick": 5
+  },
+  {
+   "name": "2005: × modulo 15",
+   "mod": 15,
+   "pick": 7
+  },
+  {
+   "name": "× modulo 8",
+   "mod": 8,
+   "pick": 3
+  },
+  {
+   "name": "× modulo 9",
+   "mod": 9,
+   "pick": 2
+  }
+ ]
+}

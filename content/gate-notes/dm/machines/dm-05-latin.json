@@ -1,0 +1,52 @@
+{
+ "kind": "group",
+ "view": "latin",
+ "title": "Fill the table of a group",
+ "hint": "Tap an empty cell, or let the forced cells fall into place.",
+ "items": [
+  {
+   "name": "2004",
+   "names": "e a b c",
+   "table": [
+    "e a b c",
+    "a b c e",
+    "b · · ·",
+    "c · · ·"
+   ],
+   "about": "Two rows are given."
+  },
+  {
+   "name": "Three elements",
+   "names": "e a b",
+   "table": [
+    "e a b",
+    "a · ·",
+    "b · ·"
+   ],
+   "about": "Only the identity is known."
+  },
+  {
+   "name": "Four elements",
+   "names": "e a b c",
+   "table": [
+    "e a b c",
+    "a · · ·",
+    "b · · ·",
+    "c · · ·"
+   ],
+   "about": "Only the identity is known."
+  },
+  {
+   "name": "Five elements",
+   "names": "e a b c d",
+   "table": [
+    "e a b c d",
+    "a e · · ·",
+    "b · · · ·",
+    "c · · · ·",
+    "d · · · ·"
+   ],
+   "about": "Somebody claims that a · a = e."
+  }
+ ]
+}

@@ -1859,7 +1859,7 @@
       "verification": "Independent-pair view gives (1/2)^3 = 0.125, same as 64/512."
     },
     "cse-2020-cs-18": {
-      "approach": "By Lagrange's theorem a subgroup's order divides 35; the largest proper divisor is 7, and a group of order 35 does have a subgroup of order 7.",
+      "approach": "Concept tested: **the size of a subgroup divides the size of the group**. By Lagrange's theorem a subgroup's order divides 35; the largest proper divisor is 7, and a group of order 35 does have a subgroup of order 7.",
       "concepts": [
         "Lagrange's theorem",
         "Cauchy's theorem"

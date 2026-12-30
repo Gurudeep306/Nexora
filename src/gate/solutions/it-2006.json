@@ -53,7 +53,7 @@
       "verification": "Check: $0.5\\times0.4+0.5\\times0.8=0.2+0.4=0.6$ ✓."
     },
     "it-2006-cs-2": {
-      "approach": "For each operation look for a $z$ with $f(a,z)=a=f(z,a)$ for every $a$; a single counterexample kills a candidate.",
+      "approach": "Concept tested: **an identity must work from both sides**. For each operation look for a $z$ with $f(a,z)=a=f(z,a)$ for every $a$; a single counterexample kills a candidate.",
       "concepts": [
         "Identity element",
         "Binary operation"

@@ -6336,7 +6336,7 @@
       }
     },
     "cse-2024-1-cs-42": {
-      "approach": "Expand both sides of each law symbolically; when they are different polynomials, one numeric instance (all ones) is a counterexample, and when identical the law holds for all positive integers.",
+      "approach": "Concept tested: **which operation spreads over which**. Expand both sides of each law symbolically; when they are different polynomials, one numeric instance (all ones) is a counterexample, and when identical the law holds for all positive integers.",
       "concepts": [
         "Associative law",
         "Distributive law",

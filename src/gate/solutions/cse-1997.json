@@ -837,7 +837,7 @@
       "verification": "l4_02_cla.py builds multi-level look-ahead netlists with 4-way blocks and measures their delay: 4, 8, 12 unit gates for 4, 16, 64 bits (one more level per factor of 4)."
     },
     "cse-1997-a-16": {
-      "approach": "Check closure, associativity, identity and inverses for $\\max$ on $\\mathbb Z$.",
+      "approach": "Concept tested: **the identity for max is the smallest element**. Check closure, associativity, identity and inverses for $\\max$ on $\\mathbb Z$.",
       "concepts": [
         "Semigroup",
         "Monoid",

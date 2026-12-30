@@ -325,7 +325,7 @@
       "verification": "$T(3) = T(0)T(2) + T(1)T(1) + T(2)T(0) = 2 + 1 + 2 = 5$, the Catalan number $C_3$."
     },
     "cse-2003-cs-7": {
-      "approach": "Check the group axioms for $(\\Sigma^*, \\cdot)$: it is a monoid, but non-empty strings have no inverse.",
+      "approach": "Concept tested: **strings form a monoid, not a group**. Check the group axioms for $(\\Sigma^*, \\cdot)$: it is a monoid, but non-empty strings have no inverse.",
       "concepts": [
         "Monoid",
         "Group axioms"
@@ -378,7 +378,11 @@
         }
       ],
       "shortcut": "Joining never makes a string shorter. So nothing joined to `0` gives $\\varepsilon$ back, and `0` has no inverse: not a group. $\\varepsilon$ is an identity, which kills C, and without it D has no identity. The answer is A.\n\n- **Works when:** the question asks for a **group**.\n- **Fails when:** it asks for a monoid. That needs no inverses, so $\\Sigma^*$ is one.",
-      "verification": "Length is additive under concatenation, so only $\\varepsilon$ (length 0) can have an inverse."
+      "verification": "Length is additive under concatenation, so only $\\varepsilon$ (length 0) can have an inverse.",
+      "pitfalls": [
+        "Taking the reversed string as an inverse. $01$ followed by $10$ is $0110$, not the empty string.",
+        "Choosing D: without the empty string even the identity is gone."
+      ]
     },
     "cse-2003-cs-8": {
       "approach": "Look at the two extreme effects of deleting one vertex: deleting an isolated vertex, and deleting the centre of a star.",
@@ -2304,7 +2308,7 @@
       ]
     },
     "cse-2003-cs-38": {
-      "approach": "Note a × y = y (row a of × is the identity), so the first equation is x + y = c. List its solutions from the + table and test each in the second equation.",
+      "approach": "Concept tested: **equations are solved by reading the table**. Note a × y = y (row a of × is the identity), so the first equation is x + y = c. List its solutions from the + table and test each in the second equation.",
       "concepts": [
         "Operation tables",
         "Systems over finite structures"

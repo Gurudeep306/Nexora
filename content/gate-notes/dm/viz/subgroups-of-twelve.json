@@ -1,0 +1,530 @@
+{
+ "version": 1,
+ "title": "All subgroups of a clock",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 360,
+  "height": 354
+ },
+ "intro": "Walk with each element in turn. Each walk is a subgroup, and here there are no others.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Every subgroup of the clock with 12 hours",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Every subgroup of Z₁₂",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "l6x12",
+   "type": "line",
+   "points": [
+    [
+     170,
+     146
+    ],
+    [
+     320,
+     106
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      92,
+      142
+     ],
+     [
+      180,
+      102
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l4x12",
+   "type": "line",
+   "points": [
+    [
+     470,
+     146
+    ],
+    [
+     320,
+     106
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      270,
+      142
+     ],
+     [
+      180,
+      102
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l1x2",
+   "type": "line",
+   "points": [
+    [
+     320,
+     306
+    ],
+    [
+     170,
+     266
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      180,
+      302
+     ],
+     [
+      92,
+      262
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l2x6",
+   "type": "line",
+   "points": [
+    [
+     170,
+     226
+    ],
+    [
+     170,
+     186
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      92,
+      222
+     ],
+     [
+      92,
+      182
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l3x6",
+   "type": "line",
+   "points": [
+    [
+     470,
+     226
+    ],
+    [
+     170,
+     186
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      270,
+      222
+     ],
+     [
+      92,
+      182
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l2x4",
+   "type": "line",
+   "points": [
+    [
+     170,
+     226
+    ],
+    [
+     470,
+     186
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      92,
+      222
+     ],
+     [
+      270,
+      182
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l1x3",
+   "type": "line",
+   "points": [
+    [
+     320,
+     306
+    ],
+    [
+     470,
+     266
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      180,
+      302
+     ],
+     [
+      270,
+      262
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "type": "box",
+   "x": 125.0,
+   "y": 66,
+   "w": 390,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 22.0,
+    "y": 62,
+    "w": 316,
+    "h": 38,
+    "size": 13.5
+   },
+   "label": "0 1 2 3 4 5 6 7 8 9 10 11"
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 110.0,
+   "y": 226,
+   "w": 120,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 42.0,
+    "y": 222,
+    "w": 100,
+    "h": 38,
+    "size": 14.5
+   },
+   "label": "0 6"
+  },
+  {
+   "id": "s6",
+   "type": "box",
+   "x": 65.0,
+   "y": 146,
+   "w": 210,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 11.0,
+    "y": 142,
+    "w": 162,
+    "h": 38,
+    "size": 14.5
+   },
+   "label": "0 2 4 6 8 10"
+  },
+  {
+   "id": "s4",
+   "type": "box",
+   "x": 385.0,
+   "y": 146,
+   "w": 170,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 205.0,
+    "y": 142,
+    "w": 130,
+    "h": 38,
+    "size": 14.5
+   },
+   "label": "0 3 6 9"
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 395.0,
+   "y": 226,
+   "w": 150,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 210.0,
+    "y": 222,
+    "w": 120,
+    "h": 38,
+    "size": 14.5
+   },
+   "label": "0 4 8"
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 275.0,
+   "y": 306,
+   "w": 90,
+   "h": 40,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 140.0,
+    "y": 302,
+    "w": 80,
+    "h": 38,
+    "size": 14.5
+   },
+   "label": "0"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The walk with 1 visits all 12 hours. So do 5, 7 and 11.",
+   "patches": [
+    {
+     "id": "s12",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The walk with 2 sees 6 hours. So does 10.",
+   "patches": [
+    {
+     "id": "s12",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The walk with 3 sees 4 hours. So does 9.",
+   "patches": [
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The walk with 4 sees 3 hours. So does 8.",
+   "patches": [
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The walk with 6 goes there and back: 2 hours.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The walk with 0 stays at home.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That was every element. There are 6 subgroups, with 1, 2, 3, 4, 6 and 12 elements: one for each divisor of 12, and none with 5.",
+   "patches": [
+    {
+     "id": "s12",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A line joins a subgroup to the next larger one that holds it. It is the same picture as the divisors of 12.",
+   "patches": [
+    {
+     "id": "l6x12",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l4x12",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1x2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2x6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l3x6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2x4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1x3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}

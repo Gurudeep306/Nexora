@@ -1,0 +1,530 @@
+{
+ "version": 1,
+ "title": "Every way to bracket four numbers",
+ "width": 640,
+ "height": 304,
+ "narrow": {
+  "width": 360,
+  "height": 290
+ },
+ "intro": "The same four numbers in the same order, with five groupings. Compare the two columns.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Five ways to bracket 9 ∗ 4 ∗ 2 ∗ 1",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "9 ∗ 4 ∗ 2 ∗ 1",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "hm",
+   "type": "text",
+   "x": 422,
+   "y": 60,
+   "text": "∗ is −",
+   "anchor": "middle",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 56,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "hp",
+   "type": "text",
+   "x": 532,
+   "y": 60,
+   "text": "∗ is +",
+   "anchor": "middle",
+   "size": 15,
+   "narrow": {
+    "x": 308,
+    "y": 56,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "w0",
+   "type": "box",
+   "x": 76,
+   "y": 74,
+   "w": 280,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 68,
+    "w": 190,
+    "h": 34,
+    "size": 13.5
+   },
+   "label": "((9 ∗ 4) ∗ 2) ∗ 1"
+  },
+  {
+   "id": "m0",
+   "type": "box",
+   "x": 382,
+   "y": 74,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 206,
+    "y": 68,
+    "w": 60,
+    "h": 34
+   },
+   "label": "2"
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 492,
+   "y": 74,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 278,
+    "y": 68,
+    "w": 60,
+    "h": 34
+   },
+   "label": "16"
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 76,
+   "y": 118,
+   "w": 280,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 110,
+    "w": 190,
+    "h": 34,
+    "size": 13.5
+   },
+   "label": "(9 ∗ (4 ∗ 2)) ∗ 1"
+  },
+  {
+   "id": "m1",
+   "type": "box",
+   "x": 382,
+   "y": 118,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 206,
+    "y": 110,
+    "w": 60,
+    "h": 34
+   },
+   "label": "6"
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 492,
+   "y": 118,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 278,
+    "y": 110,
+    "w": 60,
+    "h": 34
+   },
+   "label": "16"
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 76,
+   "y": 162,
+   "w": 280,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 152,
+    "w": 190,
+    "h": 34,
+    "size": 13.5
+   },
+   "label": "(9 ∗ 4) ∗ (2 ∗ 1)"
+  },
+  {
+   "id": "m2",
+   "type": "box",
+   "x": 382,
+   "y": 162,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 206,
+    "y": 152,
+    "w": 60,
+    "h": 34
+   },
+   "label": "4"
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 492,
+   "y": 162,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 278,
+    "y": 152,
+    "w": 60,
+    "h": 34
+   },
+   "label": "16"
+  },
+  {
+   "id": "w3",
+   "type": "box",
+   "x": 76,
+   "y": 206,
+   "w": 280,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 194,
+    "w": 190,
+    "h": 34,
+    "size": 13.5
+   },
+   "label": "9 ∗ ((4 ∗ 2) ∗ 1)"
+  },
+  {
+   "id": "m3",
+   "type": "box",
+   "x": 382,
+   "y": 206,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 206,
+    "y": 194,
+    "w": 60,
+    "h": 34
+   },
+   "label": "8"
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 492,
+   "y": 206,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 278,
+    "y": 194,
+    "w": 60,
+    "h": 34
+   },
+   "label": "16"
+  },
+  {
+   "id": "w4",
+   "type": "box",
+   "x": 76,
+   "y": 250,
+   "w": 280,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 236,
+    "w": 190,
+    "h": 34,
+    "size": 13.5
+   },
+   "label": "9 ∗ (4 ∗ (2 ∗ 1))"
+  },
+  {
+   "id": "m4",
+   "type": "box",
+   "x": 382,
+   "y": 250,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 206,
+    "y": 236,
+    "w": 60,
+    "h": 34
+   },
+   "label": "6"
+  },
+  {
+   "id": "p4",
+   "type": "box",
+   "x": 492,
+   "y": 250,
+   "w": 80,
+   "h": 36,
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 278,
+    "y": 236,
+    "w": 60,
+    "h": 34
+   },
+   "label": "16"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "((9 ∗ 4) ∗ 2) ∗ 1: from left to right. With minus this is 2.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "(9 ∗ (4 ∗ 2)) ∗ 1. With minus this is 6.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "(9 ∗ 4) ∗ (2 ∗ 1). With minus this is 4.",
+   "patches": [
+    {
+     "id": "w1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "9 ∗ ((4 ∗ 2) ∗ 1). With minus this is 8.",
+   "patches": [
+    {
+     "id": "w2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "9 ∗ (4 ∗ (2 ∗ 1)). With minus this is 6.",
+   "patches": [
+    {
+     "id": "w3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Minus gives 4 different results: 2, 4, 6, 8. Without brackets the line has no meaning of its own.",
+   "patches": [
+    {
+     "id": "w4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "m4",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Plus gives 16 every time. One law for three numbers is enough for all five groupings, and the brackets can go.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
