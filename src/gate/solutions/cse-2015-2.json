@@ -2394,7 +2394,7 @@
       "verification": "Proportional columns in the final matrix confirm determinant 0 independently."
     },
     "cse-2015-2-cs-28": {
-      "approach": "A self-complementary graph has exactly half of all $\\binom n2$ possible edges, so $\\binom n2$ must be even.",
+      "approach": "Concept tested: **the number of pairs must be even**. A self-complementary graph has exactly half of all $\\binom n2$ possible edges, so $\\binom n2$ must be even.",
       "concepts": [
         "Graph complement",
         "Self-complementary graphs"
@@ -4189,7 +4189,7 @@
       "shortcut": "15,000 RPM: wait 2 ms, seek 4 ms. Transfer and controller are 11 times $0.01024$ ms, about 0.11. Together 6.11 ms.\n\n- **Works when:** the controller is given as a multiple of the transfer.\n- **Fails when:** the seek is twice a whole turn. Here it is twice the **wait**."
     },
     "cse-2015-2-cs-50": {
-      "approach": "An edge on a cycle has an alternative path between its endpoints, so removing it cannot disconnect the graph — a bridge is never on a cycle.",
+      "approach": "Concept tested: **a bridge lies on no cycle**. An edge on a cycle has an alternative path between its endpoints, so removing it cannot disconnect the graph — a bridge is never on a cycle.",
       "concepts": [
         "Bridge (cut edge)",
         "Cycles"
@@ -4245,7 +4245,11 @@
           "reason": "A triangle with a pendant edge attached has a bridge and a cycle."
         }
       ],
-      "verification": "Each false option has a concrete counterexample; B follows directly from the definition."
+      "verification": "Each false option has a concrete counterexample; B follows directly from the definition.",
+      "pitfalls": [
+        "Choosing D: a graph may have a bridge **and** a cycle, only not at the same edge. Two triangles joined by an edge show it.",
+        "Choosing A: in a tree every edge is a bridge."
+      ]
     },
     "cse-2015-2-cs-51": {
       "approach": "Shrink $L_1$ to its simplest form using $|w| \\ge 1$ (take $|w| = 1$ and absorb the rest into $x$); $L_2$ needs counting; $L_3$ is just $a^*b^*c^*$.",

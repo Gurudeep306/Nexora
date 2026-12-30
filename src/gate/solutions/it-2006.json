@@ -1318,7 +1318,7 @@
       "verification": "The shortcut count over 1..120 plus the three leftover numbers gives the same 33."
     },
     "it-2006-cs-25": {
-      "approach": "The graph is the $n$-dimensional hypercube $Q_n$. It is bipartite (split by parity of the number of 1s), so its chromatic number is 2, and its diameter is $n$.",
+      "approach": "Concept tested: **colours and diameter of the cube**. The graph is the $n$-dimensional hypercube $Q_n$. It is bipartite (split by parity of the number of 1s), so its chromatic number is 2, and its diameter is $n$.",
       "concepts": [
         "Hypercube graph",
         "Bipartite graph",

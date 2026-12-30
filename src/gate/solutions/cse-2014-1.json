@@ -3710,7 +3710,7 @@
       "verification": "Structure $N = 2^{2^{2^4}}$; two logs remove two exponent levels, leaving $2^4 = 16$."
     },
     "cse-2014-1-cs-51": {
-      "approach": "The graph is the 12 × 12 king’s graph. Count horizontal, vertical and the two diagonal edge families separately.",
+      "approach": "Concept tested: **sum of degrees on a board**. The graph is the 12 × 12 king’s graph. Count horizontal, vertical and the two diagonal edge families separately.",
       "concepts": [
         "Edge counting",
         "Grid graphs"
@@ -3734,10 +3734,15 @@
         "number": 506,
         "matchesKey": true
       },
-      "verification": "Degree sum: 4 corners × 3 + 40 border × 5 + 100 interior × 8 $= 12 + 200 + 800 = 1012 = 2 \\times 506$."
+      "verification": "Degree sum: 4 corners × 3 + 40 border × 5 + 100 interior × 8 $= 12 + 200 + 800 = 1012 = 2 \\times 506$.",
+      "pitfalls": [
+        "Counting only the moves sideways and up, 264. The rule also allows both differences to be 1.",
+        "Counting one of the two diagonal directions only: 385.",
+        "Forgetting to divide the sum of the degrees, 1012, by 2."
+      ]
     },
     "cse-2014-1-cs-52": {
-      "approach": "Use Havel–Hakimi, or spot that three degree-3 vertices need three neighbours each among only four non-isolated vertices.",
+      "approach": "Concept tested: **is it a degree sequence**. Use Havel–Hakimi, or spot that three degree-3 vertices need three neighbours each among only four non-isolated vertices.",
       "concepts": [
         "Degree sequences",
         "Havel–Hakimi"

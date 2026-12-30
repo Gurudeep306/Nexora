@@ -30,6 +30,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   logic: lazy(() => import('./logic/LogicFigure.tsx').then((m) => ({ default: m.LogicFigure }))),
   world: lazy(() => import('./logic/WorldFigure.tsx').then((m) => ({ default: m.WorldFigure }))),
   group: lazy(() => import('./groups/GroupFigure.tsx').then((m) => ({ default: m.GroupFigure }))),
+  graph: lazy(() => import('./graphs/GraphFigure.tsx').then((m) => ({ default: m.GraphFigure }))),
   discrete: lazy(() => import('./sets/SetsFigure.tsx').then((m) => ({ default: m.SetsFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }

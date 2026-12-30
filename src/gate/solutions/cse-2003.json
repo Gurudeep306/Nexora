@@ -385,7 +385,7 @@
       ]
     },
     "cse-2003-cs-8": {
-      "approach": "Look at the two extreme effects of deleting one vertex: deleting an isolated vertex, and deleting the centre of a star.",
+      "approach": "Concept tested: **removing a vertex**. Look at the two extreme effects of deleting one vertex: deleting an isolated vertex, and deleting the centre of a star.",
       "concepts": [
         "Connected components",
         "Cut vertex"
@@ -433,7 +433,11 @@
           "reason": "Removing an isolated vertex gives $k - 1 < k + 1$."
         }
       ],
-      "verification": "Path $a - b - c$ ($n=3, k=1$): remove $b$ → 2 = $n-1$; three isolated vertices ($k=3$): remove one → 2 = $k-1$."
+      "verification": "Path $a - b - c$ ($n=3, k=1$): remove $b$ → 2 = $n-1$; three isolated vertices ($k=3$): remove one → 2 = $k-1$.",
+      "pitfalls": [
+        "Choosing B: that range belongs to removing or adding an edge.",
+        "Forgetting the isolated vertex, whose removal makes the number of pieces smaller."
+      ]
     },
     "cse-2003-cs-9": {
       "approach": "Concept tested: decoding 8-bit 2's complement and divisibility of values. Decode the divisor and each option, then test divisibility as integers.",
@@ -2192,7 +2196,7 @@
       ]
     },
     "cse-2003-cs-36": {
-      "approach": "Pair vertex by vertex: the first unmatched vertex has 5 choices of partner, the next unmatched one 3, then 1.",
+      "approach": "Concept tested: **count perfect matchings by asking one vertex**. Pair vertex by vertex: the first unmatched vertex has 5 choices of partner, the next unmatched one 3, then 1.",
       "concepts": [
         "Perfect matching",
         "Complete graph",
@@ -2245,7 +2249,11 @@
           "reason": "60 = 6!/12 over-counts."
         }
       ],
-      "verification": "Both counting methods give 15."
+      "verification": "Both counting methods give 15.",
+      "pitfalls": [
+        "Counting ordered pairs of partners: $\\binom62\\binom42\\binom22 = 90$ counts every matching $3! = 6$ times.",
+        "Mixing up with Hamiltonian cycles of $K_6$, of which there are 60."
+      ]
     },
     "cse-2003-cs-37": {
       "approach": "Concept tested: **image of a preimage**. h is the preimage and g the image map, so g(h(D)) = f(f⁻¹(D)) = D ∩ f(A), always a subset of D.",
@@ -2414,7 +2422,7 @@
       "shortcut": "Every letter has a code of at least 1, and the first letter sits on the prime 2. So the code of a string is always **even**: A and C fall. In D the prime 3 is skipped outside. B is left, and $8 = 2^3$ is the string `a`.\n\n- **Works when:** you use it only to cross options out.\n- **Fails when:** you accept a number because it is even. $10 = 2 \\cdot 5$ is even and skips 3, so $2^{10}\\,3^{10}\\,5^{10}$ is no code."
     },
     "cse-2003-cs-40": {
-      "approach": "Handshake lemma: if every vertex had degree ≥ 6, then 2|E| ≥ 6|V|, contradicting |E| ≤ 3|V| − 6.",
+      "approach": "Concept tested: **too many edges if every degree is large**. Handshake lemma: if every vertex had degree ≥ 6, then 2|E| ≥ 6|V|, contradicting |E| ≤ 3|V| − 6.",
       "concepts": [
         "Handshake lemma",
         "Planar graph edge bound"
@@ -2462,7 +2470,11 @@
           "reason": "Impossible by the degree-sum argument."
         }
       ],
-      "verification": "Examples realise 3, 4 and 5 with equality in the bound."
+      "verification": "Examples realise 3, 4 and 5 with equality in the bound.",
+      "pitfalls": [
+        "Assuming that the graph is planar. Only the inequality is given, and only the inequality is needed.",
+        "Choosing 5: the icosahedron has 12 vertices, 30 edges and all degrees 5, so 5 is possible."
+      ]
     },
     "cse-2003-cs-41": {
       "approach": "Because column 3 = −4 × column 2, set w = y − 4z. The system becomes 3 equations in (x, w); it is consistent for exactly one α, and then z is free ⇒ infinitely many solutions.",

@@ -1,0 +1,81 @@
+{
+ "kind": "graph",
+ "view": "walk",
+ "title": "Every edge once",
+ "hint": "Tap a neighbour to walk there. Tap a start to begin elsewhere.",
+ "items": [
+  {
+   "name": "Königsberg",
+   "names": "N S I O",
+   "edges": "NI NI SI SI NO SO IO",
+   "at": [
+    [
+     130,
+     44
+    ],
+    [
+     130,
+     236
+    ],
+    [
+     96,
+     140
+    ],
+    [
+     280,
+     140
+    ]
+   ],
+   "mode": "edges",
+   "start": 0
+  },
+  {
+   "name": "The house",
+   "names": "A B C D E",
+   "edges": "AB BC CD AD AC BD DE CE",
+   "at": [
+    [
+     80,
+     250
+    ],
+    [
+     240,
+     250
+    ],
+    [
+     240,
+     120
+    ],
+    [
+     80,
+     120
+    ],
+    [
+     160,
+     30
+    ]
+   ],
+   "mode": "edges",
+   "start": 0
+  },
+  {
+   "name": "All of five",
+   "make": "K5",
+   "mode": "edges",
+   "start": 0
+  },
+  {
+   "name": "All of four",
+   "make": "K4",
+   "mode": "edges",
+   "start": 0
+  },
+  {
+   "name": "2007: C, with 7",
+   "make": "C7",
+   "not": true,
+   "mode": "edges",
+   "start": 0
+  }
+ ]
+}

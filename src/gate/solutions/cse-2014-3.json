@@ -4142,7 +4142,7 @@
       "verification": "Cayley table of $\\{e,x,y,xy\\}$ closes: $x\\cdot xy=y$, $y\\cdot xy=x$, $xy\\cdot xy=e$."
     },
     "cse-2014-3-cs-51": {
-      "approach": "Each component of a forest is a tree; a tree on $n_i$ vertices has $n_i-1$ edges. Sum over the $k$ trees.",
+      "approach": "Concept tested: **edges of a forest**. Each component of a forest is a tree; a tree on $n_i$ vertices has $n_i-1$ edges. Sum over the $k$ trees.",
       "concepts": [
         "Forest",
         "Tree edge count"
@@ -4190,10 +4190,14 @@
           "reason": "Wrong — $n-k+1$ gives $n$ edges for a single tree, which would force a cycle."
         }
       ],
-      "verification": "Forest of a 3-vertex path plus 2 isolated vertices: $n=5,k=3$, edges $=2=5-3$."
+      "verification": "Forest of a 3-vertex path plus 2 isolated vertices: $n=5,k=3$, edges $=2=5-3$.",
+      "pitfalls": [
+        "Choosing $n - k + 1$: test it with a single tree, $k = 1$. It would give $n$ edges.",
+        "Dividing $n$ by $k$: the trees need not have the same size."
+      ]
     },
     "cse-2014-3-cs-52": {
-      "approach": "Euler: $f=e-n+2$ for a connected planar graph. With $\\delta\\ge3$, the handshake lemma gives $2e\\ge3n$, so $f\\ge\\tfrac{3n}{2}-n+2=\\tfrac n2+2$ in every embedding.",
+      "approach": "Concept tested: **degrees at least 3 force many faces**. Euler: $f=e-n+2$ for a connected planar graph. With $\\delta\\ge3$, the handshake lemma gives $2e\\ge3n$, so $f\\ge\\tfrac{3n}{2}-n+2=\\tfrac n2+2$ in every embedding.",
       "concepts": [
         "Euler's formula",
         "Handshake lemma"

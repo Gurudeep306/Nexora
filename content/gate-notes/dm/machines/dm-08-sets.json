@@ -1,0 +1,59 @@
+{
+ "kind": "graph",
+ "view": "set",
+ "title": "Independent set and cover: two sides of one choice",
+ "hint": "Tap vertices to choose them.",
+ "items": [
+  {
+   "name": "2008: chain of nine",
+   "make": "P9"
+  },
+  {
+   "name": "2022: Petersen",
+   "make": "petersen"
+  },
+  {
+   "name": "2026: a busy vertex",
+   "names": "A B C D E F G",
+   "edges": "AB AC AD AE EF EG",
+   "at": [
+    [
+     110,
+     140
+    ],
+    [
+     40,
+     50
+    ],
+    [
+     30,
+     150
+    ],
+    [
+     50,
+     240
+    ],
+    [
+     210,
+     140
+    ],
+    [
+     284,
+     60
+    ],
+    [
+     284,
+     220
+    ]
+   ]
+  },
+  {
+   "name": "Cube",
+   "make": "Q3"
+  },
+  {
+   "name": "Cycle of seven",
+   "make": "C7"
+  }
+ ]
+}

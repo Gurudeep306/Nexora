@@ -1,0 +1,82 @@
+{
+ "kind": "graph",
+ "view": "matrix",
+ "title": "The matrix counts walks",
+ "hint": "Tap a number to see its walks. Tap two vertices to join or cut them.",
+ "items": [
+  {
+   "name": "Triangle with a tail",
+   "names": "A B C D",
+   "edges": "AB BC AC CD",
+   "at": [
+    [
+     60,
+     70
+    ],
+    [
+     60,
+     210
+    ],
+    [
+     170,
+     140
+    ],
+    [
+     280,
+     140
+    ]
+   ],
+   "pick": [
+    2,
+    2
+   ],
+   "k": 2
+  },
+  {
+   "name": "2022: triangles",
+   "make": "K4",
+   "pick": [
+    0,
+    0
+   ],
+   "k": 3
+  },
+  {
+   "name": "2022: two pieces",
+   "names": "A B C D",
+   "edges": "AB CD",
+   "at": [
+    [
+     70,
+     70
+    ],
+    [
+     70,
+     210
+    ],
+    [
+     250,
+     70
+    ],
+    [
+     250,
+     210
+    ]
+   ],
+   "pick": [
+    0,
+    2
+   ],
+   "k": 3
+  },
+  {
+   "name": "Cycle of five",
+   "make": "C5",
+   "pick": [
+    0,
+    2
+   ],
+   "k": 2
+  }
+ ]
+}

@@ -686,7 +686,7 @@
       "verification": "Example $f = x^{11} + x^{10}$: $f(x)+f(-x) = 2x^{10}$ (degree 10); $g = 11x^{10}+10x^9$, $g(x)-g(-x) = 20x^9$ (degree 9). ✓"
     },
     "cse-2016-2-cs-3": {
-      "approach": "This is the Four Colour Theorem: every planar graph is 4-colourable, and $K_4$ (planar) needs 4 colours, so 4 is both sufficient and necessary.",
+      "approach": "Concept tested: **the four colour theorem**. This is the Four Colour Theorem: every planar graph is 4-colourable, and $K_4$ (planar) needs 4 colours, so 4 is both sufficient and necessary.",
       "concepts": [
         "Four Colour Theorem",
         "Chromatic number",
@@ -1865,7 +1865,7 @@
       "verification": "predlib: A, B, C valid up to size 3; D refuted on size 2."
     },
     "cse-2016-2-cs-28": {
-      "approach": "Model compounds as vertices and reactions as edges; the handshake lemma forces the degree sum in $U\\setminus S$ to be odd.",
+      "approach": "Concept tested: **parity of the odd vertices**. Model compounds as vertices and reactions as edges; the handshake lemma forces the degree sum in $U\\setminus S$ to be odd.",
       "concepts": [
         "Handshaking lemma",
         "Degree parity"
@@ -1921,7 +1921,11 @@
           "reason": "II is always true."
         }
       ],
-      "verification": "Number of odd-degree vertices overall is even: 9 in $S$ ⇒ an odd number in $U\\setminus S$, hence ≥ 1."
+      "verification": "Number of odd-degree vertices overall is even: 9 in $S$ ⇒ an odd number in $U\\setminus S$, hence ≥ 1.",
+      "pitfalls": [
+        "Choosing I. The 9 odd vertices need **one** more odd vertex, not fourteen.",
+        "Forgetting that reacting is mutual. Only then is the graph undirected and the sum of the degrees even."
+      ]
     },
     "cse-2016-2-cs-29": {
       "approach": "Concept tested: **a large power modulo a prime**. Use $13\\equiv -4\\pmod{17}$; its powers cycle quickly ($(-4)^2=16\\equiv-1$), so reduce the exponent mod 4.",

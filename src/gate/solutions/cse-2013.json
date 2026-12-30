@@ -1929,7 +1929,7 @@
       "verification": "Error formula for $x^2$ gives exactly $9+0.045$, matching the direct sum."
     },
     "cse-2013-cs-24": {
-      "approach": "Use linearity of expectation: each of the $\\binom{8}{3}$ vertex triples forms a triangle independently with probability $(1/2)^3$.",
+      "approach": "Concept tested: **expected number of triangles**. Use linearity of expectation: each of the $\\binom{8}{3}$ vertex triples forms a triangle independently with probability $(1/2)^3$.",
       "concepts": [
         "Linearity of expectation",
         "Random graphs",
@@ -1984,7 +1984,7 @@
       "verification": "Indicator variables need no independence between triples; linearity holds regardless."
     },
     "cse-2013-cs-25": {
-      "approach": "Handshaking lemma: the degree sum is $2|E|$, hence even, and so the number of odd-degree vertices must be even.",
+      "approach": "Concept tested: **the handshake lemma**. Handshaking lemma: the degree sum is $2|E|$, hence even, and so the number of odd-degree vertices must be even.",
       "concepts": [
         "Handshaking lemma",
         "Vertex degree"
@@ -2032,10 +2032,14 @@
           "reason": "Both are true."
         }
       ],
-      "verification": "Check on a path $a-b-c$: degrees 1,2,1 — sum 4 (even), two odd vertices (even)."
+      "verification": "Check on a path $a-b-c$: degrees 1,2,1 — sum 4 (even), two odd vertices (even).",
+      "pitfalls": [
+        "Thinking that a loop breaks Q. A loop adds 2 to the degree of its vertex, so the sum stays even.",
+        "Reading P as ‘the number of vertices is even’. Only the odd ones are counted."
+      ]
     },
     "cse-2013-cs-26": {
-      "approach": "Test each claim with the smallest counterexample: a cycle maps to a cycle; $K_4$, a star $K_{1,3}$ and the planar star $K_{1,5}$ break Q, S and R.",
+      "approach": "Concept tested: **line graphs of small cases**. Test each claim with the smallest counterexample: a cycle maps to a cycle; $K_4$, a star $K_{1,3}$ and the planar star $K_{1,5}$ break Q, S and R.",
       "concepts": [
         "Line graph",
         "Planarity",

@@ -4213,7 +4213,7 @@
       }
     },
     "cse-2026-2-cs-26": {
-      "approach": "The Jaccard coefficient is $\\frac{|T_1 \\cap T_2|}{|T_1 \\cup T_2|} \\ge 0$, with equality iff the two trees share no edge. So the question is whether $K_n$ ($n > 4$) has two **edge-disjoint** spanning trees — exhibit them.",
+      "approach": "Concept tested: **two spanning trees without a common edge**. The Jaccard coefficient is $\\frac{|T_1 \\cap T_2|}{|T_1 \\cup T_2|} \\ge 0$, with equality iff the two trees share no edge. So the question is whether $K_n$ ($n > 4$) has two **edge-disjoint** spanning trees — exhibit them.",
       "concepts": [
         "Spanning tree has n − 1 edges",
         "Edge-disjoint spanning trees",

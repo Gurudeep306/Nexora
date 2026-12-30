@@ -1,0 +1,50 @@
+{
+ "kind": "graph",
+ "view": "rule",
+ "title": "How many pieces?",
+ "hint": "Change the size and look at the pieces.",
+ "items": [
+  {
+   "name": "1997: 8 or 12 apart",
+   "rule": "steps",
+   "steps": [
+    8,
+    12
+   ],
+   "n": 24,
+   "from": 16,
+   "to": 36,
+   "pick": "1",
+   "about": "The vertices are the numbers 1 to n. Two are joined when they are 8 or 12 apart."
+  },
+  {
+   "name": "2000: differ in two",
+   "rule": "differ",
+   "k": 2,
+   "n": 3,
+   "from": 2,
+   "to": 5,
+   "pick": "12",
+   "about": "The vertices are the subsets of {1, …, n}. Two are joined when exactly two elements are in one of them but not in the other."
+  },
+  {
+   "name": "2006: share two",
+   "rule": "share",
+   "k": 2,
+   "n": 4,
+   "from": 3,
+   "to": 5,
+   "pick": "123",
+   "about": "The vertices are the subsets of {1, …, n}. Two are joined when they have exactly two elements in common."
+  },
+  {
+   "name": "2018: neighbours swap",
+   "rule": "permute",
+   "n": 4,
+   "from": 3,
+   "to": 4,
+   "pick": "abcd",
+   "about": "The vertices are the orders of n letters. Two are joined when one swap of neighbouring letters leads from one to the other."
+  }
+ ]
+}

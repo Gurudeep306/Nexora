@@ -1,0 +1,156 @@
+{
+ "kind": "graph",
+ "view": "colour",
+ "title": "Neighbours in different colours",
+ "hint": "Tap a vertex: it takes the smallest free colour.",
+ "items": [
+  {
+   "name": "2004",
+   "names": "T B L R a b c d",
+   "edges": "LT LB La Lc RT RB Rb Rd Ta Tb Bc Bd ab bd cd ac",
+   "at": [
+    [
+     160,
+     24
+    ],
+    [
+     160,
+     256
+    ],
+    [
+     26,
+     140
+    ],
+    [
+     294,
+     140
+    ],
+    [
+     122,
+     100
+    ],
+    [
+     198,
+     100
+    ],
+    [
+     122,
+     180
+    ],
+    [
+     198,
+     180
+    ]
+   ]
+  },
+  {
+   "name": "2018",
+   "names": "a b c d e f",
+   "edges": "ab ac ae bc bd bf cd ce df ef",
+   "at": [
+    [
+     36,
+     40
+    ],
+    [
+     36,
+     240
+    ],
+    [
+     112,
+     140
+    ],
+    [
+     208,
+     140
+    ],
+    [
+     284,
+     40
+    ],
+    [
+     284,
+     240
+    ]
+   ]
+  },
+  {
+   "name": "2024",
+   "names": "1 2 3 4 5 6 7 8",
+   "edges": "12 23 34 45 56 67 78 18 38 47 16 25 14 27 58 36",
+   "at": [
+    [
+     116,
+     33
+    ],
+    [
+     204,
+     33
+    ],
+    [
+     267,
+     96
+    ],
+    [
+     267,
+     184
+    ],
+    [
+     204,
+     247
+    ],
+    [
+     116,
+     247
+    ],
+    [
+     53,
+     184
+    ],
+    [
+     53,
+     96
+    ]
+   ]
+  },
+  {
+   "name": "2022: Petersen",
+   "make": "petersen"
+  },
+  {
+   "name": "Wheel of five",
+   "make": "W5"
+  },
+  {
+   "name": "Greedy trap",
+   "names": "A P B Q C R",
+   "edges": "AQ AR BP BR CP CQ",
+   "at": [
+    [
+     60,
+     50
+    ],
+    [
+     260,
+     50
+    ],
+    [
+     60,
+     140
+    ],
+    [
+     260,
+     140
+    ],
+    [
+     60,
+     230
+    ],
+    [
+     260,
+     230
+    ]
+   ]
+  }
+ ]
+}

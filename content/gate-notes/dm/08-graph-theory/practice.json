@@ -1,0 +1,3019 @@
+[
+ {
+  "id": "nx-dm-08-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A graph has 31 edges, 4 vertices of degree 5, 6 of degree 3, and all others have degree 2. How many vertices does it have?",
+  "answer": 22,
+  "solution": [
+   "The sum of the degrees is $2 \\cdot 31 = 62$.",
+   "$4 \\cdot 5 + 6 \\cdot 3 = 38$, so 24 is left for the vertices of degree 2: 12 of them.",
+   "$4 + 6 + 12 = 22$."
+  ],
+  "concept": "Sum of degrees = twice the edges.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "Those are only the vertices of degree 2."
+   },
+   {
+    "answer": 10,
+    "why": "Those are only the vertices that are named."
+   }
+  ],
+  "blocks": [
+   "trick-handshake",
+   "ex-hs-mixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "For which $n$ is there a simple graph on $n$ vertices in which every vertex has degree 5?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$n = 5$"
+   },
+   {
+    "l": "B",
+    "t": "$n = 12$"
+   },
+   {
+    "l": "C",
+    "t": "$n = 13$"
+   },
+   {
+    "l": "D",
+    "t": "$n = 7$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each vertex needs 5 others: $n \\ge 6$.",
+   "$5n = 2|E|$ is even, so $n$ is even.",
+   "Of the options only 12 fulfils both. (Put 12 vertices in a ring, join each with the next two on both sides and with the one opposite.)"
+  ],
+  "concept": "$n$ and $d$ cannot both be odd.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only four others are there."
+   },
+   {
+    "answer": "C",
+    "why": "$5 \\cdot 13$ is odd."
+   },
+   {
+    "answer": "D",
+    "why": "$5 \\cdot 7$ is odd."
+   }
+  ],
+  "blocks": [
+   "degree-bounds",
+   "ex-dq-regular"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many simple graphs on the labelled vertices $1, 2, 3, 4$ have exactly 3 edges?",
+  "answer": 20,
+  "solution": [
+   "There are $\\binom{4}{2} = 6$ pairs.",
+   "Choose 3 of them: $\\binom{6}{3} = 20$."
+  ],
+  "concept": "Pairs first, then choose the edges among them.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "That is the number of all graphs, $2^6$."
+   },
+   {
+    "answer": 4,
+    "why": "$\\binom{4}{3}$ chooses vertices, not edges."
+   }
+  ],
+  "blocks": [
+   "count-graphs",
+   "ex-ct-exact"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which list is the degree sequence of a simple graph?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$4, 3, 3, 2, 1$"
+   },
+   {
+    "l": "B",
+    "t": "$5, 3, 2, 2, 2$"
+   },
+   {
+    "l": "C",
+    "t": "$4, 4, 3, 2, 1$"
+   },
+   {
+    "l": "D",
+    "t": "$4, 3, 3, 2, 2$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A: the sum 13 is odd.",
+   "B: 5 neighbours among 4 others.",
+   "C: two vertices of degree 4 are joined to all, so nobody can have degree 1.",
+   "D: take 4 away: $2, 2, 1, 1$. Then $1, 0, 1$. Then all 0."
+  ],
+  "concept": "Three quick looks, then the steps of Havel and Hakimi.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The sum is odd."
+   },
+   {
+    "answer": "B",
+    "why": "5 is too large for 5 vertices."
+   },
+   {
+    "answer": "C",
+    "why": "The sum is even, but that is not enough."
+   }
+  ],
+  "blocks": [
+   "trick-quick",
+   "havel-hakimi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the largest number of edges in a bipartite graph with 17 vertices?",
+  "answer": 72,
+  "solution": [
+   "The two groups should be as equal as possible: 8 and 9.",
+   "$8 \\cdot 9 = 72$, which is $\\frac{289}{4} = 72.25$ rounded down."
+  ],
+  "concept": "Equal groups give the largest product.",
+  "common_wrong": [
+   {
+    "answer": 136,
+    "why": "That is $\\binom{17}{2}$, without the two groups."
+   },
+   {
+    "answer": 16,
+    "why": "That is a star, 1 and 16."
+   }
+  ],
+  "blocks": [
+   "bipartite-max"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The vertices are the subsets of $\\{1, 2, \\dots, 6\\}$. Two are adjacent if they differ in exactly 3 elements. How many edges are there?",
+  "answer": 640,
+  "solution": [
+   "A neighbour is found by choosing the 3 elements that change: $\\binom{6}{3} = 20$, for every vertex.",
+   "$2^6 = 64$ vertices: $\\frac{64 \\cdot 20}{2} = 640$."
+  ],
+  "concept": "Differ in $k$ elements: degree $\\binom{n}{k}$.",
+  "common_wrong": [
+   {
+    "answer": 1280,
+    "why": "Each edge is counted from both ends. Divide by 2."
+   },
+   {
+    "answer": 20,
+    "why": "That is the degree."
+   }
+  ],
+  "blocks": [
+   "trick-rule",
+   "handshake"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$A$ is the adjacency matrix of the complete graph $K_5$. What is the trace of $A^3$?",
+  "answer": 60,
+  "solution": [
+   "$K_5$ has $\\binom{5}{3} = 10$ triangles.",
+   "Each is counted 6 times: 3 starts, 2 directions."
+  ],
+  "concept": "Trace of $A^3$ = 6 · triangles.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is the number of triangles."
+   },
+   {
+    "answer": 30,
+    "why": "Only the starts are counted, not the two directions."
+   }
+  ],
+  "blocks": [
+   "walks",
+   "proof-walks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ is a simple graph with 9 vertices, and every vertex has degree 3 or 4. Which statements are certain? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "At least one vertex has degree 4."
+   },
+   {
+    "l": "B",
+    "t": "At least one vertex has degree 3."
+   },
+   {
+    "l": "C",
+    "t": "There are at least 14 edges."
+   },
+   {
+    "l": "D",
+    "t": "There are at most 17 edges."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The number of vertices of degree 3 is even, so it is 0, 2, 4, 6 or 8.",
+   "A: then at least one of the 9 is left with degree 4.",
+   "B: all 9 may have degree 4.",
+   "C: at least $\\frac{8 \\cdot 3 + 4}{2} = 14$ edges.",
+   "D: with all degrees 4 there are 18 edges."
+  ],
+  "concept": "The number of odd vertices is even.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Zero is an even number, too."
+   },
+   {
+    "answer": "D",
+    "why": "$\\frac{9 \\cdot 4}{2} = 18$."
+   }
+  ],
+  "blocks": [
+   "handshake",
+   "degree-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a random graph on 6 vertices each edge is there with probability $\\frac12$, independently. What is the expected number of paths with 2 edges? (Such a path is a middle vertex and two of its neighbours.)",
+  "answer": 15,
+  "solution": [
+   "Choose the middle: 6. Choose two others: $\\binom{5}{2} = 10$. So 60 possible paths.",
+   "Each needs two edges: probability $\\frac14$.",
+   "$60 \\cdot \\frac14 = 15$."
+  ],
+  "concept": "Count the places, times the chance for one.",
+  "common_wrong": [
+   {
+    "answer": 7.5,
+    "why": "That is the expected number of edges."
+   },
+   {
+    "answer": 30,
+    "why": "The two ends were counted in both orders."
+   }
+  ],
+  "blocks": [
+   "random-intuition",
+   "ex-rm-expected"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-01-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Subsets of $\\{1, \\dots, 8\\}$ are adjacent if they share exactly one element. Which sets have the largest number of neighbours? (A set may not be joined to itself.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "the sets with 1 element"
+   },
+   {
+    "l": "B",
+    "t": "the sets with 1 and with 2 elements, equally"
+   },
+   {
+    "l": "C",
+    "t": "the sets with 2 elements"
+   },
+   {
+    "l": "D",
+    "t": "the sets with 4 elements"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A set of size $k$ has $k \\cdot 2^{8-k}$ sets that share exactly one element with it.",
+   "$k = 1$: $128$, but the set itself is among them, so 127. $k = 2$: $2 \\cdot 64 = 128$. $k = 3$: $3 \\cdot 32 = 96$.",
+   "The largest number is 128, for $k = 2$."
+  ],
+  "concept": "Choose the common part inside, then anything outside; watch for the set itself.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "128 minus the set itself: 127."
+   },
+   {
+    "answer": "B",
+    "why": "Then $1 \\cdot 128 - 1 < 128$."
+   },
+   {
+    "answer": "D",
+    "why": "$4 \\cdot 16 = 64$."
+   }
+  ],
+  "blocks": [
+   "trick-rule",
+   "rule-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A simple graph has 8 vertices and 11 edges. How many edges does its complement have?",
+  "answer": 17,
+  "solution": [
+   "All pairs: $\\binom{8}{2} = 28$.",
+   "$28 - 11 = 17$."
+  ],
+  "concept": "Graph and complement share out all pairs.",
+  "common_wrong": [
+   {
+    "answer": 45,
+    "why": "$8 \\cdot 7 - 11$ counts every pair twice."
+   },
+   {
+    "answer": 25,
+    "why": "That uses $\\binom{9}{2}$."
+   }
+  ],
+  "blocks": [
+   "complement-counts",
+   "ex-cp-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which degree sequence belongs to two graphs that are **not** isomorphic?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$2, 2, 2, 2$"
+   },
+   {
+    "l": "B",
+    "t": "$3, 3, 3, 3$"
+   },
+   {
+    "l": "C",
+    "t": "$2, 2, 2, 2, 2, 2$"
+   },
+   {
+    "l": "D",
+    "t": "$1, 1, 1, 1$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: only $C_4$.",
+   "B: only $K_4$.",
+   "C: $C_6$ and two separate triangles.",
+   "D: only two separate edges."
+  ],
+  "concept": "Equal degrees do not prove isomorphism.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Four vertices of degree 2 can only form one ring."
+   },
+   {
+    "answer": "B",
+    "why": "Everybody is joined to everybody."
+   }
+  ],
+  "blocks": [
+   "trick-invariants",
+   "ex-is-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In how many ways can the cycle $C_6$ be mapped onto itself by an isomorphism?",
+  "answer": 12,
+  "solution": [
+   "The image of a first vertex: 6 choices.",
+   "The image of its neighbour: one of 2 neighbours. Then all others are fixed.",
+   "$6 \\cdot 2 = 12$: 6 turns and 6 flips."
+  ],
+  "concept": "$C_n$ has $2n$ symmetries.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "Only the turns are counted."
+   },
+   {
+    "answer": 720,
+    "why": "$6!$ counts all pairings, most of which tear edges apart."
+   }
+  ],
+  "blocks": [
+   "copies",
+   "ex-is-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the complement of $K_{3,4}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$K_3$ and $K_4$, not joined to each other"
+   },
+   {
+    "l": "B",
+    "t": "$K_7$"
+   },
+   {
+    "l": "C",
+    "t": "$K_{4,3}$"
+   },
+   {
+    "l": "D",
+    "t": "seven vertices without edges"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "In $K_{3,4}$ all pairs from different sides are joined, and none inside a side.",
+   "So in the complement each side is complete, and nothing joins them: $K_3$ and $K_4$, with $3 + 6$ edges."
+  ],
+  "concept": "The complement of a complete bipartite graph is two complete graphs.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "They would be joined if an edge between the sides were missing."
+   },
+   {
+    "answer": "C",
+    "why": "Exactly the edges between the sides disappear."
+   }
+  ],
+  "blocks": [
+   "complement-intuition",
+   "complement-counts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A graph $G$ has the degrees $4, 3, 3, 2, 2$. How many edges does its line graph have?",
+  "answer": 14,
+  "solution": [
+   "At a vertex of degree $d$ there are $\\binom{d}{2}$ pairs of edges.",
+   "$6 + 3 + 3 + 1 + 1 = 14$."
+  ],
+  "concept": "Edges of $L(G)$: $\\sum \\binom{\\deg v}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is the number of vertices of $L(G)$."
+   },
+   {
+    "answer": 28,
+    "why": "Every pair was counted in both orders."
+   }
+  ],
+  "blocks": [
+   "line-counts",
+   "ex-ln-degrees"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ is a self-complementary graph with 9 vertices. Which statements are certain? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has 18 edges."
+   },
+   {
+    "l": "B",
+    "t": "It is connected."
+   },
+   {
+    "l": "C",
+    "t": "Every vertex has degree 4."
+   },
+   {
+    "l": "D",
+    "t": "It contains a cycle."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: $\\frac{9 \\cdot 8}{4} = 18$.",
+   "B: $G$ or $\\overline{G}$ is connected, and they are the same.",
+   "C: only if it is regular. The construction with the path $P_4$ gives other degrees.",
+   "D: 18 edges on 9 vertices are more than the 8 of a tree."
+  ],
+  "concept": "Half of all pairs, and connected.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "4 is only the average degree."
+   }
+  ],
+  "blocks": [
+   "self-comp",
+   "trick-self"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many graphs on the labelled vertices $1, 2, 3, 4, 5$ are paths through all five vertices?",
+  "answer": 60,
+  "solution": [
+   "Write the five numbers in a row: $5! = 120$ ways.",
+   "A row and its reverse are the same path: the path has 2 symmetries.",
+   "$\\frac{120}{2} = 60$."
+  ],
+  "concept": "Labelled copies = $n!$ over the number of symmetries.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "The path has no direction."
+   },
+   {
+    "answer": 12,
+    "why": "That is the number of cycles."
+   }
+  ],
+  "blocks": [
+   "copies",
+   "ex-sh-cycles"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$G$ has the degrees $5, 4, 3, 3, 2, 2, 1$. What are the degrees of $\\overline{G}$, in decreasing order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$6, 5, 5, 4, 4, 3, 2$"
+   },
+   {
+    "l": "B",
+    "t": "$5, 4, 3, 3, 2, 2, 1$"
+   },
+   {
+    "l": "C",
+    "t": "$4, 3, 3, 2, 2, 1, 0$"
+   },
+   {
+    "l": "D",
+    "t": "$5, 4, 4, 3, 3, 2, 1$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$n - 1 = 6$, so $d$ becomes $6 - d$: $1, 2, 3, 3, 4, 4, 5$.",
+   "In decreasing order: $5, 4, 4, 3, 3, 2, 1$."
+  ],
+  "concept": "Degree $d$ becomes $n - 1 - d$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That uses $7 - d$."
+   },
+   {
+    "answer": "B",
+    "why": "That is the list of $G$ itself."
+   },
+   {
+    "answer": "C",
+    "why": "That uses $5 - d$."
+   }
+  ],
+  "blocks": [
+   "complement-counts",
+   "ex-cp-degrees"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many simple graphs with 4 vertices and exactly 3 edges are there, if graphs that are isomorphic count once?",
+  "answer": 3,
+  "solution": [
+   "The three edges form a path, a star or a triangle (with one vertex left alone).",
+   "Their largest degrees are 2, 3 and 2; the triangle has a vertex of degree 0, the path has none."
+  ],
+  "concept": "Sort the shapes by the largest degree.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "$\\binom{6}{3}$ counts with names."
+   },
+   {
+    "answer": 2,
+    "why": "The triangle with a lonely vertex also has 4 vertices."
+   }
+  ],
+  "blocks": [
+   "shape-counts",
+   "ex-sh-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-02-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about $L(K_5)$ are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has 10 vertices."
+   },
+   {
+    "l": "B",
+    "t": "Every vertex has degree 6."
+   },
+   {
+    "l": "C",
+    "t": "Its complement is the Petersen graph."
+   },
+   {
+    "l": "D",
+    "t": "It is a complete graph."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: $K_5$ has 10 edges.",
+   "B: $4 + 4 - 2 = 6$.",
+   "C: edges of $K_5$ are pairs of numbers. In $L(K_5)$ two pairs are joined if they share a number, in the Petersen graph if they do not.",
+   "D: $\\frac{10 \\cdot 6}{2} = 30$ edges, but $K_{10}$ has 45."
+  ],
+  "concept": "$L(K_n)$: pairs of numbers, joined when they share one.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The edges 12 and 34 share no end."
+   }
+  ],
+  "blocks": [
+   "line-counts",
+   "trick-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The vertices are $1, 2, \\dots, 50$. Two are adjacent if they are 6 or 9 apart. How many components does the graph have?",
+  "answer": 3,
+  "solution": [
+   "Every step changes the number by a multiple of $\\gcd(6, 9) = 3$: at least 3 pieces.",
+   "$50 \\ge 6 + 9 - 3$, so there is room for all moves: exactly 3."
+  ],
+  "concept": "Two step sizes: the gcd counts the pieces.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "9 is not a multiple of 6, so pieces with steps of 6 join up."
+   },
+   {
+    "answer": 1,
+    "why": "The rest modulo 3 never changes."
+   }
+  ],
+  "blocks": [
+   "gcd-pieces",
+   "ex-pc-gcd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the smallest $m$ such that **every** simple graph with 15 vertices and $m$ edges is connected?",
+  "options": [
+   {
+    "l": "A",
+    "t": "91"
+   },
+   {
+    "l": "B",
+    "t": "92"
+   },
+   {
+    "l": "C",
+    "t": "14"
+   },
+   {
+    "l": "D",
+    "t": "105"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Not connected is possible with up to $\\binom{14}{2} = 91$ edges: $K_{14}$ and a single vertex.",
+   "So 92 edges are needed."
+  ],
+  "concept": "One more than the most edges of a graph in two pieces.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "With 91 edges, $K_{14}$ and a single vertex is a counterexample."
+   },
+   {
+    "answer": "C",
+    "why": "14 edges **can** make it connected, but do not force it."
+   },
+   {
+    "answer": "D",
+    "why": "105 are all edges; fewer suffice."
+   }
+  ],
+  "blocks": [
+   "trick-bounds",
+   "ex-eb-force"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A simple graph has 11 vertices and 4 components. How many edges can it have at most?",
+  "answer": 28,
+  "solution": [
+   "Three single vertices and one complete piece with 8.",
+   "$\\binom{8}{2} = 28$."
+  ],
+  "concept": "$\\binom{n-k+1}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is the smallest number."
+   },
+   {
+    "answer": 21,
+    "why": "$\\binom{7}{2}$ forgets the $+1$."
+   }
+  ],
+  "blocks": [
+   "edge-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "One **edge** is removed from a graph with $k$ components. The number of components is then",
+  "options": [
+   {
+    "l": "A",
+    "t": "$k - 1$ or $k$"
+   },
+   {
+    "l": "B",
+    "t": "always $k + 1$"
+   },
+   {
+    "l": "C",
+    "t": "$k$ or $k + 1$"
+   },
+   {
+    "l": "D",
+    "t": "anything from $k - 1$ to $n - 1$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "If the edge lies on a cycle, nothing falls apart: $k$.",
+   "If it is a bridge, its piece breaks into two: $k + 1$."
+  ],
+  "concept": "An edge joins at most two pieces.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Removing an edge never makes pieces disappear."
+   },
+   {
+    "answer": "B",
+    "why": "That holds only for bridges."
+   },
+   {
+    "answer": "D",
+    "why": "That is the range for removing a vertex."
+   }
+  ],
+  "blocks": [
+   "remove",
+   "bridge-cycle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two copies of $K_4$ are joined by a path with 3 edges, whose ends are a vertex of the first and a vertex of the second copy. How many cut vertices does the graph have?",
+  "answer": 4,
+  "solution": [
+   "The path has 4 vertices: its two ends in the copies and two inner ones.",
+   "Removing any of them separates the two sides.",
+   "The other vertices of the copies are no cut vertices."
+  ],
+  "concept": "Ends of bridges are cut vertices unless they have degree 1.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The ends in the copies count as well."
+   },
+   {
+    "answer": 3,
+    "why": "3 is the number of bridges."
+   }
+  ],
+  "blocks": [
+   "trick-cutvertex",
+   "trap-bowtie"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for every connected simple graph with at least 3 vertices? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "If all degrees are even, there is no bridge."
+   },
+   {
+    "l": "B",
+    "t": "If there is a cut vertex, there is a bridge."
+   },
+   {
+    "l": "C",
+    "t": "If there is a bridge, there is a cut vertex."
+   },
+   {
+    "l": "D",
+    "t": "The vertex connectivity is at most the smallest degree."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: a bridge would leave a piece with exactly one odd vertex.",
+   "B: two triangles sharing a vertex.",
+   "C: one of the ends of the bridge has another neighbour. Removing that end cuts this neighbour off.",
+   "D: $\\kappa \\le \\lambda \\le \\delta$."
+  ],
+  "concept": "Bridges give cut vertices, not the other way round.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two triangles sharing one vertex are a counterexample."
+   }
+  ],
+  "blocks": [
+   "trap-bowtie",
+   "kappa-lambda",
+   "ex-br-even"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A graph with 13 vertices stays connected whenever any 3 edges are removed. How many edges does it have at least?",
+  "answer": 26,
+  "solution": [
+   "$\\lambda \\ge 4$, so every degree is at least 4.",
+   "$2|E| \\ge 13 \\cdot 4 = 52$.",
+   "26 are enough: put the vertices in a ring and join each with the next two on both sides."
+  ],
+  "concept": "$|E| \\ge \\frac{n\\lambda}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That uses degree 3. Then 3 edges can cut a vertex off."
+   },
+   {
+    "answer": 52,
+    "why": "Each edge has two ends."
+   }
+  ],
+  "blocks": [
+   "kappa-lambda",
+   "ex-kp-edges"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the diameter of $K_{3,5}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2"
+   },
+   {
+    "l": "B",
+    "t": "1"
+   },
+   {
+    "l": "C",
+    "t": "3"
+   },
+   {
+    "l": "D",
+    "t": "7"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Different sides: distance 1.",
+   "Same side: go over to the other side and back, distance 2."
+  ],
+  "concept": "In a complete bipartite graph everybody is at most two steps away.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two vertices of the same side are not adjacent."
+   },
+   {
+    "answer": "C",
+    "why": "Three steps are never needed."
+   },
+   {
+    "answer": "D",
+    "why": "That is the length of a longest path, not of a shortest one."
+   }
+  ],
+  "blocks": [
+   "ex-pc-diameter",
+   "terms-connectivity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The vertices are the 24 orders of the letters a, b, c, d. Two are adjacent if one comes from the other by moving three letters round in a ring (the fourth stays). How many components are there?",
+  "answer": 2,
+  "solution": [
+   "Moving three letters round is the same as two swaps. So the parity of the order stays along every edge: at least 2 pieces.",
+   "Moves of three letters produce every even order (12 of them). So exactly 2."
+  ],
+  "concept": "What stays along every edge splits the graph.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The parity never changes, so not everything can be reached."
+   },
+   {
+    "answer": 4,
+    "why": "The letter that stays may be another one in every move."
+   }
+  ],
+  "blocks": [
+   "trick-invariant",
+   "trap-parity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-03-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$G$ is connected with diameter 9. In $G_2$ two vertices are adjacent if their distance in $G$ is 1 or 2. What is the diameter of $G_2$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "9"
+   },
+   {
+    "l": "C",
+    "t": "18"
+   },
+   {
+    "l": "D",
+    "t": "5"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Nine steps are covered by $4$ double steps and one single step.",
+   "$\\lceil 9/2 \\rceil = 5$."
+  ],
+  "concept": "Halve and round up.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Four double steps cover only 8."
+   },
+   {
+    "answer": "B",
+    "why": "Two steps at once make the ways shorter."
+   },
+   {
+    "answer": "C",
+    "why": "Doubling is the wrong way."
+   }
+  ],
+  "blocks": [
+   "square-diameter",
+   "ex-kp-square"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the sum of the degrees of all vertices in a tree with 25 vertices?",
+  "answer": 48,
+  "solution": [
+   "24 edges.",
+   "Each has two ends: 48."
+  ],
+  "concept": "$2(n-1)$.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "That is the number of edges."
+   },
+   {
+    "answer": 50,
+    "why": "A tree has one edge less than vertices."
+   }
+  ],
+  "blocks": [
+   "leaves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which condition does **not** guarantee that a simple graph with $n \\ge 4$ vertices is a tree?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is connected and has $n - 1$ edges."
+   },
+   {
+    "l": "B",
+    "t": "It has no cycle and $n - 1$ edges."
+   },
+   {
+    "l": "C",
+    "t": "Between any two vertices there is exactly one path."
+   },
+   {
+    "l": "D",
+    "t": "It has $n - 1$ edges and no isolated vertex."
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A, B and C are three of the six ways to say tree.",
+   "D: a triangle and a separate edge have 5 vertices and 4 edges, and no isolated vertex."
+  ],
+  "concept": "Connected, no cycle, $n - 1$ edges: two are needed.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then every edge joined two pieces, so there is no cycle."
+   },
+   {
+    "answer": "B",
+    "why": "Then the number of pieces is $n - (n-1) = 1$."
+   },
+   {
+    "answer": "C",
+    "why": "A cycle would give two paths."
+   }
+  ],
+  "blocks": [
+   "tree-same",
+   "trick-two-of-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A forest has 40 vertices and 33 edges. How many trees does it consist of?",
+  "answer": 7,
+  "solution": [
+   "$|E| = n - k$.",
+   "$k = 40 - 33 = 7$."
+  ],
+  "concept": "Each tree has one edge less than vertices.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "$39 - 33 + 2$: only the difference to 40 counts."
+   },
+   {
+    "answer": 6,
+    "why": "$39 - 33$ is how many edges are missing for one tree."
+   }
+  ],
+  "blocks": [
+   "forest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A tree has one vertex of degree 5, two of degree 3, and all others have degree 1 or 2. How many leaves does it have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "5"
+   },
+   {
+    "l": "B",
+    "t": "7"
+   },
+   {
+    "l": "C",
+    "t": "9"
+   },
+   {
+    "l": "D",
+    "t": "11"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$n_1 = 2 + (5 - 2) + 2 \\cdot (3 - 2) = 7$.",
+   "The vertices of degree 2 play no role."
+  ],
+  "concept": "Leaves $= 2 + \\sum (d - 2)n_d$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The 2 at the start is forgotten."
+   },
+   {
+    "answer": "C",
+    "why": "Degree 5 gives 3 extra leaves, not 5."
+   },
+   {
+    "answer": "D",
+    "why": "The degrees are added as they are."
+   }
+  ],
+  "blocks": [
+   "leaves",
+   "ex-lf-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many spanning trees does $K_{2,4}$ have?",
+  "answer": 32,
+  "solution": [
+   "$m^{n-1} n^{m-1} = 2^3 \\cdot 4^1 = 32$.",
+   "By hand: each of the 4 vertices hangs at one of the two, and exactly one of them at both: $4 \\cdot 2^3 = 32$."
+  ],
+  "concept": "$K_{m,n}$ has $m^{n-1}n^{m-1}$ spanning trees.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "$2^4$: then the two vertices on the small side are not joined."
+   },
+   {
+    "answer": 1296,
+    "why": "That is $6^4$ for $K_6$."
+   }
+  ],
+  "blocks": [
+   "matrix-tree",
+   "ex-cy-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ is a connected simple graph with at least one cycle. Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every bridge of $G$ belongs to every spanning tree."
+   },
+   {
+    "l": "B",
+    "t": "Every edge of $G$ belongs to at least one spanning tree."
+   },
+   {
+    "l": "C",
+    "t": "Two different spanning trees differ in exactly one edge."
+   },
+   {
+    "l": "D",
+    "t": "All spanning trees have the same number of edges."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: without the bridge there is no way across.",
+   "B: start with this edge and add edges that close no cycle.",
+   "C: they can differ in many edges; in $K_4$ two can have no edge in common.",
+   "D: $n - 1$ for all."
+  ],
+  "concept": "Bridges are in every spanning tree, all other edges in some.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Only a single swap differs in one edge."
+   }
+  ],
+  "blocks": [
+   "fundamental",
+   "trap-bridge-span"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how many trees on the labelled vertices $1, 2, \\dots, 6$ is vertex 1 a leaf?",
+  "answer": 625,
+  "solution": [
+   "Vertex 1 is a leaf exactly if it does not occur in the code.",
+   "4 places with 5 choices each: $5^4 = 625$."
+  ],
+  "concept": "Leaves are the vertices missing in the code.",
+  "common_wrong": [
+   {
+    "answer": 1296,
+    "why": "$6^4$ are all trees."
+   },
+   {
+    "answer": 125,
+    "why": "$5^3$ is the number of trees on the other five; then 1 can hang at any of 5."
+   }
+  ],
+  "blocks": [
+   "cayley",
+   "ex-cy-degree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A tree on $1, \\dots, 8$ has the code $5, 2, 5, 5, 8, 2$. What is the degree of vertex 5?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "4"
+   },
+   {
+    "l": "D",
+    "t": "5"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "5 occurs three times.",
+   "Degree = number of times + 1 = 4."
+  ],
+  "concept": "$v$ occurs $\\deg(v) - 1$ times.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the degree of a vertex named once."
+   },
+   {
+    "answer": "B",
+    "why": "That is how often it occurs."
+   },
+   {
+    "answer": "D",
+    "why": "One is added, not two."
+   }
+  ],
+  "blocks": [
+   "cayley",
+   "check-prufer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "One edge is removed from $K_5$. How many spanning trees does the remaining graph have?",
+  "answer": 75,
+  "solution": [
+   "$K_5$ has $5^3 = 125$.",
+   "$2 \\cdot 5^2 = 50$ of them use the removed edge.",
+   "$125 - 50 = 75$."
+  ],
+  "concept": "$(n-2)n^{n-3}$.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "Those are the trees that are lost."
+   },
+   {
+    "answer": 124,
+    "why": "More than one tree uses the edge."
+   }
+  ],
+  "blocks": [
+   "trick-through-edge",
+   "ex-cy-edge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-04-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A directed graph has the vertices $1, \\dots, 6$ and an edge from $i$ to $j$ exactly if $i > j$. How many directed spanning trees with root 6 are there?",
+  "options": [
+   {
+    "l": "A",
+    "t": "120"
+   },
+   {
+    "l": "B",
+    "t": "24"
+   },
+   {
+    "l": "C",
+    "t": "720"
+   },
+   {
+    "l": "D",
+    "t": "1296"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Vertex 5 has 1 incoming edge, 4 has 2, 3 has 3, 2 has 4, 1 has 5.",
+   "$1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 = 120$."
+  ],
+  "concept": "One incoming edge for every vertex except the root.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is the answer for five vertices, as in 2022."
+   },
+   {
+    "answer": "C",
+    "why": "The root gets no incoming edge."
+   },
+   {
+    "answer": "D",
+    "why": "That counts undirected trees, $6^4$."
+   }
+  ],
+  "blocks": [
+   "arborescence",
+   "ex-cy-directed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "You want to draw all edges of $K_8$, each exactly once. How many times must you put the pen down on the paper at least?",
+  "answer": 4,
+  "solution": [
+   "All 8 degrees are 7: odd.",
+   "Every stroke has two ends: $\\frac{8}{2} = 4$ strokes."
+  ],
+  "concept": "$2k$ odd vertices need $k$ strokes.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Each stroke takes care of two odd vertices."
+   },
+   {
+    "answer": 1,
+    "why": "One stroke works with at most two odd vertices."
+   }
+  ],
+  "blocks": [
+   "strokes",
+   "ex-hi-strokes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which graph has an Euler circuit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$K_6$"
+   },
+   {
+    "l": "B",
+    "t": "$K_{4,6}$"
+   },
+   {
+    "l": "C",
+    "t": "the Petersen graph"
+   },
+   {
+    "l": "D",
+    "t": "the cube $Q_3$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: degree 5.",
+   "B: degrees 6 and 4, connected.",
+   "C: degree 3.",
+   "D: degree 3."
+  ],
+  "concept": "Connected and all degrees even.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$K_n$ needs an odd $n$."
+   },
+   {
+    "answer": "C",
+    "why": "All ten vertices are odd."
+   },
+   {
+    "answer": "D",
+    "why": "$Q_n$ needs an even $n$."
+   }
+  ],
+  "blocks": [
+   "euler",
+   "trick-euler"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many Hamiltonian cycles does $K_6$ with labelled vertices have? (Direction and starting point do not count.)",
+  "answer": 60,
+  "solution": [
+   "$\\frac{(6-1)!}{2} = \\frac{120}{2} = 60$."
+  ],
+  "concept": "$\\frac{(n-1)!}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "Both directions were counted."
+   },
+   {
+    "answer": 360,
+    "why": "$\\frac{6!}{2}$ counts every starting point."
+   }
+  ],
+  "blocks": [
+   "count-cycles"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which graph has **no** Hamiltonian cycle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$K_{4,4}$"
+   },
+   {
+    "l": "B",
+    "t": "$Q_4$"
+   },
+   {
+    "l": "C",
+    "t": "$K_{4,5}$"
+   },
+   {
+    "l": "D",
+    "t": "the complement of $C_6$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: equal sides, yes.",
+   "B: the Gray code.",
+   "C: sides of 4 and 5. A cycle would meet both sides equally often.",
+   "D: 6 vertices of degree $3 = \\frac{6}{2}$: Dirac."
+  ],
+  "concept": "A bipartite graph with unequal sides never has one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$K_{n,n}$ is Hamiltonian for $n \\ge 2$."
+   },
+   {
+    "answer": "B",
+    "why": "Every cube from $Q_2$ on has one."
+   },
+   {
+    "answer": "D",
+    "why": "It is the prism: walk round one triangle and back along the other."
+   }
+  ],
+  "blocks": [
+   "ham-necessary",
+   "trick-ham"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many cycles of length 5 does $K_7$ with labelled vertices have?",
+  "answer": 252,
+  "solution": [
+   "Choose the vertices: $\\binom{7}{5} = 21$.",
+   "On five vertices: $\\frac{4!}{2} = 12$ cycles.",
+   "$21 \\cdot 12 = 252$."
+  ],
+  "concept": "Choose, then $\\frac{(k-1)!}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 504,
+    "why": "Both directions were counted."
+   },
+   {
+    "answer": 21,
+    "why": "Five vertices carry 12 different cycles, not one."
+   }
+  ],
+  "blocks": [
+   "count-cycles",
+   "proof-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for $K_n$ with every **odd** $n \\ge 3$? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has an Euler circuit."
+   },
+   {
+    "l": "B",
+    "t": "It has a Hamiltonian cycle."
+   },
+   {
+    "l": "C",
+    "t": "Its edges split into $\\frac{n-1}{2}$ Hamiltonian cycles."
+   },
+   {
+    "l": "D",
+    "t": "It has edges that pair up all vertices."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: all degrees $n - 1$ are even.",
+   "B: go round through all vertices.",
+   "C: $\\frac{n(n-1)}{2}$ edges, $n$ per cycle, and such a split always exists.",
+   "D: with an odd number one vertex always stays alone."
+  ],
+  "concept": "Odd $n$: even degrees, but no perfect pairing.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Pairs use an even number of vertices."
+   }
+  ],
+  "blocks": [
+   "trick-euler",
+   "trick-count",
+   "ex-cc-days"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many Hamiltonian cycles of $K_5$ do **not** use the edge between 1 and 2?",
+  "answer": 6,
+  "solution": [
+   "All: $\\frac{4!}{2} = 12$.",
+   "Through the edge: $(5 - 2)! = 6$.",
+   "$12 - 6 = 6$."
+  ],
+  "concept": "Through a given edge: $(n-2)!$.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "These are all of them."
+   },
+   {
+    "answer": 3,
+    "why": "That halves once too often."
+   }
+  ],
+  "blocks": [
+   "trick-count",
+   "ex-cc-edge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Removing 3 vertices from a connected graph $G$ leaves 5 pieces. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$G$ has neither a Hamiltonian cycle nor a Hamiltonian path."
+   },
+   {
+    "l": "B",
+    "t": "$G$ has no Hamiltonian cycle, but it has a Hamiltonian path."
+   },
+   {
+    "l": "C",
+    "t": "$G$ has no Euler circuit."
+   },
+   {
+    "l": "D",
+    "t": "$G$ has a bridge."
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Cycle: at most 3 pieces would be allowed.",
+   "Path: at most 4 would be allowed.",
+   "So neither exists."
+  ],
+  "concept": "$s$ removed: cycle at most $s$, path at most $s + 1$ pieces.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "For a path at most 4 pieces are allowed."
+   },
+   {
+    "answer": "C",
+    "why": "Not certain: $K_{2,4}$ breaks into 4 pieces without its 2 vertices, and has an Euler circuit."
+   },
+   {
+    "answer": "D",
+    "why": "It is connected by assumption."
+   }
+  ],
+  "blocks": [
+   "ham-necessary",
+   "ex-ha-pieces"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The streets form a grid of $2$ rows with $4$ crossings each; every street between neighbours has length 1. How long is the shortest round trip that uses every street at least once?",
+  "answer": 12,
+  "solution": [
+   "Streets: $2 \\cdot 3 + 4 = 10$.",
+   "Odd crossings: the 4 inner ones, degree 3.",
+   "Pair each with the one across the street, distance 1: $1 + 1 = 2$.",
+   "$10 + 2 = 12$."
+  ],
+  "concept": "All streets plus the cheapest pairing of the odd crossings.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "Four crossings are odd, so some streets must be walked twice."
+   },
+   {
+    "answer": 14,
+    "why": "The pairing was not the cheapest."
+   }
+  ],
+  "blocks": [
+   "trick-postman",
+   "ex-hi-postman"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-05-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A simple graph has 11 vertices. Which smallest degree is enough to **guarantee** a Hamiltonian cycle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3"
+   },
+   {
+    "l": "B",
+    "t": "4"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Dirac needs $\\frac{11}{2} = 5.5$, so 6.",
+   "5 is not enough: $K_{5,6}$ has smallest degree 5 and unequal sides."
+  ],
+  "concept": "All degrees at least $\\frac{n}{2}$; half a neighbour does not exist, so round up.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$K_{3,8}$ is a counterexample."
+   },
+   {
+    "answer": "B",
+    "why": "$K_{4,7}$ is a counterexample."
+   },
+   {
+    "answer": "C",
+    "why": "$K_{5,6}$ is a counterexample."
+   }
+  ],
+  "blocks": [
+   "dirac"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A connected planar graph has 9 vertices and 15 edges. How many faces (with the unbounded one) does a plane drawing have?",
+  "answer": 8,
+  "solution": [
+   "$f = 2 - v + e = 2 - 9 + 15 = 8$."
+  ],
+  "concept": "$v - e + f = 2$.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Those are only the bounded faces."
+   },
+   {
+    "answer": 6,
+    "why": "The 2 is forgotten."
+   }
+  ],
+  "blocks": [
+   "euler-formula",
+   "ex-pl-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which graph is **not** planar?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$K_{2,7}$"
+   },
+   {
+    "l": "B",
+    "t": "the cube $Q_3$"
+   },
+   {
+    "l": "C",
+    "t": "$K_{3,4}$"
+   },
+   {
+    "l": "D",
+    "t": "$K_5$ without one edge"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: two vertices left and right, seven in a column between them.",
+   "B: one square inside the other.",
+   "C: it contains $K_{3,3}$.",
+   "D: 9 edges, all faces triangles."
+  ],
+  "concept": "Look for a hidden $K_{3,3}$ or $K_5$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$K_{2,n}$ is always planar."
+   },
+   {
+    "answer": "B",
+    "why": "The cube can be opened flat."
+   },
+   {
+    "answer": "D",
+    "why": "Only the full $K_5$ has too many edges."
+   }
+  ],
+  "blocks": [
+   "ex-bd-families",
+   "check-minus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many edges can a simple planar **bipartite** graph with 10 vertices have at most?",
+  "answer": 16,
+  "solution": [
+   "Bipartite: no triangle, so $e \\le 2 \\cdot 10 - 4 = 16$.",
+   "$K_{2,8}$ is planar and has 16 edges."
+  ],
+  "concept": "Without triangles: $2v - 4$.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "$3v - 6$ allows triangles."
+   },
+   {
+    "answer": 25,
+    "why": "$K_{5,5}$ is not planar."
+   }
+  ],
+  "blocks": [
+   "edge-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Every face of a connected plane drawing with 14 vertices is a cycle of length 4. How many edges are there?",
+  "options": [
+   {
+    "l": "A",
+    "t": "24"
+   },
+   {
+    "l": "B",
+    "t": "36"
+   },
+   {
+    "l": "C",
+    "t": "28"
+   },
+   {
+    "l": "D",
+    "t": "12"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$4f = 2e$, so $f = \\frac{e}{2}$.",
+   "$14 - e + \\frac{e}{2} = 2$ gives $e = 24$."
+  ],
+  "concept": "All faces of length $g$: $e = \\frac{g(v-2)}{g-2}$.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is for triangles, $3v - 6$."
+   },
+   {
+    "answer": "C",
+    "why": "$2v$ forgets the 4."
+   },
+   {
+    "answer": "D",
+    "why": "That is the number of faces."
+   }
+  ],
+  "blocks": [
+   "trick-triangles"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A planar graph has 20 vertices, 25 edges and 4 components. How many faces does it have?",
+  "answer": 10,
+  "solution": [
+   "$v - e + f = k + 1 = 5$.",
+   "$f = 5 - 20 + 25 = 10$."
+  ],
+  "concept": "With $k$ components the right side is $k + 1$.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That uses 2, which is right only for one component."
+   },
+   {
+    "answer": 13,
+    "why": "The outside was counted once for each component."
+   }
+  ],
+  "blocks": [
+   "euler-formula",
+   "ex-pl-components"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for **every** simple planar graph with $n \\ge 3$ vertices? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has a vertex of degree at most 5."
+   },
+   {
+    "l": "B",
+    "t": "It has at most $3n - 6$ edges."
+   },
+   {
+    "l": "C",
+    "t": "It contains a triangle."
+   },
+   {
+    "l": "D",
+    "t": "It stays planar when edges are removed."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: otherwise $e \\ge 3n$.",
+   "B: the bound from Euler's formula.",
+   "C: the cube has none.",
+   "D: a drawing without crossings stays one."
+  ],
+  "concept": "Fewer edges never hurt.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "$C_4$ and the cube have no triangle."
+   }
+  ],
+  "blocks": [
+   "small-degree",
+   "edge-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a connected plane drawing every vertex has degree 4 and every face is a triangle. How many vertices are there?",
+  "answer": 6,
+  "solution": [
+   "$4v = 2e$, so $e = 2v$. $3f = 2e$, so $f = \\frac{4v}{3}$.",
+   "$v - 2v + \\frac{4v}{3} = \\frac{v}{3} = 2$, so $v = 6$: the octahedron."
+  ],
+  "concept": "Count the ends at vertices and the sides of faces.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is the number of faces."
+   },
+   {
+    "answer": 12,
+    "why": "That is the number of edges."
+   }
+  ],
+  "blocks": [
+   "ex-pl-dodeca",
+   "five-bodies"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "How many edges must be removed from $K_7$ at least to get a planar graph?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$K_7$ has 21 edges.",
+   "Allowed are $3 \\cdot 7 - 6 = 15$, and a drawing of 7 vertices with only triangles exists.",
+   "$21 - 15 = 6$."
+  ],
+  "concept": "All edges minus $3v - 6$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then 20 edges are left, more than 15."
+   },
+   {
+    "answer": "B",
+    "why": "That is the answer for $K_6$."
+   },
+   {
+    "answer": "C",
+    "why": "16 edges are still one too many."
+   }
+  ],
+  "blocks": [
+   "ex-ku-remove",
+   "edge-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A simple planar graph has 20 vertices, and its shortest cycle has length 5. How many edges can it have at most?",
+  "answer": 30,
+  "solution": [
+   "$e \\le \\frac{5}{3}(20 - 2) = 30$.",
+   "The dodecahedron reaches it."
+  ],
+  "concept": "$e \\le \\frac{g}{g-2}(v-2)$.",
+  "common_wrong": [
+   {
+    "answer": 54,
+    "why": "$3v - 6$ is for triangles."
+   },
+   {
+    "answer": 36,
+    "why": "$2v - 4$ is for cycles of length 4."
+   }
+  ],
+  "blocks": [
+   "edge-limit",
+   "ex-bd-petersen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-06-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A connected planar graph has 11 edges, and a plane drawing of it has 6 faces. How many vertices and faces does its dual have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "7 vertices, 6 faces"
+   },
+   {
+    "l": "B",
+    "t": "6 vertices, 7 faces"
+   },
+   {
+    "l": "C",
+    "t": "11 vertices, 6 faces"
+   },
+   {
+    "l": "D",
+    "t": "6 vertices, 6 faces"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$v = 2 + 11 - 6 = 7$.",
+   "The dual swaps vertices and faces: 6 vertices, 7 faces."
+  ],
+  "concept": "Dual: swap $v$ and $f$, keep $e$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Those are the numbers of the graph itself."
+   },
+   {
+    "answer": "C",
+    "why": "The number of edges stays an edge number."
+   },
+   {
+    "answer": "D",
+    "why": "First find $v$ from Euler's formula."
+   }
+  ],
+  "blocks": [
+   "dual-def",
+   "trick-dual"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the chromatic number of a wheel whose rim is a cycle of 7 vertices?",
+  "answer": 4,
+  "solution": [
+   "The rim is an odd cycle: 3 colours.",
+   "The hub is adjacent to all of them: a fourth."
+  ],
+  "concept": "Rim, plus one colour for the hub.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The hub sees all three colours of the rim."
+   },
+   {
+    "answer": 8,
+    "why": "That is the number of vertices."
+   }
+  ],
+  "blocks": [
+   "chi-table",
+   "ex-ch-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the chromatic number of the **complement** of $K_{3,4}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "4"
+   },
+   {
+    "l": "D",
+    "t": "7"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The complement consists of $K_3$ and $K_4$, not joined.",
+   "The colours can be used again: $\\max(3, 4) = 4$."
+  ],
+  "concept": "For separate pieces take the largest $\\chi$, not the sum.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is $\\chi$ of $K_{3,4}$ itself."
+   },
+   {
+    "answer": "B",
+    "why": "$K_4$ needs four."
+   },
+   {
+    "answer": "D",
+    "why": "The two pieces may use the same colours."
+   }
+  ],
+  "blocks": [
+   "chi-table",
+   "ex-ch-complement"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Nine teams play everybody against everybody once. A team plays at most one game a day. How many days are needed at least?",
+  "answer": 9,
+  "solution": [
+   "One day has at most 4 games.",
+   "$\\binom{9}{2} = 36$ games, so at least 9 days, and 9 are enough."
+  ],
+  "concept": "$\\chi'(K_n) = n$ for odd $n$.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Every team has 8 games, but every day one team must rest."
+   },
+   {
+    "answer": 36,
+    "why": "Games on the same day are allowed."
+   }
+  ],
+  "blocks": [
+   "vizing",
+   "check-days"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which graph can be coloured with 2 colours?",
+  "options": [
+   {
+    "l": "A",
+    "t": "the Petersen graph"
+   },
+   {
+    "l": "B",
+    "t": "the cube $Q_5$"
+   },
+   {
+    "l": "C",
+    "t": "the wheel with 6 spokes"
+   },
+   {
+    "l": "D",
+    "t": "the complement of $C_7$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: it has cycles of length 5.",
+   "B: colour by the parity of the number of ones.",
+   "C: hub and two neighbours on the rim form a triangle.",
+   "D: it has triangles, for example 1, 3, 5."
+  ],
+  "concept": "Two colours = no odd cycle.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Its shortest cycle has length 5, which is odd."
+   },
+   {
+    "answer": "C",
+    "why": "Every wheel has triangles."
+   },
+   {
+    "answer": "D",
+    "why": "Three vertices of $C_7$ that are pairwise not neighbours form a triangle."
+   }
+  ],
+  "blocks": [
+   "bipartite-odd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how many ways can the vertices of a path with 4 vertices be properly coloured with 3 given colours?",
+  "answer": 24,
+  "solution": [
+   "The first vertex: 3 ways. Each next one: 2 ways.",
+   "$3 \\cdot 2^3 = 24$."
+  ],
+  "concept": "Tree: $k(k-1)^{n-1}$.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "That is for the cycle $C_4$."
+   },
+   {
+    "answer": 81,
+    "why": "$3^4$ ignores the edges."
+   }
+  ],
+  "blocks": [
+   "poly-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ has chromatic number 5. Which statements are certain? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$G$ has at least 10 edges."
+   },
+   {
+    "l": "B",
+    "t": "$G$ contains $K_5$."
+   },
+   {
+    "l": "C",
+    "t": "$G$ has a vertex of degree at least 4."
+   },
+   {
+    "l": "D",
+    "t": "$G$ contains an odd cycle."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: at least one edge between any two colour classes: $\\binom{5}{2} = 10$.",
+   "B: false; join $C_5$ with all vertices of a $K_2$: $\\chi = 5$, but the largest clique has 4 vertices.",
+   "C: with all degrees at most 3, four colours would do.",
+   "D: without odd cycles two colours would do."
+  ],
+  "concept": "Many edges, large degree, odd cycles, but no need for a large clique.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$\\chi$ can be larger than the largest clique."
+   }
+  ],
+  "blocks": [
+   "chi-bounds",
+   "trick-false"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$G$ has the vertices $a_1, \\dots, a_5, b_1, \\dots, b_5$, and $a_i$ is adjacent to $b_j$ exactly if $i \\ne j$. Greedy colouring takes the vertices in the order $a_1, b_1, a_2, b_2, \\dots, a_5, b_5$. How many colours does it use?",
+  "answer": 5,
+  "solution": [
+   "$a_1$ and $b_1$ are not adjacent: both get 1.",
+   "$a_2$ sees $b_1$, $b_2$ sees $a_1$: both get 2. And so on.",
+   "$a_5$ and $b_5$ see the colours 1 to 4: both get 5."
+  ],
+  "concept": "Greedy can be far worse than $\\chi = 2$.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is the chromatic number. The order matters."
+   },
+   {
+    "answer": 10,
+    "why": "$a_i$ and $b_i$ share a colour."
+   }
+  ],
+  "blocks": [
+   "greedy-facts",
+   "proof-greedy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A planar graph has 50 vertices. What is the largest size of an independent set that is **guaranteed**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "10"
+   },
+   {
+    "l": "B",
+    "t": "12"
+   },
+   {
+    "l": "C",
+    "t": "17"
+   },
+   {
+    "l": "D",
+    "t": "13"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Four colours: one class has at least $\\frac{50}{4} = 12.5$, so 13 vertices.",
+   "More cannot be promised: 12 copies of $K_4$ and one $K_2$ have only $13$."
+  ],
+  "concept": "$\\lceil n/4 \\rceil$ for planar graphs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$\\frac{n}{5}$ is what five colours give."
+   },
+   {
+    "answer": "B",
+    "why": "Round up, not down: the classes hold 50 vertices together."
+   },
+   {
+    "answer": "C",
+    "why": "$\\frac{n}{3}$ would need three colours."
+   }
+  ],
+  "blocks": [
+   "trick-planar",
+   "ex-gr-cover"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the chromatic **index** of $K_{5,8}$ (colouring edges)?",
+  "answer": 8,
+  "solution": [
+   "Bipartite: $\\chi' = \\Delta$ (König).",
+   "The five vertices have degree 8."
+  ],
+  "concept": "Bipartite: as many as the largest degree.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is the chromatic number."
+   },
+   {
+    "answer": 13,
+    "why": "That is the number of vertices."
+   }
+  ],
+  "blocks": [
+   "vizing",
+   "ex-ed-timetable"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-07-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A connected graph has 12 vertices and largest degree 4. What is the best general upper bound for its chromatic number?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "5"
+   },
+   {
+    "l": "C",
+    "t": "3"
+   },
+   {
+    "l": "D",
+    "t": "12"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$K_5$ would be the only complete graph with degree 4, but it has 5 vertices. An odd cycle has degree 2.",
+   "So Brooks' theorem applies: $\\chi \\le \\Delta = 4$. It is reached if the graph contains $K_4$."
+  ],
+  "concept": "Brooks: $\\Delta$, except for complete graphs and odd cycles.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$\\Delta + 1$ is true, but not the best."
+   },
+   {
+    "answer": "C",
+    "why": "$K_4$ may be inside."
+   },
+   {
+    "answer": "D",
+    "why": "The number of vertices is only the trivial bound."
+   }
+  ],
+  "blocks": [
+   "chi-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many perfect matchings does $K_{5,5}$ have?",
+  "answer": 120,
+  "solution": [
+   "The first vertex on the left has 5 partners to choose from, the next 4, and so on.",
+   "$5! = 120$."
+  ],
+  "concept": "$K_{n,n}$: $n!$.",
+  "common_wrong": [
+   {
+    "answer": 945,
+    "why": "That is for $K_{10}$: $9 \\cdot 7 \\cdot 5 \\cdot 3$."
+   },
+   {
+    "answer": 25,
+    "why": "That is the number of edges."
+   }
+  ],
+  "blocks": [
+   "count-perfect"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the size of the smallest vertex cover of the cycle $C_9$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "5"
+   },
+   {
+    "l": "C",
+    "t": "6"
+   },
+   {
+    "l": "D",
+    "t": "3"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The largest independent set has $\\lfloor 9/2 \\rfloor = 4$ vertices.",
+   "$9 - 4 = 5$."
+  ],
+  "concept": "$\\tau = n - \\alpha$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "4 vertices touch at most 8 of the 9 edges."
+   },
+   {
+    "answer": "C",
+    "why": "5 are enough."
+   },
+   {
+    "answer": "D",
+    "why": "That is the smallest maximal independent set."
+   }
+  ],
+  "blocks": [
+   "complement-sets",
+   "trick-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many matchings does the path with 7 vertices have? (The empty matching counts.)",
+  "answer": 21,
+  "solution": [
+   "$M_n = M_{n-1} + M_{n-2}$ with $M_0 = M_1 = 1$.",
+   "$1, 1, 2, 3, 5, 8, 13, 21$."
+  ],
+  "concept": "Fibonacci numbers.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "The empty matching was left out."
+   },
+   {
+    "answer": 34,
+    "why": "That is for 8 vertices."
+   },
+   {
+    "answer": 64,
+    "why": "$2^6$ allows edges that share a vertex."
+   }
+  ],
+  "blocks": [
+   "path-matchings"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A connected simple graph has 6 vertices, and its largest matching has only one edge. Which graph is it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "the star $K_{1,5}$"
+   },
+   {
+    "l": "B",
+    "t": "the cycle $C_6$"
+   },
+   {
+    "l": "C",
+    "t": "the path $P_6$"
+   },
+   {
+    "l": "D",
+    "t": "$K_{2,4}$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Any two edges must share a vertex.",
+   "Edges that pairwise meet form a star or a triangle. A triangle has only 3 vertices.",
+   "So all 5 edges meet in one vertex."
+  ],
+  "concept": "Pairwise meeting edges: star or triangle.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$C_6$ has three pairs."
+   },
+   {
+    "answer": "C",
+    "why": "$P_6$ has three pairs."
+   },
+   {
+    "answer": "D",
+    "why": "Two edges at different leaves of $K_{2,4}$ form two pairs."
+   }
+  ],
+  "blocks": [
+   "ex-ko-triangle",
+   "berge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the size of the largest independent set of the cube $Q_4$?",
+  "answer": 8,
+  "solution": [
+   "$Q_4$ is bipartite with 8 vertices on each side, so 8 is possible.",
+   "It has a perfect matching with 8 pairs, and from each pair at most one can be chosen."
+  ],
+  "concept": "A perfect matching limits $\\alpha$ to $\\frac{n}{2}$.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the degree."
+   },
+   {
+    "answer": 16,
+    "why": "That are all vertices."
+   }
+  ],
+  "blocks": [
+   "check-cover",
+   "complement-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$S$ is a vertex cover of smallest size in a graph $G$ with vertex set $V$. Which statements are always true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$V \\setminus S$ is independent."
+   },
+   {
+    "l": "B",
+    "t": "$V \\setminus S$ is an independent set of largest size."
+   },
+   {
+    "l": "C",
+    "t": "$|S|$ is at least the size of every matching."
+   },
+   {
+    "l": "D",
+    "t": "$|S|$ equals the size of a largest matching."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A and B: the complement of a smallest cover is a largest independent set.",
+   "C: every pair of a matching needs its own vertex of $S$.",
+   "D: only for some graphs, for example bipartite ones. In a triangle $|S| = 2$, but the largest matching has 1 edge."
+  ],
+  "concept": "$\\nu \\le \\tau$, with equality for bipartite graphs.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The triangle is a counterexample."
+   }
+  ],
+  "blocks": [
+   "complement-sets",
+   "konig",
+   "konig-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the size of the **smallest maximal** independent set of the cycle $C_{10}$?",
+  "answer": 4,
+  "solution": [
+   "Each chosen vertex looks after itself and two neighbours: at least $\\lceil 10/3 \\rceil = 4$.",
+   "The vertices 1, 4, 7, 9 do it: 2, 3, 5, 6, 8, 10 all have a chosen neighbour, and no two chosen are neighbours."
+  ],
+  "concept": "$\\lceil n/3 \\rceil$ on paths and cycles.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the largest one."
+   },
+   {
+    "answer": 3,
+    "why": "Three vertices look after only 9."
+   }
+  ],
+  "blocks": [
+   "trick-chain",
+   "trap-maximal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "There are 12 jobs. Each job can be done by exactly 3 people, and each person can do at most 3 of the jobs. Every person gets at most one job. How many jobs can certainly be given out?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "9"
+   },
+   {
+    "l": "C",
+    "t": "10"
+   },
+   {
+    "l": "D",
+    "t": "12"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Take any $s$ jobs: $3s$ edges leave them.",
+   "Each person takes at most 3 of these edges, so there are at least $s$ different people.",
+   "Hall's condition holds: all 12 jobs."
+  ],
+  "concept": "Equal degrees on both sides always fulfil Hall's condition.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Dividing 12 by 3 has no meaning here."
+   },
+   {
+    "answer": "B",
+    "why": "Nothing gets stuck if you swap along chains."
+   },
+   {
+    "answer": "C",
+    "why": "Hall's condition holds for all groups."
+   }
+  ],
+  "blocks": [
+   "hall",
+   "ex-mt-regular"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A graph has 14 vertices, none of them isolated, and its largest matching has 5 edges. How many edges does the smallest edge cover have?",
+  "answer": 9,
+  "solution": [
+   "The 5 pairs touch 10 vertices, 4 are left.",
+   "Each of these needs one more edge: $5 + 4 = 9$."
+  ],
+  "concept": "$\\nu + \\rho = n$.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That would need a perfect matching."
+   },
+   {
+    "answer": 10,
+    "why": "These are the vertices in pairs."
+   }
+  ],
+  "blocks": [
+   "trick-gallai",
+   "ex-ko-numbers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-08-08-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All non-zero entries of a matrix lie in 2 rows and 3 columns, and fewer than 5 lines are not enough. What is the largest number of non-zero entries of which no two share a row or a column?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "5 is the **smallest** number of lines that cover all.",
+   "König: it equals the largest number of independent entries."
+  ],
+  "concept": "Smallest number of lines = largest number of independent entries.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "min$(2, 3)$ is refuted by a cross."
+   },
+   {
+    "answer": "B",
+    "why": "max$(2, 3)$ as well."
+   },
+   {
+    "answer": "D",
+    "why": "The product counts the crossings of the lines."
+   }
+  ],
+  "blocks": [
+   "konig",
+   "trap-lines"
+  ],
+  "source": "nexora"
+ }
+]

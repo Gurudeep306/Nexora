@@ -526,7 +526,7 @@
       "verification": "Every number starting with 3 or 4 is > 3000 (smallest 3222), and none starting with 2 is."
     },
     "cse-2010-cs-1": {
-      "approach": "For any graph, $\\xi(G)=\\sum_d i_d\\,d$ is just the sum of all vertex degrees, which by the handshaking lemma equals $2|E|$. A tree on $n$ vertices has $n-1$ edges, so $\\xi$ determines $n$.",
+      "approach": "Concept tested: **the sum of the degrees of a tree**. For any graph, $\\xi(G)=\\sum_d i_d\\,d$ is just the sum of all vertex degrees, which by the handshaking lemma equals $2|E|$. A tree on $n$ vertices has $n-1$ edges, so $\\xi$ determines $n$.",
       "concepts": [
         "Handshaking lemma",
         "Edges in a tree"
@@ -2294,7 +2294,7 @@
       "verification": "Equivalently, a divisor is a multiple of 10^96 iff it is 10^96 times a divisor of 10^3 (16 divisors)."
     },
     "cse-2010-cs-28": {
-      "approach": "First apply quick filters (max degree ≤ n−1, even degree sum); then run Havel–Hakimi on the survivors.",
+      "approach": "Concept tested: **is it a degree sequence**. First apply quick filters (max degree ≤ n−1, even degree sum); then run Havel–Hakimi on the survivors.",
       "concepts": [
         "Degree sequence",
         "Havel–Hakimi",

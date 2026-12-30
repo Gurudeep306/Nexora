@@ -1,0 +1,32 @@
+{
+ "kind": "graph",
+ "view": "split",
+ "title": "As many edges as possible, but in pieces",
+ "hint": "Tap a vertex, then the ring it shall move to.",
+ "items": [
+  {
+   "name": "2022: 10 in 2 pieces",
+   "sizes": [
+    5,
+    5
+   ]
+  },
+  {
+   "name": "9 in 3 pieces",
+   "sizes": [
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "8 in 4 pieces",
+   "sizes": [
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ ]
+}

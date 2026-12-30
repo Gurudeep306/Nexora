@@ -2363,7 +2363,7 @@
       "verification": "$n=2$: orders $x<a_1<a_2<y$ and $x<a_2<a_1<y$ — exactly $2!=2$."
     },
     "cse-1997-a-42": {
-      "approach": "Every edge changes the vertex number by 8 or 12, both multiples of $\\gcd(8,12)=4$, so the residue mod 4 is invariant; then check each residue class is connected.",
+      "approach": "Concept tested: **steps of two sizes and their gcd**. Every edge changes the vertex number by 8 or 12, both multiples of $\\gcd(8,12)=4$, so the residue mod 4 is invariant; then check each residue class is connected.",
       "concepts": [
         "Connected components",
         "GCD argument"

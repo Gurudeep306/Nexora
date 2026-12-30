@@ -1,0 +1,29 @@
+{
+ "kind": "graph",
+ "view": "plane",
+ "title": "Always one crossing too many",
+ "hint": "Drag, then ask why. Tap an edge to take it out.",
+ "items": [
+  {
+   "name": "All of five",
+   "make": "K5",
+   "cut": true
+  },
+  {
+   "name": "Three and three",
+   "make": "K3,3",
+   "cut": true
+  },
+  {
+   "name": "Petersen",
+   "make": "petersen",
+   "cut": true
+  },
+  {
+   "name": "2007: C, with 7",
+   "make": "C7",
+   "not": true,
+   "cut": true
+  }
+ ]
+}

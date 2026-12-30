@@ -1,0 +1,31 @@
+{
+ "kind": "graph",
+ "view": "complement",
+ "title": "A graph and its complement",
+ "hint": "Tap an edge: it changes sides.",
+ "items": [
+  {
+   "name": "2014: cycle of five",
+   "make": "C5"
+  },
+  {
+   "name": "Four vertices",
+   "make": "C4",
+   "task": "Make both sides the same graph.",
+   "answer": "AB BC CD"
+  },
+  {
+   "name": "Five vertices",
+   "make": "P5",
+   "task": "Make both sides the same graph, but not a cycle.",
+   "answer": "AB BC CA AD BE"
+  },
+  {
+   "name": "Six vertices",
+   "make": "C6",
+   "task": "Make both sides the same graph.",
+   "why": "Six vertices have 15 pairs. Both sides would need 7½ edges.",
+   "answer": "never"
+  }
+ ]
+}

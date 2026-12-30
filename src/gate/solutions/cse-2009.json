@@ -61,7 +61,7 @@
       "verification": "Non-abelian groups such as $S_3$ (permutations of 3 symbols) satisfy B, C, D but not A."
     },
     "cse-2009-cs-2": {
-      "approach": "A graph with no odd cycle is bipartite; a connected graph with at least one edge needs at least 2 colours, and a bipartition gives exactly 2.",
+      "approach": "Concept tested: **no odd cycle means two colours**. A graph with no odd cycle is bipartite; a connected graph with at least one edge needs at least 2 colours, and a bipartition gives exactly 2.",
       "concepts": [
         "Bipartite graph",
         "Chromatic number",
@@ -110,10 +110,14 @@
           "reason": "$n$ colours are needed only for $K_n$, which has triangles for $n \\ge 3$."
         }
       ],
-      "verification": "Example: the path $a-b-c-d$ ($n=4$) is coloured 1,2,1,2 — two colours."
+      "verification": "Example: the path $a-b-c-d$ ($n=4$) is coloured 1,2,1,2 — two colours.",
+      "pitfalls": [
+        "Reading ‘no odd cycle’ as ‘no cycle’. The answer is the same, but the reason is wrong.",
+        "Forgetting $n \\ge 2$ and connected: they guarantee an edge, so one colour is not enough."
+      ]
     },
     "cse-2009-cs-3": {
-      "approach": "Pigeonhole: in a simple connected graph on n vertices every degree lies in {1, …, n−1} — only n−1 possible values for n vertices.",
+      "approach": "Concept tested: **two vertices always share a degree**. Pigeonhole: in a simple connected graph on n vertices every degree lies in {1, …, n−1} — only n−1 possible values for n vertices.",
       "concepts": [
         "Pigeonhole principle",
         "Vertex degree"

@@ -524,7 +524,7 @@
       "verification": "Unique-complement test: in a distributive lattice complements are unique, but here $b$ has two complements, $c$ and $d$."
     },
     "cse-2005-cs-10": {
-      "approach": "Euler's formula for a connected planar graph: $v-e+f=2$.",
+      "approach": "Concept tested: **Euler's formula**. Euler's formula for a connected planar graph: $v-e+f=2$.",
       "concepts": [
         "Euler's formula",
         "Planar graph"
@@ -578,7 +578,7 @@
       "verification": "Planarity check: $e \\le 3v-6 = 33$ holds, so a planar embedding is possible and the formula applies."
     },
     "cse-2005-cs-11": {
-      "approach": "A set is a vertex cover iff its complement is an independent set, so $\\alpha(G) = n - \\tau(G)$ (Gallai).",
+      "approach": "Concept tested: **independent set and vertex cover add up to n**. A set is a vertex cover iff its complement is an independent set, so $\\alpha(G) = n - \\tau(G)$ (Gallai).",
       "concepts": [
         "Vertex cover",
         "Independent set",
@@ -2969,7 +2969,7 @@
       ]
     },
     "cse-2005-cs-47": {
-      "approach": "Use Kuratowski's theorem: a graph is non-planar iff it contains a subdivision of $K_5$ or $K_{3,3}$. $G_1$ is 3-regular on 6 vertices with each vertex joined to its two hexagon neighbours and to its opposite vertex — that is exactly $K_{3,3}$.",
+      "approach": "Concept tested: **a hidden K₃,₃**. Use Kuratowski's theorem: a graph is non-planar iff it contains a subdivision of $K_5$ or $K_{3,3}$. $G_1$ is 3-regular on 6 vertices with each vertex joined to its two hexagon neighbours and to its opposite vertex — that is exactly $K_{3,3}$.",
       "concepts": [
         "Planarity",
         "Kuratowski's theorem",

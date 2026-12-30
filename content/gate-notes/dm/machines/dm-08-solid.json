@@ -1,0 +1,28 @@
+{
+ "kind": "graph",
+ "view": "solid",
+ "title": "A body is a flat drawing",
+ "hint": "Turn the body, then open its top side.",
+ "items": [
+  {
+   "name": "Cube",
+   "body": "cube"
+  },
+  {
+   "name": "Tetrahedron",
+   "body": "tetrahedron"
+  },
+  {
+   "name": "Octahedron",
+   "body": "octahedron"
+  },
+  {
+   "name": "Dodecahedron",
+   "body": "dodecahedron"
+  },
+  {
+   "name": "Icosahedron",
+   "body": "icosahedron"
+  }
+ ]
+}

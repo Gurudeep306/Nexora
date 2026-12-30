@@ -1731,7 +1731,7 @@
       ]
     },
     "cse-2022-cs-20": {
-      "approach": "A disconnected graph has at least two components; edges are maximised by one isolated vertex plus a complete graph on the remaining 9.",
+      "approach": "Concept tested: **the most edges and still not connected**. A disconnected graph has at least two components; edges are maximised by one isolated vertex plus a complete graph on the remaining 9.",
       "concepts": [
         "Disconnected graphs",
         "Complete graphs"
@@ -1755,7 +1755,11 @@
         "number": 36,
         "matchesKey": true
       },
-      "verification": "Compare $k=2$: $\\binom{8}{2} + 1 = 29 < 36$. Adding any edge to $K_9 \\cup K_1$ joins the isolated vertex and connects the graph."
+      "verification": "Compare $k=2$: $\\binom{8}{2} + 1 = 29 < 36$. Adding any edge to $K_9 \\cup K_1$ joins the isolated vertex and connects the graph.",
+      "pitfalls": [
+        "Splitting into $5 + 5$. That gives only 20 edges.",
+        "Answering 37, which is the number that forces a connected graph."
+      ]
     },
     "cse-2022-cs-21": {
       "approach": "Find the attributes that never appear on a right-hand side — every key must contain them. Here that is AB, and AB alone is a key, so superkeys are AB plus any subset of the other 3 attributes.",
@@ -1960,7 +1964,7 @@
       "verification": "Expand (A): $x(1+x^2)(1 + 2x^2 + 3x^4 + \\dots) = x + 3x^3 + 5x^5 + \\dots$; plus $1 + x + x^2 + \\dots$ gives $1, 2, 1, 4, 1, 6$ = $a_0 \\dots a_5$."
     },
     "cse-2022-cs-27": {
-      "approach": "$(A^3)_{ii}$ counts closed walks of length 3 from $i$; each triangle is counted 6 times in the trace (3 starting vertices × 2 directions).",
+      "approach": "Concept tested: **the trace of the third power counts triangles**. $(A^3)_{ii}$ counts closed walks of length 3 from $i$; each triangle is counted 6 times in the trace (3 starting vertices × 2 directions).",
       "concepts": [
         "Adjacency matrix powers",
         "Closed walks"
@@ -2012,7 +2016,11 @@
           "reason": "Correct: removes both factors (3 × 2 = 6)."
         }
       ],
-      "verification": "For $K_3$: $A^2 = A + 2I$, so $A^3 = A^2 + 2A = 3A + 2I$, trace $= 0 + 6 = 6$, and $6/6 = 1$ triangle."
+      "verification": "For $K_3$: $A^2 = A + 2I$, so $A^3 = A^2 + 2A = 3A + 2I$, trace $= 0 + 6 = 6$, and $6/6 = 1$ triangle.",
+      "pitfalls": [
+        "Dividing by 3 only. Each triangle has 3 starting points **and** 2 directions.",
+        "Dividing by 2 only: that would be right for edges and the trace of $A^2$."
+      ]
     },
     "cse-2022-cs-28": {
       "approach": "Look for the statement that claims a fixed cost where the mechanism involves a search of varying length.",
@@ -2923,7 +2931,7 @@
       "verification": "Example: triangle a-b-c with weights 1, 2, 3 plus edge c-d of weight 4: MST = {1, 2, 4}; edge 3 is rejected and edge 4 is taken, as B predicts."
     },
     "cse-2022-cs-40": {
-      "approach": "Check each claim on the Petersen graph directly: an odd cycle plus a 3-colouring, an explicit Hamiltonian path, an explicit vertex map for the isomorphism, and an independent set of size 4.",
+      "approach": "Concept tested: **facts about the Petersen graph**. Check each claim on the Petersen graph directly: an odd cycle plus a 3-colouring, an explicit Hamiltonian path, an explicit vertex map for the isomorphism, and an independent set of size 4.",
       "concepts": [
         "Chromatic number",
         "Hamiltonian path",
@@ -3042,7 +3050,7 @@
       "verification": "$f(20) = 2f(10) - 1 = 9 = 2^3 + 1$ and $f(15) = 2f(7) + 1 = 15$, matching C and A."
     },
     "cse-2022-cs-42": {
-      "approach": "$(A^k)_{ij}$ counts walks of length exactly $k$ from $i$ to $j$. Prove A from that, and kill B, C, D with tiny counterexamples.",
+      "approach": "Concept tested: **what the powers of the matrix count**. $(A^k)_{ij}$ counts walks of length exactly $k$ from $i$ to $j$. Prove A from that, and kill B, C, D with tiny counterexamples.",
       "concepts": [
         "Adjacency matrix",
         "Walk counting",
@@ -3582,7 +3590,7 @@
       "shortcut": "The loop appears exactly when P's old vector leaves before Q's news. Two senders with the same average rate: each is first with probability $1/2$. Answer 0.5.\n\n- **Works when:** both send at random times with equal rates.\n- **Fails when:** the rates differ. If P sends twice as often, it is first with probability $2/3$."
     },
     "cse-2022-cs-48": {
-      "approach": "Edges go only from a larger to a smaller-or-equal vertex, so every tree edge points downward and cycles are impossible. A spanning tree rooted at 5 is fixed by choosing one parent (a larger vertex) for each of 1–4.",
+      "approach": "Concept tested: **one incoming edge for every vertex except the root**. Edges go only from a larger to a smaller-or-equal vertex, so every tree edge points downward and cycles are impossible. A spanning tree rooted at 5 is fixed by choosing one parent (a larger vertex) for each of 1–4.",
       "concepts": [
         "Directed spanning tree (arborescence)",
         "Counting"

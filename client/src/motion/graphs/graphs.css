@@ -1,0 +1,94 @@
+/* Graphs (docs/ui/graph-figures.md). They stand on the dark desk of chip.css and share the lines of logic.css and sets.css. */
+.gr { max-height: 400px; }
+.gr-edge { outline: none; transition: opacity 0.35s; }
+.gr-edge path { fill: none; stroke: #8b9ea8; stroke-width: 2.6; stroke-linecap: round; transition: stroke 0.2s; }
+.gr-edge .gr-hit { stroke: transparent; stroke-width: 20; }
+.gr-edge[data-tap] { cursor: pointer; }
+.gr-edge[data-tap]:is(:hover, :focus-visible) path:not(.gr-hit) { stroke: #fff; }
+.gr-edge[data-tone='dim'] path:not(.gr-hit) { stroke: #3a4850; stroke-width: 2; }
+.gr-edge[data-tone='now'] path:not(.gr-hit) { stroke: #f7b733; stroke-width: 4.5; }
+.gr-edge[data-tone='blue'] path:not(.gr-hit) { stroke: #8fc7e8; stroke-width: 4; }
+.gr-edge[data-tone='new'] path:not(.gr-hit) { stroke: #64b89c; stroke-width: 4; }
+.gr-edge[data-tone='bad'] path:not(.gr-hit) { stroke: #ff6b6b; stroke-width: 4.5; }
+.gr-edge[data-tone='c0'] path:not(.gr-hit) { stroke: #f7b733; stroke-width: 4.5; }
+.gr-edge[data-tone='c1'] path:not(.gr-hit) { stroke: #8fc7e8; stroke-width: 4.5; }
+.gr-edge[data-tone='c2'] path:not(.gr-hit) { stroke: #7fcbb0; stroke-width: 4.5; }
+.gr-edge[data-tone='c3'] path:not(.gr-hit) { stroke: #e8b09a; stroke-width: 4.5; }
+.gr-edge[data-tone='c4'] path:not(.gr-hit) { stroke: #c3b3e6; stroke-width: 4.5; }
+.gr-edge[data-tone='c5'] path:not(.gr-hit) { stroke: #cfd6a0; stroke-width: 4.5; }
+.gr-edge[data-tone='c6'] path:not(.gr-hit) { stroke: #f2f5f6; stroke-width: 4.5; }
+.gr-edge[data-gone] path:not(.gr-hit) { stroke: #56666f; stroke-width: 1.6; stroke-dasharray: 2 7; }
+[data-crowd] .gr-edge[data-tone] path:not(.gr-hit) { stroke-width: 1.6; }
+[data-crowd] .gr-edge[data-tone='dim'] path:not(.gr-hit) { stroke-width: 1; }
+[data-crowd] .gr-edge[data-tone='blue'] path:not(.gr-hit) { stroke-width: 2.6; }
+.gr-tag { pointer-events: none; }
+.gr-tag rect { fill: #10171b; stroke: #f7b733; stroke-width: 1.4; }
+.gr-tag text { fill: #ffe3a0; font: 700 13.5px var(--font-code); text-anchor: middle; dominant-baseline: central; }
+.gr-node[data-drag] { cursor: grab; touch-action: none; }
+.gr-node[data-drag]:active { cursor: grabbing; }
+.gr-node[data-tone='new'] circle:not(.dz-touch) { fill: #64b89c; stroke: #b6e4d3; }
+.gr-node[data-tone='dim'] circle:not(.dz-touch) { fill: #171f24; stroke: #42525b; }
+.gr-node[data-tone='dim'] text { fill: #8595a0; }
+.gr-node[data-tone='c0'] circle:not(.dz-touch) { fill: #f7b733; stroke: #ffe3a0; }
+.gr-node[data-tone='c1'] circle:not(.dz-touch) { fill: #8fc7e8; stroke: #d3ecfa; }
+.gr-node[data-tone='c2'] circle:not(.dz-touch) { fill: #7fcbb0; stroke: #c8ecdf; }
+.gr-node[data-tone='c3'] circle:not(.dz-touch) { fill: #e8b09a; stroke: #fadccf; }
+.gr-node[data-tone='c4'] circle:not(.dz-touch) { fill: #c3b3e6; stroke: #e6def7; }
+.gr-node[data-tone='c5'] circle:not(.dz-touch) { fill: #cfd6a0; stroke: #ebefcf; }
+.gr-node[data-tone='c6'] circle:not(.dz-touch) { fill: #f2f5f6; stroke: #fff; }
+.gr-node:is([data-tone^='c'], [data-tone='new']) > text { fill: #14100a; }
+.gr-node[data-tone='pick'] circle:not(.dz-touch) { fill: #4a5a64; }
+.gr-node[data-gone] circle:not(.dz-touch) { fill: #10171b; stroke: #56666f; stroke-dasharray: 3 4; }
+.gr-node[data-gone] text { fill: #7f8f98; }
+.gr-mark { pointer-events: none; }
+.gr-mark text { fill: #ffc53d; dominant-baseline: central; font: 700 14px var(--font-code); text-anchor: start; paint-order: stroke; stroke: #161e23; stroke-width: 4px; stroke-linejoin: round; }
+.gr-mark[data-left] text { text-anchor: end; }
+.gr-count { display: flex; align-items: center; gap: 6px; color: #cdd8dd; font: 500 14px var(--font-ui); }
+.gr-count span { min-width: 74px; }
+.gr-count b { min-width: 34px; color: #fff; font: 700 15px var(--font-code); text-align: center; }
+.chip-desk .gr-count button { width: 38px; height: 38px; padding: 0; border-radius: 9px; color: #dfe7ea; background: #1c262c; box-shadow: inset 0 0 0 1px #35454e; font: 600 19px var(--font-code); }
+.chip-desk .gr-count button:hover { color: #fff; background: #26323a; }
+.chip-desk .gr-count button:disabled { opacity: 0.35; }
+.gr-bars { display: flex; align-items: flex-end; gap: 6px; min-height: 92px; padding: 8px 10px; border-radius: 10px; background: #10171b; }
+.gr-bars > div { display: flex; flex: 1; flex-direction: column-reverse; align-items: center; gap: 3px; max-width: 34px; color: #c3ced3; font: 600 13px/1.4 var(--font-code); }
+.gr-bars i { width: 100%; height: 8px; border-radius: 3px; background: #8fc7e8; }
+.gr-bars > div[data-odd] i { background: #f7b733; }
+.gr-rows { display: grid; gap: 6px; }
+.gr-rows > div { display: flex; gap: 5px; }
+.gr-rows > div > * { flex: 0 1 34px; }
+.chip-desk .gr-rows b { position: relative; min-width: 0; padding: 0; border-radius: 7px; color: #e6edf0; background: #1c262c; box-shadow: inset 0 0 0 1px #35454e; font: 700 15px/34px var(--font-code); text-align: center; }
+.chip-desk .gr-rows b[data-tone='now'] { color: #1b1405; background: #f7b733; }
+.chip-desk .gr-rows b[data-tone='blue'] { color: #fff; background: #27556f; box-shadow: inset 0 0 0 1px #5b93b3; }
+.chip-desk .gr-rows b[data-tone='bad'] { color: #fff; background: #b03a3a; }
+.chip-desk .gr-edit span { display: grid; justify-items: center; gap: 2px; }
+.chip-desk .gr-edit b { width: 100%; }
+.chip-desk .gr-edit button { width: 100%; height: 30px; min-height: 0; padding: 0; border-radius: 7px; color: #c3ced3; background: none; font: 600 16px var(--font-code); }
+.chip-desk .gr-edit button:hover { color: #fff; background: #26323a; }
+.gr-face { fill-opacity: 0.2; transition: fill-opacity 0.2s; }
+.gr-face-no { fill: #dfe7ea; font: 700 13px var(--font-code); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #161e23; stroke-width: 4px; }
+.gr-cross { fill: #ff6b6b; stroke: #161e23; stroke-width: 2; }
+.gr-ring { fill: none; stroke: #33434c; stroke-width: 1.5; }
+.gr-ring[data-aim] { stroke: #8fc7e8; stroke-dasharray: 5 5; }
+.gr-zone { fill: transparent; cursor: pointer; }
+.gr-matrix { display: grid; gap: 3px; justify-content: center; }
+.chip-desk .gr-matrix > * { height: 34px; padding: 0; border-radius: 6px; font: 700 14px/34px var(--font-code); text-align: center; }
+.chip-desk .gr-matrix > i { color: #a9b7bd; background: none; }
+.chip-desk .gr-matrix > button { color: #8fa1aa; background: #151d22; box-shadow: inset 0 0 0 1px #2d3a42; }
+.chip-desk .gr-matrix > button[data-on] { color: #fff; background: #27404f; }
+.chip-desk .gr-matrix > button[data-main] { box-shadow: inset 0 0 0 1px #64b89c; }
+.chip-desk .gr-matrix > button[aria-pressed='true'] { color: #1b1405; background: #f7b733; }
+.gr-words { display: flex; flex-wrap: wrap; gap: 5px; min-height: 40px; }
+.chip-desk .gr-words button { min-height: 34px; padding: 0 9px; border-radius: 8px; color: #dfe7ea; background: #1c262c; box-shadow: inset 0 0 0 1px #35454e; font: 600 13.5px var(--font-code); }
+.chip-desk .gr-words button[aria-pressed='true'] { color: #1b1405; background: #f7b733; box-shadow: none; }
+.chip-desk .gr-words button:disabled { opacity: 1; color: #7f8f98; cursor: default; }
+.gr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gr-pair > div { min-width: 0; }
+.gr-pair > div + div { box-shadow: inset 1px 0 0 #2d3a42; }
+.gr-cap { padding: 10px 12px 0; color: #cdd8dd; font: 600 13.5px var(--font-ui); text-align: center; }
+.gr-slide { display: grid; gap: 4px; color: #cdd8dd; font: 500 13.5px var(--font-ui); }
+.gr-slide input { width: 100%; height: 28px; accent-color: #f7b733; }
+@container chip (max-width: 520px) { .gr-pair { grid-template-columns: minmax(0, 1fr); } .gr-pair > div + div { box-shadow: inset 0 1px 0 #2d3a42; } .gr-pair .gr { max-height: 250px; } }
+@media (prefers-reduced-motion: reduce) { .gr-edge, .gr-edge path, .gr-face { transition: none; } }
+.gr-board > svg { display: block; width: 100%; height: 100%; }
+.gr-board line { stroke: #8b9ea8; stroke-width: 0.05; }
+.gr-board circle { fill: #f7b733; }

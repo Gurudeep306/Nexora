@@ -914,7 +914,7 @@
       "verification": "Each run of 4 is sorted and is the merge of the two corresponding pass-1 runs."
     },
     "cse-1999-a-15": {
-      "approach": "A vertex is an articulation point if deleting it disconnects the graph; check the attachments of the pendant vertices and the junction between the two triangles.",
+      "approach": "Concept tested: **cut vertices where blocks touch**. A vertex is an articulation point if deleting it disconnects the graph; check the attachments of the pendant vertices and the junction between the two triangles.",
       "concepts": [
         "Articulation point",
         "Connectivity"
@@ -1055,7 +1055,11 @@
           "reason": "Correct: vertices 2, 3, 5."
         }
       ],
-      "verification": "Checked removal of each of the 7 vertices individually."
+      "verification": "Checked removal of each of the 7 vertices individually.",
+      "pitfalls": [
+        "Counting the ends of degree 1. Removing a leaf never disconnects the rest.",
+        "Overlooking vertices 2 and 5, because the eye goes to the middle, vertex 3."
+      ]
     },
     "cse-1999-a-16": {
       "approach": "Repeated squaring: $a^{2^k}$ needs exactly $k$ squarings.",
@@ -3512,7 +3516,7 @@
       ]
     },
     "cse-1999-b-53-a": {
-      "approach": "Delete the listed edges and check whether the remaining graph is still connected. The set is a cut exactly when some vertex can no longer be reached.",
+      "approach": "Concept tested: **remove the edges and look for pieces**. Delete the listed edges and check whether the remaining graph is still connected. The set is a cut exactly when some vertex can no longer be reached.",
       "concepts": [
         "Edge cut",
         "Connectivity"
@@ -3654,7 +3658,7 @@
       }
     },
     "cse-1999-b-53-b": {
-      "approach": "The edges at a vertex of minimum degree always form a cut, so the min-cut is at most that degree. Then check that no single edge is a bridge.",
+      "approach": "Concept tested: **the smallest cut**. The edges at a vertex of minimum degree always form a cut, so the min-cut is at most that degree. Then check that no single edge is a bridge.",
       "concepts": [
         "Min-cut",
         "Edge connectivity",
@@ -3773,10 +3777,14 @@
             "to": "F"
           }
         ]
-      }
+      },
+      "pitfalls": [
+        "Taking the 3 edges of set (ii) for the smallest cut. Two edges at one vertex of degree 2 are enough.",
+        "Forgetting to show that 1 is not possible: every edge lies on a cycle, so there is no bridge."
+      ]
     },
     "cse-1999-b-53-c": {
-      "approach": "Every vertex has degree at least $k$, because its incident edges form a cut. Then apply the handshaking lemma.",
+      "approach": "Concept tested: **every degree is at least the size of a min-cut**. Every vertex has degree at least $k$, because its incident edges form a cut. Then apply the handshaking lemma.",
       "concepts": [
         "Min-cut",
         "Handshaking lemma",
@@ -3804,7 +3812,11 @@
         "value": "Every vertex has degree ≥ k (its incident edges form a cut), so 2|E| = Σdeg ≥ nk.",
         "matchesKey": true
       },
-      "verification": "Check on the given graph: $n=6$, $k=2$, and $|E|=10\\ge 6$."
+      "verification": "Check on the given graph: $n=6$, $k=2$, and $|E|=10\\ge 6$.",
+      "pitfalls": [
+        "Assuming that every vertex has degree exactly $k$. It has at least $k$.",
+        "Forgetting to divide by 2: each edge is counted at both ends."
+      ]
     },
     "cse-1999-b-54-a": {
       "approach": "A single counterexample answers this. Choose $A=\\Sigma^*$, which absorbs any $B$.",

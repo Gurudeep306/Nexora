@@ -593,7 +593,7 @@
       "verification": "Grouping: four 3-letter words (12), two 4-letter words (8), three 5-letter words (15): 12 + 8 + 15 = 35."
     },
     "cse-2014-2-cs-3": {
-      "approach": "A bipartite graph with parts of sizes $a$ and $12-a$ has at most $a(12-a)$ edges (the complete bipartite graph), which is largest when the parts are equal.",
+      "approach": "Concept tested: **the most edges without mixing**. A bipartite graph with parts of sizes $a$ and $12-a$ has at most $a(12-a)$ edges (the complete bipartite graph), which is largest when the parts are equal.",
       "concepts": [
         "Bipartite graphs",
         "Complete bipartite graph"
@@ -4188,7 +4188,7 @@
       "verification": "Small case $S=\\{1,2\\}$: order is $\\{1,2\\}<\\{1\\}<\\{2\\}<\\varnothing$ — has both a least and a greatest element."
     },
     "cse-2014-2-cs-51": {
-      "approach": "An isomorphism preserves edge count, so $C_n$ and its complement must have the same number of edges.",
+      "approach": "Concept tested: **both sides have the same number of edges**. An isomorphism preserves edge count, so $C_n$ and its complement must have the same number of edges.",
       "concepts": [
         "Graph complement",
         "Self-complementary graphs"
@@ -4216,7 +4216,11 @@
         "number": 5,
         "matchesKey": true
       },
-      "verification": "Explicit pentagram cycle given in the check step."
+      "verification": "Explicit pentagram cycle given in the check step.",
+      "pitfalls": [
+        "Stopping at $n(n-1) = 4n$ and dividing by $n - 1$. Divide by $n$: $n - 1 = 4$.",
+        "Giving 4, because $n \\equiv 0$ is allowed as well. The complement of $C_4$ has 2 edges, not 4."
+      ]
     },
     "cse-2014-2-cs-52": {
       "approach": "Kruskal by weight classes: all weight-1 edges are forced (they form no cycle); then count independent choices of weight-2 edges needed to join the resulting components.",

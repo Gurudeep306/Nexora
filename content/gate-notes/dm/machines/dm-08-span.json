@@ -1,0 +1,55 @@
+{
+ "kind": "graph",
+ "view": "span",
+ "title": "Edge by edge to a spanning tree",
+ "hint": "Tap an edge to choose it.",
+ "items": [
+  {
+   "name": "2024: four vertices",
+   "make": "K4"
+  },
+  {
+   "name": "2007: one cycle",
+   "names": "A B C D E F",
+   "edges": "AB BC AC CD DE CF",
+   "at": [
+    [
+     50,
+     60
+    ],
+    [
+     50,
+     220
+    ],
+    [
+     140,
+     140
+    ],
+    [
+     220,
+     80
+    ],
+    [
+     290,
+     150
+    ],
+    [
+     220,
+     220
+    ]
+   ]
+  },
+  {
+   "name": "Wheel",
+   "make": "W4"
+  },
+  {
+   "name": "Cube",
+   "make": "Q3"
+  },
+  {
+   "name": "Three and two",
+   "make": "K2,3"
+  }
+ ]
+}

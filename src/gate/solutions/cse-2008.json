@@ -1397,7 +1397,7 @@
       "verification": "$R=2,\\ x_0=1$: $x_1=1.5$, $x_2=1.4167$, $x_3=1.41422\\approx\\sqrt2$."
     },
     "cse-2008-cs-23": {
-      "approach": "Use the Four Colour Theorem: a 4-colouring splits the vertices into 4 independent colour classes, so the largest class has at least $n/4$ vertices, and its complement is a vertex cover. Kill the other options with small counterexamples.",
+      "approach": "Concept tested: **four colours give a large independent set**. Use the Four Colour Theorem: a 4-colouring splits the vertices into 4 independent colour classes, so the largest class has at least $n/4$ vertices, and its complement is a vertex cover. Kill the other options with small counterexamples.",
       "concepts": [
         "Planar graphs",
         "Four colour theorem",
@@ -2631,7 +2631,7 @@
       "shortcut": "Insert rising keys and keep the longer half on the right. The leaf splits with keys 4, 6, 8 and 10. Four keys went up, but a node holds 3, so the root splits as well: $4 + 1 = 5$, C.\n\n- **Works when:** you may choose keys and halves, and want the **most** splits.\n- **Fails when:** the question gives the keys or says which half is longer. Then trace it: with the longer half on the left, rising keys split only 3 times."
     },
     "cse-2008-cs-42": {
-      "approach": "Use the two spanning trees: each tree crosses every cut and is a forest on any vertex subset. That gives (A), (B) and, via Menger, (C). For (D), glue two such graphs at a single vertex to create a cut vertex.",
+      "approach": "Concept tested: **two spanning trees without a common edge**. Use the two spanning trees: each tree crosses every cut and is a forest on any vertex subset. That gives (A), (B) and, via Menger, (C). For (D), glue two such graphs at a single vertex to create a cut vertex.",
       "concepts": [
         "Spanning trees",
         "Edge connectivity",
@@ -2681,7 +2681,11 @@
           "reason": "NOT true: two $K_4$s sharing a vertex is a counterexample (cut vertex)."
         }
       ],
-      "verification": "In the glued graph, deleting the shared vertex disconnects it, so any two paths between the halves both pass through that vertex."
+      "verification": "In the glued graph, deleting the shared vertex disconnects it, so any two paths between the halves both pass through that vertex.",
+      "pitfalls": [
+        "Mixing up ways without a common **edge** and ways without a common **vertex**. A cut vertex forbids only the second.",
+        "Overlooking NOT: three of the four statements are true."
+      ]
     },
     "cse-2008-cs-43": {
       "approach": "The pivot splits $n$ elements into parts of sizes $\\alpha n$ and $(1-\\alpha)n$ with $\\alpha\\in[1/5, 4/5]$; partitioning costs at most $n$ comparisons. The worst allowed split is $n/5$ vs $4n/5$.",

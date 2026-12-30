@@ -3922,7 +3922,7 @@
       "verification": "$T_t = 2560/64000 = 40$ ms; $U = 40/(40+40) = 0.5$ ✓."
     },
     "cse-2015-1-cs-54": {
-      "approach": "Every face is a triangle, so counting face–edge incidences gives $3F = 2E$; combine with Euler's formula $V - E + F = 2$.",
+      "approach": "Concept tested: **all faces are triangles**. Every face is a triangle, so counting face–edge incidences gives $3F = 2E$; combine with Euler's formula $V - E + F = 2$.",
       "concepts": [
         "Euler's formula",
         "Planar graphs",

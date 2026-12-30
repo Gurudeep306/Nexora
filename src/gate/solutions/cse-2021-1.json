@@ -1468,7 +1468,7 @@
       "verification": "Worst case vs necessary case: delete/open can succeed after one comparison; create/rename cannot succeed without comparing against all n entries."
     },
     "cse-2021-1-cs-16": {
-      "approach": "Euler's formula for a connected planar graph links vertices, edges and faces directly.",
+      "approach": "Concept tested: **Euler's formula**. Euler's formula for a connected planar graph links vertices, edges and faces directly.",
       "concepts": [
         "Euler's formula",
         "Planar graphs"
@@ -2751,7 +2751,7 @@
       "verification": "With $Y=-X$, $X=\\pm1$: $\\operatorname{Cov}^2 = 1 = \\operatorname{Var}X\\operatorname{Var}Y$, so even the extreme case only reaches equality."
     },
     "cse-2021-1-cs-36": {
-      "approach": "$N$ joins two vertices exactly when their distance in $G$ is 1 or 2, so $G_2$ is the square of $G$. A shortest path of length $d$ in $G$ can be walked two edges at a time, giving $\\lceil d/2 \\rceil$.",
+      "approach": "Concept tested: **two steps at once halve the diameter**. $N$ joins two vertices exactly when their distance in $G$ is 1 or 2, so $G_2$ is the square of $G$. A shortest path of length $d$ in $G$ can be walked two edges at a time, giving $\\lceil d/2 \\rceil$.",
       "concepts": [
         "Graph square",
         "Diameter",

@@ -1,0 +1,447 @@
+{
+ "version": 1,
+ "title": "Colour by distance",
+ "width": 560,
+ "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 270
+ },
+ "intro": "Two colours, and never a decision to make.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280.0,
+   "y": 24,
+   "text": "Two colours: no choice at all",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Two colours: no choice",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evS-A",
+   "type": "line",
+   "points": [
+    [
+     70,
+     150
+    ],
+    [
+     210,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      35,
+      150
+     ],
+     [
+      120,
+      80
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evS-B",
+   "type": "line",
+   "points": [
+    [
+     70,
+     150
+    ],
+    [
+     210,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      35,
+      150
+     ],
+     [
+      120,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evA-C",
+   "type": "line",
+   "points": [
+    [
+     210,
+     80
+    ],
+    [
+     350,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      120,
+      80
+     ],
+     [
+      210,
+      80
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evB-D",
+   "type": "line",
+   "points": [
+    [
+     210,
+     220
+    ],
+    [
+     350,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      120,
+      220
+     ],
+     [
+      210,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evA-D",
+   "type": "line",
+   "points": [
+    [
+     210,
+     80
+    ],
+    [
+     350,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      120,
+      80
+     ],
+     [
+      210,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-E",
+   "type": "line",
+   "points": [
+    [
+     350,
+     80
+    ],
+    [
+     490,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      210,
+      80
+     ],
+     [
+      305,
+      80
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-F",
+   "type": "line",
+   "points": [
+    [
+     350,
+     220
+    ],
+    [
+     490,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      210,
+      220
+     ],
+     [
+      305,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evE-F",
+   "type": "line",
+   "points": [
+    [
+     490,
+     80
+    ],
+    [
+     490,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      305,
+      80
+     ],
+     [
+      305,
+      220
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "vS",
+   "type": "node",
+   "cx": 70,
+   "cy": 150,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 35,
+    "cy": 150,
+    "r": 18
+   },
+   "label": "S"
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 210,
+   "cy": 80,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 120,
+    "cy": 80,
+    "r": 18
+   },
+   "label": "A"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 210,
+   "cy": 220,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 120,
+    "cy": 220,
+    "r": 18
+   },
+   "label": "B"
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 350,
+   "cy": 80,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 210,
+    "cy": 80,
+    "r": 18
+   },
+   "label": "C"
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 350,
+   "cy": 220,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 210,
+    "cy": 220,
+    "r": 18
+   },
+   "label": "D"
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 490,
+   "cy": 80,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 305,
+    "cy": 80,
+    "r": 18
+   },
+   "label": "E"
+  },
+  {
+   "id": "vF",
+   "type": "node",
+   "cx": 490,
+   "cy": 220,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 305,
+    "cy": 220,
+    "r": 18
+   },
+   "label": "F"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start at S and give it the first colour.",
+   "patches": [
+    {
+     "id": "vS",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The neighbours A and B must take the second colour.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Their neighbours C and D must take the first colour again.",
+   "patches": [
+    {
+     "id": "vC",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "E and F take the second. Every edge joins two different colours: the graph is bipartite.",
+   "patches": [
+    {
+     "id": "vE",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vF",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now add the edge EF. Both ends have the same colour, because both are 3 steps from S.",
+   "patches": [
+    {
+     "id": "evE-F",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Walk back from E and from F until the ways meet: E, C, A and F, D, A. Together with EF that is a cycle of 5. An odd cycle never works with two colours.",
+   "patches": [
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "evC-E",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "evA-D",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "evD-F",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

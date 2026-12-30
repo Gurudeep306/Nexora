@@ -6925,7 +6925,7 @@
       }
     },
     "cse-2024-2-cs-50": {
-      "approach": "Number the 8 vertices around the octagon. Every edge joins two vertices whose positions differ by an odd amount (1 or 3 steps), so \"even positions\" vs \"odd positions\" is a proper 2-colouring — the graph is bipartite (in fact $K_{4,4}$).",
+      "approach": "Concept tested: **no odd cycle means two colours**. Number the 8 vertices around the octagon. Every edge joins two vertices whose positions differ by an odd amount (1 or 3 steps), so \"even positions\" vs \"odd positions\" is a proper 2-colouring — the graph is bipartite (in fact $K_{4,4}$).",
       "concepts": [
         "Chromatic number",
         "Bipartite graph ⇔ 2-colourable",

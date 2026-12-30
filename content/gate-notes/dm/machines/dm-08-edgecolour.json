@@ -1,0 +1,68 @@
+{
+ "kind": "graph",
+ "view": "colour",
+ "title": "Edges that meet need different colours",
+ "hint": "Tap an edge: it takes the smallest free colour.",
+ "items": [
+  {
+   "name": "2020: K₃,₄ and s",
+   "names": "A B C P Q R S s",
+   "edges": "AP AQ AR AS BP BQ BR BS CP CQ CR CS As Bs Cs Ps Qs Rs Ss",
+   "at": [
+    [
+     70,
+     30
+    ],
+    [
+     150,
+     24
+    ],
+    [
+     236,
+     30
+    ],
+    [
+     40,
+     236
+    ],
+    [
+     120,
+     256
+    ],
+    [
+     206,
+     256
+    ],
+    [
+     284,
+     236
+    ],
+    [
+     284,
+     124
+    ]
+   ],
+   "of": "edges"
+  },
+  {
+   "name": "All of four",
+   "make": "K4",
+   "of": "edges"
+  },
+  {
+   "name": "All of five",
+   "make": "K5",
+   "of": "edges"
+  },
+  {
+   "name": "Three and three",
+   "make": "K3,3",
+   "of": "edges"
+  },
+  {
+   "name": "Cycle of five",
+   "make": "C5",
+   "of": "edges"
+  }
+ ]
+}

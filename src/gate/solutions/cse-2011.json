@@ -1498,7 +1498,7 @@
       "verification": "POSIX: threads of a process share memory mappings but each has its own stack and register context."
     },
     "cse-2011-cs-17": {
-      "approach": "A graph is planar if it can be redrawn without crossings. $K_4$'s diagonal can be routed outside; $Q_3$ is the cube, whose net has an obvious crossing-free drawing.",
+      "approach": "Concept tested: **redraw before you judge**. A graph is planar if it can be redrawn without crossings. $K_4$'s diagonal can be routed outside; $Q_3$ is the cube, whose net has an obvious crossing-free drawing.",
       "concepts": [
         "Planar graphs",
         "Euler formula",
