@@ -1,0 +1,52 @@
+{
+ "kind": "graph",
+ "view": "degrees",
+ "title": "Degrees, counted at both ends",
+ "hint": "Tap two vertices to join or cut them. Drag a vertex to move it.",
+ "items": [
+  {
+   "name": "A small graph",
+   "names": "A B C D E",
+   "edges": "AB AC BC CD DE CE"
+  },
+  {
+   "name": "All different",
+   "make": "P5",
+   "task": "Give all five vertices different degrees.",
+   "why": "Five different degrees would have to be 0, 1, 2, 3 and 4. The vertex of degree 4 is joined to everyone, the one of degree 0 to nobody: both cannot be there.",
+   "want": {
+    "distinct": true
+   },
+   "answer": "never"
+  },
+  {
+   "name": "Three odd ones",
+   "make": "C5",
+   "task": "Make exactly three vertices of odd degree.",
+   "why": "Every edge changes the degree at both of its ends. The sum of all degrees stays even, so the number of odd ones is even.",
+   "want": {
+    "odd": 3
+   },
+   "answer": "never"
+  },
+  {
+   "name": "All of degree 3",
+   "make": "C6",
+   "task": "Give all six vertices degree 3.",
+   "want": {
+    "regular": 3
+   },
+   "answer": "AB BC CD DE EF AF AD BE CF"
+  },
+  {
+   "name": "Degree 3 on five",
+   "make": "C5",
+   "task": "Give all five vertices degree 3.",
+   "why": "Five times three is 15, an odd sum. Twice the number of edges is never odd.",
+   "want": {
+    "regular": 3
+   },
+   "answer": "never"
+  }
+ ]
+}

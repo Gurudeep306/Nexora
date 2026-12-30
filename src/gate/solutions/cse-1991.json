@@ -972,7 +972,7 @@
       "verification": "Divisors of 12 under \"divides\": longest chain 1|2|4|12 has 4 elements; levels {1}, {2,3}, {4,6}, {12} are 4 antichains ✓."
     },
     "cse-1991-a-1-xv": {
-      "approach": "To maximise edges, make $k-1$ components isolated vertices and put the remaining $n-k+1$ vertices in one complete graph — moving vertices into the biggest component only increases the edge count.",
+      "approach": "Concept tested: **the most edges with k pieces**. To maximise edges, make $k-1$ components isolated vertices and put the remaining $n-k+1$ vertices in one complete graph — moving vertices into the biggest component only increases the edge count.",
       "concepts": [
         "connected components",
         "complete graph",
@@ -3540,7 +3540,7 @@
       "verification": "n = 1, 2, 3 give 1, 2, 5, matching direct enumeration."
     },
     "cse-1991-b-16-b": {
-      "approach": "Pigeonhole: n vertices but at most n − 1 possible degree values, because degree 0 and degree n − 1 cannot occur together.",
+      "approach": "Concept tested: **two vertices always share a degree**. Pigeonhole: n vertices but at most n − 1 possible degree values, because degree 0 and degree n − 1 cannot occur together.",
       "concepts": [
         "pigeonhole principle",
         "vertex degree"

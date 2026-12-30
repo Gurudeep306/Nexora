@@ -6868,9 +6868,9 @@
     188,
     267
    ],
-   "lessons": 28,
-   "pyqs": 229,
-   "written": 5,
+   "lessons": 30,
+   "pyqs": 319,
+   "written": 6,
    "size": {
     "w": 1348,
     "h": 350
@@ -6898,11 +6898,11 @@
     ],
     [
      "z4",
-     "z5"
+     "08-graph-theory"
     ],
     [
      "z4",
-     "z6"
+     "z5"
     ]
    ],
    "chapters": [
@@ -7177,49 +7177,101 @@
      "zone": 5,
      "at": [
       1222,
-      175
+      65
      ]
     },
     {
-     "id": "z6",
+     "id": "08-graph-theory",
      "title": "Graph theory",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "graph-theory",
-       "title": "Graph basics",
-       "href": "/courses/dm/skill/graph-theory"
+       "id": "graph-basics",
+       "title": "Graphs, degrees and the handshake lemma",
+       "href": "/courses/dm/graph-basics",
+       "minutes": 75,
+       "pyq": [
+        "dm/graphs",
+        "dm/combinatorics"
+       ],
+       "pyqs": 22
+      },
+      {
+       "id": "isomorphism-complements",
+       "title": "Isomorphism, complements and self-complementary graphs",
+       "href": "/courses/dm/isomorphism-complements",
+       "minutes": 50,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 5
       },
       {
        "id": "connectivity",
-       "title": "Paths & connectivity",
-       "href": "/courses/dm/skill/connectivity"
+       "title": "Paths, connectivity, cuts and components",
+       "href": "/courses/dm/connectivity",
+       "minutes": 70,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 15
       },
       {
-       "id": "trees-forests",
-       "title": "Trees & spanning trees",
-       "href": "/courses/dm/skill/trees-forests"
+       "id": "trees",
+       "title": "Trees, forests and spanning trees",
+       "href": "/courses/dm/trees",
+       "minutes": 70,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 14
+      },
+      {
+       "id": "euler-hamilton",
+       "title": "Euler and Hamilton",
+       "href": "/courses/dm/euler-hamilton",
+       "minutes": 50,
+       "pyq": [
+        "dm/graphs",
+        "dm/combinatorics"
+       ],
+       "pyqs": 3
       },
       {
        "id": "planarity",
        "title": "Planar graphs",
-       "href": "/courses/dm/skill/planarity"
+       "href": "/courses/dm/planarity",
+       "minutes": 60,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 11
       },
       {
-       "id": "graph-coloring",
-       "title": "Colouring & covers",
-       "href": "/courses/dm/skill/graph-coloring"
+       "id": "colouring",
+       "title": "Graph colouring",
+       "href": "/courses/dm/colouring",
+       "minutes": 60,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 14
       },
       {
-       "id": "graph-isomorphism",
-       "title": "Isomorphism",
-       "href": "/courses/dm/skill/graph-isomorphism"
+       "id": "matching-covers",
+       "title": "Matchings, covers and independent sets",
+       "href": "/courses/dm/matching-covers",
+       "minutes": 55,
+       "pyq": [
+        "dm/graphs"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 6,
      "at": [
       1222,
-      65
+      175
      ]
     }
    ]

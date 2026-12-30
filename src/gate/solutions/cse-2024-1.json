@@ -3753,7 +3753,7 @@
       }
     },
     "cse-2024-1-cs-24": {
-      "approach": "Cayley's formula: the complete graph $K_n$ has $n^{n-2}$ labelled spanning trees, so $K_4$ has $4^2 = 16$. Confirm by counting the 3-edge subsets that contain no cycle.",
+      "approach": "Concept tested: **Cayley's formula**. Cayley's formula: the complete graph $K_n$ has $n^{n-2}$ labelled spanning trees, so $K_4$ has $4^2 = 16$. Confirm by counting the 3-edge subsets that contain no cycle.",
       "concepts": [
         "Cayley's formula",
         "Spanning tree has n − 1 edges",
@@ -6179,7 +6179,7 @@
       }
     },
     "cse-2024-1-cs-41": {
-      "approach": "Fix an optimal colouring: it splits the $n$ vertices into $k$ independent colour classes, and every pair of classes must be joined by an edge (otherwise two classes could merge). These two facts prove (B) and (C); $C_5$ and $K_k$ refute (A) and (D).",
+      "approach": "Concept tested: **bounds for the chromatic number**. Fix an optimal colouring: it splits the $n$ vertices into $k$ independent colour classes, and every pair of classes must be joined by an edge (otherwise two classes could merge). These two facts prove (B) and (C); $C_5$ and $K_k$ refute (A) and (D).",
       "concepts": [
         "Chromatic number",
         "Colour classes are independent sets",

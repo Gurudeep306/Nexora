@@ -110,7 +110,7 @@
       "verification": "Sanity: $8/12 = \\max(P(A),P(B)) \\le P(A\\cup B) = 10/12 \\le 1$."
     },
     "it-2008-it-3": {
-      "approach": "A 3×3 grid is bipartite (colour by parity of row+column). The extra curved edge joins two corners of the same parity, creating an odd cycle, so exactly 3 colours are needed.",
+      "approach": "Concept tested: **an odd cycle forces three colours**. A 3×3 grid is bipartite (colour by parity of row+column). The extra curved edge joins two corners of the same parity, creating an odd cycle, so exactly 3 colours are needed.",
       "concepts": [
         "Chromatic number",
         "Bipartite graphs",
@@ -159,10 +159,14 @@
           "reason": "5 is far more than needed."
         }
       ],
-      "verification": "Explicit 3-colouring given; the 5-cycle (0,0)-(0,1)-(0,2)-(1,2)-(2,2)-(0,0) rules out 2."
+      "verification": "Explicit 3-colouring given; the 5-cycle (0,0)-(0,1)-(0,2)-(1,2)-(2,2)-(0,0) rules out 2.",
+      "pitfalls": [
+        "Colouring the grid like a chessboard and overlooking the curved edge.",
+        "Looking for a triangle only. A cycle of length 5 forces three colours as well."
+      ]
     },
     "it-2008-it-4": {
-      "approach": "A maximal independent set must dominate the chain, and each vertex dominates at most 3 consecutive nodes, so the minimum is $\\lceil 9/3\\rceil = 3$, achieved by every third node.",
+      "approach": "Concept tested: **the smallest maximal independent set**. A maximal independent set must dominate the chain, and each vertex dominates at most 3 consecutive nodes, so the minimum is $\\lceil 9/3\\rceil = 3$, achieved by every third node.",
       "concepts": [
         "Maximal independent set",
         "Domination",
@@ -1543,7 +1547,7 @@
       "verification": "Counter-example for S3: $\\tfrac{1}{2}\\cdot$ inverse $=2\\notin$ S3; for S2, $\\frac{1}{1+2i}=\\frac{1-2i}{5}$ has rational parts."
     },
     "it-2008-it-27": {
-      "approach": "Handshake lemma: a graph has an even number of odd-degree vertices, so the new vertex gets even degree and every old odd vertex becomes even.",
+      "approach": "Concept tested: **the number of odd vertices is even**. Handshake lemma: a graph has an even number of odd-degree vertices, so the new vertex gets even degree and every old odd vertex becomes even.",
       "concepts": [
         "Handshake lemma",
         "Eulerian graph"
@@ -5081,7 +5085,7 @@
       "shortcut": "Both sets fix only $x.school\\text{-}id = t$. The exam is not fixed, so all exams are in one pile. The upper set also asks for marks over 35. Passed ÷ all × 100 over 35: C.\n\n- **Works when:** no equality ties the exam to something outside the braces.\n- **Fails when:** $x.examname$ were fixed by an outer variable. Then it would be a percentage for each exam, D."
     },
     "it-2008-it-76": {
-      "approach": "Use the handshake lemma together with edges $= n - 1$ in a tree.",
+      "approach": "Concept tested: **counting leaves by degrees**. Use the handshake lemma together with edges $= n - 1$ in a tree.",
       "concepts": [
         "Handshaking lemma",
         "Tree edge count"
@@ -5125,10 +5129,14 @@
           "reason": "The number of degree-2 nodes can change without changing $n_3$."
         }
       ],
-      "verification": "Root with two leaf children: $n_1 = 2$, $n_2 = 1$, $n_3 = 0 = 2 - 2$. Complete tree of 7 nodes: $n_1 = 4$, $n_2 = 1$ (root), $n_3 = 2 = 4 - 2$."
+      "verification": "Root with two leaf children: $n_1 = 2$, $n_2 = 1$, $n_3 = 0 = 2 - 2$. Complete tree of 7 nodes: $n_1 = 4$, $n_2 = 1$ (root), $n_3 = 2 = 4 - 2$.",
+      "pitfalls": [
+        "Reading ‘degree’ as number of children. The question defines it as the number of neighbours.",
+        "Testing only a path, where $n_3 = 0$ and $n_1 = 2$. Try a vertex with three neighbours as well."
+      ]
     },
     "it-2008-it-77": {
-      "approach": "Each removal of a degree-2 node deletes one node and one edge net, so the result is still a tree on the $n_1 + n_3$ remaining nodes.",
+      "approach": "Concept tested: **taking out vertices of degree 2**. Each removal of a degree-2 node deletes one node and one edge net, so the result is still a tree on the $n_1 + n_3$ remaining nodes.",
       "concepts": [
         "Tree edge count",
         "Series reduction"
@@ -5176,7 +5184,11 @@
           "reason": "Still counts the removed $n_2$ nodes."
         }
       ],
-      "verification": "A path of 5 nodes: $n_1 = 2$; removing the middle nodes leaves 2 nodes and 1 edge $= 2\\cdot2 - 3$."
+      "verification": "A path of 5 nodes: $n_1 = 2$; removing the middle nodes leaves 2 nodes and 1 edge $= 2\\cdot2 - 3$.",
+      "pitfalls": [
+        "Leaving the edges of the removed vertices in the count, as in B and D.",
+        "Subtracting two edges for each step: one new edge is added, so only one is lost."
+      ]
     },
     "it-2008-it-78": {
       "approach": "Characterise the language: $S \\Rightarrow a^k A$, and $A$ derives even-length strings whose $i$-th symbol from the left differs from the $i$-th from the right.",

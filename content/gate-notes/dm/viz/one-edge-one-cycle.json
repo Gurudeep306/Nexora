@@ -1,0 +1,487 @@
+{
+ "version": 1,
+ "title": "From tree to tree",
+ "width": 580,
+ "height": 260,
+ "narrow": {
+  "width": 360,
+  "height": 260
+ },
+ "intro": "What happens when a tree gets one more edge?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 290.0,
+   "y": 24,
+   "text": "One edge in, one edge out",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "One edge in, one edge out",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evA-C",
+   "type": "line",
+   "points": [
+    [
+     80,
+     70
+    ],
+    [
+     220,
+     140
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      75
+     ],
+     [
+      130,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evB-C",
+   "type": "line",
+   "points": [
+    [
+     80,
+     210
+    ],
+    [
+     220,
+     140
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      215
+     ],
+     [
+      130,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-D",
+   "type": "line",
+   "points": [
+    [
+     220,
+     140
+    ],
+    [
+     360,
+     70
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      130,
+      145
+     ],
+     [
+      210,
+      75
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-E",
+   "type": "line",
+   "points": [
+    [
+     220,
+     140
+    ],
+    [
+     360,
+     210
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      130,
+      145
+     ],
+     [
+      210,
+      215
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-F",
+   "type": "line",
+   "points": [
+    [
+     360,
+     70
+    ],
+    [
+     500,
+     70
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      210,
+      75
+     ],
+     [
+      310,
+      75
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evE-G",
+   "type": "line",
+   "points": [
+    [
+     360,
+     210
+    ],
+    [
+     500,
+     210
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      210,
+      215
+     ],
+     [
+      310,
+      215
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evF-G",
+   "type": "line",
+   "points": [
+    [
+     500,
+     70
+    ],
+    [
+     500,
+     210
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      310,
+      75
+     ],
+     [
+      310,
+      215
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 80,
+   "cy": 70,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 75,
+    "r": 18
+   },
+   "label": "A"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 80,
+   "cy": 210,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 215,
+    "r": 18
+   },
+   "label": "B"
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 220,
+   "cy": 140,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 130,
+    "cy": 145,
+    "r": 18
+   },
+   "label": "C"
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 360,
+   "cy": 70,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 210,
+    "cy": 75,
+    "r": 18
+   },
+   "label": "D"
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 360,
+   "cy": 210,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 210,
+    "cy": 215,
+    "r": 18
+   },
+   "label": "E"
+  },
+  {
+   "id": "vF",
+   "type": "node",
+   "cx": 500,
+   "cy": 70,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 310,
+    "cy": 75,
+    "r": 18
+   },
+   "label": "F"
+  },
+  {
+   "id": "vG",
+   "type": "node",
+   "cx": 500,
+   "cy": 210,
+   "r": 21,
+   "size": 16,
+   "narrow": {
+    "cx": 310,
+    "cy": 215,
+    "r": 18
+   },
+   "label": "G"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A tree: 7 vertices, 6 edges. Everything is connected, and there is no cycle.",
+   "patches": []
+  },
+  {
+   "caption": "Between F and G there is exactly one path: F, D, C, E, G.",
+   "patches": [
+    {
+     "id": "evD-F",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "evC-E",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "evE-G",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "vF",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "vG",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Put in the edge FG. The path and the new edge close a cycle of 5. It is the only one: 7 edges, one too many.",
+   "patches": [
+    {
+     "id": "evF-G",
+     "set": {
+      "hidden": false,
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now any edge of this cycle may go. Take out CD: D and F hang on G now.",
+   "patches": [
+    {
+     "id": "evC-D",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Again 6 edges, connected, no cycle: another tree. The edges to A and B were never on the cycle. They are bridges and stay in every spanning tree.",
+   "patches": [
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evC-E",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evD-F",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evE-G",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evF-G",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vA",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vF",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vG",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

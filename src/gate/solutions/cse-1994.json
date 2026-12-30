@@ -285,7 +285,7 @@
       "verification": "$n=3$: odd subsets are $\\{1\\},\\{2\\},\\{3\\},\\{1,2,3\\}$ — 4 $=2^{2}$ ✔"
     },
     "cse-1994-a-2-5": {
-      "approach": "Handshaking lemma: the degree sum counts every edge twice.",
+      "approach": "Concept tested: **the handshake lemma for a regular graph**. Handshaking lemma: the degree sum counts every edge twice.",
       "concepts": [
         "Handshaking lemma",
         "Regular graph"
@@ -1122,7 +1122,7 @@
       "verification": "Matches the classic structured-programming rationale (Dijkstra, 1968)."
     },
     "cse-1994-a-6": {
-      "approach": "Count non-isomorphic simple graphs on 1, 2 and 3 vertices; on 3 vertices a graph is determined up to isomorphism by its number of edges (0–3).",
+      "approach": "Concept tested: **shapes on few vertices**. Count non-isomorphic simple graphs on 1, 2 and 3 vertices; on 3 vertices a graph is determined up to isomorphism by its number of edges (0–3).",
       "concepts": [
         "Graph isomorphism",
         "Simple graphs"

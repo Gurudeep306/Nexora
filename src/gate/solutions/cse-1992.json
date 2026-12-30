@@ -344,7 +344,7 @@
       "verification": "Matches the pass-one algorithm of a standard two-pass assembler."
     },
     "cse-1992-a-1-x": {
-      "approach": "Use Euler's formula with the fact that, in a simple planar graph, every face is bounded by at least 3 edges.",
+      "approach": "Concept tested: **the most edges of a planar graph**. Use Euler's formula with the fact that, in a simple planar graph, every face is bounded by at least 3 edges.",
       "concepts": [
         "Euler's formula",
         "Planar graphs"
@@ -842,7 +842,7 @@
       "verification": "Case 4: $3\\cdot3=9$ leaves. Case 7: $3+2+2+2=9$ leaves with level sizes $1,2,4$."
     },
     "cse-1992-a-2-viii": {
-      "approach": "By Kuratowski, the smallest non-planar graphs are $K_5$ and $K_{3,3}$; the one with fewest vertices is $K_5$.",
+      "approach": "Concept tested: **the smallest graphs that are not planar**. By Kuratowski, the smallest non-planar graphs are $K_5$ and $K_{3,3}$; the one with fewest vertices is $K_5$.",
       "concepts": [
         "Kuratowski's theorem",
         "Planarity"
@@ -1605,7 +1605,7 @@
       "verification": "Consistent with the classic two-pass design (Beck, Dhamdhere)."
     },
     "cse-1992-a-3-iii": {
-      "approach": "Each component is a tree; a tree on $n_i$ vertices has $n_i - 1$ edges. Sum over the $p$ components.",
+      "approach": "Concept tested: **edges of a forest**. Each component is a tree; a tree on $n_i$ vertices has $n_i - 1$ edges. Sum over the $p$ components.",
       "concepts": [
         "Forest",
         "Tree edge count"
@@ -1628,7 +1628,11 @@
         "value": "$n - p$ edges",
         "matchesKey": true
       },
-      "verification": "$p = 1$ gives a tree with $n - 1$ edges; $p = n$ (isolated vertices) gives $0$ edges."
+      "verification": "$p = 1$ gives a tree with $n - 1$ edges; $p = n$ (isolated vertices) gives $0$ edges.",
+      "pitfalls": [
+        "Answering $n - 1$, which is right only for $p = 1$.",
+        "Writing $n - p + 1$: every tree has one edge less than vertices, so $p$ edges are missing, not $p - 1$."
+      ]
     },
     "cse-1992-a-3-iv": {
       "approach": "Quicksort is worst when every partition is maximally unbalanced (sizes $k-1$ and $0$). With the last element as pivot this happens when the pivot is always the largest (or smallest) remaining element — i.e. sorted or reverse-sorted input.",

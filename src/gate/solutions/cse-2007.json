@@ -167,7 +167,7 @@
       "verification": "Enumerating every column for $n = 1, 2, 3$ gives 4, 16, 256."
     },
     "cse-2007-cs-4": {
-      "approach": "By Kuratowski, a non-planar graph contains a subdivision of $K_5$ or $K_{3,3}$; take the smaller one in edges.",
+      "approach": "Concept tested: **the smallest graphs that are not planar**. By Kuratowski, a non-planar graph contains a subdivision of $K_5$ or $K_{3,3}$; take the smaller one in edges.",
       "concepts": [
         "Kuratowski's theorem",
         "Planarity",
@@ -1399,7 +1399,7 @@
       "verification": "World with two graphs, one connected and one not: A, B, C true, D false."
     },
     "cse-2007-cs-23": {
-      "approach": "A connected graph has an Eulerian circuit iff every vertex has even degree. Check degree parity and connectivity for each option.",
+      "approach": "Concept tested: **even degrees and connected**. A connected graph has an Eulerian circuit iff every vertex has even degree. Check degree parity and connectivity for each option.",
       "concepts": [
         "Eulerian circuit",
         "Vertex degree",

@@ -1438,7 +1438,7 @@
       "verification": "$A\\begin{pmatrix}1\\\\2\\end{pmatrix} = \\begin{pmatrix}3\\\\6\\end{pmatrix} = 3\\begin{pmatrix}1\\\\2\\end{pmatrix}$."
     },
     "cse-2018-cs-18": {
-      "approach": "Find a triangle to get the lower bound 3, then give an explicit proper 3-colouring to get the upper bound.",
+      "approach": "Concept tested: **squeeze from below and above**. Find a triangle to get the lower bound 3, then give an explicit proper 3-colouring to get the upper bound.",
       "concepts": [
         "Chromatic number",
         "Graph colouring",
@@ -3277,7 +3277,7 @@
       "shortcut": "“In 3NF, not in BCNF” means: some left side is no key, and what it gives is **in** a key. Only one table has a non-key that gives a key column.\n\n- **Works when:** the primary key and all arrows of each table are given.\n- **Fails when:** a table has a second key that is not marked. Work it out first."
     },
     "cse-2018-cs-43": {
-      "approach": "A permutation of 100 numbers has 99 adjacent positions to swap, giving the degree; adjacent swaps (bubble-sort moves) can turn any permutation into any other, so the graph is connected.",
+      "approach": "Concept tested: **degree and pieces of a graph told by a rule**. A permutation of 100 numbers has 99 adjacent positions to swap, giving the degree; adjacent swaps (bubble-sort moves) can turn any permutation into any other, so the graph is connected.",
       "concepts": [
         "Permutations",
         "Adjacent transpositions",

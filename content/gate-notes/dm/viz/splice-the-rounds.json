@@ -1,0 +1,511 @@
+{
+ "version": 1,
+ "title": "Rounds inside rounds",
+ "width": 630,
+ "height": 290,
+ "narrow": {
+  "width": 360,
+  "height": 285
+ },
+ "intro": "How to find an Euler circuit without luck.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 315.0,
+   "y": 24,
+   "text": "Walk, get stuck, insert",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Walk, get stuck, insert",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evA-B",
+   "type": "line",
+   "points": [
+    [
+     70,
+     80
+    ],
+    [
+     70,
+     210
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      40,
+      80
+     ],
+     [
+      40,
+      210
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evA-C",
+   "type": "line",
+   "points": [
+    [
+     70,
+     80
+    ],
+    [
+     210,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      40,
+      80
+     ],
+     [
+      125,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evB-C",
+   "type": "line",
+   "points": [
+    [
+     70,
+     210
+    ],
+    [
+     210,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      40,
+      210
+     ],
+     [
+      125,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-D",
+   "type": "line",
+   "points": [
+    [
+     210,
+     145
+    ],
+    [
+     330,
+     70
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      125,
+      145
+     ],
+     [
+      195,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-E",
+   "type": "line",
+   "points": [
+    [
+     210,
+     145
+    ],
+    [
+     330,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      125,
+      145
+     ],
+     [
+      195,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-F",
+   "type": "line",
+   "points": [
+    [
+     330,
+     70
+    ],
+    [
+     450,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      195,
+      70
+     ],
+     [
+      260,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evE-F",
+   "type": "line",
+   "points": [
+    [
+     330,
+     220
+    ],
+    [
+     450,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      195,
+      220
+     ],
+     [
+      260,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-E",
+   "type": "line",
+   "points": [
+    [
+     330,
+     70
+    ],
+    [
+     330,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      195,
+      70
+     ],
+     [
+      195,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-G",
+   "type": "line",
+   "points": [
+    [
+     330,
+     70
+    ],
+    [
+     560,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      195,
+      70
+     ],
+     [
+      325,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evE-G",
+   "type": "line",
+   "points": [
+    [
+     330,
+     220
+    ],
+    [
+     560,
+     145
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      195,
+      220
+     ],
+     [
+      325,
+      145
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 70,
+   "cy": 80,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 40,
+    "cy": 80,
+    "r": 17
+   },
+   "label": "A"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 70,
+   "cy": 210,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 40,
+    "cy": 210,
+    "r": 17
+   },
+   "label": "B"
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 210,
+   "cy": 145,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 125,
+    "cy": 145,
+    "r": 17
+   },
+   "label": "C"
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 330,
+   "cy": 70,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 195,
+    "cy": 70,
+    "r": 17
+   },
+   "label": "D"
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 330,
+   "cy": 220,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 195,
+    "cy": 220,
+    "r": 17
+   },
+   "label": "E"
+  },
+  {
+   "id": "vF",
+   "type": "node",
+   "cx": 450,
+   "cy": 145,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 260,
+    "cy": 145,
+    "r": 17
+   },
+   "label": "F"
+  },
+  {
+   "id": "vG",
+   "type": "node",
+   "cx": 560,
+   "cy": 145,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 325,
+    "cy": 145,
+    "r": 17
+   },
+   "label": "G"
+  },
+  {
+   "id": "tour",
+   "type": "text",
+   "x": 315,
+   "y": 272,
+   "text": " ",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 270,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "All degrees are even: A, B, F and G have 2, the others 4. We start at A and never use an edge twice.",
+   "patches": []
+  },
+  {
+   "caption": "A, B, C, A: back at A, and A has no free edge. Stuck. But only 3 of the 10 edges are used.",
+   "patches": [
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tour",
+     "set": {
+      "text": "A B C A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At C there are free edges. Walk a round from there: C, D, E, C. Insert it where the tour comes to C.",
+   "patches": [
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evC-E",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tour",
+     "set": {
+      "text": "A B C D E C A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At D there are free edges. Walk a round from there: D, F, E, G, D. Insert it where the tour comes to D.",
+   "patches": [
+    {
+     "id": "evD-F",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "evE-F",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "evE-G",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "evD-G",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "tour",
+     "set": {
+      "text": "A B C D F E G D E C A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No edge is left. The tour uses all 10 edges exactly once: an Euler circuit. This always ends well, because every round leaves even degrees behind.",
+   "patches": []
+  }
+ ]
+}

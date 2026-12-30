@@ -2031,7 +2031,7 @@
       "verification": "With 11, holdings 2+3+5 leave 1 free, enough for some process to reach its peak."
     },
     "cse-1993-ii-a-8-1": {
-      "approach": "A connected graph with n vertices needs n−1 edges to be a tree; one extra edge creates exactly one cycle.",
+      "approach": "Concept tested: **n vertices and n edges mean exactly one cycle**. A connected graph with n vertices needs n−1 edges to be a tree; one extra edge creates exactly one cycle.",
       "concepts": [
         "Trees",
         "Cycles",
@@ -2090,7 +2090,11 @@
           "reason": "(c), (d) are true."
         }
       ],
-      "verification": "Example: cycle $C_4$ (4 vertices, 4 edges): has a cycle, stays connected after removing one edge, disconnected after removing two."
+      "verification": "Example: cycle $C_4$ (4 vertices, 4 edges): has a cycle, stays connected after removing one edge, disconnected after removing two.",
+      "pitfalls": [
+        "Marking B: an edge of the cycle can go without harm.",
+        "Doubting D for two edges of the cycle. Then $n - 2$ edges are left, too few for $n$ vertices."
+      ]
     },
     "cse-1993-ii-a-8-2": {
       "approach": "Concept tested: **simplifying with the distributive and complement laws**. Distribute $p \\wedge$ over the disjunction; the $p \\wedge \\neg p$ part is F and drops out.",

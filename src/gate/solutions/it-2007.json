@@ -1530,7 +1530,7 @@
       "verification": "Checked all three possible edge types and built a concrete counter-example for A, B and C."
     },
     "it-2007-cs-25": {
-      "approach": "A connected graph with n vertices and n edges is a spanning tree plus one extra edge, so it has exactly one cycle. Removing any one edge of that cycle gives a spanning tree, so the count equals the cycle length, which is at least 3 in a simple graph.",
+      "approach": "Concept tested: **the length of the only cycle**. A connected graph with n vertices and n edges is a spanning tree plus one extra edge, so it has exactly one cycle. Removing any one edge of that cycle gives a spanning tree, so the count equals the cycle length, which is at least 3 in a simple graph.",
       "concepts": [
         "Spanning tree",
         "Unicyclic graph",
@@ -4723,7 +4723,7 @@
       "shortcut": "Subtract $5$ from every number first: $1, 4, -2, 2, -3, \\dots$ Now add along the row and write $0$ whenever the sum would go below it. The results add to $89$, and $89/20 = 4.45$: (B).\n\n- **Works when:** what cannot be sent waits, and nothing is thrown away.\n- **Fails when:** you add all the differences at once. An idle moment is lost, so the sum must be stopped at $0$ each time."
     },
     "it-2007-cs-63": {
-      "approach": "A message from i to j travels depth(i) hops up to the root and depth(j) hops down. With all pairs equally likely, the mean is twice the mean depth of a node.",
+      "approach": "Concept tested: **twice the mean depth**. A message from i to j travels depth(i) hops up to the root and depth(j) hops down. With all pairs equally likely, the mean is twice the mean depth of a node.",
       "concepts": [
         "complete binary tree",
         "expected value",

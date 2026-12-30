@@ -286,10 +286,11 @@ def check_pyqs(ch):
                     problems.append(f"{qid}: optionAnalysis covers {got}, options are {want}")
                 if q["type"] in ("MCQ", "MSQ") and not mta:
                     right = sorted(o["option"] for o in sol.get("optionAnalysis", []) if o["correct"])
-                    if right != key_letters(q["answer"]):
+                    keys = [[x] for x in str(q["answer"]).split(" or ")] if " or " in str(q["answer"]) else [key_letters(q["answer"])]  # "C or D": the official key took either
+                    if right not in keys:
                         problems.append(f"{qid}: optionAnalysis marks {right} correct, key is {q['answer']}")
                     ch_ = sol["answer"].get("choice")
-                    if ch_ is not None and sorted(ch_) != key_letters(q["answer"]):
+                    if ch_ is not None and sorted(ch_) not in keys:
                         problems.append(f"{qid}: answer.choice {ch_} but key {q['answer']}")
             if mta:
                 if not sol["answer"].get("keyNote"):

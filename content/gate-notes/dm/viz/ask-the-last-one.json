@@ -1,0 +1,1204 @@
+{
+ "version": 1,
+ "title": "One question, asked again and again",
+ "width": 660,
+ "height": 240,
+ "narrow": {
+  "width": 360,
+  "height": 215
+ },
+ "intro": "Counting all matchings of a path without listing them.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 330.0,
+   "y": 24,
+   "text": "Matchings of a path: ask the last vertex",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Matchings: ask the last one",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ev1-2",
+   "type": "line",
+   "points": [
+    [
+     50,
+     110
+    ],
+    [
+     130,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      26,
+      105
+     ],
+     [
+      70,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev2-3",
+   "type": "line",
+   "points": [
+    [
+     130,
+     110
+    ],
+    [
+     210,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      70,
+      105
+     ],
+     [
+      114,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev3-4",
+   "type": "line",
+   "points": [
+    [
+     210,
+     110
+    ],
+    [
+     290,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      114,
+      105
+     ],
+     [
+      158,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev4-5",
+   "type": "line",
+   "points": [
+    [
+     290,
+     110
+    ],
+    [
+     370,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      158,
+      105
+     ],
+     [
+      202,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev5-6",
+   "type": "line",
+   "points": [
+    [
+     370,
+     110
+    ],
+    [
+     450,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      105
+     ],
+     [
+      246,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev6-7",
+   "type": "line",
+   "points": [
+    [
+     450,
+     110
+    ],
+    [
+     530,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      246,
+      105
+     ],
+     [
+      290,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ev7-8",
+   "type": "line",
+   "points": [
+    [
+     530,
+     110
+    ],
+    [
+     610,
+     110
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      290,
+      105
+     ],
+     [
+      334,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "v1",
+   "type": "node",
+   "cx": 50,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 26,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "1"
+  },
+  {
+   "id": "v2",
+   "type": "node",
+   "cx": 130,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 70,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "2"
+  },
+  {
+   "id": "v3",
+   "type": "node",
+   "cx": 210,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 114,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "3"
+  },
+  {
+   "id": "v4",
+   "type": "node",
+   "cx": 290,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 158,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "4"
+  },
+  {
+   "id": "v5",
+   "type": "node",
+   "cx": 370,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 202,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "5"
+  },
+  {
+   "id": "v6",
+   "type": "node",
+   "cx": 450,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 246,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "6"
+  },
+  {
+   "id": "v7",
+   "type": "node",
+   "cx": 530,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 290,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "7"
+  },
+  {
+   "id": "v8",
+   "type": "node",
+   "cx": 610,
+   "cy": 110,
+   "r": 19,
+   "size": 15,
+   "narrow": {
+    "cx": 334,
+    "cy": 105,
+    "r": 15
+   },
+   "label": "8"
+  },
+  {
+   "id": "m1",
+   "type": "text",
+   "x": 50,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 26,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m2",
+   "type": "text",
+   "x": 130,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 70,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m3",
+   "type": "text",
+   "x": 210,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 114,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m4",
+   "type": "text",
+   "x": 290,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 158,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m5",
+   "type": "text",
+   "x": 370,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 202,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m6",
+   "type": "text",
+   "x": 450,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 246,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m7",
+   "type": "text",
+   "x": 530,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 290,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "m8",
+   "type": "text",
+   "x": 610,
+   "y": 170,
+   "text": "?",
+   "anchor": "middle",
+   "size": 19,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 334,
+    "y": 155,
+    "size": 14
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "x": 330,
+   "y": 215,
+   "text": " ",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 195,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "How many matchings has a path of 8 vertices? Under each vertex we write the number for the path that ends there.",
+   "patches": []
+  },
+  {
+   "caption": "One vertex: only the empty matching. Two vertices: empty, or the one edge.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "text": "1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "text": "2",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three vertices. The last one is alone: 2 ways for the first two.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "2 + …"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Or it is paired with vertex 2: 1 way for what is left. Together 2 + 1 = 3.",
+   "patches": [
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "text": "3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "2 + 1 = 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4 vertices: the last one alone gives 3, in a pair 2. Together 5.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m4",
+     "set": {
+      "text": "5",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "3 + 2 = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 vertices: the last one alone gives 5, in a pair 3. Together 8.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m5",
+     "set": {
+      "text": "8",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "5 + 3 = 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "6 vertices: the last one alone gives 8, in a pair 5. Together 13.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m6",
+     "set": {
+      "text": "13",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "8 + 5 = 13"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7 vertices: the last one alone gives 13, in a pair 8. Together 21.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m7",
+     "set": {
+      "text": "21",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "13 + 8 = 21"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8 vertices: the last one alone gives 21, in a pair 13. Together 34. That is the answer of 2026.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev1-2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev2-3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev3-4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev4-5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev5-6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev6-7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ev7-8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m8",
+     "set": {
+      "text": "34",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "21 + 13 = 34"
+     }
+    }
+   ]
+  }
+ ]
+}

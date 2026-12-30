@@ -45,22 +45,23 @@ graph on the desk.
 | forming-recurrences | the first step | the problem opening into smaller copies |
 | solving-recurrences | the coefficients | the roots, and which one wins |
 | generating-functions | the factors | coefficients as countings |
-| graph-basics | a graph on the desk | degrees; the handshake sum |
-| isomorphism-complements | two graphs | one dragged onto the other, or the reason it cannot be |
-| connectivity | a vertex or an edge taken out | the graph falling apart |
-| trees | edges | cycles closing, trees spanning |
-| euler-hamilton | a walk | the vertex where it gets stuck |
-| planarity | vertices | crossings, faces, Euler's sum |
-| colouring | colours | the clash; how few will do |
-| matching-covers | edges | augmenting paths; the cover that proves it is the most |
+| graph-basics ✓ | a graph on the desk, a list of degrees, a rule | every edge counted at both ends; which lists are possible; walks in the powers of the matrix |
+| isomorphism-complements ✓ | two graphs | one dragged onto the other, or the reason it cannot be |
+| connectivity ✓ | a vertex or an edge taken out | the graph falling apart |
+| trees ✓ | edges | cycles closing, trees spanning |
+| euler-hamilton ✓ | a walk | the vertex where it gets stuck |
+| planarity ✓ | vertices, a body in 3D | crossings, a body opened and laid flat, faces, Euler's sum |
+| colouring ✓ | colours | the clash; how few will do |
+| matching-covers ✓ | edges | augmenting paths; the cover that proves it is the most |
 
 ## Order of work
 
 1. ✓ The five lessons that are there.
 2. ✓ Chapter 3, sets, relations and functions, ✓ chapter 4, orders and lattices, and ✓ chapter 5, operations, groups and rings.
-3. Chapter 8, graph theory, the chapter with the most past questions.
+3. ✓ Chapter 8, graph theory, the chapter with the most past questions.
 4. Chapters 6 and 7, counting and recurrences.
 
 Each chapter is one pull request, and goes live after the owner's yes. Text of a new chapter follows [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) and the pipeline in
 [`notes-pipeline/dm.md`](../notes-pipeline/dm.md). How the logic figures are made: [`docs/ui/logic-figures.md`](../../ui/logic-figures.md); those of
-chapters 3 and 4: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md); those of chapter 5: [`docs/ui/group-figures.md`](../../ui/group-figures.md).
+chapters 3 and 4: [`docs/ui/sets-figures.md`](../../ui/sets-figures.md); those of chapter 5: [`docs/ui/group-figures.md`](../../ui/group-figures.md);
+those of chapter 8: [`docs/ui/graph-figures.md`](../../ui/graph-figures.md).

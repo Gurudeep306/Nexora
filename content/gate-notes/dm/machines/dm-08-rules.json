@@ -1,0 +1,47 @@
+{
+ "kind": "graph",
+ "view": "rule",
+ "title": "A graph that is only told",
+ "hint": "Tap a vertex to see its neighbours. Change the size.",
+ "items": [
+  {
+   "name": "2006: share two",
+   "rule": "share",
+   "k": 2,
+   "n": 4,
+   "from": 3,
+   "to": 5,
+   "pick": "123",
+   "about": "The vertices are the subsets of {1, …, n}. Two are joined when they have exactly two elements in common."
+  },
+  {
+   "name": "2000: differ in two",
+   "rule": "differ",
+   "k": 2,
+   "n": 3,
+   "from": 2,
+   "to": 5,
+   "pick": "12",
+   "about": "The vertices are the subsets of {1, …, n}. Two are joined when exactly two elements are in one of them but not in the other."
+  },
+  {
+   "name": "2014: the board",
+   "rule": "king",
+   "n": 4,
+   "from": 2,
+   "to": 6,
+   "pick": "22",
+   "about": "The vertices are the squares of an n × n board. Two are joined when they touch, also at a corner."
+  },
+  {
+   "name": "Bits",
+   "rule": "differ",
+   "k": 1,
+   "n": 3,
+   "from": 2,
+   "to": 5,
+   "pick": "12",
+   "about": "Subsets again, now joined when exactly one element makes the difference: the cube of n dimensions."
+  }
+ ]
+}

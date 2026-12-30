@@ -1,0 +1,830 @@
+{
+ "version": 1,
+ "title": "The star is a ring",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 360,
+  "height": 290
+ },
+ "intro": "A ring of five and its complement. Are they the same graph?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "The complement of the ring of five",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "The complement of C₅",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ew0-1",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     62.0
+    ],
+    [
+     422.7,
+     136.6
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "ew1-2",
+   "type": "line",
+   "points": [
+    [
+     422.7,
+     136.6
+    ],
+    [
+     383.5,
+     257.4
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "ew2-3",
+   "type": "line",
+   "points": [
+    [
+     383.5,
+     257.4
+    ],
+    [
+     256.5,
+     257.4
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "ew3-4",
+   "type": "line",
+   "points": [
+    [
+     256.5,
+     257.4
+    ],
+    [
+     217.3,
+     136.6
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "ew4-0",
+   "type": "line",
+   "points": [
+    [
+     217.3,
+     136.6
+    ],
+    [
+     320.0,
+     62.0
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "ew0-2",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     62.0
+    ],
+    [
+     383.5,
+     257.4
+    ]
+   ],
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "ew0-3",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     62.0
+    ],
+    [
+     256.5,
+     257.4
+    ]
+   ],
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "ew1-3",
+   "type": "line",
+   "points": [
+    [
+     422.7,
+     136.6
+    ],
+    [
+     256.5,
+     257.4
+    ]
+   ],
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "ew1-4",
+   "type": "line",
+   "points": [
+    [
+     422.7,
+     136.6
+    ],
+    [
+     217.3,
+     136.6
+    ]
+   ],
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "ew2-4",
+   "type": "line",
+   "points": [
+    [
+     383.5,
+     257.4
+    ],
+    [
+     217.3,
+     136.6
+    ]
+   ],
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "w0",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 62.0,
+   "r": 22,
+   "size": 16,
+   "only": "wide",
+   "label": "A"
+  },
+  {
+   "id": "w1",
+   "type": "node",
+   "cx": 422.7,
+   "cy": 136.6,
+   "r": 22,
+   "size": 16,
+   "only": "wide",
+   "label": "B"
+  },
+  {
+   "id": "w2",
+   "type": "node",
+   "cx": 383.5,
+   "cy": 257.4,
+   "r": 22,
+   "size": 16,
+   "only": "wide",
+   "label": "C"
+  },
+  {
+   "id": "w3",
+   "type": "node",
+   "cx": 256.5,
+   "cy": 257.4,
+   "r": 22,
+   "size": 16,
+   "only": "wide",
+   "label": "D"
+  },
+  {
+   "id": "w4",
+   "type": "node",
+   "cx": 217.3,
+   "cy": 136.6,
+   "r": 22,
+   "size": 16,
+   "only": "wide",
+   "label": "E"
+  },
+  {
+   "id": "en0-1",
+   "type": "line",
+   "points": [
+    [
+     180.0,
+     65.0
+    ],
+    [
+     275.1,
+     134.1
+    ]
+   ],
+   "only": "narrow"
+  },
+  {
+   "id": "en1-2",
+   "type": "line",
+   "points": [
+    [
+     275.1,
+     134.1
+    ],
+    [
+     238.8,
+     245.9
+    ]
+   ],
+   "only": "narrow"
+  },
+  {
+   "id": "en2-3",
+   "type": "line",
+   "points": [
+    [
+     238.8,
+     245.9
+    ],
+    [
+     121.2,
+     245.9
+    ]
+   ],
+   "only": "narrow"
+  },
+  {
+   "id": "en3-4",
+   "type": "line",
+   "points": [
+    [
+     121.2,
+     245.9
+    ],
+    [
+     84.9,
+     134.1
+    ]
+   ],
+   "only": "narrow"
+  },
+  {
+   "id": "en4-0",
+   "type": "line",
+   "points": [
+    [
+     84.9,
+     134.1
+    ],
+    [
+     180.0,
+     65.0
+    ]
+   ],
+   "only": "narrow"
+  },
+  {
+   "id": "en0-2",
+   "type": "line",
+   "points": [
+    [
+     180.0,
+     65.0
+    ],
+    [
+     238.8,
+     245.9
+    ]
+   ],
+   "only": "narrow",
+   "hidden": true
+  },
+  {
+   "id": "en0-3",
+   "type": "line",
+   "points": [
+    [
+     180.0,
+     65.0
+    ],
+    [
+     121.2,
+     245.9
+    ]
+   ],
+   "only": "narrow",
+   "hidden": true
+  },
+  {
+   "id": "en1-3",
+   "type": "line",
+   "points": [
+    [
+     275.1,
+     134.1
+    ],
+    [
+     121.2,
+     245.9
+    ]
+   ],
+   "only": "narrow",
+   "hidden": true
+  },
+  {
+   "id": "en1-4",
+   "type": "line",
+   "points": [
+    [
+     275.1,
+     134.1
+    ],
+    [
+     84.9,
+     134.1
+    ]
+   ],
+   "only": "narrow",
+   "hidden": true
+  },
+  {
+   "id": "en2-4",
+   "type": "line",
+   "points": [
+    [
+     238.8,
+     245.9
+    ],
+    [
+     84.9,
+     134.1
+    ]
+   ],
+   "only": "narrow",
+   "hidden": true
+  },
+  {
+   "id": "n0",
+   "type": "node",
+   "cx": 180.0,
+   "cy": 65.0,
+   "r": 19,
+   "size": 16,
+   "only": "narrow",
+   "label": "A"
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 275.1,
+   "cy": 134.1,
+   "r": 19,
+   "size": 16,
+   "only": "narrow",
+   "label": "B"
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 238.8,
+   "cy": 245.9,
+   "r": 19,
+   "size": 16,
+   "only": "narrow",
+   "label": "C"
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 121.2,
+   "cy": 245.9,
+   "r": 19,
+   "size": 16,
+   "only": "narrow",
+   "label": "D"
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "cx": 84.9,
+   "cy": 134.1,
+   "r": 19,
+   "size": 16,
+   "only": "narrow",
+   "label": "E"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A ring of five vertices: 5 edges. Ten pairs are possible, so 5 are missing.",
+   "patches": []
+  },
+  {
+   "caption": "Draw the missing ones in colour. They form a star with five points.",
+   "patches": [
+    {
+     "id": "ew0-2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ew0-3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ew1-3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ew1-4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ew2-4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "en0-2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "en0-3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "en1-3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "en1-4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "en2-4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take the ring away. What is left is the complement. It does not look like a ring at all.",
+   "patches": [
+    {
+     "id": "ew0-1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ew1-2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ew2-3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ew3-4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ew4-0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "en0-1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "en1-2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "en2-3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "en3-4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "en4-0",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Walk along the edges: A C E B D and back to A. So put the vertices round in this order, and let the edges follow.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "cx": 320.0,
+      "cy": 62.0
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "cx": 256.5,
+      "cy": 257.4
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "cx": 422.7,
+      "cy": 136.6
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "cx": 217.3,
+      "cy": 136.6
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "cx": 383.5,
+      "cy": 257.4
+     }
+    },
+    {
+     "id": "ew0-2",
+     "set": {
+      "points": [
+       [
+        320.0,
+        62.0
+       ],
+       [
+        422.7,
+        136.6
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ew0-3",
+     "set": {
+      "points": [
+       [
+        320.0,
+        62.0
+       ],
+       [
+        217.3,
+        136.6
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ew1-3",
+     "set": {
+      "points": [
+       [
+        256.5,
+        257.4
+       ],
+       [
+        217.3,
+        136.6
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ew1-4",
+     "set": {
+      "points": [
+       [
+        256.5,
+        257.4
+       ],
+       [
+        383.5,
+        257.4
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ew2-4",
+     "set": {
+      "points": [
+       [
+        422.7,
+        136.6
+       ],
+       [
+        383.5,
+        257.4
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "cx": 180.0,
+      "cy": 65.0
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "cx": 121.2,
+      "cy": 245.9
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "cx": 275.1,
+      "cy": 134.1
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "cx": 84.9,
+      "cy": 134.1
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "cx": 238.8,
+      "cy": 245.9
+     }
+    },
+    {
+     "id": "en0-2",
+     "set": {
+      "points": [
+       [
+        180.0,
+        65.0
+       ],
+       [
+        275.1,
+        134.1
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "en0-3",
+     "set": {
+      "points": [
+       [
+        180.0,
+        65.0
+       ],
+       [
+        84.9,
+        134.1
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "en1-3",
+     "set": {
+      "points": [
+       [
+        121.2,
+        245.9
+       ],
+       [
+        84.9,
+        134.1
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "en1-4",
+     "set": {
+      "points": [
+       [
+        121.2,
+        245.9
+       ],
+       [
+        238.8,
+        245.9
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "en2-4",
+     "set": {
+      "points": [
+       [
+        275.1,
+        134.1
+       ],
+       [
+        238.8,
+        245.9
+       ]
+      ],
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Five vertices, five edges, one ring: the complement of C₅ is C₅. No other cycle can do that, because n = n(n − 1)/4 only holds for n = 5.",
+   "patches": []
+  }
+ ]
+}

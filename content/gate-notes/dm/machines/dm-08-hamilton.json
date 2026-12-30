@@ -1,0 +1,67 @@
+{
+ "kind": "graph",
+ "view": "walk",
+ "title": "Every vertex once",
+ "hint": "Tap a neighbour that was not visited yet.",
+ "items": [
+  {
+   "name": "Cube",
+   "make": "Q3",
+   "mode": "vertices",
+   "start": 0
+  },
+  {
+   "name": "2022: Petersen",
+   "make": "petersen",
+   "mode": "vertices",
+   "start": 0
+  },
+  {
+   "name": "Three and four",
+   "make": "K3,4",
+   "mode": "vertices",
+   "start": 3
+  },
+  {
+   "name": "Two and four",
+   "make": "K2,4",
+   "mode": "vertices",
+   "start": 2
+  },
+  {
+   "name": "A cut vertex",
+   "names": "A B C D E",
+   "edges": "AB BC AC CD DE CE",
+   "at": [
+    [
+     40,
+     60
+    ],
+    [
+     40,
+     220
+    ],
+    [
+     160,
+     140
+    ],
+    [
+     280,
+     60
+    ],
+    [
+     280,
+     220
+    ]
+   ],
+   "mode": "vertices",
+   "start": 0
+  },
+  {
+   "name": "All of five",
+   "make": "K5",
+   "mode": "vertices",
+   "start": 0
+  }
+ ]
+}

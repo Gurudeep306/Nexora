@@ -1787,7 +1787,7 @@
       "verification": "The relation $R_2 = R_3 - R_1$ was checked entry by entry: $8-0 = 8$, $8+1 = 9$, $8+2 = 10$."
     },
     "cse-2017-2-cs-23": {
-      "approach": "Use the handshake lemma: the degree sum is twice the edge count, and every vertex contributes at least 3, which caps $n$. Then check the bound is achievable.",
+      "approach": "Concept tested: **the handshake lemma as an inequality**. Use the handshake lemma: the degree sum is twice the edge count, and every vertex contributes at least 3, which caps $n$. Then check the bound is achievable.",
       "concepts": [
         "Handshake lemma",
         "Minimum degree bound"

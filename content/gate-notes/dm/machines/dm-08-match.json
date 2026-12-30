@@ -1,0 +1,107 @@
+{
+ "kind": "graph",
+ "view": "match",
+ "title": "Pairs, and a path that finds one more",
+ "hint": "Tap an edge to choose it as a pair.",
+ "items": [
+  {
+   "name": "Stuck too early",
+   "names": "A B C D P Q R S",
+   "edges": "AP AQ BP CQ CR DR DS",
+   "at": [
+    [
+     60,
+     38
+    ],
+    [
+     60,
+     106
+    ],
+    [
+     60,
+     174
+    ],
+    [
+     60,
+     242
+    ],
+    [
+     260,
+     38
+    ],
+    [
+     260,
+     106
+    ],
+    [
+     260,
+     174
+    ],
+    [
+     260,
+     242
+    ]
+   ],
+   "start": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "name": "2026: path of 8",
+   "make": "P8"
+  },
+  {
+   "name": "2003: six people",
+   "make": "K6"
+  },
+  {
+   "name": "2004: rows and columns",
+   "names": "r1 r2 r3 r4 c1 c2 c3 c4 c5",
+   "edges": "r1-c1 r1-c2 r1-c3 r1-c5 r2-c4 r3-c4 r4-c4",
+   "at": [
+    [
+     60,
+     38
+    ],
+    [
+     60,
+     106
+    ],
+    [
+     60,
+     174
+    ],
+    [
+     60,
+     242
+    ],
+    [
+     260,
+     28
+    ],
+    [
+     260,
+     84
+    ],
+    [
+     260,
+     140
+    ],
+    [
+     260,
+     196
+    ],
+    [
+     260,
+     252
+    ]
+   ]
+  },
+  {
+   "name": "Cycle of five",
+   "make": "C5"
+  }
+ ]
+}

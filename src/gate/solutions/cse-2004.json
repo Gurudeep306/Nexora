@@ -5254,7 +5254,7 @@
       "verification": "Multiset formula $\\binom{k+1}{2}$ gives the same 21 and 28."
     },
     "cse-2004-cs-76": {
-      "approach": "Entries with no two in a common row or column form a matching; every chosen entry needs its own covering line (König–Egerváry), so the count is at most the number of covering lines a + b.",
+      "approach": "Concept tested: **independent entries and covering lines**. Entries with no two in a common row or column form a matching; every chosen entry needs its own covering line (König–Egerváry), so the count is at most the number of covering lines a + b.",
       "concepts": [
         "König–Egerváry theorem",
         "line cover",
@@ -5309,7 +5309,7 @@
       "verification": "Cross example ($a=b=1$, 2 independent entries) confirms A is the only bound valid for every cover."
     },
     "cse-2004-cs-77": {
-      "approach": "Triangles force ≥ 3 colours. Starting from triangle T-a-b, every further colour is forced along a chain of triangles and ends in a clash, so 3 is impossible; then exhibit a 4-colouring.",
+      "approach": "Concept tested: **squeeze from below and above**. Triangles force ≥ 3 colours. Starting from triangle T-a-b, every further colour is forced along a chain of triangles and ends in a clash, so 3 is impossible; then exhibit a 4-colouring.",
       "concepts": [
         "chromatic number",
         "forced colouring",
@@ -5584,7 +5584,7 @@
       "verification": "$\\sum_d \\binom{n}{d}/2^n = 1$; for $n=1$: $P(d=0)=P(d=1)=1/2$ ✓."
     },
     "cse-2004-cs-79": {
-      "approach": "With N = (n²−n)/2 possible edges, “at least N − n edges” means choosing at most n edges to leave out.",
+      "approach": "Concept tested: **count the missing edges**. With N = (n²−n)/2 possible edges, “at least N − n edges” means choosing at most n edges to leave out.",
       "concepts": [
         "labelled graphs",
         "binomial sums",
@@ -5637,7 +5637,12 @@
           "reason": "$\\binom{N}{N-k} = \\binom{N}{k}$ summed over $k = 0..n$ missing edges."
         }
       ],
-      "verification": "$n = 3$: $N = 3$, threshold 0, so all $2^3 = 8$ graphs; D gives $1+3+3+1 = 8$ ✓."
+      "verification": "$n = 3$: $N = 3$, threshold 0, so all $2^3 = 8$ graphs; D gives $1+3+3+1 = 8$ ✓.",
+      "pitfalls": [
+        "Choosing B: that sum counts graphs with **at most** $\\frac{n^2 - 3n}{2}$ edges.",
+        "Choosing A: it counts graphs with exactly that many edges.",
+        "Not noticing that $\\frac{n^2-n}{2} - \\frac{n^2-3n}{2} = n$."
+      ]
     },
     "cse-2004-cs-80": {
       "approach": "p² = x² + y² with x ~ U(0,1), y ~ U(0,2) independent; use E[U²] = L²/3 for U ~ U(0,L).",
@@ -5698,7 +5703,7 @@
       "verification": "Direct double integral $\\tfrac12\\int_0^1\\!\\int_0^2 (x^2+y^2)\\,dy\\,dx = \\tfrac12(\\tfrac23 + \\tfrac83) = \\tfrac53$ ✓."
     },
     "cse-2004-cs-81": {
-      "approach": "Contrapositive: if G1 ∪ G2 had no cycle it would be a spanning tree, forcing G1 = G2 = that tree and a connected intersection.",
+      "approach": "Concept tested: **a union without a cycle would force equal graphs**. Contrapositive: if G1 ∪ G2 had no cycle it would be a spanning tree, forcing G1 = G2 = that tree and a connected intersection.",
       "concepts": [
         "spanning tree",
         "connectivity",
@@ -5747,7 +5752,11 @@
           "reason": "Take a 4-cycle as the union of two different paths: all three graphs are 2-colourable."
         }
       ],
-      "verification": "Triangle example: $G_1=\\{12,23\\}$, $G_2=\\{13,23\\}$, intersection $\\{23\\}$ disconnected, union has a cycle ✓."
+      "verification": "Triangle example: $G_1=\\{12,23\\}$, $G_2=\\{13,23\\}$, intersection $\\{23\\}$ disconnected, union has a cycle ✓.",
+      "pitfalls": [
+        "Testing only one example. A triangle built from two different paths refutes C, but A and D need another example.",
+        "Overlooking ‘must’: a union may have a cut vertex, but it does not have to."
+      ]
     },
     "cse-2004-cs-82": {
       "approach": "Aggregate (amortised) analysis: the counter grows by 1 per 1-bit and is reset after each call, so the arguments passed to f sum to at most n.",

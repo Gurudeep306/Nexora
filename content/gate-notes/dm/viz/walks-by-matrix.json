@@ -1,0 +1,558 @@
+{
+ "version": 1,
+ "title": "Every vertex adds up its neighbours",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 280
+ },
+ "intro": "Why does multiplying by the matrix count walks? Because the last step comes from a neighbour.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "How many walks start at A?",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "How many walks start at A?",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evA-B",
+   "type": "line",
+   "points": [
+    [
+     90,
+     80
+    ],
+    [
+     90,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      80
+     ],
+     [
+      45,
+      230
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evA-C",
+   "type": "line",
+   "points": [
+    [
+     90,
+     80
+    ],
+    [
+     270,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      80
+     ],
+     [
+      155,
+      155
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evB-C",
+   "type": "line",
+   "points": [
+    [
+     90,
+     220
+    ],
+    [
+     270,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      230
+     ],
+     [
+      155,
+      155
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-D",
+   "type": "line",
+   "points": [
+    [
+     270,
+     150
+    ],
+    [
+     420,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      155,
+      155
+     ],
+     [
+      235,
+      155
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evD-E",
+   "type": "line",
+   "points": [
+    [
+     420,
+     150
+    ],
+    [
+     560,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      235,
+      155
+     ],
+     [
+      315,
+      155
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 90,
+   "cy": 80,
+   "r": 27,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 80,
+    "r": 23
+   },
+   "label": "A 1"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 90,
+   "cy": 220,
+   "r": 27,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 230,
+    "r": 23
+   },
+   "label": "B 0"
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 270,
+   "cy": 150,
+   "r": 27,
+   "size": 16,
+   "narrow": {
+    "cx": 155,
+    "cy": 155,
+    "r": 23
+   },
+   "label": "C 0"
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 420,
+   "cy": 150,
+   "r": 27,
+   "size": 16,
+   "narrow": {
+    "cx": 235,
+    "cy": 155,
+    "r": 23
+   },
+   "label": "D 0"
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 560,
+   "cy": 150,
+   "r": 27,
+   "size": 16,
+   "narrow": {
+    "cx": 315,
+    "cy": 155,
+    "r": 23
+   },
+   "label": "E 0"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The number in a vertex says how many walks end there. With 0 steps there is one walk: stay at A.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One step: only the two neighbours of A can be reached. This is the row of A in the matrix A.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "label": "A 0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "label": "B 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "label": "C 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "label": "D 0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "label": "E 0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two steps. Every vertex adds up what its neighbours had. A gets 1 from B and 1 from C: 2 walks, out and back. Its degree is 2.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "label": "A 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "label": "B 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "label": "C 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "label": "D 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "label": "E 0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D gets the 1 from C. E still has 0: from A it is three steps away.",
+   "patches": [
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three steps. C gets 2 from A, 1 from B and 1 from D: 4 walks. E is reached for the first time.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "label": "A 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "label": "B 3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "label": "C 4",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "label": "D 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "label": "E 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A has 2 closed walks of three steps: A, B, C, A and A, C, B, A. One triangle, two directions.",
+   "patches": [
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evB-C",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "evD-E",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "vA",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

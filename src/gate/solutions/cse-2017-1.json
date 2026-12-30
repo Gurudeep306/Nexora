@@ -1552,7 +1552,7 @@
       "verification": "CDF of $Y$ jumps from 0 to $\\tfrac12$ at $y=0$, so the smallest $y$ with $F_Y(y)\\ge\\tfrac12$ is 0."
     },
     "cse-2017-1-cs-20": {
-      "approach": "A tree on $n$ vertices has $n-1$ edges, and by the handshake lemma the degree sum is twice the number of edges.",
+      "approach": "Concept tested: **the sum of the degrees of a tree**. A tree on $n$ vertices has $n-1$ edges, and by the handshake lemma the degree sum is twice the number of edges.",
       "concepts": [
         "Trees",
         "Handshake lemma"
@@ -1576,7 +1576,11 @@
         "number": 18,
         "matchesKey": true
       },
-      "verification": "A path on 10 vertices: two ends of degree 1 and eight inner vertices of degree 2: $2+16=18$."
+      "verification": "A path on 10 vertices: two ends of degree 1 and eight inner vertices of degree 2: $2+16=18$.",
+      "pitfalls": [
+        "Answering 9, the number of edges.",
+        "Trying to draw the tree. Every tree with 10 vertices gives the same sum."
+      ]
     },
     "cse-2017-1-cs-21": {
       "approach": "Concept tested: **minimise fully with the don't-cares, then count gates**. The map collapses to a single 2-literal product, and with complements available that is one NOR gate.",

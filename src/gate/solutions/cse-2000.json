@@ -3231,7 +3231,7 @@
       "verification": "The family {a}, {a,a}, {a,a,a}, … alone is infinite."
     },
     "cse-2000-b-6-a": {
-      "approach": "A neighbour of subset $R$ is obtained by toggling the membership of exactly two elements of $S$; count the ways to choose those two elements.",
+      "approach": "Concept tested: **count the neighbours of one vertex**. A neighbour of subset $R$ is obtained by toggling the membership of exactly two elements of $S$; count the ways to choose those two elements.",
       "concepts": [
         "Symmetric difference",
         "Regular graphs",
@@ -3265,7 +3265,7 @@
       "verification": "n = 3, R = ∅: neighbours {1,2}, {1,3}, {2,3} → 3 = C(3,2)."
     },
     "cse-2000-b-6-b": {
-      "approach": "Toggling two elements changes $|R|$ by $-2$, $0$ or $+2$, so the parity of $|R|$ is invariant: at least 2 components. Then show all sets of the same parity are connected.",
+      "approach": "Concept tested: **the parity of the size stays along every edge**. Toggling two elements changes $|R|$ by $-2$, $0$ or $+2$, so the parity of $|R|$ is invariant: at least 2 components. Then show all sets of the same parity are connected.",
       "concepts": [
         "Connected components",
         "Parity invariant",

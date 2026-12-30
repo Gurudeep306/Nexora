@@ -1332,7 +1332,7 @@
       "verification": "Every $2\\times 2$ minor uses two equal rows and is $0$, while the $1\\times1$ minor $1 \\ne 0$, so rank is exactly 1."
     },
     "cse-1995-a-25": {
-      "approach": "A connected graph needs at least $n-1$ edges (a tree), and a tree is acyclic; adding one edge to a spanning tree creates exactly one cycle, so the minimum is $n$.",
+      "approach": "Concept tested: **a tree and one more edge**. A connected graph needs at least $n-1$ edges (a tree), and a tree is acyclic; adding one edge to a spanning tree creates exactly one cycle, so the minimum is $n$.",
       "concepts": [
         "Trees",
         "Cycles in graphs"
@@ -1384,7 +1384,11 @@
           "reason": "Option B is correct."
         }
       ],
-      "verification": "For $n = 3$: a triangle has 3 edges and is the smallest connected cyclic graph on 3 vertices."
+      "verification": "For $n = 3$: a triangle has 3 edges and is the smallest connected cyclic graph on 3 vertices.",
+      "pitfalls": [
+        "Choosing $n - 1$: that is a tree, which has no cycle.",
+        "Choosing $n + 1$ because of a second cycle. One cycle is enough."
+      ]
     },
     "cse-1995-a-26": {
       "approach": "Move DE into HL with XCHG, then DAD H adds HL to itself, i.e. HL = 2·DE.",
@@ -4898,7 +4902,7 @@
       "verification": "n = 6: 64 > 36; n = 7: 128 > 49."
     },
     "cse-1995-b-72": {
-      "approach": "Use the handshaking lemma: the degree sum is 2|E|, an even number. Split it into even-degree and odd-degree vertices; the odd part must be even, which needs an even number of odd terms.",
+      "approach": "Concept tested: **the number of odd vertices is even**. Use the handshaking lemma: the degree sum is 2|E|, an even number. Split it into even-degree and odd-degree vertices; the odd part must be even, which needs an even number of odd terms.",
       "concepts": [
         "Handshaking lemma",
         "Parity argument"

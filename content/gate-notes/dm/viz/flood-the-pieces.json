@@ -1,0 +1,498 @@
+{
+ "version": 1,
+ "title": "Pour water until everything is wet",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 360,
+  "height": 280
+ },
+ "intro": "Every pour finds one component.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Counting the pieces",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Counting the pieces",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evA-B",
+   "type": "line",
+   "points": [
+    [
+     60,
+     80
+    ],
+    [
+     60,
+     200
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      35,
+      75
+     ],
+     [
+      35,
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evA-C",
+   "type": "line",
+   "points": [
+    [
+     60,
+     80
+    ],
+    [
+     180,
+     140
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      35,
+      75
+     ],
+     [
+      105,
+      135
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-D",
+   "type": "line",
+   "points": [
+    [
+     180,
+     140
+    ],
+    [
+     290,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      105,
+      135
+     ],
+     [
+      175,
+      75
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evC-E",
+   "type": "line",
+   "points": [
+    [
+     180,
+     140
+    ],
+    [
+     290,
+     210
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      105,
+      135
+     ],
+     [
+      175,
+      210
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evF-G",
+   "type": "line",
+   "points": [
+    [
+     400,
+     80
+    ],
+    [
+     500,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      245,
+      75
+     ],
+     [
+      300,
+      140
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evG-H",
+   "type": "line",
+   "points": [
+    [
+     500,
+     150
+    ],
+    [
+     400,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      300,
+      140
+     ],
+     [
+      240,
+      225
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evF-H",
+   "type": "line",
+   "points": [
+    [
+     400,
+     80
+    ],
+    [
+     400,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      245,
+      75
+     ],
+     [
+      240,
+      225
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 60,
+   "cy": 80,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 35,
+    "cy": 75,
+    "r": 17
+   },
+   "label": "A"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 60,
+   "cy": 200,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 35,
+    "cy": 200,
+    "r": 17
+   },
+   "label": "B"
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 180,
+   "cy": 140,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 105,
+    "cy": 135,
+    "r": 17
+   },
+   "label": "C"
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 290,
+   "cy": 80,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 175,
+    "cy": 75,
+    "r": 17
+   },
+   "label": "D"
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 290,
+   "cy": 210,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 175,
+    "cy": 210,
+    "r": 17
+   },
+   "label": "E"
+  },
+  {
+   "id": "vF",
+   "type": "node",
+   "cx": 400,
+   "cy": 80,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 245,
+    "cy": 75,
+    "r": 17
+   },
+   "label": "F"
+  },
+  {
+   "id": "vG",
+   "type": "node",
+   "cx": 500,
+   "cy": 150,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 300,
+    "cy": 140,
+    "r": 17
+   },
+   "label": "G"
+  },
+  {
+   "id": "vH",
+   "type": "node",
+   "cx": 400,
+   "cy": 220,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 240,
+    "cy": 225,
+    "r": 17
+   },
+   "label": "H"
+  },
+  {
+   "id": "vI",
+   "type": "node",
+   "cx": 590,
+   "cy": 80,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 335,
+    "cy": 75,
+    "r": 17
+   },
+   "label": "I"
+  },
+  {
+   "id": "vJ",
+   "type": "node",
+   "cx": 590,
+   "cy": 220,
+   "r": 20,
+   "size": 15,
+   "narrow": {
+    "cx": 335,
+    "cy": 225,
+    "r": 17
+   },
+   "label": "J"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ten vertices. How many pieces? Nobody tells us, so we pour water on A.",
+   "patches": []
+  },
+  {
+   "caption": "A is wet.",
+   "patches": [
+    {
+     "id": "vA",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The water runs on along the edges to B and C.",
+   "patches": [
+    {
+     "id": "vB",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-B",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evA-C",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The water runs on along the edges to D and E. Then it stops: no wet vertex has a dry neighbour.",
+   "patches": [
+    {
+     "id": "vD",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evC-D",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "evC-E",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Still dry: F, G, H, I, J. So pour again, on F. That is piece number 2.",
+   "patches": [
+    {
+     "id": "vF",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The water runs on along the edges to G and H. Then it stops: no wet vertex has a dry neighbour.",
+   "patches": [
+    {
+     "id": "vG",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "vH",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evF-G",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "evF-H",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Still dry: I, J. So pour again, on I. That is piece number 3. It has no neighbour: a lonely vertex is a piece of its own.",
+   "patches": [
+    {
+     "id": "vI",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Still dry: J. So pour again, on J. That is piece number 4. It has no neighbour: a lonely vertex is a piece of its own.",
+   "patches": [
+    {
+     "id": "vJ",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "We poured four times, so there are four components. 10 vertices, 7 edges, 4 pieces: at least 10 − 4 = 6 edges were needed, and the triangle has one more.",
+   "patches": []
+  }
+ ]
+}

@@ -218,7 +218,7 @@
       "verification": "Every pair in C traced back: (1,2) via 2, (3,2) and (3,4) via 6, (5,4) via 4, (7,2) via 2."
     },
     "it-2004-it-5": {
-      "approach": "An acyclic undirected graph is a forest. A forest with n vertices and k components has n − k edges, which is largest (n − 1) when it is a single tree.",
+      "approach": "Concept tested: **the most edges without a cycle**. An acyclic undirected graph is a forest. A forest with n vertices and k components has n − k edges, which is largest (n − 1) when it is a single tree.",
       "concepts": [
         "Forest",
         "Tree edge count"
@@ -262,7 +262,11 @@
           "reason": "2n − 2 is the sum of degrees of a tree, not its edge count."
         }
       ],
-      "verification": "n = 3: the path a–b–c has 2 edges, and adding the third edge forms a triangle."
+      "verification": "n = 3: the path a–b–c has 2 edges, and adding the third edge forms a triangle.",
+      "pitfalls": [
+        "Choosing $n$: with $n$ edges there is always a cycle.",
+        "Thinking that the graph must be connected. A forest with more pieces has even fewer edges."
+      ]
     },
     "it-2004-it-6": {
       "approach": "With a unique solution guaranteed (det ≠ 0), substitute each option into the three equations. Only one satisfies all three.",
@@ -2035,7 +2039,7 @@
       "verification": "Check with $a=0$: $X=\\begin{bmatrix}0&1\\\\-1&1\\end{bmatrix}$, $I-X=\\begin{bmatrix}1&-1\\\\1&0\\end{bmatrix}$; product $X(I-X)=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$ ✓"
     },
     "it-2004-it-37": {
-      "approach": "Handshaking lemma: the sum of degrees is twice the number of edges.",
+      "approach": "Concept tested: **the handshake lemma as one equation**. Handshaking lemma: the sum of degrees is twice the number of edges.",
       "concepts": [
         "Handshaking lemma"
       ],

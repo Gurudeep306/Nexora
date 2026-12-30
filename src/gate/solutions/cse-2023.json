@@ -8022,7 +8022,7 @@
       }
     },
     "cse-2023-cs-45": {
-      "approach": "Prove the two general facts directly from the rule (a vertex never takes a neighbour's colour; at most $\\Delta$ colours are blocked), then kill the other two statements with one small counterexample: a 4-vertex path coloured in a bad order.",
+      "approach": "Concept tested: **what greedy can and cannot do**. Prove the two general facts directly from the rule (a vertex never takes a neighbour's colour; at most $\\Delta$ colours are blocked), then kill the other two statements with one small counterexample: a 4-vertex path coloured in a bad order.",
       "concepts": [
         "Greedy (first-fit) colouring",
         "Maximum degree Δ(G)",

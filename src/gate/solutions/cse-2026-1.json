@@ -5789,7 +5789,7 @@
       }
     },
     "cse-2026-1-cs-37": {
-      "approach": "Exchange argument: if a vertex of degree $\\ge k+1$ were left out of a size-$k$ cover, every one of its $\\ge k+1$ neighbours would have to be in the cover. The other conditions are refuted by tiny graphs (a path, a triangle).",
+      "approach": "Concept tested: **a vertex with more neighbours than the cover has vertices**. Exchange argument: if a vertex of degree $\\ge k+1$ were left out of a size-$k$ cover, every one of its $\\ge k+1$ neighbours would have to be in the cover. The other conditions are refuted by tiny graphs (a path, a triangle).",
       "concepts": [
         "Minimum vertex cover",
         "High-degree rule (Buss kernel)",
@@ -7113,7 +7113,7 @@
       }
     },
     "cse-2026-1-cs-45": {
-      "approach": "Use the characterisation \"2-colorable ⇔ bipartite ⇔ no odd cycle\". Testing is a BFS/DFS that colours alternate levels, which is linear in the adjacency-list size and cannot be beaten since every edge must be checked.",
+      "approach": "Concept tested: **testing for two colours**. Use the characterisation \"2-colorable ⇔ bipartite ⇔ no odd cycle\". Testing is a BFS/DFS that colours alternate levels, which is linear in the adjacency-list size and cannot be beaten since every edge must be checked.",
       "concepts": [
         "Bipartite graphs",
         "Odd-cycle characterisation",
@@ -7504,7 +7504,7 @@
       }
     },
     "cse-2026-1-cs-47": {
-      "approach": "Let m(n) be the number of matchings (including the empty one) of the path on n vertices. Condition on the last vertex: either it is unmatched or it is matched to its only neighbour. This gives the Fibonacci recurrence, so the count is a short table.",
+      "approach": "Concept tested: **ask the last vertex of the path**. Let m(n) be the number of matchings (including the empty one) of the path on n vertices. Condition on the last vertex: either it is unmatched or it is matched to its only neighbour. This gives the Fibonacci recurrence, so the count is a short table.",
       "concepts": [
         "Matching",
         "Recurrence by last vertex",

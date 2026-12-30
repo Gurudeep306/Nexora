@@ -164,7 +164,7 @@
       "verification": "$k=2$: $3\\cdot4+1=13$ and $(27-1)/2=13$ ✓."
     },
     "cse-2002-a-4": {
-      "approach": "A cycle is 2-colourable iff it has even length (bipartite); an odd cycle needs 3. The expression in D evaluates to exactly that.",
+      "approach": "Concept tested: **even and odd cycles**. A cycle is 2-colourable iff it has even length (bipartite); an odd cycle needs 3. The expression in D evaluates to exactly that.",
       "concepts": [
         "Chromatic number",
         "Bipartite graphs"
@@ -216,7 +216,11 @@
           "reason": "Correct: equals 2 for even $n$ and 3 for odd $n$."
         }
       ],
-      "verification": "$C_4$: $4-4+2=2$; $C_5$: $5-4+2=3$ ✓."
+      "verification": "$C_4$: $4-4+2=2$; $C_5$: $5-4+2=3$ ✓.",
+      "pitfalls": [
+        "Choosing 2 or 3: each is right for only half of the values of $n$.",
+        "Not seeing that $n - 2\\lfloor n/2 \\rfloor$ is the rest of $n$ divided by 2: 0 or 1."
+      ]
     },
     "cse-2002-a-5": {
       "approach": "A singly linked list allows only sequential access, so in the worst case (element last or absent) every node is compared.",
@@ -1370,7 +1374,7 @@
       "shortcut": "“Inside the instruction stands the **address** of the operand”: direct, or absolute. That is **B**.\n\n- **Works when:** the option names one thing inside the instruction.\n- **Fails when:** a register is added. That would be displacement."
     },
     "cse-2002-a-25": {
-      "approach": "Without self loops (and parallel edges), each unordered pair of distinct vertices gives at most one edge.",
+      "approach": "Concept tested: **the edges of the complete graph**. Without self loops (and parallel edges), each unordered pair of distinct vertices gives at most one edge.",
       "concepts": [
         "Complete graph",
         "Combinations"
@@ -1418,7 +1422,11 @@
           "reason": "$n(n+1)/2$ would also count a self loop at every vertex."
         }
       ],
-      "verification": "$n=4$: $K_4$ has 6 edges $=\\frac{4\\cdot3}{2}$ ✓."
+      "verification": "$n=4$: $K_4$ has 6 edges $=\\frac{4\\cdot3}{2}$ ✓.",
+      "pitfalls": [
+        "Choosing $n^2$: that counts ordered pairs and the pairs of a vertex with itself.",
+        "Choosing D: $\\frac{(n+1)n}{2}$ counts one loop at every vertex, too."
+      ]
     },
     "cse-2002-a-26": {
       "approach": "Concept tested: **NAND levels with function blocks**. Read the circuit as an expression and simplify with De Morgan: a NAND of a NAND output and an inverted input collapses to an AND–OR form.",

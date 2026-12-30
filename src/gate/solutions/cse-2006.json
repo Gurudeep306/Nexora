@@ -4959,7 +4959,7 @@
       "shortcut": "Ask who gives $C$: only $AB \\to CD$. Option C starts from $AF$, and nothing gives $B$. So $C$ can never come in, and the claimed closure with $C$ and $G$ is false.\n\n- **Works when:** a claimed closure holds a letter that only one arrow gives.\n- **Fails when:** the left side of that arrow can be reached: from $BG$ you get $A$, then $C$."
     },
     "cse-2006-cs-71": {
-      "approach": "A vertex is isolated exactly when no other subset can share two elements with it, i.e. when the set has fewer than 2 elements.",
+      "approach": "Concept tested: **neighbours of a set of size k**. A vertex is isolated exactly when no other subset can share two elements with it, i.e. when the set has fewer than 2 elements.",
       "concepts": [
         "Graph degree",
         "Subsets",
@@ -5012,10 +5012,14 @@
           "reason": "Most vertices have positive degree."
         }
       ],
-      "verification": "For $n=6$: 7 isolated vertices ($\\varnothing$ and 6 singletons)."
+      "verification": "For $n=6$: 7 isolated vertices ($\\varnothing$ and 6 singletons).",
+      "pitfalls": [
+        "Forgetting the empty set. It shares nothing with anybody, so it is alone as well.",
+        "Forgetting to check that a set with exactly 2 elements does have a neighbour: add one element from outside."
+      ]
     },
     "cse-2006-cs-72": {
-      "approach": "For $|S|=k$, a neighbour $T$ must contain exactly 2 elements of $S$ and anything outside $S$: $\\deg(S)=\\binom k2 2^{n-k}$ (minus 1 when $k=2$, since $T=S$ is not a neighbour). Maximise over $k$.",
+      "approach": "Concept tested: **neighbours of a set of size k**. For $|S|=k$, a neighbour $T$ must contain exactly 2 elements of $S$ and anything outside $S$: $\\deg(S)=\\binom k2 2^{n-k}$ (minus 1 when $k=2$, since $T=S$ is not a neighbour). Maximise over $k$.",
       "concepts": [
         "Counting subsets",
         "Maximising a discrete function"
@@ -5067,10 +5071,14 @@
           "reason": "$2^{n-1}$ would need $\\binom k2 2^{n-k}\\ge 4\\cdot2^{n-3}$, which never happens."
         }
       ],
-      "verification": "Brute force for $n=6$: degrees by size 2,3,4,5,6 are 15, 24, 24, 20, 15; maximum 24 $=3\\cdot2^3$."
+      "verification": "Brute force for $n=6$: degrees by size 2,3,4,5,6 are 15, 24, 24, 20, 15; maximum 24 $=3\\cdot2^3$.",
+      "pitfalls": [
+        "Taking size 2 as the best, because the intersection has 2 elements. It gives $2^{n-2} - 1$, less than $3 \\cdot 2^{n-3}$.",
+        "Treating the number as growing with the size. After size 4 every further element halves the free choices and gains less than a factor 2."
+      ]
     },
     "cse-2006-cs-73": {
-      "approach": "The $n+1$ sets of size 0 or 1 are isolated (Q71). Show every set with at least 2 elements lies in one big component; then the count is $(n+1)+1$.",
+      "approach": "Concept tested: **count the lonely vertices and one large piece**. The $n+1$ sets of size 0 or 1 are isolated (Q71). Show every set with at least 2 elements lies in one big component; then the count is $(n+1)+1$.",
       "concepts": [
         "Connected components",
         "Subsets"
@@ -5118,7 +5126,11 @@
           "reason": "Not even an integer in general."
         }
       ],
-      "verification": "Path $\\{a,b\\}-\\{a,b,c,d\\}-\\{c,d\\}$ checked: both intersections have exactly 2 elements."
+      "verification": "Path $\\{a,b\\}-\\{a,b,c,d\\}-\\{c,d\\}$ checked: both intersections have exactly 2 elements.",
+      "pitfalls": [
+        "Stopping at $n + 1$, the number of isolated vertices. The rest is one more component.",
+        "Forgetting the empty set among the isolated vertices."
+      ]
     },
     "cse-2006-cs-74": {
       "approach": "Hit latency = tag comparison (comparators work in parallel, one per way) + way-select multiplexer. Only the tag width is needed.",

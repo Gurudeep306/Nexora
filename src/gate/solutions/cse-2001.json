@@ -2390,7 +2390,7 @@
       "verification": "Star graph with centre r: leaves are visited in some order at equal distance 1."
     },
     "cse-2001-a-40": {
-      "approach": "A simple undirected graph on labelled vertices is any subset of the $\\binom n2$ possible edges.",
+      "approach": "Concept tested: **a labelled graph is a choice of pairs**. A simple undirected graph on labelled vertices is any subset of the $\\binom n2$ possible edges.",
       "concepts": [
         "Labelled graphs",
         "Power set"

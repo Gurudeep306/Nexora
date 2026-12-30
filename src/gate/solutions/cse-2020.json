@@ -4174,7 +4174,7 @@
       "verification": "Product of a mod-2 and a mod-3 counter also has 2 × 3 = 6 states, matching the mod-6 counter (CRT)."
     },
     "cse-2020-cs-52": {
-      "approach": "The chromatic index is at least Δ(G) = deg(s) = 7. Exhibit a 7-edge-colouring: 4-colour K₃,₄ so that the four degree-3 vertices each miss a different colour, then colour s's edges.",
+      "approach": "Concept tested: **colouring edges: Δ or Δ + 1**. The chromatic index is at least Δ(G) = deg(s) = 7. Exhibit a 7-edge-colouring: 4-colour K₃,₄ so that the four degree-3 vertices each miss a different colour, then colour s's edges.",
       "concepts": [
         "Edge colouring",
         "Vizing's theorem",

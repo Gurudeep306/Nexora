@@ -1,0 +1,637 @@
+{
+ "version": 1,
+ "title": "v − e + f never changes",
+ "width": 600,
+ "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 265
+ },
+ "intro": "Two kinds of new edges, and a number that does not move.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 300.0,
+   "y": 24,
+   "text": "Build it edge by edge",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Build it edge by edge",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "evA-B",
+   "type": "line",
+   "points": [
+    [
+     80,
+     80
+    ],
+    [
+     80,
+     230
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      85
+     ],
+     [
+      45,
+      225
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "evB-C",
+   "type": "line",
+   "points": [
+    [
+     80,
+     230
+    ],
+    [
+     240,
+     230
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      225
+     ],
+     [
+      160,
+      225
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "evC-D",
+   "type": "line",
+   "points": [
+    [
+     240,
+     230
+    ],
+    [
+     240,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      160,
+      225
+     ],
+     [
+      160,
+      85
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "evA-D",
+   "type": "line",
+   "points": [
+    [
+     80,
+     80
+    ],
+    [
+     240,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      85
+     ],
+     [
+      160,
+      85
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "evA-E",
+   "type": "line",
+   "points": [
+    [
+     80,
+     80
+    ],
+    [
+     160,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      45,
+      85
+     ],
+     [
+      102,
+      155
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "evC-E",
+   "type": "line",
+   "points": [
+    [
+     240,
+     230
+    ],
+    [
+     160,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      160,
+      225
+     ],
+     [
+      102,
+      155
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 80,
+   "cy": 80,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 85,
+    "r": 17
+   },
+   "label": "A"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 80,
+   "cy": 230,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 45,
+    "cy": 225,
+    "r": 17
+   },
+   "label": "B",
+   "hidden": true
+  },
+  {
+   "id": "vC",
+   "type": "node",
+   "cx": 240,
+   "cy": 230,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 160,
+    "cy": 225,
+    "r": 17
+   },
+   "label": "C",
+   "hidden": true
+  },
+  {
+   "id": "vD",
+   "type": "node",
+   "cx": 240,
+   "cy": 80,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 160,
+    "cy": 85,
+    "r": 17
+   },
+   "label": "D",
+   "hidden": true
+  },
+  {
+   "id": "vE",
+   "type": "node",
+   "cx": 160,
+   "cy": 155,
+   "r": 20,
+   "size": 16,
+   "narrow": {
+    "cx": 102,
+    "cy": 155,
+    "r": 17
+   },
+   "label": "E",
+   "hidden": true
+  },
+  {
+   "id": "tvn",
+   "type": "text",
+   "x": 360,
+   "y": 100,
+   "text": "vertices v",
+   "size": 16,
+   "narrow": {
+    "x": 210,
+    "y": 100,
+    "size": 13
+   }
+  },
+  {
+   "id": "tv",
+   "type": "text",
+   "x": 540,
+   "y": 100,
+   "text": "1",
+   "anchor": "end",
+   "size": 18,
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 335,
+    "y": 100,
+    "size": 15
+   }
+  },
+  {
+   "id": "ten",
+   "type": "text",
+   "x": 360,
+   "y": 135,
+   "text": "edges e",
+   "size": 16,
+   "narrow": {
+    "x": 210,
+    "y": 135,
+    "size": 13
+   }
+  },
+  {
+   "id": "te",
+   "type": "text",
+   "x": 540,
+   "y": 135,
+   "text": "0",
+   "anchor": "end",
+   "size": 18,
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 335,
+    "y": 135,
+    "size": 15
+   }
+  },
+  {
+   "id": "tfn",
+   "type": "text",
+   "x": 360,
+   "y": 170,
+   "text": "faces f",
+   "size": 16,
+   "narrow": {
+    "x": 210,
+    "y": 170,
+    "size": 13
+   }
+  },
+  {
+   "id": "tf",
+   "type": "text",
+   "x": 540,
+   "y": 170,
+   "text": "1",
+   "anchor": "end",
+   "size": 18,
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 335,
+    "y": 170,
+    "size": 15
+   }
+  },
+  {
+   "id": "tsn",
+   "type": "text",
+   "x": 360,
+   "y": 215,
+   "text": "v − e + f",
+   "size": 16,
+   "narrow": {
+    "x": 210,
+    "y": 215,
+    "size": 13
+   }
+  },
+  {
+   "id": "ts",
+   "type": "text",
+   "x": 540,
+   "y": 215,
+   "text": "2",
+   "anchor": "end",
+   "size": 18,
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 335,
+    "y": 215,
+    "size": 15
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One vertex, no edge, and one face: the whole paper. 1 − 0 + 1 = 2.",
+   "patches": []
+  },
+  {
+   "caption": "The edge AB leads to the new vertex B. One vertex and one edge more, no new face: 2 − 1 + 1 = 2.",
+   "patches": [
+    {
+     "id": "evA-B",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The edge BC leads to the new vertex C. One vertex and one edge more, no new face: 3 − 2 + 1 = 2.",
+   "patches": [
+    {
+     "id": "evB-C",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vC",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "3"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The edge CD leads to the new vertex D. One vertex and one edge more, no new face: 4 − 3 + 1 = 2.",
+   "patches": [
+    {
+     "id": "evC-D",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vD",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "4"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "3"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The edge AD joins two old vertices. It closes a cycle and cuts a face in two: 4 − 4 + 2 = 2.",
+   "patches": [
+    {
+     "id": "evA-D",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "4"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "4"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The edge AE leads to the new vertex E. One vertex and one edge more, no new face: 5 − 5 + 2 = 2.",
+   "patches": [
+    {
+     "id": "evA-E",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vE",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The edge CE joins two old vertices. It closes a cycle and cuts a face in two: 5 − 6 + 3 = 2.",
+   "patches": [
+    {
+     "id": "evC-E",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "te",
+     "set": {
+      "text": "6"
+     }
+    },
+    {
+     "id": "tf",
+     "set": {
+      "text": "3"
+     }
+    },
+    {
+     "id": "ts",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "There are only these two kinds of steps, and neither changes the result. So it is 2 for every connected plane drawing.",
+   "patches": []
+  }
+ ]
+}

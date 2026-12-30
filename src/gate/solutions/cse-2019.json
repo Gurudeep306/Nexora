@@ -1160,7 +1160,7 @@
       "shortcut": "Take the statements one by one.\n\n- I: two phases give conflict serializability, and X locks kept to the commit give recoverability. True.\n- II: Thomas’ rule leaves a late write out. With that write the conflicts run in a circle, and still the result is that of a serial order. True.\n\nOption C.\n\n- **Works when:** you ask for the cause of each promise.\n- **Fails when:** II says basic timestamp ordering. Without Thomas’ rule every schedule is conflict serializable."
     },
     "cse-2019-cs-12": {
-      "approach": "Count cyclic orderings of $n$ labelled vertices: fix a starting vertex, arrange the rest, and divide by 2 because a cycle and its reverse are the same undirected cycle.",
+      "approach": "Concept tested: **cycles in a complete graph**. Count cyclic orderings of $n$ labelled vertices: fix a starting vertex, arrange the rest, and divide by 2 because a cycle and its reverse are the same undirected cycle.",
       "concepts": [
         "Hamiltonian cycle",
         "Circular permutations"
