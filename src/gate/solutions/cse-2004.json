@@ -5025,7 +5025,7 @@
       "verification": "Substituted $(9/4, 1/4)$ into all three equations."
     },
     "cse-2004-cs-72": {
-      "approach": "Row a shows a·a = b, a·b = c, a·c = e, so a generates the group: b = a², c = a³, e = a⁴. Multiply exponents mod 4.",
+      "approach": "Concept tested: **a group table fills itself**. Row a shows a·a = b, a·b = c, a·c = e, so a generates the group: b = a², c = a³, e = a⁴. Multiply exponents mod 4.",
       "concepts": [
         "cyclic group",
         "group table"
@@ -5078,7 +5078,11 @@
         }
       ],
       "shortcut": "Each row of a group table is a permutation and $c\\cdot a$ must be $e$ (since $a\\cdot c = e$ and inverses commute) — only D has $e$ in the second slot.",
-      "verification": "Row c is a permutation of {e,a,b,c} and agrees with column c of row a (c·a = a·c = e in an abelian group)."
+      "verification": "Row c is a permutation of {e,a,b,c} and agrees with column c of row a (c·a = a·c = e in an abelian group).",
+      "pitfalls": [
+        "Taking a row that is a shuffle, but repeats an element in a column, such as option B with $b$ below $b$.",
+        "Guessing the Klein four-group. The table says $a \\cdot a = b$, not $e$."
+      ]
     },
     "cse-2004-cs-73": {
       "approach": "Concept tested: **the meet is the greatest lower bound inside the set, not the intersection**. A finite poset is a complete lattice iff it has a bottom and a top and every pair has a meet and join. Find what is missing.",

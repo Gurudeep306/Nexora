@@ -3,7 +3,7 @@
   "version": 2,
   "solutions": {
     "cse-2009-cs-1": {
-      "approach": "Recall the four group axioms (closure, associativity, identity, inverses). Commutativity is the extra axiom that makes a group abelian, so it is not required.",
+      "approach": "Concept tested: **the four conditions of a group**. Recall the four group axioms (closure, associativity, identity, inverses). Commutativity is the extra axiom that makes a group abelian, so it is not required.",
       "concepts": [
         "Group axioms",
         "Abelian group"
@@ -1381,7 +1381,7 @@
       "verification": "Exact: $P(>3) = \\frac{2}{3 \\cdot 1.9 \\cdot 0.75} = \\frac{2}{4.275} = 0.46784$."
     },
     "cse-2009-cs-22": {
-      "approach": "Find the identity from the table, then compute successive powers of each element; an element generates the group of order 4 exactly when its order is 4.",
+      "approach": "Concept tested: **generators of a cyclic group read from its table**. Find the identity from the table, then compute successive powers of each element; an element generates the group of order 4 exactly when its order is 4.",
       "concepts": [
         "Cyclic group",
         "Generator",

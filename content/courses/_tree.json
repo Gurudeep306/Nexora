@@ -6868,12 +6868,12 @@
     188,
     267
    ],
-   "lessons": 24,
-   "pyqs": 182,
-   "written": 4,
+   "lessons": 28,
+   "pyqs": 229,
+   "written": 5,
    "size": {
     "w": 1348,
-    "h": 295
+    "h": 350
    },
    "links": [
     [
@@ -6891,6 +6891,10 @@
     [
      "03-sets-relations-functions",
      "z4"
+    ],
+    [
+     "04-posets-lattices",
+     "05-algebraic-structures"
     ],
     [
      "z4",
@@ -7067,7 +7071,59 @@
      "zone": 3,
      "at": [
       948,
-      230
+      285
+     ]
+    },
+    {
+     "id": "05-algebraic-structures",
+     "title": "Operations, groups, rings and fields",
+     "written": true,
+     "lessons": [
+      {
+       "id": "binary-operations",
+       "title": "Operations, semigroups and monoids",
+       "href": "/courses/dm/binary-operations",
+       "minutes": 55,
+       "pyq": [
+        "dm/groups"
+       ],
+       "pyqs": 12
+      },
+      {
+       "id": "groups",
+       "title": "Groups, abelian groups and group tables",
+       "href": "/courses/dm/groups",
+       "minutes": 70,
+       "pyq": [
+        "dm/groups"
+       ],
+       "pyqs": 17
+      },
+      {
+       "id": "subgroups-lagrange",
+       "title": "Subgroups, cyclic groups, cosets and Lagrange",
+       "href": "/courses/dm/subgroups-lagrange",
+       "minutes": 70,
+       "pyq": [
+        "dm/groups"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "modular-rings-fields",
+       "title": "Modular arithmetic, rings and fields",
+       "href": "/courses/dm/modular-rings-fields",
+       "minutes": 55,
+       "pyq": [
+        "dm/groups"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 3,
+     "at": [
+      1222,
+      285
      ]
     },
     {

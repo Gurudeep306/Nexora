@@ -1,0 +1,28 @@
+{
+ "kind": "group",
+ "view": "wheel",
+ "title": "Generators and orders",
+ "hint": "Tap an element. Does its walk visit everyone?",
+ "items": [
+  {
+   "name": "+ modulo 12",
+   "add": 12,
+   "pick": 8
+  },
+  {
+   "name": "+ modulo 7",
+   "add": 7,
+   "pick": 3
+  },
+  {
+   "name": "+ modulo 6",
+   "add": 6,
+   "pick": 2
+  },
+  {
+   "name": "× modulo 7",
+   "mod": 7,
+   "pick": 3
+  }
+ ]
+}

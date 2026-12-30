@@ -182,7 +182,7 @@
       "verification": "$\\varepsilon$, $00$, $011$ accepted; $10$ goes $A\\to B\\to C$ and is rejected, matching $0^*1^*$."
     },
     "cse-1994-a-2-2": {
-      "approach": "Any operation that ignores one argument is automatically associative; the left projection $a \\circ b = a$ is the simplest such operation and it is not commutative.",
+      "approach": "Concept tested: **associative and commutative do not follow from each other**. Any operation that ignores one argument is automatically associative; the left projection $a \\circ b = a$ is the simplest such operation and it is not commutative.",
       "concepts": [
         "Binary operation",
         "Associativity",
@@ -1346,7 +1346,7 @@
       "verification": "Expanding along row 1: $\\det=-3\\begin{vmatrix}9&3\\\\3&1\\end{vmatrix}=-3(9-9)=0$ ✓."
     },
     "cse-1994-a-10": {
-      "approach": "Commutativity lets the middle factors of $ghgh$ swap, giving $g^2h^2$; the other options are not implied by being abelian.",
+      "approach": "Concept tested: **squares of products and abelian groups**. Commutativity lets the middle factors of $ghgh$ swap, giving $g^2h^2$; the other options are not implied by being abelian.",
       "concepts": [
         "Abelian group",
         "Group axioms"
@@ -1398,7 +1398,11 @@
           "reason": "$(\\mathbb{Z},+)$ is abelian of infinite order."
         }
       ],
-      "verification": "In fact $(gh)^2=g^2h^2$ for all $g,h$ is *equivalent* to abelian (cancel $g$ on the left and $h$ on the right to get $hg=gh$)."
+      "verification": "In fact $(gh)^2=g^2h^2$ for all $g,h$ is *equivalent* to abelian (cancel $g$ on the left and $h$ on the right to get $hg=gh$).",
+      "pitfalls": [
+        "Choosing A: it is true in some abelian groups, such as the Klein four-group, but not in $\\mathbb{Z}_3$.",
+        "Choosing D: the integers under $+$ are abelian and infinite."
+      ]
     },
     "cse-1994-a-11": {
       "approach": "Count the elements stored before row $i$ (rows $1..i-1$ hold $1+2+\\dots+(i-1)$), then add the column offset $j$.",
@@ -3244,7 +3248,7 @@
       "verification": "$n=5$: $1+2+3+4+5=15=\\frac{5\\cdot6}{2}$."
     },
     "cse-1994-b-38": {
-      "approach": "A ring where every element is idempotent is a Boolean ring. Squaring $a+a$ shows $a=-a$; squaring $a+b$ then gives $ab=-ba=ba$.",
+      "approach": "Concept tested: **a ring in which every element is its own square**. A ring where every element is idempotent is a Boolean ring. Squaring $a+a$ shows $a=-a$; squaring $a+b$ then gives $ab=-ba=ba$.",
       "concepts": [
         "Boolean ring",
         "Idempotent elements",

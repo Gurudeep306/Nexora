@@ -1283,7 +1283,7 @@
       "shortcut": "Ask where a lost packet does no harm: a DNS question is short and can be asked again. Pages, mails and logins need TCP.\n\n- **Works when:** the normal case is meant.\n- **Fails when:** it says “only UDP”. DNS uses TCP for long answers and zone transfers."
     },
     "cse-2007-cs-21": {
-      "approach": "Use the fundamental theorem of finite Abelian groups: count partitions of the exponent in $4=2^2$.",
+      "approach": "Concept tested: **abelian groups of order four**. Use the fundamental theorem of finite Abelian groups: count partitions of the exponent in $4=2^2$.",
       "concepts": [
         "Finite Abelian groups",
         "Integer partitions"
@@ -1335,7 +1335,11 @@
           "reason": "Overcounts."
         }
       ],
-      "verification": "Every group of order $p^2$ is Abelian, and there are exactly two of order 4."
+      "verification": "Every group of order $p^2$ is Abelian, and there are exactly two of order 4.",
+      "pitfalls": [
+        "Counting tables instead of groups. There are 4 tables on $\\{e, a, b, c\\}$, but three of them are $\\mathbb{Z}_4$ with other names.",
+        "Forgetting $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$, because it is not cyclic."
+      ]
     },
     "cse-2007-cs-22": {
       "approach": "Concept tested: **'not every' and the negation of a universal**. 'Not every graph is connected' = $\\neg\\forall x\\, (G \\to C) \\equiv \\exists x\\, (G \\wedge \\neg C)$; find the option that does NOT say this.",

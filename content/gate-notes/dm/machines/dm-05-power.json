@@ -1,0 +1,32 @@
+{
+ "kind": "group",
+ "view": "power",
+ "title": "A large power by hand",
+ "hint": "Step through, or write your own power.",
+ "items": [
+  {
+   "name": "2016",
+   "a": 13,
+   "k": 99,
+   "n": 17
+  },
+  {
+   "name": "2019",
+   "a": 3,
+   "k": 51,
+   "n": 5
+  },
+  {
+   "name": "No shortcut",
+   "a": 6,
+   "k": 13,
+   "n": 10
+  },
+  {
+   "name": "A large base",
+   "a": 123,
+   "k": 45,
+   "n": 11
+  }
+ ]
+}

@@ -3415,7 +3415,7 @@
       ]
     },
     "cse-1999-b-52-a": {
-      "approach": "Show that left multiplication by $a$ is a bijection from $H$ onto $aH$.",
+      "approach": "Concept tested: **cosets have equal size**. Show that left multiplication by $a$ is a bijection from $H$ onto $aH$.",
       "concepts": [
         "Cosets",
         "Bijection",
@@ -3439,10 +3439,14 @@
         "value": "The map h ↦ ah is a bijection H → aH (injective by left cancellation).",
         "matchesKey": true
       },
-      "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, $1+H=\\{1,4\\}$ has 2 elements, the same as $H$."
+      "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, $1+H=\\{1,4\\}$ has 2 elements, the same as $H$.",
+      "pitfalls": [
+        "Showing only that $h \\mapsto ah$ is one-to-one. Say as well that it reaches all of $aH$; that is the definition of $aH$.",
+        "Using Lagrange's theorem here. It is what the three parts together will prove."
+      ]
     },
     "cse-1999-b-52-b": {
-      "approach": "Assume two cosets share an element and show that each is contained in the other.",
+      "approach": "Concept tested: **cosets are equal or disjoint**. Assume two cosets share an element and show that each is contained in the other.",
       "concepts": [
         "Cosets",
         "Partition",
@@ -3466,10 +3470,14 @@
         "value": "If x = ah₁ = bh₂ then a = bh₂h₁⁻¹ ∈ bH, so aH ⊆ bH and symmetrically bH ⊆ aH.",
         "matchesKey": true
       },
-      "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, the cosets $\\{0,3\\},\\{1,4\\},\\{2,5\\}$ are pairwise disjoint."
+      "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, the cosets $\\{0,3\\},\\{1,4\\},\\{2,5\\}$ are pairwise disjoint.",
+      "pitfalls": [
+        "Stopping at $aH \\subseteq bH$. You need the other direction, or the equal sizes from part (a).",
+        "Swapping $a$ and $h$: the group need not be abelian, so $ah = ha$ is not allowed."
+      ]
     },
     "cse-1999-b-52-c": {
-      "approach": "Combine (a) and (b). The cosets partition $G$ into blocks of equal size $|H|$.",
+      "approach": "Concept tested: **Lagrange's theorem from equal, disjoint cosets**. Combine (a) and (b). The cosets partition $G$ into blocks of equal size $|H|$.",
       "concepts": [
         "Lagrange's theorem",
         "Cosets",
@@ -3497,7 +3505,11 @@
         "value": "The cosets partition G into k blocks each of size |H|, so |G| = k|H|.",
         "matchesKey": true
       },
-      "verification": "In $\\mathbb Z_6$ with $|H|=2$: $k=3$ cosets and $6=3\\cdot 2$."
+      "verification": "In $\\mathbb Z_6$ with $|H|=2$: $k=3$ cosets and $6=3\\cdot 2$.",
+      "pitfalls": [
+        "Forgetting to say that the cosets cover $G$. Each $a$ lies in $aH$, because $e \\in H$.",
+        "Reading the result backwards: a divisor of $|G|$ need not be the size of a subgroup."
+      ]
     },
     "cse-1999-b-53-a": {
       "approach": "Delete the listed edges and check whether the remaining graph is still connected. The set is a cut exactly when some vertex can no longer be reached.",

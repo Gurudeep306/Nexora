@@ -1035,7 +1035,7 @@
       "verification": "Standard theorem: a square matrix is invertible iff its determinant is non-zero."
     },
     "cse-2019-cs-10": {
-      "approach": "Check reflexivity, symmetry and transitivity. $R_1$ is conjugacy (an equivalence). $R_2$ fails reflexivity, since $a = a^{-1}$ is false for most elements.",
+      "approach": "Concept tested: **equivalence relations on a group**. Check reflexivity, symmetry and transitivity. $R_1$ is conjugacy (an equivalence). $R_2$ fails reflexivity, since $a = a^{-1}$ is false for most elements.",
       "concepts": [
         "Equivalence relation",
         "Conjugacy in groups"
@@ -1091,7 +1091,11 @@
           "reason": "$R_1$ is an equivalence relation."
         }
       ],
-      "verification": "Counter-example $\\mathbb{Z}_3$ shows $R_2$ fails; the three properties of $R_1$ each verified with an explicit $g$."
+      "verification": "Counter-example $\\mathbb{Z}_3$ shows $R_2$ fails; the three properties of $R_1$ each verified with an explicit $g$.",
+      "pitfalls": [
+        "Believing that $R_2$ is reflexive. $a = a^{-1}$ holds only for elements with $a^2 = e$.",
+        "Testing $R_1$ in an abelian group only. There it is just equality, and you see nothing."
+      ]
     },
     "cse-2019-cs-11": {
       "approach": "Strict 2PL is 2PL (conflict serializable) plus holding write locks till commit (strict ⇒ recoverable). Thomas' write rule ignores obsolete writes, allowing blind-write schedules that are view- but not conflict-serializable.",
@@ -1563,7 +1567,7 @@
       "verification": "2 favourable pivots out of 25 equally likely ones."
     },
     "cse-2019-cs-21": {
-      "approach": "Powers of 3 mod 5 cycle with period 4 (Fermat: $3^4 \\equiv 1$), so reduce the exponent mod 4.",
+      "approach": "Concept tested: **a large power modulo a prime**. Powers of 3 mod 5 cycle with period 4 (Fermat: $3^4 \\equiv 1$), so reduce the exponent mod 4.",
       "concepts": [
         "Modular arithmetic",
         "Fermat's little theorem"

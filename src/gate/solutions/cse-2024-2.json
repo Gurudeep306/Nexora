@@ -7506,7 +7506,7 @@
       }
     },
     "cse-2024-2-cs-53": {
-      "approach": "In a direct product the inverse is taken componentwise, so $(x,y,z)$ is its own inverse iff $2x\\equiv0\\ (2)$, $2y\\equiv0\\ (3)$ and $2z\\equiv0\\ (4)$. Count the solutions in each factor and multiply.",
+      "approach": "Concept tested: **own inverses, place by place**. In a direct product the inverse is taken componentwise, so $(x,y,z)$ is its own inverse iff $2x\\equiv0\\ (2)$, $2y\\equiv0\\ (3)$ and $2z\\equiv0\\ (4)$. Count the solutions in each factor and multiply.",
       "concepts": [
         "Direct product of groups",
         "Self-inverse element (order 1 or 2)",

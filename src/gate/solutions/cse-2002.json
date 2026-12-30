@@ -270,7 +270,7 @@
       "verification": "A list of length 1 needs 1 comparison, matching $n$."
     },
     "cse-2002-a-6": {
-      "approach": "Test the group axioms (closure, identity, inverses, associativity) on each set.",
+      "approach": "Concept tested: **which sets of matrices and numbers are groups**. Test the group axioms (closure, identity, inverses, associativity) on each set.",
       "concepts": [
         "Group axioms",
         "Invertible matrices"
@@ -318,7 +318,11 @@
           "reason": "C is false, so 'both' is false."
         }
       ],
-      "verification": "Each axiom checked; only B passes all four."
+      "verification": "Each axiom checked; only B passes all four.",
+      "pitfalls": [
+        "Choosing D: the set of all matrices contains singular ones, which have no inverse.",
+        "Accepting A: the product of two negative numbers is positive, so the set is not closed."
+      ]
     },
     "cse-2002-a-7": {
       "approach": "A stack bounded by 10 items has only finitely many possible contents, so the stack contents can be folded into the finite control: the machine is a finite automaton.",

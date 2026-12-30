@@ -5526,7 +5526,7 @@
       "verification": "With noteq read as ≠, predlib finds B ≡ D ≡ the reference ∃! formula on every interpretation up to size 3; A and C have counter-worlds (two mothers; no mother)."
     },
     "cse-2025-1-cs-39": {
-      "approach": "Check the axioms one by one for pointwise addition of functions $A \\to A$: closure, associativity and commutativity are inherited from $+$ on non-negative integers, the zero function is the identity, but inverses would need negative values — so it is a commutative (Abelian) monoid, not a group.",
+      "approach": "Concept tested: **adding functions value by value gives a monoid without inverses**. Check the axioms one by one for pointwise addition of functions $A \\to A$: closure, associativity and commutativity are inherited from $+$ on non-negative integers, the zero function is the identity, but inverses would need negative values — so it is a commutative (Abelian) monoid, not a group.",
       "concepts": [
         "Monoid and group axioms",
         "Abelian (commutative) structures",

@@ -7255,7 +7255,7 @@
       }
     },
     "cse-2023-cs-41": {
-      "approach": "Check the group axioms for symmetric difference: closure, associativity (Δ is XOR of membership), identity $\\emptyset$, and inverses, where $A \\Delta A = \\emptyset$ makes every set its own inverse.",
+      "approach": "Concept tested: **the symmetric difference is addition modulo 2**. Check the group axioms for symmetric difference: closure, associativity (Δ is XOR of membership), identity $\\emptyset$, and inverses, where $A \\Delta A = \\emptyset$ makes every set its own inverse.",
       "concepts": [
         "Group axioms",
         "Symmetric difference",

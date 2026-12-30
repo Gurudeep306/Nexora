@@ -1,0 +1,28 @@
+{
+ "kind": "group",
+ "view": "ring",
+ "title": "Remainders with + and ×",
+ "hint": "Change n, and tap a row.",
+ "items": [
+  {
+   "name": "modulo 6",
+   "n": 6,
+   "row": 2
+  },
+  {
+   "name": "modulo 7",
+   "n": 7,
+   "row": 3
+  },
+  {
+   "name": "modulo 8",
+   "n": 8,
+   "row": 4
+  },
+  {
+   "name": "modulo 10",
+   "n": 10,
+   "row": 3
+  }
+ ]
+}

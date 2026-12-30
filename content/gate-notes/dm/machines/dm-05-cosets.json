@@ -1,0 +1,47 @@
+{
+ "kind": "group",
+ "view": "cosets",
+ "title": "A subgroup lays the group out in rows",
+ "hint": "Tap an element that has no row yet.",
+ "items": [
+  {
+   "name": "+ modulo 12",
+   "add": 12,
+   "from": [
+    "4"
+   ]
+  },
+  {
+   "name": "× modulo 15",
+   "times": "units",
+   "mod": 15,
+   "from": [
+    "4"
+   ]
+  },
+  {
+   "name": "Turns of a triangle",
+   "body": "triangle",
+   "from": [
+    "a"
+   ]
+  },
+  {
+   "name": "Turns of a square",
+   "body": "square",
+   "from": [
+    "r"
+   ]
+  },
+  {
+   "name": "Z₂ × Z₂",
+   "product": [
+    2,
+    2
+   ],
+   "from": [
+    "01"
+   ]
+  }
+ ]
+}

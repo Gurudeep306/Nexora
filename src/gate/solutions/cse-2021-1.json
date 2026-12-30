@@ -2635,7 +2635,7 @@
       "shortcut": "The key is $PQST$. $D_1$ has it as a part. In $D_2$ no part holds it: lossy at once. For $D_1$ merge over $PT$, $Q$ and $Y$, each a key of the part that comes in.\n\n- **Works when:** no part holds a candidate key. That alone proves “lossy”.\n- **Fails when:** a part does hold a key. Then lossless still has to be shown."
     },
     "cse-2021-1-cs-34": {
-      "approach": "By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",
+      "approach": "Concept tested: **groups of prime order are cyclic**. By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",
       "concepts": [
         "Lagrange's theorem",
         "Cyclic groups",
@@ -2688,7 +2688,11 @@
           "reason": "H is always cyclic."
         }
       ],
-      "verification": "Subgroups of S3: three of order 2 and one of order 3 (A3), all cyclic; S3 itself is not."
+      "verification": "Subgroups of S3: three of order 2 and one of order 3 (A3), all cyclic; S3 itself is not.",
+      "pitfalls": [
+        "Knowing only $\\mathbb{Z}_6$. The six moves of a triangle form a second group of order 6, and it is not abelian.",
+        "Allowing 4 or 5 as the size of $H$. By Lagrange only 2 and 3 are left, both prime."
+      ]
     },
     "cse-2021-1-cs-35": {
       "approach": "Test each statement against a known inequality or a tiny counterexample: $S_1$ contradicts Cauchy–Schwarz, and $S_2$ fails because its right side can never be negative.",

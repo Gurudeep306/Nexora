@@ -1,0 +1,901 @@
+{
+ "version": 1,
+ "title": "Square and multiply",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 360,
+  "height": 296
+ },
+ "intro": "How a computer finds a huge power: it squares again and again, and the bits of the exponent say which squares to use. Read from right to left.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "7⁴⁵ modulo 11 with eight multiplications",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "7⁴⁵ modulo 11",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "text",
+   "x": 24,
+   "y": 100,
+   "text": "exponent",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 8,
+    "y": 96,
+    "size": 11.5
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 24,
+   "y": 160,
+   "text": "bit of 45",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 8,
+    "y": 152,
+    "size": 11.5
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 24,
+   "y": 220,
+   "text": "power",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 8,
+    "y": 208,
+    "size": 11.5
+   }
+  },
+  {
+   "id": "h3",
+   "type": "text",
+   "x": 24,
+   "y": 280,
+   "text": "result",
+   "anchor": "start",
+   "size": 15,
+   "narrow": {
+    "x": 8,
+    "y": 264,
+    "size": 11.5
+   }
+  },
+  {
+   "id": "c0x0",
+   "type": "box",
+   "x": 540,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 308,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "1"
+  },
+  {
+   "id": "c1x0",
+   "type": "box",
+   "x": 540,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 308,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "1"
+  },
+  {
+   "id": "c2x0",
+   "type": "box",
+   "x": 540,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 308,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x0",
+   "type": "box",
+   "x": 540,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 308,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c0x1",
+   "type": "box",
+   "x": 458,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 263,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "2"
+  },
+  {
+   "id": "c1x1",
+   "type": "box",
+   "x": 458,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 263,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "0"
+  },
+  {
+   "id": "c2x1",
+   "type": "box",
+   "x": 458,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 263,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x1",
+   "type": "box",
+   "x": 458,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 263,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c0x2",
+   "type": "box",
+   "x": 376,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 218,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "4"
+  },
+  {
+   "id": "c1x2",
+   "type": "box",
+   "x": 376,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 218,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "1"
+  },
+  {
+   "id": "c2x2",
+   "type": "box",
+   "x": 376,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 218,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x2",
+   "type": "box",
+   "x": 376,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 218,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c0x3",
+   "type": "box",
+   "x": 294,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 173,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "8"
+  },
+  {
+   "id": "c1x3",
+   "type": "box",
+   "x": 294,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 173,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "1"
+  },
+  {
+   "id": "c2x3",
+   "type": "box",
+   "x": 294,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 173,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x3",
+   "type": "box",
+   "x": 294,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 173,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c0x4",
+   "type": "box",
+   "x": 212,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 128,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "16"
+  },
+  {
+   "id": "c1x4",
+   "type": "box",
+   "x": 212,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 128,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "0"
+  },
+  {
+   "id": "c2x4",
+   "type": "box",
+   "x": 212,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 128,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x4",
+   "type": "box",
+   "x": 212,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 128,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c0x5",
+   "type": "box",
+   "x": 130,
+   "y": 74,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 83,
+    "y": 72,
+    "w": 41,
+    "h": 38
+   },
+   "label": "32"
+  },
+  {
+   "id": "c1x5",
+   "type": "box",
+   "x": 130,
+   "y": 134,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": false,
+   "narrow": {
+    "x": 83,
+    "y": 128,
+    "w": 41,
+    "h": 38
+   },
+   "label": "1"
+  },
+  {
+   "id": "c2x5",
+   "type": "box",
+   "x": 130,
+   "y": 194,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 83,
+    "y": 184,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  },
+  {
+   "id": "c3x5",
+   "type": "box",
+   "x": 130,
+   "y": 254,
+   "w": 70,
+   "h": 40,
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 83,
+    "y": 240,
+    "w": 41,
+    "h": 38
+   },
+   "label": "?"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "45 = 32 + 8 + 4 + 1. In binary this is 101101. So 7⁴⁵ = 7³² · 7⁸ · 7⁴ · 7¹.",
+   "patches": [
+    {
+     "id": "c1x0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x5",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Start with 7. The bit is 1, so the result starts with 7.",
+   "patches": [
+    {
+     "id": "c0x0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2x0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "7"
+     }
+    },
+    {
+     "id": "c3x0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Square: 7 · 7 = 49, which leaves 5. The bit is 0, so the result stays 7.",
+   "patches": [
+    {
+     "id": "c0x0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c0x1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c2x1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "5"
+     }
+    },
+    {
+     "id": "c3x1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Square: 5 · 5 = 25, which leaves 3. The bit is 1, so multiply it in: 7 · 3 = 21, which leaves 10.",
+   "patches": [
+    {
+     "id": "c0x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c0x2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2x2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "3"
+     }
+    },
+    {
+     "id": "c3x2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Square: 3 · 3 = 9, which leaves 9. The bit is 1, so multiply it in: 10 · 9 = 90, which leaves 2.",
+   "patches": [
+    {
+     "id": "c0x2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c0x3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2x3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "9"
+     }
+    },
+    {
+     "id": "c3x3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Square: 9 · 9 = 81, which leaves 4. The bit is 0, so the result stays 2.",
+   "patches": [
+    {
+     "id": "c0x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c0x4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c2x4",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "4"
+     }
+    },
+    {
+     "id": "c3x4",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Square: 4 · 4 = 16, which leaves 5. The bit is 1, so multiply it in: 2 · 5 = 10, which leaves 10.",
+   "patches": [
+    {
+     "id": "c0x4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c0x5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1x5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2x5",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "5"
+     }
+    },
+    {
+     "id": "c3x5",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "label": "10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7⁴⁵ leaves 10. It took 5 squarings and 3 multiplications instead of 44. For an exponent with 600 digits this is the only way.",
+   "patches": [
+    {
+     "id": "c0x5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c1x5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c2x5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3x5",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -4171,7 +4171,7 @@
       ]
     },
     "cse-1998-b-64-a": {
-      "approach": "Use the contrapositive of the hypothesis — two elements that commute must be equal — and find two expressions that commute by associativity alone.",
+      "approach": "Concept tested: **powers of one element commute**. Use the contrapositive of the hypothesis — two elements that commute must be equal — and find two expressions that commute by associativity alone.",
       "concepts": [
         "Semigroup",
         "Associativity",
@@ -4195,10 +4195,14 @@
         "value": "$a*(a*a) = (a*a)*a$, so $a$ and $a*a$ commute and therefore $a*a = a$.",
         "matchesKey": true
       },
-      "verification": "Only associativity and $(\\ast)$ were used."
+      "verification": "Only associativity and $(\\ast)$ were used.",
+      "pitfalls": [
+        "Cancelling $a$ in $a * (a * a) = a * a$. A semigroup has no inverses, so nothing can be cancelled.",
+        "Reading the condition only forwards. Used backwards it says: whatever commutes is equal."
+      ]
     },
     "cse-1998-b-64-b": {
-      "approach": "Show $a*b*a$ commutes with $a$ using idempotence from (a); the hypothesis then forces $a*b*a = a$.",
+      "approach": "Concept tested: **look for two products that commute**. Show $a*b*a$ commutes with $a$ using idempotence from (a); the hypothesis then forces $a*b*a = a$.",
       "concepts": [
         "Semigroup",
         "Idempotence"
@@ -4221,10 +4225,14 @@
         "value": "With $x = a*b*a$: $a*x = x = x*a$ (using $a*a=a$), so $x = a$.",
         "matchesKey": true
       },
-      "verification": "Both products reduce to $a*b*a$ in one use of (a)."
+      "verification": "Both products reduce to $a*b*a$ in one use of (a).",
+      "pitfalls": [
+        "Swapping $a$ and $b$ somewhere. The whole point is that different elements never commute.",
+        "Forgetting to use part (a): $a * a = a$ makes both products equal."
+      ]
     },
     "cse-1998-b-64-c": {
-      "approach": "Show $y = a*b*c$ and $z = a*c$ commute; part (b) collapses the middle of each product. Then $(\\ast)$ gives $y = z$.",
+      "approach": "Concept tested: **look for two products that commute**. Show $y = a*b*c$ and $z = a*c$ commute; part (b) collapses the middle of each product. Then $(\\ast)$ gives $y = z$.",
       "concepts": [
         "Semigroup",
         "Absorption law"
@@ -4251,7 +4259,11 @@
         "value": "$(a*b*c)*(a*c) = a*b*(c*a*c) = a*b*c$ and $(a*c)*(a*b*c) = (a*c*a)*b*c = a*b*c$, so they commute and $a*b*c = a*c$.",
         "matchesKey": true
       },
-      "verification": "Each product uses (b) once and associativity only."
+      "verification": "Each product uses (b) once and associativity only.",
+      "pitfalls": [
+        "Trying to cancel $b$. There is no inverse; show that $a * b * c$ and $a * c$ commute.",
+        "Using part (b) only for the letters $a$ and $b$. It holds for any two elements, also for $c * a * c = c$."
+      ]
     },
     "cse-1998-b-65-a": {
       "approach": "Trace which configurations can empty the stack. As printed, the 0-move needs $z_0$ on top and the 1-moves in $q_0$ never pop, so almost nothing is accepted; with the evidently intended rule $\\delta(q_0,0,X)$ the PDA matches blocks $1^n0\\,1^n0$.",

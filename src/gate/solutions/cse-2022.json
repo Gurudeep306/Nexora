@@ -1601,7 +1601,7 @@
       "verification": "Matches the official key A, D."
     },
     "cse-2022-cs-17": {
-      "approach": "Use cancellation laws for (A), $x = x^{-1}$ for (B), the cyclic group of prime order for (C), and the fact that subgroups inherit commutativity for (D).",
+      "approach": "Concept tested: **three conditions that force a group to be abelian**. Use cancellation laws for (A), $x = x^{-1}$ for (B), the cyclic group of prime order for (C), and the fact that subgroups inherit commutativity for (D).",
       "concepts": [
         "Abelian groups",
         "Cancellation law",
@@ -1660,7 +1660,11 @@
           "reason": "False: commutativity is inherited by every subgroup."
         }
       ],
-      "verification": "Matches the official key A, B, C."
+      "verification": "Matches the official key A, B, C.",
+      "pitfalls": [
+        "Marking D: a rule for all pairs of $G$ holds for all pairs of a subgroup.",
+        "Leaving out C. A group with two elements $1, a$ has only products with 1, and $a \\cdot a$."
+      ]
     },
     "cse-2022-cs-18": {
       "approach": "In heap-array layout node $i$ has children $2i+1$ and $2i+2$. Find the largest element by walking right from the root, then step back with in-order predecessors.",

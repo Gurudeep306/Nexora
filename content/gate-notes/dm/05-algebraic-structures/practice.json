@@ -1,0 +1,1481 @@
+[
+ {
+  "id": "nx-dm-05-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "On the integers let $a * b = a + b + 7$. What is the identity?",
+  "answer": -7,
+  "solution": [
+   "Solve $a * e = a$: $a + e + 7 = a$, so $e = -7$.",
+   "It does not depend on $a$, it is an integer, and the rule is commutative, so the other side works too."
+  ],
+  "concept": "Solve for the identity.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "$a * 0 = a + 7$ changes $a$."
+   },
+   {
+    "answer": 7,
+    "why": "The sign: $e + 7$ must be 0."
+   }
+  ],
+  "blocks": [
+   "trick-solve-identity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these operations on the positive integers is associative, but not commutative?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a * b = \\gcd(a, b)$"
+   },
+   {
+    "l": "B",
+    "t": "$a * b = a + 2b$"
+   },
+   {
+    "l": "C",
+    "t": "$a * b = b$"
+   },
+   {
+    "l": "D",
+    "t": "$a * b = a^b$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: both. The gcd of three numbers does not depend on grouping or order.",
+   "B: $a + 2b$ gives $x^2 = x$, but $y^2 = 4 \\ne 2$: not associative.",
+   "C: both groupings give the last element $c$. And $a * b = b \\ne a = b * a$.",
+   "D: $2^{(1^2)} = 2$ and $(2^1)^2 = 4$: not associative."
+  ],
+  "concept": "‘The right one wins’ is the standard example.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "gcd is commutative."
+   },
+   {
+    "answer": "B",
+    "why": "Not associative."
+   },
+   {
+    "answer": "D",
+    "why": "Not associative."
+   }
+  ],
+  "blocks": [
+   "four-cases",
+   "trick-assoc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many commutative operations are there on a set with 2 elements?",
+  "answer": 8,
+  "solution": [
+   "The two cells on the diagonal are free, and the other two must agree.",
+   "$2^3 = 8$."
+  ],
+  "concept": "Count the free cells: $n(n+1)/2$.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "All operations: $2^4$."
+   },
+   {
+    "answer": 4,
+    "why": "Only the diagonal."
+   }
+  ],
+  "blocks": [
+   "ex-op-count",
+   "ex-br-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Let $S$ be the set of all subsets of $\\{1, 2, 3\\}$. Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(S, \\cup)$ is a monoid."
+   },
+   {
+    "l": "B",
+    "t": "$(S, \\cup)$ is a group."
+   },
+   {
+    "l": "C",
+    "t": "The identity of $(S, \\cap)$ is $\\{1, 2, 3\\}$."
+   },
+   {
+    "l": "D",
+    "t": "$(S, -)$ with the set difference is a monoid."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the union with $\\varnothing$ changes nothing, and $\\cup$ is associative.",
+   "B: $\\{1\\} \\cup X = \\varnothing$ is impossible, so $\\{1\\}$ has no inverse.",
+   "C: $A \\cap \\{1, 2, 3\\} = A$.",
+   "D: $A - \\varnothing = A$, but $\\varnothing - A = \\varnothing$. And $-$ is not associative."
+  ],
+  "concept": "Two monoids on the same set, with different identities.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Only $\\varnothing$ has an inverse."
+   },
+   {
+    "answer": "D",
+    "why": "The identity works from one side only."
+   }
+  ],
+  "blocks": [
+   "famous-monoids",
+   "trap-one-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On $\\{0, 1, \\dots, 11\\}$ with multiplication modulo 12, how many elements have an inverse?",
+  "answer": 4,
+  "solution": [
+   "The identity is 1. $a$ has an inverse exactly if it shares no factor with 12.",
+   "These are $1, 5, 7, 11$. Each is its own inverse: $25 = 24 + 1$, $49 = 48 + 1$, $121 = 120 + 1$."
+  ],
+  "concept": "In a monoid the elements with an inverse form a group.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "All except 0. But $2 \\cdot 6 = 0$, so 2 has none."
+   },
+   {
+    "answer": 5,
+    "why": "The primes up to 11: 2 and 3 divide 12, and 1 is missing."
+   }
+  ],
+  "blocks": [
+   "units-monoid",
+   "laws-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On the real numbers let $a * b = \\sqrt[3]{a^3 + b^3}$. Then the reals with $*$ form",
+  "options": [
+   {
+    "l": "A",
+    "t": "no semigroup"
+   },
+   {
+    "l": "B",
+    "t": "a semigroup, but no monoid"
+   },
+   {
+    "l": "C",
+    "t": "a monoid, but no group"
+   },
+   {
+    "l": "D",
+    "t": "an abelian group"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$(a * b)^3 = a^3 + b^3$. So the cubes are added.",
+   "Both groupings give $\\sqrt[3]{a^3 + b^3 + c^3}$: associative.",
+   "Identity 0, and the inverse of $a$ is $-a$. Commutative as well."
+  ],
+  "concept": "It is addition in disguise.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is associative."
+   },
+   {
+    "answer": "B",
+    "why": "0 is an identity."
+   },
+   {
+    "answer": "C",
+    "why": "$-a$ is an inverse for every real $a$."
+   }
+  ],
+  "blocks": [
+   "ex-op-hidden",
+   "ladder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "On the positive integers let $a * b = \\min(a, b)$ and $a \\circ b = a + b$. Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$*$ is associative."
+   },
+   {
+    "l": "B",
+    "t": "$\\circ$ is distributive over $*$."
+   },
+   {
+    "l": "C",
+    "t": "$*$ is distributive over $\\circ$."
+   },
+   {
+    "l": "D",
+    "t": "$*$ has an identity."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: both sides are the smallest of the three.",
+   "B: $a + \\min(b, c) = \\min(a + b, a + c)$.",
+   "C: $\\min(1, 1 + 1) = 1$, but $\\min(1, 1) + \\min(1, 1) = 2$.",
+   "D: $\\min(a, e) = a$ for all $a$ needs a greatest positive integer."
+  ],
+  "concept": "$+$ spreads over min, but min does not spread over $+$.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Take $a = b = c = 1$."
+   },
+   {
+    "answer": "D",
+    "why": "There is no greatest positive integer."
+   }
+  ],
+  "blocks": [
+   "distributive-ops",
+   "ex-op-max"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a semigroup $\\{x, y, z\\}$ we know $x * x = y$ and $x * y = z$. If $x * z = x$, which exponent $k$ with $1 \\le k \\le 3$ gives $z * z = x^k$?",
+  "answer": 3,
+  "solution": [
+   "$y = x^2$, $z = x * x^2 = x^3$, and $x * z = x^4 = x$.",
+   "$z * z = x^6 = x^4 * x^2 = x * x^2 = x^3$."
+  ],
+  "concept": "In a semigroup the powers of one element may be regrouped freely.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is $x * z$."
+   },
+   {
+    "answer": 2,
+    "why": "$x^6$ with $x^4 = x$ is $x^3$, not $x^2$."
+   }
+  ],
+  "blocks": [
+   "general-assoc",
+   "check-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions $f: \\{1, 2, 3, 4\\} \\to \\{1, 2, 3, 4\\}$ satisfy $f \\circ f = f$?",
+  "answer": 41,
+  "solution": [
+   "Choose the $k$ values that $f$ takes; each is sent to itself.",
+   "Send the other $4 - k$ elements to any of the $k$ values: $\\binom{4}{k} k^{4 - k}$.",
+   "$4 \\cdot 1 + 6 \\cdot 4 + 4 \\cdot 3 + 1 = 41$."
+  ],
+  "concept": "An idempotent function leaves its values fixed.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "The bijections. Only one of them is idempotent."
+   },
+   {
+    "answer": 256,
+    "why": "All functions."
+   }
+  ],
+  "blocks": [
+   "ex-sg-functions"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$\\Sigma = \\{0, 1\\}$. In the monoid $\\Sigma^*$ under concatenation, which statement is false?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If $uv = uw$, then $v = w$."
+   },
+   {
+    "l": "B",
+    "t": "If $uv = vu$, then $u = v$, or one of them is $\\varepsilon$."
+   },
+   {
+    "l": "C",
+    "t": "If $uv = \\varepsilon$, then $u = v = \\varepsilon$."
+   },
+   {
+    "l": "D",
+    "t": "The strings of even length form a monoid under concatenation."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: from $uv = uw$ remove the front part $u$: $v = w$.",
+   "B: $u = 01$, $v = 0101$ commute: both products are $010101$.",
+   "C: the length of a product is the sum of the lengths, so only $\\varepsilon\\varepsilon = \\varepsilon$.",
+   "D: $\\varepsilon$ is an even string, and lengths add, so the part is closed."
+  ],
+  "concept": "Strings can be cancelled, although they have no inverses.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "True: strings can be cancelled."
+   },
+   {
+    "answer": "C",
+    "why": "True: lengths add."
+   },
+   {
+    "answer": "D",
+    "why": "True: closed, and it holds the identity."
+   }
+  ],
+  "blocks": [
+   "famous-monoids",
+   "general-assoc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the group $\\{1, 2, \\dots, 10\\}$ under multiplication modulo 11, what is the inverse of 7?",
+  "answer": 8,
+  "solution": [
+   "$7 \\cdot 8 = 56 = 5 \\cdot 11 + 1$.",
+   "So $7^{-1} = 8$."
+  ],
+  "concept": "Look for the product that is one more than a multiple of $n$.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the inverse for addition: $7 + 4 = 11$."
+   },
+   {
+    "answer": 7,
+    "why": "$49 = 44 + 5$, not 1."
+   }
+  ],
+  "blocks": [
+   "ex-tb-solve"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these is a group?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{1, 2, 3, 4, 5\\}$ under multiplication modulo 6"
+   },
+   {
+    "l": "B",
+    "t": "$\\{1, 3, 7, 9\\}$ under multiplication modulo 10"
+   },
+   {
+    "l": "C",
+    "t": "the integers without 0 under multiplication"
+   },
+   {
+    "l": "D",
+    "t": "all real $2 \\times 2$ matrices under multiplication"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: 2 has no inverse, because $2x$ is never 1 modulo 6. And $2 \\cdot 3 = 0$ is not in the set.",
+   "B: closed ($3 \\cdot 3 = 9 \\to 1$, $3 \\cdot 7 = 21 \\to 1$, $7 \\cdot 7 = 49 \\to 9$, $9 \\cdot 9 = 81 \\to 1$), identity 1, and each element has an inverse.",
+   "C: $\\frac12$ is not an integer, so 2 has no inverse.",
+   "D: singular matrices have no inverse."
+  ],
+  "concept": "Modulo $n$ take the numbers that share no factor with $n$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Not closed."
+   },
+   {
+    "answer": "C",
+    "why": "Only 1 and $-1$ have an inverse."
+   },
+   {
+    "answer": "D",
+    "why": "Singular matrices."
+   }
+  ],
+  "blocks": [
+   "is-group",
+   "trick-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many elements of $\\mathbb{Z}_{20}$ (addition modulo 20) have order 5?",
+  "answer": 4,
+  "solution": [
+   "The order of $a$ is $20 / \\gcd(a, 20)$. It is 5 if the gcd is 4.",
+   "$4, 8, 12, 16$."
+  ],
+  "concept": "Order $= n / \\gcd(a, n)$.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "0 is counted, but its order is 1."
+   },
+   {
+    "answer": 1,
+    "why": "Only 4 itself."
+   }
+  ],
+  "blocks": [
+   "ex-or-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a group with identity $e$, $a * b * c = e$. Which product must also be $e$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$c * b * a$"
+   },
+   {
+    "l": "B",
+    "t": "$b * a * c$"
+   },
+   {
+    "l": "C",
+    "t": "$b * c * a$"
+   },
+   {
+    "l": "D",
+    "t": "$a * c * b$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$a = (b * c)^{-1}$.",
+   "So $b * c * a = (b * c) * (b * c)^{-1} = e$.",
+   "The others need commuting: with moves of the triangle they fail."
+  ],
+  "concept": "You may move the first factor to the end.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Turns the order around; that needs an abelian group."
+   },
+   {
+    "answer": "B",
+    "why": "Swaps two neighbours."
+   },
+   {
+    "answer": "D",
+    "why": "Swaps two neighbours."
+   }
+  ],
+  "blocks": [
+   "cancel",
+   "ex-tb-inverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many elements of $\\mathbb{Z}_2 \\times \\mathbb{Z}_4 \\times \\mathbb{Z}_6$ have order exactly 2?",
+  "answer": 7,
+  "solution": [
+   "Own inverses: 2 choices in each place, because all three numbers are even: $2^3 = 8$.",
+   "Leave out the identity: 7."
+  ],
+  "concept": "Own inverses, place by place, minus the identity.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "The identity is counted. Its order is 1."
+   },
+   {
+    "answer": 3,
+    "why": "Only the elements with one place different from 0."
+   }
+  ],
+  "blocks": [
+   "trick-product-own",
+   "own-inverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold in **every** group? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "If $a * b = a * c$, then $b = c$."
+   },
+   {
+    "l": "B",
+    "t": "$(a * b)^{-1} = a^{-1} * b^{-1}$"
+   },
+   {
+    "l": "C",
+    "t": "$(a^{-1})^{-1} = a$"
+   },
+   {
+    "l": "D",
+    "t": "If $a * a = a$, then $a = e$."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: cancel $a$ from the left.",
+   "B: only if $a$ and $b$ commute. In the triangle group it fails.",
+   "C: $(a^{-1})^{-1}$ undoes the undoing.",
+   "D: multiply by $a^{-1}$: $a = e$. So only the identity is idempotent."
+  ],
+  "concept": "Cancelling is always allowed, swapping is not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The right rule is $b^{-1} * a^{-1}$."
+   }
+  ],
+  "blocks": [
+   "cancel",
+   "abelian-tests"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The real numbers without $-1$ form a group under $a * b = a + b + ab$. Solve $4 * x = 19$.",
+  "answer": 3,
+  "solution": [
+   "$4 + x + 4x = 19$ gives $5x = 15$, so $x = 3$.",
+   "Check with $1 + a * b = (1 + a)(1 + b)$: $5 \\cdot 4 = 20$."
+  ],
+  "concept": "In a group $a * x = b$ has exactly one solution.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "That solves $4 + x = 19$. The operation is another one."
+   },
+   {
+    "answer": 4.75,
+    "why": "That solves $4x = 19$."
+   }
+  ],
+  "blocks": [
+   "cancel",
+   "ex-gr-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a group, $a$ has order 12. What is the order of $a^{8}$?",
+  "answer": 3,
+  "solution": [
+   "$a^8, a^{16} = a^4, a^{24} = e$.",
+   "By the rule: $12 / \\gcd(8, 12) = 12 / 4 = 3$."
+  ],
+  "concept": "The order of $a^k$ is $n / \\gcd(k, n)$.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the gcd."
+   },
+   {
+    "answer": 12,
+    "why": "Only if $k$ and $n$ share no factor."
+   }
+  ],
+  "blocks": [
+   "ex-or-inverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The table of a group with elements $e, a, b, c$ has $a \\cdot a = e$ and $b \\cdot b = a$. What is $c \\cdot b$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$e$"
+   },
+   {
+    "l": "B",
+    "t": "$a$"
+   },
+   {
+    "l": "C",
+    "t": "$b$"
+   },
+   {
+    "l": "D",
+    "t": "$c$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$b$ has the powers $b, a, a \\cdot b, e$. So $c = a \\cdot b = b^3$.",
+   "$c \\cdot b = b^4 = e$."
+  ],
+  "concept": "Name the elements after powers of $b$.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$c \\cdot c = b^6 = b^2 = a$, not $c \\cdot b$."
+   },
+   {
+    "answer": "C",
+    "why": "Then $c = e$ by cancelling."
+   },
+   {
+    "answer": "D",
+    "why": "Then $b = e$ by cancelling."
+   }
+  ],
+  "blocks": [
+   "trick-table",
+   "latin-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ is a finite group in which $x^2 = e$ for every $x$, and $G$ has more than 4 elements. Which statements are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$G$ is abelian."
+   },
+   {
+    "l": "B",
+    "t": "$|G|$ is even."
+   },
+   {
+    "l": "C",
+    "t": "$G$ has an element of order 4."
+   },
+   {
+    "l": "D",
+    "t": "There are $a \\ne b$ with $a * b = e$."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: $a * b$ is its own inverse, so $a * b = b * a$.",
+   "B: an element $a \\ne e$ pairs each $x$ with $a * x$, so the number is even.",
+   "C: no element has order 4, because all have order 1 or 2.",
+   "D: in a table, the diagonal is all $e$; each other cell in the row of $a$ is not $e$."
+  ],
+  "concept": "All squares $e$: the group behaves like bit strings under exclusive or.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Every order is 1 or 2."
+   },
+   {
+    "answer": "D",
+    "why": "$a * b = e$ only for $b = a^{-1} = a$."
+   }
+  ],
+  "blocks": [
+   "own-inverse",
+   "ex-or-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A group has 99 elements. What is the largest possible size of a proper subgroup?",
+  "answer": 33,
+  "solution": [
+   "The smallest prime factor of 99 is 3.",
+   "$99 / 3 = 33$, and $\\mathbb{Z}_{99}$ has such a subgroup."
+  ],
+  "concept": "Divide by the smallest prime factor.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "Divided by the largest prime factor, 11."
+   },
+   {
+    "answer": 49,
+    "why": "Half of 99 is no divisor."
+   }
+  ],
+  "blocks": [
+   "trick-largest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many generators does the cyclic group $\\mathbb{Z}_{30}$ have?",
+  "answer": 8,
+  "solution": [
+   "$\\varphi(30) = 30 \\cdot \\frac12 \\cdot \\frac23 \\cdot \\frac45 = 8$.",
+   "They are 1, 7, 11, 13, 17, 19, 23, 29."
+  ],
+  "concept": "$\\varphi(n)$ generators.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "The primes below 30. But 2, 3 and 5 divide 30, and 1 is missing."
+   },
+   {
+    "answer": 29,
+    "why": "Only right if $n$ is prime."
+   }
+  ],
+  "blocks": [
+   "cyclic-facts",
+   "trick-phi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which set is **not** a subgroup of $\\mathbb{Z}_{12}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{0, 6\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{0, 4, 8\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{0, 3, 6, 9\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{0, 4, 6, 8\\}$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$4 + 6 = 10$ is missing in D.",
+   "The others are the multiples of 6, 4 and 3."
+  ],
+  "concept": "Finite: closed is enough.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$6 + 6 = 0$: closed."
+   },
+   {
+    "answer": "B",
+    "why": "The multiples of 4."
+   },
+   {
+    "answer": "C",
+    "why": "The multiples of 3."
+   }
+  ],
+  "blocks": [
+   "subgroup-test",
+   "trap-union"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many subgroups does $\\mathbb{Z}_{36}$ have?",
+  "answer": 9,
+  "solution": [
+   "One for each divisor. $36 = 2^2 \\cdot 3^2$ has $3 \\cdot 3 = 9$ divisors."
+  ],
+  "concept": "Exactly one subgroup for each divisor of $n$.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is $\\varphi(36)$, the number of generators."
+   },
+   {
+    "answer": 7,
+    "why": "The group itself and $\\{0\\}$ were left out."
+   }
+  ],
+  "blocks": [
+   "cyclic-facts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$G$ is a group with 21 elements. Which statements are always true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$G$ is cyclic."
+   },
+   {
+    "l": "B",
+    "t": "Every subgroup $H$ with $1 < |H| < 21$ is cyclic."
+   },
+   {
+    "l": "C",
+    "t": "$G$ has an element of order 6."
+   },
+   {
+    "l": "D",
+    "t": "$a^{22} = a$ for every $a \\in G$."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: there is a group with 21 elements that is not abelian, so it is not cyclic.",
+   "B: the size is 3 or 7, both prime.",
+   "C: 6 does not divide 21, so it never happens.",
+   "D: $a^{21} = e$, so $a^{22} = a$."
+  ],
+  "concept": "Sizes divide, primes are cyclic, $a^{|G|} = e$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "21 is not a prime."
+   },
+   {
+    "answer": "C",
+    "why": "By Lagrange an order divides 21."
+   }
+  ],
+  "blocks": [
+   "lagrange",
+   "lagrange-consequences"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$H = \\{1, 16\\}$ is a subgroup of the numbers without a common factor with 17 under multiplication modulo 17. How many left cosets does $H$ have?",
+  "answer": 8,
+  "solution": [
+   "17 is prime, so the group has 16 elements.",
+   "$16 \\cdot 16 = 256 = 15 \\cdot 17 + 1$, so $H$ is closed.",
+   "$16 / 2 = 8$."
+  ],
+  "concept": "Number of cosets $= |G| / |H|$.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is the size of $H$."
+   },
+   {
+    "answer": 16,
+    "why": "That is the size of the group."
+   }
+  ],
+  "blocks": [
+   "lagrange",
+   "coset-facts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many elements of order 6 does $\\mathbb{Z}_2 \\times \\mathbb{Z}_6$ have?",
+  "answer": 6,
+  "solution": [
+   "The least common multiple of the two orders must be 6.",
+   "Second place of order 6 (1 or 5), first place free: $2 \\cdot 2 = 4$.",
+   "Second place of order 3 (2 or 4), first place of order 2: $2 \\cdot 1 = 2$.",
+   "$4 + 2 = 6$."
+  ],
+  "concept": "$\\varphi$ works only for cyclic groups; here count pairs.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is $\\varphi(6)$, right only for a cyclic group."
+   },
+   {
+    "answer": 4,
+    "why": "The pairs $(1, 2)$ and $(1, 4)$ were forgotten."
+   }
+  ],
+  "blocks": [
+   "trick-phi",
+   "trap-abelian-cyclic"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many different abelian groups with 72 elements are there, up to names?",
+  "answer": 6,
+  "solution": [
+   "$72 = 2^3 \\cdot 3^2$.",
+   "The exponent 3 has the sums $3, 2 + 1, 1 + 1 + 1$, and the exponent 2 has $2, 1 + 1$.",
+   "$3 \\cdot 2 = 6$."
+  ],
+  "concept": "Split each exponent into a sum.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is the number of divisors."
+   },
+   {
+    "answer": 5,
+    "why": "Adding 3 and 2 instead of multiplying."
+   }
+  ],
+  "blocks": [
+   "ex-cy-abelian4"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$H$ and $K$ are subgroups of a finite group with $|H| = 15$ and $|K| = 28$. Then $H \\cup K$",
+  "options": [
+   {
+    "l": "A",
+    "t": "has 42 elements and is not a subgroup"
+   },
+   {
+    "l": "B",
+    "t": "has 43 elements and is not a subgroup"
+   },
+   {
+    "l": "C",
+    "t": "is a subgroup with 42 elements"
+   },
+   {
+    "l": "D",
+    "t": "is a subgroup with 420 elements"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$|H \\cap K|$ divides 15 and 28, so it is 1.",
+   "Neither contains the other. By the theorem the union is not a subgroup.",
+   "It has $15 + 28 - 1 = 42$ elements."
+  ],
+  "concept": "The common part divides both sizes.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$e$ is counted twice."
+   },
+   {
+    "answer": "C",
+    "why": "Neither contains the other."
+   },
+   {
+    "answer": "D",
+    "why": "420 is the least size that $G$ can have, not the size of the union."
+   }
+  ],
+  "blocks": [
+   "intersection",
+   "lagrange-consequences"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these groups are cyclic? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\mathbb{Z}_4 \\times \\mathbb{Z}_9$"
+   },
+   {
+    "l": "B",
+    "t": "$\\mathbb{Z}_4 \\times \\mathbb{Z}_6$"
+   },
+   {
+    "l": "C",
+    "t": "the numbers without a common factor with 6, under multiplication modulo 6"
+   },
+   {
+    "l": "D",
+    "t": "the numbers without a common factor with 8, under multiplication modulo 8"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: $\\gcd(4, 9) = 1$, so $(1, 1)$ has order 36.",
+   "B: $\\gcd(4, 6) = 2$, so no order is larger than 12.",
+   "C: 5 is a generator modulo 6 because $5 \\cdot 5 = 1$ and the group is $\\{1, 5\\}$.",
+   "D: $\\{1, 3, 5, 7\\}$, and all squares are 1."
+  ],
+  "concept": "$\\mathbb{Z}_m \\times \\mathbb{Z}_n$ is cyclic exactly if $m$ and $n$ share no factor.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "24 elements, but the largest order is 12."
+   },
+   {
+    "answer": "D",
+    "why": "This is the Klein four-group."
+   }
+  ],
+  "blocks": [
+   "trap-abelian-cyclic",
+   "ex-cy-units"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is $2^{100}$ modulo 7?",
+  "answer": 2,
+  "solution": [
+   "$2^3 = 8 \\equiv 1$.",
+   "$100 = 3 \\cdot 33 + 1$, so $2^{100} \\equiv 2$."
+  ],
+  "concept": "Find the length of the circle.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "$100$ is not a multiple of 3."
+   },
+   {
+    "answer": 4,
+    "why": "That would be exponent 2: $100 \\equiv 2$ modulo 7, but the exponent does not run modulo 7."
+   }
+  ],
+  "blocks": [
+   "trick-power",
+   "trap-exponent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the inverse of 9 modulo 31?",
+  "answer": 7,
+  "solution": [
+   "Look for $1 + 31k$ that 9 divides: $32, 63 = 9 \\cdot 7$."
+  ],
+  "concept": "Find $1 + kn$ that $a$ divides.",
+  "common_wrong": [
+   {
+    "answer": 22,
+    "why": "That is $-9$, the inverse for addition."
+   },
+   {
+    "answer": 24,
+    "why": "$9 \\cdot 24 = 216 \\equiv 30 \\equiv -1$. The sign is wrong."
+   }
+  ],
+  "blocks": [
+   "trick-euclid"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these is a field?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\mathbb{Z}_{51}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\mathbb{Z}_{49}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\mathbb{Z}_{53}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\mathbb{Z}_{57}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$\\mathbb{Z}_n$ is a field exactly if $n$ is prime.",
+   "$51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$ and $49 = 7 \\cdot 7$. $53$ is prime."
+  ],
+  "concept": "Prime modulus.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$3 \\cdot 17 = 0$."
+   },
+   {
+    "answer": "B",
+    "why": "$7 \\cdot 7 = 0$. The field with 49 elements is another one."
+   },
+   {
+    "answer": "D",
+    "why": "$3 \\cdot 19 = 0$."
+   }
+  ],
+  "blocks": [
+   "field-facts",
+   "trap-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many solutions does $10x \\equiv 15 \\pmod{25}$ have among $0, 1, \\dots, 24$?",
+  "answer": 5,
+  "solution": [
+   "$\\gcd(10, 25) = 5$ divides 15, so there are 5 solutions.",
+   "$2x \\equiv 3 \\pmod 5$ gives $x \\equiv 4$: $4, 9, 14, 19, 24$."
+  ],
+  "concept": "$\\gcd(a, n)$ solutions if it divides $b$.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Only right if $a$ and $n$ share no factor."
+   },
+   {
+    "answer": 0,
+    "why": "5 divides 15, so solutions exist."
+   }
+  ],
+  "blocks": [
+   "inverse-mod",
+   "ex-md-linear"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is $17^{2027}$ modulo 23?",
+  "answer": 14,
+  "solution": [
+   "Fermat: exponent modulo 22. $2027 = 22 \\cdot 92 + 3$.",
+   "$17 \\equiv -6$, and $(-6)^3 = -216$.",
+   "$-216 + 230 = 14$."
+  ],
+  "concept": "Base modulo $p$, exponent modulo $p - 1$.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "A sign was lost: $216 \\equiv 9$."
+   },
+   {
+    "answer": 17,
+    "why": "Exponent 1 instead of 3."
+   }
+  ],
+  "blocks": [
+   "trick-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about $\\mathbb{Z}_{15}$ with $+$ and $\\times$ are true? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is a commutative ring with 1."
+   },
+   {
+    "l": "B",
+    "t": "5 is a zero divisor."
+   },
+   {
+    "l": "C",
+    "t": "Every element except 0 has an inverse."
+   },
+   {
+    "l": "D",
+    "t": "$x^2 = 1$ has exactly 4 solutions."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: $+$ and $\\times$ modulo $n$ always give a commutative ring with 1.",
+   "B: $5 \\cdot 6 = 30 \\equiv 0$.",
+   "C: $\\varphi(15) = 8$, not 14.",
+   "D: $1, 4, 11, 14$ all have square 1."
+  ],
+  "concept": "Units, zero divisors and roots in a ring that is no field.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "3, 5, 6, 9, 10 and 12 have no inverse."
+   }
+  ],
+  "blocks": [
+   "field-facts",
+   "ex-rf-count",
+   "ex-rf-solutions"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the order of 2 modulo 31, the smallest $k \\ge 1$ with $2^k \\equiv 1$?",
+  "answer": 5,
+  "solution": [
+   "$2^5 = 32 \\equiv 1$. Smaller powers are 2, 4, 8, 16.",
+   "And 5 divides 30."
+  ],
+  "concept": "Test the divisors of $p - 1$.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "Fermat gives an exponent that works, not the smallest one."
+   },
+   {
+    "answer": 15,
+    "why": "$2^{15} \\equiv 1$ as well, but 5 is smaller."
+   }
+  ],
+  "blocks": [
+   "trick-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which set of real numbers, with ordinary $+$ and $\\times$, is an integral domain but not a field?",
+  "options": [
+   {
+    "l": "A",
+    "t": "the multiples of 3"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a + b\\sqrt3 \\mid a, b \\text{ integers}\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a + b\\sqrt3 \\mid a, b \\text{ rational}\\}$"
+   },
+   {
+    "l": "D",
+    "t": "the non-negative rational numbers"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: closed under $+$ and $\\times$, but it contains no 1.",
+   "B: a commutative ring with 1. Real numbers have no zero divisors. But $\\frac12$ is missing, so 2 has no inverse.",
+   "C: this is a field; $\\frac{1}{a + b\\sqrt3}$ has the same form.",
+   "D: $1$ has no negative, so it is not even a ring."
+  ],
+  "concept": "Domain: a commutative ring with 1 and without zero divisors.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The 1 is missing."
+   },
+   {
+    "answer": "C",
+    "why": "It is a field."
+   },
+   {
+    "answer": "D",
+    "why": "It is no ring."
+   }
+  ],
+  "blocks": [
+   "ring-ladder",
+   "ex-rf-sqrt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest positive integer that leaves 3 modulo 8, 4 modulo 9?",
+  "answer": 67,
+  "solution": [
+   "Both remainders are 5 less than the modulus: $3 = 8 - 5$ and $4 = 9 - 5$.",
+   "So $x + 5$ is a multiple of 8 and of 9, that is, of 72.",
+   "$72 - 5 = 67$."
+  ],
+  "concept": "Exactly one number below $8 \\cdot 9$ fits.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Fits modulo 8, but leaves 2 modulo 9."
+   },
+   {
+    "answer": 13,
+    "why": "Fits modulo 9, but leaves 5 modulo 8."
+   }
+  ],
+  "blocks": [
+   "ex-md-crt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-04-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these numbers can be the number of elements of a field? (Select all that apply.)",
+  "options": [
+   {
+    "l": "A",
+    "t": "16"
+   },
+   {
+    "l": "B",
+    "t": "12"
+   },
+   {
+    "l": "C",
+    "t": "27"
+   },
+   {
+    "l": "D",
+    "t": "25"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Finite fields have $p^k$ elements.",
+   "$16 = 2^4$, $27 = 3^3$, $25 = 5^2$.",
+   "$12 = 2^2 \\cdot 3$ has two different primes."
+  ],
+  "concept": "A power of one prime.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two different primes divide 12."
+   }
+  ],
+  "blocks": [
+   "field-facts",
+   "trap-four"
+  ],
+  "source": "nexora"
+ }
+]

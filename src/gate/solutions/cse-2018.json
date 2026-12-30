@@ -1582,7 +1582,7 @@
       "verification": "All 10 edges were checked one by one for different colours."
     },
     "cse-2018-cs-19": {
-      "approach": "By Lagrange the order of a subgroup divides 84. A proper subgroup cannot be all of G, so its order is at most the largest proper divisor, 42. A subgroup of order 42 can exist (index 2, e.g. in the cyclic group $\\mathbb{Z}_{84}$).",
+      "approach": "Concept tested: **the size of a subgroup divides the size of the group**. By Lagrange the order of a subgroup divides 84. A proper subgroup cannot be all of G, so its order is at most the largest proper divisor, 42. A subgroup of order 42 can exist (index 2, e.g. in the cyclic group $\\mathbb{Z}_{84}$).",
       "concepts": [
         "Lagrange's theorem",
         "Proper subgroup",

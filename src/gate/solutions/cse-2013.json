@@ -526,7 +526,7 @@
       "verification": "$13200 \\times 1.2 = 15840$; $15840 / 24 = 660$; $660 \\times 23 = 15180$."
     },
     "cse-2013-cs-1": {
-      "approach": "Check commutativity by swapping operands and associativity by expanding both bracketings with a counterexample.",
+      "approach": "Concept tested: **commutative does not give associative**. Check commutativity by swapping operands and associativity by expanding both bracketings with a counterexample.",
       "concepts": [
         "Binary operation",
         "Commutativity",

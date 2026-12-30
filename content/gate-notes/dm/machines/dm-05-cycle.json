@@ -1,0 +1,28 @@
+{
+ "kind": "group",
+ "view": "wheel",
+ "title": "Powers come back to 1",
+ "hint": "Tap a number and walk through its powers.",
+ "items": [
+  {
+   "name": "2007: modulo 17",
+   "mod": 17,
+   "pick": 3
+  },
+  {
+   "name": "2019: modulo 5",
+   "mod": 5,
+   "pick": 3
+  },
+  {
+   "name": "modulo 7",
+   "mod": 7,
+   "pick": 2
+  },
+  {
+   "name": "modulo 11",
+   "mod": 11,
+   "pick": 2
+  }
+ ]
+}

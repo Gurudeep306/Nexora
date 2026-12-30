@@ -1060,7 +1060,7 @@
       "shortcut": "(i) Any length in, fixed length out: two inputs must share an output, so it is not injective: false. (ii) A block must come back when it is decrypted, so two blocks never share an output: a permutation, true. C.\n\n- **Works when:** you ask “can it be undone?”. What can be undone is one-to-one.\n- **Fails when:** a cipher adds random bits; then its output is longer than its input."
     },
     "it-2007-cs-16": {
-      "approach": "The order of 3 mod 17 divides 16, so only test p = 1, 2, 4, 8.",
+      "approach": "Concept tested: **the order of a number modulo a prime**. The order of 3 mod 17 divides 16, so only test p = 1, 2, 4, 8.",
       "concepts": [
         "Multiplicative order",
         "Fermat's little theorem"
@@ -1104,7 +1104,11 @@
           "reason": "Correct — 3 is a primitive root mod 17."
         }
       ],
-      "verification": "$3^{16}=(3^8)^2\\equiv(-1)^2=1$."
+      "verification": "$3^{16}=(3^8)^2\\equiv(-1)^2=1$.",
+      "pitfalls": [
+        "Stopping at $3^8 \\equiv 16$ and taking 16 for 1. It is $-1$; one more squaring gives 1.",
+        "Answering 16 only because of Fermat. Fermat says that 16 works, not that it is the smallest. The divisors 1, 2, 4, 8 must fail."
+      ]
     },
     "it-2007-cs-17": {
       "approach": "Square-and-multiply (binary exponentiation) needs one squaring per bit of n plus at most one extra multiply per bit.",
