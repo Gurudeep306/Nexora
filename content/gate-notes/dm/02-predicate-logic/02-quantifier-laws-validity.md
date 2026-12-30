@@ -287,6 +287,15 @@ Lesson 1. Each converse fails on the world in the table: check it in your head, 
 :::viz{#exists-and-viz spec="exists-and-counter" mode="animate" depth="standard"}
 :::
 
+**Try it: break the wrong laws.** Two pieces are enough for each of them. Build the world yourself.
+
+:::machine{#fig-counter spec="dm-02-counter" depth="quick"}
+:::
+
+- **∀ over ∨** and **∃ over ∧:** one piece for each side does it.
+- **∀ over →:** one piece that is no cube makes the left arrow true for free.
+- **∀ over ∧** is a law. However long you look, no world breaks it.
+
 :::viz{#laws-map-viz spec="law-map" mode="animate" depth="standard"}
 :::
 
@@ -492,6 +501,14 @@ $\forall x\, (\neg\varphi \vee W) \equiv \forall x\, \neg\varphi \vee W \equiv \
 
 :::viz{#pull-viz spec="pull-past-w" mode="animate" depth="standard"}
 :::
+
+**Try it: move a quantifier across the arrow.** Compare the correct move with the tempting one.
+
+:::machine{#fig-pull spec="dm-02-pull" depth="quick"}
+:::
+
+- **∀ becomes ∃:** the first two sentences change together, the third goes its own way.
+- **∃ becomes ∀:** one piece that is no cube makes both true.
 
 :::trap{#trap-pull-flip title="∀x(p(x) → W) is NOT ∀x p(x) → W" depth="quick"}
 "For every $x$, if $x$ is late then the class starts late" is not "if everyone is late, the class starts
@@ -716,6 +733,15 @@ irreflexive.
 
 :::viz{#chain-viz spec="infinite-chain" mode="animate" depth="standard"}
 :::
+
+**Try it: hunt for a world that is not there.** Draw arrows and try to make the sentences true. “Is it possible?” gives the reason when you have tried enough.
+
+:::machine{#fig-special spec="dm-02-special" depth="quick"}
+:::
+
+- **The barber** fails in worlds of every size, always at himself.
+- **Always one further** fails in every finite world, but the numbers 1, 2, 3, … with “smaller than” satisfy it.
+- **Throw pieces away:** $\forall x \exists y$ can lose its partner. A claim about all $y$ survives as long as $x$ itself stays.
 
 ### Small models: the ∃∀ shape
 

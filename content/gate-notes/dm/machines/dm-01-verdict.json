@@ -1,0 +1,28 @@
+{
+ "kind": "logic",
+ "view": "tree",
+ "title": "Three verdicts",
+ "hint": "The strip shows every world. All true, all false, or mixed?",
+ "items": [
+  {
+   "name": "One of two ways",
+   "text": "(p → q) ∨ (q → p)"
+  },
+  {
+   "name": "Both and neither",
+   "text": "(p ∨ q) ∧ ¬p ∧ ¬q"
+  },
+  {
+   "name": "In between",
+   "text": "(p → q) → q"
+  },
+  {
+   "name": "Ask for both",
+   "text": "p ∧ (p → ¬p)"
+  },
+  {
+   "name": "Three letters",
+   "text": "(p → q) → (p ∧ r → q)"
+  }
+ ]
+}

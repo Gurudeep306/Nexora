@@ -1,0 +1,28 @@
+{
+ "kind": "logic",
+ "view": "cube",
+ "title": "Two normal forms, read off a cube",
+ "hint": "Each corner is a world, written as p q r. Tap corners, drag to turn.",
+ "items": [
+  {
+   "name": "p → q, with r",
+   "ones": "11001111"
+  },
+  {
+   "name": "At least two",
+   "ones": "11101000"
+  },
+  {
+   "name": "Odd number",
+   "ones": "10010110"
+  },
+  {
+   "name": "Only one world",
+   "ones": "00100000"
+  },
+  {
+   "name": "Start empty",
+   "ones": "00000000"
+  }
+ ]
+}

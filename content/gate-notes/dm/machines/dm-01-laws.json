@@ -1,0 +1,52 @@
+{
+ "kind": "logic",
+ "view": "same",
+ "title": "Law or not?",
+ "hint": "Guess first. One red column is enough to kill a law.",
+ "items": [
+  {
+   "name": "De Morgan",
+   "all": [
+    "¬(p ∧ q)",
+    "¬p ∨ ¬q",
+    "¬p ∧ ¬q"
+   ]
+  },
+  {
+   "name": "Distribute",
+   "all": [
+    "p ∧ (q ∨ r)",
+    "(p ∧ q) ∨ (p ∧ r)"
+   ]
+  },
+  {
+   "name": "∧ over an arrow",
+   "all": [
+    "p ∧ (q → r)",
+    "(p ∧ q) → (p ∧ r)"
+   ]
+  },
+  {
+   "name": "Split the left side",
+   "all": [
+    "(p ∧ q) → r",
+    "(p → r) ∧ (q → r)",
+    "(p → r) ∨ (q → r)"
+   ]
+  },
+  {
+   "name": "Exportation",
+   "all": [
+    "(p ∧ q) → r",
+    "p → (q → r)"
+   ]
+  },
+  {
+   "name": "Absorption",
+   "all": [
+    "p ∨ (p ∧ q)",
+    "p"
+   ]
+  }
+ ]
+}

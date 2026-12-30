@@ -1,0 +1,122 @@
+{
+ "kind": "world",
+ "title": "The order of ∀ and ∃",
+ "hint": "R(x, y) means that an arrow runs from x to y. Press Draw arrows, then tap two pieces.",
+ "scenes": [
+  {
+   "name": "Everyone, someone",
+   "pieces": [
+    "a big red ball 1,2",
+    "b big blue ball 3,4",
+    "c big white ball 5,2"
+   ],
+   "links": [
+    "a>b"
+   ],
+   "says": [
+    "∀x ∃y R(x, y)",
+    "∃y ∀x R(x, y)"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big red ball 1,2",
+     "b big blue ball 3,4",
+     "c big white ball 5,2"
+    ],
+    "links": [
+     "a>b",
+     "b>c",
+     "c>a"
+    ]
+   },
+   "arrows": true,
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "One for all",
+   "pieces": [
+    "a big red ball 1,2",
+    "b big blue ball 3,4",
+    "c big white ball 5,2"
+   ],
+   "links": [
+    "a>b",
+    "b>c",
+    "c>a"
+   ],
+   "says": [
+    "∀x ∃y R(x, y)",
+    "∃y ∀x R(x, y)"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big red ball 1,2",
+     "b big blue ball 3,4",
+     "c big white ball 5,2"
+    ],
+    "links": [
+     "a>b",
+     "b>b",
+     "c>b"
+    ]
+   },
+   "arrows": true,
+   "task": "Make both true. The piece y needs an arrow from itself too."
+  },
+  {
+   "name": "The other way?",
+   "pieces": [
+    "a big red ball 1,2",
+    "b big blue ball 3,4",
+    "c big white ball 5,2"
+   ],
+   "links": [
+    "a>b"
+   ],
+   "says": [
+    "∀x ∃y R(x, y)",
+    "∃y ∀x R(x, y)"
+   ],
+   "want": [
+    false,
+    true
+   ],
+   "answer": "never",
+   "arrows": true,
+   "task": "Make the first false and the second true.",
+   "why": "If one piece y gets an arrow from every x, then each x has a partner, namely that y. So ∃y ∀x always brings ∀x ∃y with it."
+  },
+  {
+   "name": "On the board",
+   "pieces": [
+    "a small red cube 4,2",
+    "b big blue ball 4,3",
+    "c small white cone 4,1"
+   ],
+   "says": [
+    "∀x ∃y LeftOf(x, y)",
+    "∃x ∀y (x ≠ y → LeftOf(x, y))"
+   ],
+   "want": [
+    false,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a small red cube 1,2",
+     "b big blue ball 4,3",
+     "c small white cone 4,1"
+    ]
+   },
+   "task": "Make the second true. Why can the first never be?"
+  }
+ ]
+}

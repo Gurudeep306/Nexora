@@ -1,0 +1,114 @@
+{
+ "kind": "world",
+ "title": "Worlds that cannot exist, and one that must be endless",
+ "hint": "Draw arrows and hunt. Some of these hunts can never end.",
+ "scenes": [
+  {
+   "name": "The barber",
+   "pieces": [
+    "a big white cone 1,2",
+    "b small blue ball 3,4",
+    "c small red ball 5,2"
+   ],
+   "links": [
+    "a>b",
+    "c>c"
+   ],
+   "says": [
+    "∃x ∀y (R(x, y) ↔ ¬R(y, y))"
+   ],
+   "want": [
+    true
+   ],
+   "answer": "never",
+   "arrows": true,
+   "task": "An arrow means “shaves”. Give a an arrow to exactly those who have no loop.",
+   "why": "Ask about the barber a itself. If a has a loop, it shaves somebody who shaves himself, which is not allowed. If a has none, it must shave a, and that is a loop. Every size of world fails at this one point."
+  },
+  {
+   "name": "Always one further",
+   "pieces": [
+    "a big white ball 1,3",
+    "b big white ball 3,3",
+    "c big white ball 5,3"
+   ],
+   "links": [
+    "a>b",
+    "b>c",
+    "a>c"
+   ],
+   "says": [
+    "∀x ∃y R(x, y)",
+    "∀x ¬R(x, x)",
+    "∀x ∀y ∀z (R(x, y) ∧ R(y, z) → R(x, z))"
+   ],
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "answer": "never",
+   "arrows": true,
+   "task": "An arrow means “comes before”. Make all three true.",
+   "why": "Follow the arrows from any piece. With finitely many pieces you must come back to one you have seen. The third sentence then gives it a loop, which the second forbids. Only an endless world works, such as the numbers 1, 2, 3, … with “smaller than”."
+  },
+  {
+   "name": "Two of the three",
+   "pieces": [
+    "a big white ball 1,3",
+    "b big white ball 3,3",
+    "c big white ball 5,3"
+   ],
+   "links": [
+    "a>b",
+    "b>c",
+    "a>c"
+   ],
+   "says": [
+    "∀x ∃y R(x, y)",
+    "∀x ¬R(x, x)",
+    "∀x ∀y ∀z (R(x, y) ∧ R(y, z) → R(x, z))"
+   ],
+   "want": [
+    true,
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big white ball 1,3",
+     "b big white ball 3,3",
+     "c big white ball 5,3"
+    ],
+    "links": [
+     "a>b",
+     "b>c",
+     "c>a"
+    ]
+   },
+   "arrows": true,
+   "task": "Make the first two true. The third has to go."
+  },
+  {
+   "name": "Throw pieces away",
+   "pieces": [
+    "a big red ball 1,2",
+    "b small blue cube 3,4",
+    "c big blue cone 5,2",
+    "d small white ball 3,1"
+   ],
+   "links": [
+    "a>a",
+    "b>c",
+    "c>d",
+    "d>a"
+   ],
+   "says": [
+    "∃x ∀y (R(x, y) → Red(y))",
+    "∀x ∃y R(x, y)"
+   ],
+   "arrows": true,
+   "task": "Remove pieces, one by one. Which sentence can break?"
+  }
+ ]
+}

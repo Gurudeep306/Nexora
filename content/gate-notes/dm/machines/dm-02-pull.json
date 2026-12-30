@@ -1,0 +1,71 @@
+{
+ "kind": "world",
+ "title": "Pulling a quantifier across an arrow",
+ "hint": "On the left side of an arrow a quantifier flips when it moves.",
+ "scenes": [
+  {
+   "name": "∀ becomes ∃",
+   "pieces": [
+    "a big white cube 2,2",
+    "b big blue cube 4,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → ∃y Red(y))",
+    "∃x Cube(x) → ∃y Red(y)",
+    "∀x Cube(x) → ∃y Red(y)"
+   ],
+   "want": [
+    false,
+    false,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big white cube 2,2",
+     "b big blue ball 4,2"
+    ]
+   },
+   "task": "Make the first two false and the third true."
+  },
+  {
+   "name": "Can they part?",
+   "pieces": [
+    "a big white cube 2,2",
+    "b big red ball 4,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → ∃y Red(y))",
+    "∃x Cube(x) → ∃y Red(y)"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": "never",
+   "task": "Make the first true and the second false.",
+   "why": "The first says: whichever piece you pick, if it is a cube, there is something red. That is the same as: as soon as there is any cube, there is something red."
+  },
+  {
+   "name": "∃ becomes ∀",
+   "pieces": [
+    "a big white cube 2,2",
+    "b big blue cube 4,2"
+   ],
+   "says": [
+    "∃x (Cube(x) → ∃y Red(y))",
+    "∀x Cube(x) → ∃y Red(y)"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big white cube 2,2",
+     "b big blue ball 4,2"
+    ]
+   },
+   "task": "Make both true without a red piece."
+  }
+ ]
+}

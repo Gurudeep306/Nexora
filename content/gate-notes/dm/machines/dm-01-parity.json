@@ -1,0 +1,36 @@
+{
+ "kind": "logic",
+ "view": "same",
+ "title": "Chains count, they do not compare",
+ "hint": "Red columns are the worlds where the two formulas differ.",
+ "items": [
+  {
+   "name": "All three equal?",
+   "all": [
+    "p ↔ q ↔ r",
+    "(p ↔ q) ∧ (q ↔ r)"
+   ]
+  },
+  {
+   "name": "Exactly one?",
+   "all": [
+    "p ⊕ q ⊕ r",
+    "(p ⊕ q ⊕ r) ∧ ¬(p ∧ q ∧ r)"
+   ]
+  },
+  {
+   "name": "The two chains",
+   "all": [
+    "p ⊕ q ⊕ r",
+    "p ↔ q ↔ r"
+   ]
+  },
+  {
+   "name": "Regroup an arrow",
+   "all": [
+    "p → (q → r)",
+    "(p → q) → r"
+   ]
+  }
+ ]
+}

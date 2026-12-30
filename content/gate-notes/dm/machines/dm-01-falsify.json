@@ -1,0 +1,32 @@
+{
+ "kind": "logic",
+ "view": "falsify",
+ "title": "Try to make it false",
+ "hint": "The wish starts at the top. See what it forces.",
+ "items": [
+  {
+   "name": "Modus ponens",
+   "text": "p ∧ (p → q) → q"
+  },
+  {
+   "name": "Peirce's law",
+   "text": "((p → q) → p) → p"
+  },
+  {
+   "name": "The converse",
+   "text": "(p → q) → (q → p)"
+  },
+  {
+   "name": "A choice to make",
+   "text": "p ∨ q → p ∧ q"
+  },
+  {
+   "name": "Both ways clash",
+   "text": "¬(p ⊕ q) → (p ↔ q)"
+  },
+  {
+   "name": "Not a law",
+   "text": "(p ∨ q → r) → (p ∧ r)"
+  }
+ ]
+}

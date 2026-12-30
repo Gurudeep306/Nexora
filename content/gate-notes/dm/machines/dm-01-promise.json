@@ -1,0 +1,40 @@
+{
+ "kind": "logic",
+ "view": "tree",
+ "title": "When is a promise broken?",
+ "hint": "Tap p and q. Look for the one world that turns the arrow false.",
+ "items": [
+  {
+   "name": "The promise",
+   "text": "p → q",
+   "means": {
+    "p": "you score above 90",
+    "q": "you get the prize"
+   }
+  },
+  {
+   "name": "The same with ∨",
+   "text": "¬p ∨ q",
+   "means": {
+    "p": "you score above 90",
+    "q": "you get the prize"
+   }
+  },
+  {
+   "name": "Turned round",
+   "text": "q → p",
+   "means": {
+    "p": "you score above 90",
+    "q": "you get the prize"
+   }
+  },
+  {
+   "name": "Both promises",
+   "text": "p ↔ q",
+   "means": {
+    "p": "you score above 90",
+    "q": "you get the prize"
+   }
+  }
+ ]
+}

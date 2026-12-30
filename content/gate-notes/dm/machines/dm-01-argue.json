@@ -1,0 +1,57 @@
+{
+ "kind": "logic",
+ "view": "argue",
+ "title": "An argument is a sieve",
+ "hint": "Switch on the premises. Is the conclusion true in every world that is left?",
+ "items": [
+  {
+   "name": "A valid one",
+   "premises": [
+    "p → q",
+    "q → r",
+    "p"
+   ],
+   "then": "r"
+  },
+  {
+   "name": "One premise too few",
+   "premises": [
+    "p ∨ q",
+    "q → r"
+   ],
+   "then": "r"
+  },
+  {
+   "name": "Rain or bus",
+   "premises": [
+    [
+     "r ∨ b",
+     "It rains or the bus is late."
+    ],
+    [
+     "r → w",
+     "If it rains, I am wet."
+    ],
+    [
+     "¬w",
+     "I am not wet."
+    ]
+   ],
+   "then": "b",
+   "means": {
+    "r": "it rains",
+    "b": "the bus is late",
+    "w": "I am wet"
+   }
+  },
+  {
+   "name": "At odds with itself",
+   "premises": [
+    "p → q",
+    "p",
+    "¬q"
+   ],
+   "then": "r"
+  }
+ ]
+}

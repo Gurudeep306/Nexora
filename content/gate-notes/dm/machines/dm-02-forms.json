@@ -1,0 +1,101 @@
+{
+ "kind": "world",
+ "title": "“All cubes are big”, said right and wrong",
+ "hint": "Find a world that tells the right sentence from the wrong one.",
+ "scenes": [
+  {
+   "name": "All cubes are big",
+   "pieces": [
+    "a big red cube 1,2",
+    "b big blue cube 3,3",
+    "c big white cube 5,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → Big(x))",
+    "∀x (Cube(x) ∧ Big(x))"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 1,2",
+     "b big blue cube 3,3",
+     "c small white ball 5,2"
+    ]
+   },
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "Some cube is red",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue cube 3,3"
+   ],
+   "says": [
+    "∃x (Cube(x) ∧ Red(x))",
+    "∃x (Cube(x) → Red(x))"
+   ],
+   "want": [
+    false,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big red ball 1,2",
+     "b small blue cube 3,3"
+    ]
+   },
+   "task": "Make the first false and the second true."
+  },
+  {
+   "name": "No cubes at all",
+   "pieces": [
+    "a small red cube 1,2",
+    "b big blue ball 3,3",
+    "c small white cone 5,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → Big(x))",
+    "∃x (Cube(x) ∧ Big(x))"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a small red cone 1,2",
+     "b big blue ball 3,3",
+     "c small white cone 5,2"
+    ]
+   },
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "Cubes and balls",
+   "pieces": [
+    "a big red cube 1,2",
+    "b big blue ball 3,3",
+    "c small white cone 5,2"
+   ],
+   "says": [
+    "∀x (Cube(x) ∨ Ball(x) → Big(x))",
+    "∀x (Cube(x) ∧ Ball(x) → Big(x))"
+   ],
+   "want": [
+    false,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a small red cube 1,2",
+     "b big blue ball 3,3",
+     "c small white cone 5,2"
+    ]
+   },
+   "task": "“Cubes and balls are big.” Make the first false and the second true."
+  }
+ ]
+}

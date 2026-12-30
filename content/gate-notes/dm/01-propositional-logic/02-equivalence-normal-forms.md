@@ -90,6 +90,15 @@ satisfiable and falsifiable; a contradiction is neither satisfiable nor valid.
 :::viz{#verdict-viz spec="verdict-columns" mode="animate" depth="standard"}
 :::
 
+**Try it: give the verdict.** Look at the formula and guess: tautology, contradiction or contingency. Then read the strip.
+
+:::machine{#fig-verdict spec="dm-01-verdict" depth="quick"}
+:::
+
+- **One of two ways:** for any two statements at least one implies the other in every world, however little they have to do with each other.
+- **Ask for both:** with $p$ true the bracket fails, with $p$ false the left side does.
+- **Write a formula of your own** that is true in exactly one world.
+
 :::theorem{#negation-swap-theorem name="Negation swaps the verdicts" depth="standard"}
 $A$ is a tautology if and only if $\neg A$ is a contradiction; $A$ is satisfiable if and only if $\neg
 A$ is not a tautology; and $A$ is a contingency if and only if $\neg A$ is a contingency.
@@ -537,6 +546,15 @@ gives every law's twin. $\wedge$ does not distribute over $\to$; $\to$ is neithe
 associative.
 :::
 
+**Try it: law or not?** Decide before you look at the red columns. Tap a line to replace it with your own formula.
+
+:::machine{#fig-laws spec="dm-01-laws" depth="quick"}
+:::
+
+- **De Morgan:** B is the law, C the usual slip. They part where $p$ and $q$ differ.
+- **Split the left side:** an ∧ on the left of an arrow becomes an ∨ of two arrows, so C is right and B is wrong.
+- **∧ over an arrow:** with $p$ false the left formula is false and the right one is true. No law.
+
 ### Worked examples: the laws
 
 ::::example{#ex-law-easy level="easy" title="A one-line simplification (GATE 1993)" depth="quick"}
@@ -825,6 +843,16 @@ formula on that assignment (with any values for untouched variables) reproduces 
 :::viz{#falsify-viz spec="falsify-tree" mode="animate" depth="standard"}
 :::
 
+**Try it: play the prosecutor.** Start with F at the top and press “What follows?”. If nothing is forced, you choose.
+
+:::machine{#fig-falsify spec="dm-01-falsify" depth="quick"}
+:::
+
+- **A clash** closes one way. The formula is a tautology only if every way is closed.
+- **Both ways clash:** nothing is forced after the second step, so you try $p$ true and $p$ false. Both ways have to close.
+- **The converse** ends without a clash: you have found the world in which it fails.
+- **Turn the wish round** to “make it true”. If that is impossible, the formula is a contradiction.
+
 :::trick{#trick-implication-chain title="For H → C, start from the conclusion" depth="standard"}
 Most GATE tautology options have the form $H \to C$. Make $C$ false first (it usually forces several
 variables), then ask whether $H$ can still be true. If $H$ is forced false, that option is a tautology;
@@ -1018,6 +1046,15 @@ $\Pi(1, 3, 6)$ by applying the minterm rule to $\neg P \vee Q \vee R$; the corre
 :::viz{#canonical-viz spec="canonical-table" mode="animate" depth="standard"}
 :::
 
+**Try it: the eight worlds as a cube.** Two corners joined by an edge differ in one letter. Tap corners and read both normal forms.
+
+:::machine{#fig-forms spec="dm-01-forms" depth="quick"}
+:::
+
+- **DNF** lists the true corners, **CNF** forbids the false ones. Together they always have eight parts.
+- **Odd number:** no two true corners are neighbours, so nothing can be merged. This is why ⊕ has the longest forms.
+- **Only one world:** one term in the DNF, seven clauses in the CNF.
+
 :::definition{#convert-method term="Converting by laws" depth="standard"}
 To reach a DNF or CNF without a table: (1) remove $\to$ and $\leftrightarrow$; (2) push $\neg$ inward to the
 variables; (3) for DNF distribute $\wedge$ over $\vee$, for CNF distribute $\vee$ over $\wedge$; (4) drop
@@ -1140,6 +1177,15 @@ This picture gives quick, exact answers. A single short clause forbids a lot; a 
 little. And a random assignment breaks any one clause only with probability $1/2^k \le 1/2$, which is the
 seed of the GATE 2007 result.
 :::
+
+**Try it: cut the cube.** Every clause is false in a slice of the cube. A clause with one letter cuts a face, with two letters an edge, with three a corner.
+
+:::machine{#fig-slices spec="dm-01-slices" depth="quick"}
+:::
+
+- **Nothing left:** four edges with two corners each take all eight worlds. This CNF is not satisfiable.
+- **A ring of arrows:** only TTT and FFF are left, so the three letters have to be equal.
+- **Add a clause** and try to leave exactly one world with as few letters as you can.
 
 :::definition{#sat-def term="SAT, k-CNF and the two famous cases" depth="standard"}
 - **SAT**: given a formula in CNF, decide whether some assignment satisfies every clause.
@@ -1372,6 +1418,15 @@ negations, $\oplus$ and $\leftrightarrow$).
 
 :::viz{#complete-viz spec="completeness-map" mode="animate" depth="standard"}
 :::
+
+**Try it: pack a kit.** The sixteen tiles are all the functions of $p$ and $q$. Choose connectives and see which tiles can be built from them.
+
+:::machine{#fig-kit spec="dm-01-kit" depth="quick"}
+:::
+
+- **∧ and ∨** stop early: turning an input on never turns their result off, so ¬ is out of reach.
+- **¬ and ↔** build eight tiles. Each of them only counts whether something is odd or even.
+- **→ alone** always gives true when all inputs are true. Add F and the kit is complete.
 
 :::trap{#trap-xnor title="EX-NOR alone, or ↔ with ¬, is not complete" depth="quick"}
 $\leftrightarrow$ (EX-NOR) outputs T on the all-T row, so every formula built from it alone does too, and

@@ -1,0 +1,42 @@
+{
+ "kind": "logic",
+ "view": "cube",
+ "title": "What a clause cuts away",
+ "hint": "Switch the clauses on, one at a time, and turn the cube.",
+ "items": [
+  {
+   "name": "1, 2, 3 letters",
+   "clauses": [
+    "p",
+    "q ∨ ¬r",
+    "¬p ∨ ¬q ∨ r"
+   ]
+  },
+  {
+   "name": "Nothing left",
+   "clauses": [
+    "p ∨ q",
+    "p ∨ ¬q",
+    "¬p ∨ r",
+    "¬p ∨ ¬r"
+   ]
+  },
+  {
+   "name": "One world left",
+   "clauses": [
+    "p ∨ q",
+    "¬p ∨ r",
+    "¬r ∨ ¬q",
+    "p ∨ r"
+   ]
+  },
+  {
+   "name": "A ring of arrows",
+   "clauses": [
+    "¬p ∨ q",
+    "¬q ∨ r",
+    "¬r ∨ p"
+   ]
+  }
+ ]
+}

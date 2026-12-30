@@ -1,0 +1,83 @@
+{
+ "kind": "world",
+ "title": "At least one, at most one, exactly one",
+ "hint": "Count the red pieces and watch which sentence breaks.",
+ "scenes": [
+  {
+   "name": "Exactly one",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small red ball 3,3",
+    "c big blue cone 5,2"
+   ],
+   "says": [
+    "∃x Red(x)",
+    "∀x ∀y (Red(x) ∧ Red(y) → x = y)",
+    "∃!x Red(x)"
+   ],
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 1,2",
+     "b small white ball 3,3",
+     "c big blue cone 5,2"
+    ]
+   },
+   "task": "Make all three true."
+  },
+  {
+   "name": "Only “at most”",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue ball 3,3",
+    "c big blue cone 5,2"
+   ],
+   "says": [
+    "∃x Red(x)",
+    "∀x ∀y (Red(x) ∧ Red(y) → x = y)",
+    "∃!x Red(x)"
+   ],
+   "want": [
+    false,
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big white cube 1,2",
+     "b small blue ball 3,3",
+     "c big blue cone 5,2"
+    ]
+   },
+   "task": "Make only the second true."
+  },
+  {
+   "name": "At least two",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue ball 3,3",
+    "c big blue cone 5,2"
+   ],
+   "says": [
+    "∃x ∃y (x ≠ y ∧ Red(x) ∧ Red(y))",
+    "∃x ∃y (Red(x) ∧ Red(y))"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 1,2",
+     "b small red ball 3,3",
+     "c big blue cone 5,2"
+    ]
+   },
+   "task": "Make the first true. The second does not count to two. Why?"
+  }
+ ]
+}

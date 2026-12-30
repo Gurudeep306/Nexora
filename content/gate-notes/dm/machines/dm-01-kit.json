@@ -1,0 +1,48 @@
+{
+ "kind": "logic",
+ "view": "kit",
+ "title": "Which kit builds everything?",
+ "hint": "Choose connectives, then build round by round. A red edge will never light up.",
+ "items": [
+  {
+   "name": "¬ and ∧",
+   "kit": [
+    "not",
+    "and"
+   ]
+  },
+  {
+   "name": "only ↑",
+   "kit": [
+    "nand"
+   ]
+  },
+  {
+   "name": "∧ and ∨",
+   "kit": [
+    "and",
+    "or"
+   ]
+  },
+  {
+   "name": "¬ and ↔",
+   "kit": [
+    "not",
+    "iff"
+   ]
+  },
+  {
+   "name": "only →",
+   "kit": [
+    "imp"
+   ]
+  },
+  {
+   "name": "→ and F",
+   "kit": [
+    "imp",
+    "F"
+   ]
+  }
+ ]
+}

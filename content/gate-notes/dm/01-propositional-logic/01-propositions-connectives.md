@@ -149,6 +149,15 @@ $p \to q \equiv \neg p \vee q$: "either the hypothesis fails, or the conclusion 
 :::viz{#promise-viz spec="implication-promise" mode="animate" depth="standard"}
 :::
 
+**Try it: break the promise.** Tap $p$ and $q$. Only one of the four worlds turns the arrow false.
+
+:::machine{#fig-promise spec="dm-01-promise" depth="quick"}
+:::
+
+- **You did not score above 90:** the arrow stays true whatever $q$ is. The promise was never put to the test.
+- **The same with ∨:** the strip under both formulas has its one F at the same place, so they say the same.
+- **Turned round:** the F moves to another world. $q \to p$ is a different promise.
+
 :::derivation{#imp-as-or of="p → q ≡ ¬p ∨ q" depth="standard"}
 Compare the two columns row by row. $\neg p \vee q$ is false only when $\neg p$ is false and $q$ is
 false, i.e. when $p$ is T and $q$ is F, which is exactly the one row where $p \to q$ is false. Two
@@ -295,6 +304,15 @@ freely between the sides. Both are associative and commutative. A $\oplus$-chain
 number of T's, a $\leftrightarrow$-chain for an even number of F's; neither means "all equal" or "exactly one".
 :::
 
+**Try it: chains against equality.** Walk through the eight worlds. A red column is a world in which the two formulas part.
+
+:::machine{#fig-parity spec="dm-01-parity" depth="quick"}
+:::
+
+- **All three equal?** The chain is true on TFF, FTF and FFT, where the letters are not equal, and false on FFF, where they are.
+- **Exactly one?** They part in one world only, TTT.
+- **The two chains** agree in all eight worlds, because three is odd.
+
 ### Well-formed formulas, precedence and the main connective
 
 :::intuition{#grammar-intuition title="A formula has a grammar, just like arithmetic" depth="standard"}
@@ -363,6 +381,15 @@ tree evaluated bottom-up, one column per node.
 
 :::viz{#parse-tree-viz spec="parse-tree" mode="animate" depth="standard"}
 :::
+
+**Try it: let truth climb the tree.** Switch the letters at the bottom and follow the change up to the main connective. Then write your own formula.
+
+:::machine{#fig-tree spec="dm-01-tree" depth="quick"}
+:::
+
+- **$\neg p \wedge q$ and $\neg(p \wedge q)$:** the same four signs, but the ¬ hangs at another place in the tree.
+- **$p \to q \to r$ and $(p \to q) \to r$:** switch all three letters off. The first is true, the second false.
+- **Tap a sign** to see why it has its value, and its own column over all worlds.
 
 :::trap{#trap-neg-scope title="¬ reaches only the next symbol" depth="quick"}
 $\neg p \wedge q$ is $(\neg p) \wedge q$, not $\neg(p \wedge q)$. They differ on two rows: on $p$ = T,
@@ -743,6 +770,14 @@ row $p$ = T, $q$ = F (the first is F, the second T), so they are not equivalent.
 
 :::viz{#square-viz spec="implication-square" mode="animate" depth="standard"}
 :::
+
+**Try it: which of the four agree?** Go through the worlds, or tap the letters. Watch which lines turn red together.
+
+:::machine{#fig-square spec="dm-01-square" depth="quick"}
+:::
+
+- **A and B** never part: a promise and its contrapositive are the same promise.
+- **C and D** part from A in the same two worlds, TF and FT, so they agree with each other.
 
 :::trick{#trick-contra title="Flip and negate, and you get it for free" depth="standard"}
 When a question gives two English sentences and asks whether one implies the other, rewrite both as
